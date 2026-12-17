@@ -204,8 +204,8 @@
     .briefing-fold summary::marker{content:""}
     .briefing-fold summary .bm-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .briefing-fold summary .bm-key{margin-left:auto;font-size:12px;font-weight:700;color:#334155;white-space:nowrap}
-    .briefing-fold summary .bm-chev{font-size:10px;color:#64748b;transition:transform .15s}
-    .briefing-fold[open] summary .bm-chev{transform:rotate(180deg)}
+    .briefing-fold summary .bm-chev{width:7px;height:7px;margin:-3px 2px 0 1px;border-right:1.8px solid #94a3b8;border-bottom:1.8px solid #94a3b8;transform:rotate(45deg);transition:transform .15s}
+    .briefing-fold[open] summary .bm-chev{transform:rotate(-135deg);margin-top:3px}
     .briefing-fold .bm-body{padding:0 13px 13px}
     .brief-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px 10px;flex-wrap:wrap;margin-bottom:10px}
     .brief-head h2{margin:0;font-size:16px;font-weight:800;letter-spacing:-.01em;color:var(--navy)}
@@ -215,9 +215,16 @@
     .stat{background:var(--paper);padding:12px 12px;min-width:0}
     .s-label{font-size:12.5px;color:#334155;font-weight:700;line-height:1.35;letter-spacing:-.01em}
     .s-value{font-family:var(--serif);font-size:21px;font-weight:800;color:var(--navy);letter-spacing:-.02em;margin-top:3px;line-height:1.2}
-    .s-delta{display:inline-block;font-size:11px;font-weight:800;padding:2px 6px;border-radius:5px;margin-left:5px;vertical-align:2px}
+    .s-delta{display:inline-block;font-size:11px;font-weight:800;padding:2px 6px;border-radius:5px;margin-left:5px;vertical-align:2px;white-space:nowrap;font-variant-numeric:tabular-nums}
     .delta-up{color:#b42318;background:var(--red-soft)}
     .delta-down{color:#1d4ed8;background:var(--blue-soft)}
+    .s-delta .sd-ic{font-size:9.5px;vertical-align:1px}
+    /* 본문에 섞인 등락률도 ▲빨강 / ▼파랑으로 통일 (실거래 카드 t-chg와 같은 규칙) */
+    .rate{font-weight:800;color:inherit;white-space:nowrap;font-variant-numeric:tabular-nums}
+    .rate-up{color:#b42318}
+    .rate-down{color:#1d4ed8}
+    .rate .rt-ic{font-size:.88em}
+    .bm-key .s-delta{font-size:11px;padding:1.5px 5px;margin-left:4px;vertical-align:1px}
     .s-note{font-size:12px;color:#475569;margin-top:4px;line-height:1.45}
     .brief-src{margin:10px 2px 0;font-size:11.5px;color:#64748b;line-height:1.5}
     .brief-src a{color:var(--emerald);text-decoration:none;font-weight:700}
@@ -2738,14 +2745,14 @@ const HUB_DATA = {
   },
   briefing: {
     title: "이번 주 부동산 브리핑",
-    asOf: "주간 지수 2026-12-07 조사(12-10 공표) · 시세 2026-12-16 갱신",
+    asOf: "주간 지수 2026-12-14 조사(12-17 공표) · 시세 2026-12-16 갱신",
     stats: [
-      { label: "서울 주간 매매가격지수", value: "103.26", delta: "-0.05%", tone: "down", note: "전주 대비 하락 · 1년 +9.52%" },
-      { label: "강서구 주간 지수", value: "105.81", delta: "+0.04%", tone: "up", note: "139주 연속 상승 · 1년 +14.82%" },
+      { label: "서울 주간 매매가격지수", value: "103.16", delta: "-0.10%", tone: "down", note: "3주 연속 하락 · 1년 +9.22%" },
+      { label: "강서구 주간 지수", value: "105.83", delta: "+0.02%", tone: "up", note: "140주 연속 상승 · 1년 +14.64%" },
       { label: "염창동 3.3㎡당 매매", value: "4,635만", delta: "+14.2%", tone: "up", note: "12개월 중앙값 · 거래 534건 · 전세가율 51.6%" },
       { label: "신길동 3.3㎡당 매매", value: "6,261만", delta: "+15.0%", tone: "up", note: "12개월 중앙값 · 거래 614건 · 전세가율 43.8%" }
     ],
-    sourceNote: "출처: 한국부동산원 주간 아파트가격동향(2026-12-07 조사) · house.manuz(2026-12-16 갱신, 최근 12개월 전용면적 기준 중앙값, 거래 해제 제외)",
+    sourceNote: "출처: 한국부동산원 주간 아파트가격동향(2026-12-14 조사, 12-17 공표) · house.manuz(2026-12-16 갱신, 최근 12개월 전용면적 기준 중앙값, 거래 해제 제외)",
     sourceUrl: "https://house.manuz.com/apt/%EC%84%9C%EC%9A%B8/%EA%B0%95%EC%84%9C%EA%B5%AC/%EC%97%BC%EC%B0%BD%EB%8F%99"
   },
   items: [
@@ -13156,12 +13163,31 @@ HUB_DATA.nearStations = {
     '</button>';
   }
 
+  /* 등락률 표기 통일 — 상승 ▲ +n%(빨강) / 하락 ▼ -n%(파랑), 실거래 카드(t-chg)와 같은 규칙 */
+  function rateIsDown(txt) { return /^[\-\u2212\u2013]/.test(String(txt == null ? "" : txt).trim()); }
+  function deltaBadge(txt, tone) {
+    var t = String(txt == null ? "" : txt).trim();
+    var down = rateIsDown(t) || (!/^[+]/.test(t) && tone === "down");
+    return '<span class="s-delta ' + (down ? "delta-down" : "delta-up") + '">' +
+        '<span class="sd-ic" aria-hidden="true">' + (down ? "▼" : "▲") + '</span> ' + esc(t) +
+      '</span>';
+  }
+  /* esc()된 문장 안에서 부호 붙은 등락률(+9.52%, -0.05%)만 골라 ▼▲·색상으로 감싼다 */
+  function rateInlineHtml(escapedText) {
+    return String(escapedText == null ? "" : escapedText).replace(/([+\-\u2212\u2013]\d+(?:\.\d+)?\s?%)/g, function (m) {
+      var down = /^[\-\u2212\u2013]/.test(m);
+      return '<span class="rate ' + (down ? "rate-down" : "rate-up") + '">' +
+          '<span class="rt-ic" aria-hidden="true">' + (down ? "▼" : "▲") + '</span> ' + m +
+        '</span>';
+    });
+  }
+
   function briefingStatsHtml(b) {
     var stats = (b.stats || []).map(function (s) {
       return '<div class="stat">' +
         '<div class="s-label">' + esc(s.label) + '</div>' +
-        '<div class="s-value">' + esc(s.value) + '<span class="s-delta ' + (s.tone === "down" ? "delta-down" : "delta-up") + '">' + esc(s.delta) + '</span></div>' +
-        '<div class="s-note">' + esc(s.note) + '</div>' +
+        '<div class="s-value">' + esc(s.value) + deltaBadge(s.delta, s.tone) + '</div>' +
+        '<div class="s-note">' + rateInlineHtml(esc(s.note)) + '</div>' +
         '</div>';
     }).join("");
     var src = '<p class="brief-src">' + esc(b.sourceNote) +
@@ -13187,8 +13213,8 @@ HUB_DATA.nearStations = {
         '<details>' +
           '<summary>' +
             '<span class="bm-title" id="briefingTitle">📊 ' + esc(b.title) + '</span>' +
-            '<span class="bm-key">' + esc(s0 ? (s0.value + ' ' + s0.delta) : '') + '</span>' +
-            '<span class="bm-chev" aria-hidden="true">▼</span>' +
+            '<span class="bm-key">' + (s0 ? esc(s0.value) + deltaBadge(s0.delta, s0.tone) : '') + '</span>' +
+            '<span class="bm-chev" aria-hidden="true"></span>' +
           '</summary>' +
           '<div class="bm-body"><div class="brief-grid">' + h.stats + '</div>' + h.src + '</div>' +
         '</details>';
