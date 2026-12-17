@@ -410,6 +410,7 @@
     .t-compare b{font-weight:800;color:var(--navy)}
     .t-compare em{font-style:normal;font-weight:800}
     .t-count{margin:6px 0 0;font-size:12.2px;color:#0f766e;font-weight:700;line-height:1.45;word-break:keep-all}
+    .t-count span{white-space:nowrap}
     .tf-period{gap:5px}
     .tf-month{display:inline-flex;align-items:center}
     .tf-month select{height:29px;border:1.5px solid var(--line-strong);border-radius:999px;background:var(--paper);padding:0 6px 0 9px;font:inherit;font-size:12px;font-weight:800;color:var(--ink);max-width:96px}
@@ -13692,7 +13693,7 @@ HUB_DATA.nearStations = {
         '<p class="t-price">' + esc(wonLabel(st.latest.price)) + '</p>' +
         '<p class="t-when">' + esc(dateDots(st.latest.date)) + ' 계약 · ' + st.latest.floor + '층 · 전용 ' + esc(t.band) + '</p>' +
         compare +
-        '<p class="t-count">' + esc(per.label) + ' ' + st.n + '건 · 중앙값 ' + esc(wonLabel(st.med)) + ' · ' + esc(wonLabel(st.min)) + '~' + esc(wonLabel(st.max)) + '</p>' +
+        '<p class="t-count"><span>' + esc(per.label) + ' ' + st.n + '건</span> · <span>중앙값 ' + esc(wonLabel(st.med)) + '</span> · <span>' + esc(wonLabel(st.min)) + '~' + esc(wonLabel(st.max)) + '</span></p>' +
         '<p class="card-meta">' + esc(t.region) + ' · ' + numComma(t.households) + '세대 · ' + esc(t.corridor) + ' · ' + esc(String(t.built).slice(0, 4)) + '년 준공</p>' +
         '<p class="card-summary">' + esc(facts.length ? facts[0] : "") + '</p>' +
       '</div>' +
