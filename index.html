@@ -387,6 +387,7 @@
     .dt-map-links a{display:inline-flex;align-items:center;gap:3px;padding:5px 9px;border-radius:8px;border:1px solid var(--line-strong);background:#fff;font-size:11.6px;font-weight:800;color:var(--ink-2);text-decoration:none;white-space:nowrap}
     .dt-map-links a:hover{border-color:var(--emerald);color:var(--emerald)}
     .dt-map-osm{margin-left:auto;font-size:10px;color:#94a3b8;font-weight:600}
+    .dt-map-coordline{margin:0;padding:5px 10px 7px;font-size:10.8px;color:#64748b;font-weight:600;background:#fff;line-height:1.4;font-variant-numeric:tabular-nums}
     .dt-map-note{margin:0;padding:7px 10px;border-top:1px dashed var(--line);font-size:11px;color:#64748b;line-height:1.5;background:#fff}
 
     /* ---------- 실거래 상세 ---------- */
@@ -4385,6 +4386,7 @@ HUB_DATA.trades = [
         '<a href="' + esc(kakao) + '" target="_blank" rel="noopener">카카오맵 열기 ↗</a>' +
         '<a href="' + esc(osm) + '" target="_blank" rel="noopener">OSM ↗</a>' +
       '</div>' +
+      '<p class="dt-map-coordline">좌표: 위도 ' + lat.toFixed(4) + ' · 경도 ' + lng.toFixed(4) + ' (WGS84)</p>' +
       (canFrame ? "" : '<p class="dt-map-note">오프라인·파일 미리보기 환경이라 위치 지도를 iframe으로 불러오지 않고 좌표 카드로 표시합니다. 위 버튼으로 네이버지도·카카오맵에서 확인하세요.</p>') +
     '</div>';
   }
