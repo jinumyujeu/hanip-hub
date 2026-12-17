@@ -7512,7 +7512,9 @@ HUB_DATA.nearStations = {
     if (trb) trb.addEventListener("click", function () { resetTradeFilters(); render(); });
     var scope = state.tRegion === "all" ? "" : state.tRegion + (state.tGu === "all" ? "" : " " + state.tGu) + " · ";
     els.boardTitle.textContent = "📊 실거래 · " + scope + tradeSortLabel(state.tSort);
-    els.resultCount.textContent = "전체 " + trades.length + "곳 중 " + list.length + "곳";
+    els.resultCount.textContent = (list.length === trades.length)
+      ? "국토부 실거래 " + trades.length + "곳"
+      : "전체 " + trades.length + "곳 중 " + list.length + "곳";
   }
 
   /* ---------- 전체 탭: 주제별 핵심 3건 + 전체 보기 버튼 ---------- */
