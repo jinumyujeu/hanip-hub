@@ -3534,7 +3534,7 @@ const HUB_DATA = {
       summary: "집값과 대출 조건을 넣으면 월 상환액, DSR, 취득세·중개수수료까지 30초 만에 계산합니다. 매매 전 총비용 확인용으로 쓰세요.",
       chips: ["매매 비용", "DSR", "취득세", "중개수수료"],
       ctaLabel: "계산기 열기 →",
-      ctaUrl: "https://jinumyujeu.github.io/hanip-calc/"
+      ctaUrl: "?tab=calc&calc=trade"
     },
     {
       id: "l-movein-calc",
@@ -7717,11 +7717,11 @@ HUB_DATA.nearStations = {
       return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>';
     }).join("");
     var name = String(it.title || "").split(" — ")[0].trim();
-    var href = "https://jinumyujeu.github.io/hanip-calc/?price=" + encodeURIComponent(d.calcPrice == null ? "" : d.calcPrice) +
+    var href = "?tab=calc&calc=trade&price=" + encodeURIComponent(d.calcPrice == null ? "" : d.calcPrice) +
       "&name=" + encodeURIComponent(name);
     return '<dl class="dt-cash">' + blocks + '</dl>' +
       (d.cashNote ? '<p class="dt-note">' + esc(d.cashNote) + '</p>' : "") +
-      '<a class="dt-btn" href="' + esc(href) + '" target="_blank" rel="noopener">매매·DSR 계산기로 내 자금 계산하기 →</a>';
+      '<a class="dt-btn" href="' + esc(href) + '">매매·DSR 계산기로 내 자금 계산하기 →</a>';
   }
 
   /* ---------- 위치 지도: MapLibre GL + OpenFreeMap 'positron' 클린 지도 · 주변 역 마커 ----------
@@ -8016,7 +8016,7 @@ HUB_DATA.nearStations = {
       '<tbody>' + recentRows + '</tbody></table></div>' +
       '<p class="dt-note">최근 동일 평형(전용 ' + esc(t.band) + ') 실거래 ' + (t.recent || []).length + '건입니다. 국토부 실거래가 공개 자료 기준이며 계약 해제·정정으로 달라질 수 있습니다.</p>';
 
-    var calcHref = "https://jinumyujeu.github.io/hanip-calc/?price=" + encodeURIComponent(String(t.price)) +
+    var calcHref = "?tab=calc&calc=trade&price=" + encodeURIComponent(String(t.price)) +
       "&name=" + encodeURIComponent(t.name);
 
     return '<div class="dt-bg" data-dt-close="1"></div>' +
@@ -8064,7 +8064,7 @@ HUB_DATA.nearStations = {
             '<p class="dt-note">2026.9.17~2026.12.17 계약(신고 기준) · house.manuz가 국토교통부 실거래 신고 자료를 정리한 값입니다. 신고 지연·해제로 달라질 수 있습니다.</p>' +
           '</section>' +
           '<section class="dt-sec"><h4><span class="ic">🧮</span>계산기 연동 · 위치 링크</h4>' +
-            '<a class="dt-btn" href="' + esc(calcHref) + '" target="_blank" rel="noopener">매매·DSR 계산기로 내 자금 계산하기 →</a>' +
+            '<a class="dt-btn" href="' + esc(calcHref) + '">매매·DSR 계산기로 내 자금 계산하기 →</a>' +
             '<p class="dt-note">계산기에 이 실거래가(' + esc(wonLabel(t.price)) + ')와 단지명이 자동으로 들어갑니다.</p>' +
           '</section>' +
           '<section class="dt-sec"><h4><span class="ic">🔗</span>출처 · 면책</h4>' +
