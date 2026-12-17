@@ -373,10 +373,27 @@
     .trade-card .card-meta{-webkit-line-clamp:2}
     .trade-card .card-summary{-webkit-line-clamp:3}
 
-    /* ---------- 위치 지도 (OSM embed + 좌표 카드 fallback) ---------- */
+    /* ---------- 위치 지도 (OpenFreeMap positron 클린 지도 · 주변 역 마커 + 좌표 카드 fallback) ---------- */
     .dt-map{margin-top:10px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#f8fafc}
-    .dt-map-frame{position:relative;width:100%;height:190px;background:#e8eef3}
-    .dt-map-frame iframe{width:100%;height:100%;border:0;display:block}
+    .dt-map-frame{position:relative;width:100%;height:208px;background:#eef1ee}
+    .dt-map-canvas{width:100%;height:100%;background:#eef1ee}
+    .dt-map-frame .maplibregl-map{font:inherit;background:#eef1ee;outline:0}
+    .dt-map-src{position:absolute;right:4px;bottom:3px;z-index:3;font-size:8.6px;font-weight:700;color:#64748b;background:rgba(255,255,255,.84);padding:1px 5px;border-radius:5px;text-decoration:none;letter-spacing:-.01em}
+    .mp-pill{display:inline-flex;align-items:center;gap:2px;padding:3px 8px 4px;border-radius:999px;white-space:nowrap;font-size:11px;font-weight:800;line-height:1.2;letter-spacing:-.02em;box-shadow:0 3px 10px rgba(11,31,58,.26);position:relative}
+    .mp-dot{width:11px;height:11px;border-radius:50%;background:#0f2a44;border:2px solid #e7c681;box-shadow:0 2px 7px rgba(11,31,58,.4)}
+    .mp-pill::after{content:"";position:absolute;left:50%;bottom:-5px;transform:translateX(-50%);border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #0f2a44}
+    .mp-pill-cplx{background:linear-gradient(120deg,#0a1b33,#1d4c7c);color:#f7e6bd;border:1px solid #d7b26a;font-family:var(--serif);font-size:11.4px}
+    .mp-pill-sm{font-size:10.2px;padding:3px 7px 4px;white-space:normal;max-width:196px;text-align:center;line-height:1.25}
+    .mp-pill-st{background:#fff;color:#0f2a44;border:1px solid #b8c7d8}
+    .mp-pill-st::after{border-top-color:#fff}
+    .mp-pill-below::after{bottom:auto;top:-5px;border-top:0;border-bottom:5px solid #0f2a44}
+    .mp-pill-below.mp-pill-st::after{border-bottom-color:#fff}
+    .mp-pill-st i{font-style:normal;font-weight:800;color:#b45309;font-size:9.6px}
+    .dt-map-stations{display:flex;flex-wrap:wrap;gap:5px;padding:9px 10px;background:#fff;border-top:1px solid var(--line)}
+    .dt-st-chip{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;background:#f1f6fb;border:1px solid #dce6f0;font-size:11.2px;font-weight:800;color:#12395f;white-space:nowrap;max-width:100%}
+    .dt-st-chip em{font-style:normal;font-weight:700;color:#64748b}
+    .dt-st-ic{font-size:11px;line-height:1}
+    .dt-st-far{flex:1 1 100%;font-size:10.6px;font-weight:700;color:#8a5a12;line-height:1.45;padding-top:1px}
     .dt-map-fallback{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:11px 12px;background:linear-gradient(135deg,#f2f8f8,#eef4fa);min-height:78px}
     .dt-map-pin{flex:none;font-size:19px;line-height:1}
     .dt-map-tx{display:flex;flex-direction:column;min-width:0;flex:1 1 170px}
@@ -3653,6 +3670,37 @@ HUB_DATA.trades = [
   }
 ];
 
+/* =====================================================================
+   🚇 단지별 주변 역 — OpenStreetMap 역 좌표(2026-12-17 Overpass 조회)로 계산한 직선거리
+   [위도, 경도, 역명, 노선, 직선거리(m), 2km 밖 여부(1=가장 가까운 역을 안내)]
+   ===================================================================== */
+HUB_DATA.nearStations = {
+  "t-jamsil-els": [[37.511588, 127.085571, "잠실새내", "2호선", 505, 0], [37.511336, 127.076342, "종합운동장", "2호선·9호선", 697, 0], [37.504535, 127.087208, "삼전", "9호선", 1277, 0]],
+  "t-jamsil-lecents": [[37.511588, 127.085571, "잠실새내", "2호선", 193, 0], [37.511336, 127.076342, "종합운동장", "2호선·9호선", 920, 0], [37.504535, 127.087208, "삼전", "9호선", 960, 0]],
+  "t-godeok-gracium": [[37.556776, 127.166779, "상일동", "5호선", 214, 0], [37.557482, 127.175763, "강일", "5호선", 635, 0], [37.555341, 127.156383, "고덕", "5호선", 1118, 0]],
+  "t-gwacheon-xi": [[37.433074, 126.996958, "과천", "4호선", 533, 0], [37.426471, 126.98975, "정부과천청사", "4호선", 829, 0], [37.435803, 127.006608, "대공원", "4호선", 1065, 0]],
+  "t-raemian-hillstate-godeok": [[37.555341, 127.156383, "고덕", "5호선", 765, 0], [37.551953, 127.144085, "명일", "5호선", 957, 0], [37.557047, 127.137432, "암사역사공원", "8호선", 1090, 0]],
+  "t-sindorim-taeyoung": [[37.50894, 126.891226, "신도림", "1호선·2호선", 392, 0], [37.503447, 126.882509, "구로", "1호선", 614, 0], [37.514454, 126.882684, "도림천", "2호선", 1069, 0]],
+  "t-bundang-parkriver": [[37.350023, 127.108998, "미금", "수인분당선·신분당선", 925, 0], [37.366234, 127.108114, "정자", "수인분당선·신분당선", 1476, 0], [37.33994, 127.10891, "오리", "수인분당선", 1843, 0]],
+  "t-misa-prugio": [[37.563055, 127.192822, "미사", "5호선", 793, 0], [37.557482, 127.175763, "강일", "5호선", 1091, 0], [37.556776, 127.166779, "상일동", "5호선", 1764, 0]],
+  "t-chowon-daerim": [[37.394288, 126.96388, "평촌", "4호선", 716, 0], [37.389913, 126.95091, "범계", "4호선", 1234, 0], [37.401632, 126.976966, "인덕원", "4호선", 1877, 0]],
+  "t-hillstate-jungdong": [[37.503039, 126.776233, "신중동", "7호선", 718, 0], [37.505836, 126.753174, "상동", "7호선", 1351, 0], [37.503731, 126.787201, "춘의", "7호선", 1687, 0]],
+  "t-sanggye-jugong6": [[37.656365, 127.06348, "노원", "4호선", 434, 0], [37.645537, 127.063873, "중계", "7호선", 891, 0], [37.660765, 127.073439, "상계", "4호선", 1033, 0]],
+  "t-banghak-cheonggu": [[37.65607, 127.013249, "솔밭공원", "우이신설선", 1155, 0], [37.648403, 127.034579, "쌍문", "4호선", 1301, 0], [37.663324, 127.012412, "북한산우이", "우이신설선", 1345, 0]],
+  "t-halla-vivaldi": [[37.361925, 126.738494, "오이도", "4호선·수인분당선", 2300, 1]],
+  "t-songdo-thesharp": [[37.377471, 126.645923, "지식정보단지", "인천1호선", 612, 0], [37.382302, 126.656254, "테크노파크", "인천1호선", 1056, 0], [37.386116, 126.639447, "인천대입구", "인천1호선", 1714, 0]],
+  "t-raemian-bupyeong": [[37.507465, 126.721104, "부평구청", "7호선·인천1호선", 524, 0], [37.498368, 126.722289, "부평시장", "인천1호선", 576, 0], [37.507023, 126.731337, "굴포천", "7호선", 763, 0]],
+  "h-seocho-lotte": [[37.484943, 127.016345, "남부터미널", "3호선", 307, 0], [37.492947, 127.013807, "교대", "2호선·3호선", 1216, 0], [37.491775, 127.007681, "서초", "2호선", 1306, 0]],
+  "h-yongin-raon": [[37.237886, 127.209004, "용인중앙시장", "에버라인", 12737, 1]],
+  "h-uiwang-hansin": [[37.320998, 126.948034, "의왕", "1호선", 690, 0]],
+  "h-uijeongbu-s1": [[37.733526, 127.088941, "탑석", "의정부경전철", 1100, 0], [37.737263, 127.087251, "송산", "의정부경전철", 1496, 0], [37.742684, 127.085215, "어룡", "의정부경전철", 2083, 1]],
+  "h-uijeongbu-s3": [[37.733526, 127.088941, "탑석", "의정부경전철", 1521, 0], [37.737263, 127.087251, "송산", "의정부경전철", 1917, 0]],
+  "h-siheung-a10": [[37.337538, 126.7673, "신길온천", "4호선·수인분당선", 865, 0], [37.327047, 126.788797, "안산", "4호선·수인분당선", 2074, 1]],
+  "h-namhansanseong": [[37.451553, 127.159813, "남한산성입구", "8호선", 160, 0], [37.445085, 127.156778, "단대오거리", "8호선", 663, 0], [37.456868, 127.149933, "산성", "8호선", 1192, 0]],
+  "h-siheung-eungye": [[37.43931, 126.7868, "신천", "서해선", 1201, 0]],
+  "h-cheonwang": [[37.486367, 126.838922, "천왕", "7호선", 200, 0], [37.494347, 126.844537, "오류동", "1호선", 963, 0], [37.492299, 126.823534, "온수", "1호선·7호선", 1330, 0]],
+};
+
 (function () {
   "use strict";
 
@@ -4358,64 +4406,264 @@ HUB_DATA.trades = [
       '<a class="dt-btn" href="' + esc(href) + '" target="_blank" rel="noopener">매매·DSR 계산기로 내 자금 계산하기 →</a>';
   }
 
-  /* ---------- 위치 지도: OSM embed iframe + 좌표 카드 fallback ----------
-     · https 환경에서만 iframe을 붙입니다(file://·미니앱 등에서는 좌표 카드만 → 외부 요청·콘솔 에러 0)
-     · iframe 로드 실패/차단 시 wireMapFallback()이 좌표 카드로 전환합니다. */
-  function dtMapHtml(geo, title, addr) {
+  /* ---------- 위치 지도: MapLibre GL + OpenFreeMap 'positron' 클린 지도 · 주변 역 마커 ----------
+     · http(s) 환경에서만 지도 라이브러리를 불러옵니다(file://·미니앱 샌드박스는 좌표 카드만 → 외부 요청·콘솔 에러 0)
+     · 스타일·타일 로드 실패 시 mapFallback()이 좌표 카드로 전환합니다.
+     · 기준 스타일(positron)의 라벨을 한국어(name:ko → name)로 바꿔 표시합니다. */
+  var NEAR_STATIONS = (typeof HUB_DATA !== "undefined" && HUB_DATA.nearStations) || {};
+  var MAP_STYLE_URL = "https://tiles.openfreemap.org/styles/positron";
+  var ML_CSS_URL = "https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css";
+  var ML_JS_URLS = ["https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js",
+                    "https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.0/dist/maplibre-gl.js"];
+  var mapLibState = { state: "idle", cbs: [] };
+  var mapStyleCache = null;
+  var dtMapInst = null;
+
+  function distTxt(m) {
+    if (m < 1000) return (Math.round(m / 5) * 5) + "m";
+    return (m / 1000).toFixed(1) + "km";
+  }
+  function nearStations(key) { return (key && NEAR_STATIONS[key]) || []; }
+
+  /* 지도 바로 아래: 주변 역 칩 (🚇 5호선 고덕역 · 직선 약 410m) */
+  function stationChipsHtml(key) {
+    var rows = nearStations(key);
+    if (!rows.length) return "";
+    var far = false;
+    var chips = rows.map(function (r) {
+      if (r[5]) far = true;
+      return '<span class="dt-st-chip"><span class="dt-st-ic" aria-hidden="true">🚇</span>' +
+        esc(r[3]) + ' ' + esc(r[2]) + '역 <em>· 직선 약 ' + esc(distTxt(r[4])) + '</em></span>';
+    }).join("");
+    return '<div class="dt-map-stations">' + chips +
+      (far ? '<span class="dt-st-far">2km 안에 역이 없어 가장 가까운 역을 안내합니다.</span>' : "") + '</div>';
+  }
+
+  function dtMapHtml(geo, title, addr, key) {
     if (!geo || typeof geo.lat !== "number" || typeof geo.lng !== "number" ||
         !isFinite(geo.lat) || !isFinite(geo.lng)) return "";
     var lat = geo.lat, lng = geo.lng;
-    var canFrame = (location.protocol === "https:" || location.protocol === "http:") && navigator.onLine !== false;
-    var dLat = 0.0030, dLng = 0.0042;
-    var bbox = [(lng - dLng).toFixed(5), (lat - dLat).toFixed(5), (lng + dLng).toFixed(5), (lat + dLat).toFixed(5)].join(",");
-    var frameSrc = "https://www.openstreetmap.org/export/embed.html?bbox=" + encodeURIComponent(bbox) +
-      "&layer=mapnik&marker=" + encodeURIComponent(lat.toFixed(6) + "," + lng.toFixed(6));
+    var canMap = (location.protocol === "https:" || location.protocol === "http:") && navigator.onLine !== false;
     var naver = "https://map.naver.com/p/search/" + encodeURIComponent(title);
     var kakao = "https://map.kakao.com/?q=" + encodeURIComponent(title);
-    var osm = "https://www.openstreetmap.org/?mlat=" + lat.toFixed(6) + "&mlon=" + lng.toFixed(6) + "#map=17/" + lat.toFixed(6) + "/" + lng.toFixed(6);
     var coord = "위도 " + lat.toFixed(4) + " · 경도 " + lng.toFixed(4);
-    return '<div class="dt-map" data-lat="' + lat + '" data-lng="' + lng + '" data-frame="' + (canFrame ? "1" : "0") + '">' +
-      (canFrame ? '<div class="dt-map-frame"><iframe title="' + esc(title) + ' 위치 지도" loading="lazy" referrerpolicy="no-referrer" src="' + esc(frameSrc) + '"></iframe></div>' : "") +
-      '<div class="dt-map-fallback"' + (canFrame ? ' hidden' : '') + '>' +
+    return '<div class="dt-map" data-lat="' + lat + '" data-lng="' + lng + '" data-name="' + esc(title) + '"' +
+        ' data-skey="' + esc(key || "") + '" data-frame="' + (canMap ? "1" : "0") + '">' +
+      (canMap ? '<div class="dt-map-frame"><div class="dt-map-canvas" id="dtMapCanvas" role="img" aria-label="' +
+        esc(title) + ' 주변 지도"></div>' +
+        '<a class="dt-map-src" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap · OpenFreeMap</a></div>' : "") +
+      '<div class="dt-map-fallback"' + (canMap ? ' hidden' : '') + '>' +
         '<span class="dt-map-pin" aria-hidden="true">📍</span>' +
         '<span class="dt-map-tx"><strong>' + esc(title) + '</strong><small>' + esc(addr || "") + '</small></span>' +
         '<span class="dt-map-coord">' + esc(coord) + '</span>' +
       '</div>' +
+      stationChipsHtml(key) +
       '<div class="dt-map-links">' +
         '<a href="' + esc(naver) + '" target="_blank" rel="noopener">네이버지도 열기 ↗</a>' +
         '<a href="' + esc(kakao) + '" target="_blank" rel="noopener">카카오맵 열기 ↗</a>' +
-        '<a href="' + esc(osm) + '" target="_blank" rel="noopener">OSM ↗</a>' +
       '</div>' +
       '<p class="dt-map-coordline">좌표: 위도 ' + lat.toFixed(4) + ' · 경도 ' + lng.toFixed(4) + ' (WGS84)</p>' +
-      (canFrame ? "" : '<p class="dt-map-note">오프라인·파일 미리보기 환경이라 위치 지도를 iframe으로 불러오지 않고 좌표 카드로 표시합니다. 위 버튼으로 네이버지도·카카오맵에서 확인하세요.</p>') +
+      (canMap ? "" : '<p class="dt-map-note">오프라인·파일 미리보기 환경이라 지도를 불러오지 않고 좌표 카드로 표시합니다. 위 버튼으로 네이버지도·카카오맵에서 확인하세요.</p>') +
     '</div>';
+  }
+
+  /* MapLibre GL 5.6.0 로드 (CSS+JS 모두 성공해야 지도 사용) */
+  function loadMapLib(cb) {
+    if (window.maplibregl && window.maplibregl.Map) { cb(true); return; }
+    if (mapLibState.state === "ready") { cb(true); return; }
+    if (mapLibState.state === "failed") { cb(false); return; }
+    mapLibState.cbs.push(cb);
+    if (mapLibState.state === "loading") return;
+    mapLibState.state = "loading";
+    var settled = 0, okCount = 0, finished = false;
+    function settle(ok) {
+      settled++; if (ok) okCount++;
+      if (finished || settled < 2) return;
+      finished = true;
+      var good = okCount === 2 && !!(window.maplibregl && window.maplibregl.Map);
+      mapLibState.state = good ? "ready" : "failed";
+      var cbs = mapLibState.cbs.slice();
+      mapLibState.cbs.length = 0;
+      cbs.forEach(function (f) { try { f(good); } catch (e) {} });
+    }
+    var link = document.createElement("link");
+    link.rel = "stylesheet"; link.href = ML_CSS_URL;
+    link.onload = function () { settle(true); };
+    link.onerror = function () { settle(false); };
+    document.head.appendChild(link);
+    var idx = 0;
+    function nextJs() {
+      if (idx >= ML_JS_URLS.length) { settle(false); return; }
+      var s = document.createElement("script");
+      s.src = ML_JS_URLS[idx++]; s.async = true;
+      s.onload = function () { settle(!!(window.maplibregl && window.maplibregl.Map)); };
+      s.onerror = function () { if (s.parentNode) s.parentNode.removeChild(s); nextJs(); };
+      document.head.appendChild(s);
+    }
+    nextJs();
+    setTimeout(function () { if (!finished) { settle(false); settle(false); } }, 14000);
+  }
+
+  /* positron 스타일 라벨을 한국어로 (name:ko → name) + 잡기 많은 라벨은 덜어내 깔끔하게 */
+  var MAP_HIDE_LAYERS = {
+    "highway-name-major": 1, "highway-shield-non-us": 1, "highway-shield-us-interstate": 1,
+    "road_shield_us": 1, "airport": 1, "label_other": 1
+  };
+  function koreanStyle(st) {
+    (st.layers || []).forEach(function (l) {
+      if (MAP_HIDE_LAYERS[l.id]) { l.layout = l.layout || {}; l.layout.visibility = "none"; }
+      if (l.type === "symbol" && l.layout && l.layout["text-field"]) {
+        l.layout["text-field"] = ["coalesce", ["get", "name:ko"], ["get", "name"], ["get", "name:latin"]];
+      }
+    });
+    return st;
+  }
+
+  function mapFallback(box, note) {
+    if (!box) return;
+    if (dtMapInst) { try { dtMapInst.remove(); } catch (e) {} dtMapInst = null; }
+    var fr = box.querySelector(".dt-map-frame");
+    if (fr && fr.parentNode) fr.parentNode.removeChild(fr);
+    var fb = box.querySelector(".dt-map-fallback");
+    if (fb) fb.hidden = false;
+    box.setAttribute("data-frame", "0");
+    box.removeAttribute("data-loaded");
+    if (note && !box.querySelector(".dt-map-note")) {
+      var p = document.createElement("p");
+      p.className = "dt-map-note";
+      p.textContent = note;
+      box.appendChild(p);
+    }
+  }
+
+  function pillEl(html, cls) {
+    var d = document.createElement("div");
+    d.className = "mp-pill " + cls;
+    d.innerHTML = html;
+    return d;
+  }
+
+  function drawDtMap(box, style) {
+    var canvas = box.querySelector(".dt-map-canvas");
+    if (!canvas || !(window.maplibregl && window.maplibregl.Map)) return false;
+    var lat = parseFloat(box.getAttribute("data-lat"));
+    var lng = parseFloat(box.getAttribute("data-lng"));
+    if (!isFinite(lat) || !isFinite(lng)) return false;
+    var name = box.getAttribute("data-name") || "단지";
+    var rows = nearStations(box.getAttribute("data-skey"));
+    var map = new maplibregl.Map({
+      container: canvas,
+      style: style,
+      center: [lng, lat],
+      zoom: 15,
+      attributionControl: false,
+      interactive: false,
+      fadeDuration: 0
+    });
+    dtMapInst = map;
+    var pts = [[lng, lat]];
+    /* 단지: 정확한 위치에 점 + 이름 라벨(점 위) */
+    new maplibregl.Marker({ element: pillEl("", "mp-dot"), anchor: "center" })
+      .setLngLat([lng, lat]).addTo(map);
+    var sits = [];
+    rows.forEach(function (r) {
+      if (!r[5]) pts.push([r[1], r[0]]); /* 2km 밖 역은 지도 범위에서 제외(칩·안내문으로 표시) */
+      var el = pillEl('🚇 ' + esc(r[2]) + '<i>(' + esc(r[3]) + ')</i>', "mp-pill-st");
+      var mk = new maplibregl.Marker({ element: el, anchor: "bottom" }).setLngLat([r[1], r[0]]).addTo(map);
+      sits.push({ el: el, mk: mk });
+    });
+    var cplx = new maplibregl.Marker({
+      element: pillEl(esc(name), "mp-pill-cplx" + (name.replace(/\s*\([^)]*\)\s*$/, "").length > 13 ? " mp-pill-sm" : "")),
+      anchor: "bottom"
+    }).setLngLat([lng, lat]).addTo(map);
+    var lngs = pts.map(function (p) { return p[0]; });
+    var lats = pts.map(function (p) { return p[1]; });
+    map.fitBounds([[Math.min.apply(null, lngs), Math.min.apply(null, lats)],
+                   [Math.max.apply(null, lngs), Math.max.apply(null, lats)]],
+      { padding: { top: 40, bottom: 40, left: 62, right: 62 }, maxZoom: 15.5, duration: 0 });
+    /* 라벨 겹침 정리: 단지 라벨·프레임과 겹치는 역 라벨은 점 아래로 내립니다 */
+    function tidyLabels() {
+      if (!box.isConnected) return;
+      var frame = canvas.getBoundingClientRect();
+      function hit(a, b) {
+        return !(a.right < b.left - 2 || a.left > b.right + 2 || a.bottom < b.top - 2 || a.top > b.bottom + 2);
+      }
+      var placed = [cplx.getElement().getBoundingClientRect()];
+      sits.forEach(function (s) {
+        var r = s.el.getBoundingClientRect();
+        var conflict = null;
+        placed.forEach(function (p) { if (!conflict && hit(r, p)) conflict = p; });
+        var outside = r.left < frame.left + 1 || r.right > frame.right - 1 || r.top < frame.top + 1;
+        if ((conflict || outside) && !s.el.classList.contains("mp-pill-below")) {
+          var shift = conflict ? Math.round(conflict.bottom - r.top + 6) : 30;
+          shift = Math.max(28, Math.min(shift, 66));
+          s.mk.setOffset([0, shift]);
+          s.el.classList.add("mp-pill-below");
+        }
+        placed.push(s.el.getBoundingClientRect());
+      });
+    }
+    setTimeout(tidyLabels, 80);
+    var errs = 0, done = false, switched = false;
+    map.on("error", function () {
+      errs++;
+      if (!done && errs >= 4 && !switched) {
+        switched = true;
+        mapFallback(box, "지도 타일을 불러오지 못해 좌표 카드로 표시합니다.");
+      }
+    });
+    map.on("idle", function () {
+      if (done || switched) return;
+      done = true;
+      box.setAttribute("data-loaded", "1");
+      try { map.resize(); } catch (e) {}
+    });
+    setTimeout(function () {
+      if (!box.isConnected || switched) return;
+      if (!done) { switched = true; mapFallback(box, "지도 타일을 불러오지 못해 좌표 카드로 표시합니다."); }
+      else { try { map.resize(); } catch (e) {} }
+    }, 9000);
+    return true;
   }
 
   function wireMapFallback() {
     if (!detailRoot) return;
+    if (dtMapInst) { try { dtMapInst.remove(); } catch (e) {} dtMapInst = null; }
     var box = detailRoot.querySelector(".dt-map");
     if (!box) return;
-    var ifr = box.querySelector(".dt-map-frame iframe");
-    if (!ifr) return;
-    var done = false;
-    function toFallback() {
-      if (done) return;
-      done = true;
-      var fr = box.querySelector(".dt-map-frame");
-      if (fr && fr.parentNode) fr.parentNode.removeChild(fr);
-      var fb = box.querySelector(".dt-map-fallback");
-      if (fb) fb.hidden = false;
-      if (!box.querySelector(".dt-map-note")) {
-        var note = document.createElement("p");
-        note.className = "dt-map-note";
-        note.textContent = "위치 지도를 불러오지 못해 좌표 카드로 표시합니다.";
-        box.appendChild(note);
+    if (box.getAttribute("data-frame") !== "1" || !box.querySelector(".dt-map-canvas")) return;
+    loadMapLib(function (ok) {
+      if (!box.isConnected) return;
+      if (!ok) { mapFallback(box, "위치 지도를 불러오지 못해 좌표 카드로 표시합니다."); return; }
+      function start(style) {
+        if (!box.isConnected) return;
+        var drawn = false;
+        try { drawn = drawDtMap(box, style); } catch (e) { drawn = false; }
+        if (!drawn) mapFallback(box, "위치 지도를 불러오지 못해 좌표 카드로 표시합니다.");
       }
-      box.setAttribute("data-frame", "0");
-    }
-    ifr.addEventListener("load", function () { done = true; box.setAttribute("data-loaded", "1"); });
-    ifr.addEventListener("error", toFallback);
-    setTimeout(function () { if (!done) toFallback(); }, 5000);
+      if (mapStyleCache) { start(mapStyleCache); return; }
+      var settled = false;
+      var timer = setTimeout(function () {
+        if (settled) return;
+        settled = true;
+        mapFallback(box, "지도 스타일을 불러오지 못해 좌표 카드로 표시합니다.");
+      }, 8000);
+      fetch(MAP_STYLE_URL, { mode: "cors", credentials: "omit" }).then(function (r) {
+        if (!r.ok) throw new Error("style " + r.status);
+        return r.json();
+      }).then(function (st) {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        mapStyleCache = koreanStyle(st);
+        start(mapStyleCache);
+      }).catch(function () {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        mapFallback(box, "지도 스타일을 불러오지 못해 좌표 카드로 표시합니다.");
+      });
+    });
   }
 
   function dtTradeBodyHtml(t) {
@@ -4468,7 +4716,7 @@ HUB_DATA.trades = [
         '<div class="dt-body">' +
           '<section class="dt-sec"><h4><span class="ic">📍</span>위치 · 단지 개요</h4>' +
             '<dl class="dt-kv">' + spec + '</dl>' +
-            dtMapHtml({ lat: t.lat, lng: t.lng }, t.name, t.addr) +
+            dtMapHtml({ lat: t.lat, lng: t.lng }, t.name, t.addr, t.id) +
             '<p class="dt-note">단지 정보(세대수·준공일·복도유형·동수·최고층)는 K-apt 공동주택관리정보시스템(2026-12-17 조회) 기준이고, 세대수는 아실·KB부동산 교차확인 값입니다.</p>' +
           '</section>' +
           '<section class="dt-sec"><h4><span class="ic">🏷️</span>최근 실거래 · 직전 동일 평형 비교</h4>' +
@@ -4539,7 +4787,8 @@ HUB_DATA.trades = [
           '<section class="dt-sec"><h4><span class="ic">📍</span>위치 · 단지 개요</h4>' +
             '<dl class="dt-kv">' + spec + '</dl>' +
             dtMapHtml(d.geo, String(it.title || "").split(" — ")[0].trim(),
-              (d.spec || []).filter(function (r) { return r[0] === "위치"; }).map(function (r) { return r[1]; })[0] || "") +
+              (d.spec || []).filter(function (r) { return r[0] === "위치"; }).map(function (r) { return r[1]; })[0] || "",
+              it.id) +
             (d.access ? '<p class="dt-access">' + esc(d.access) + '</p>' : "") +
           '</section>' +
           '<section class="dt-sec"><h4><span class="ic">🏠</span>평형대별 분양가 · 공급호수</h4>' + dtTypesHtml(d) + '</section>' +
@@ -4595,6 +4844,7 @@ HUB_DATA.trades = [
   function closeDetail(opts) {
     if (!dtOpen || !detailRoot) return;
     dtOpen = false;
+    if (dtMapInst) { try { dtMapInst.remove(); } catch (e) {} dtMapInst = null; }
     detailRoot.classList.remove("open");
     detailRoot.setAttribute("aria-hidden", "true");
     detailRoot.innerHTML = "";
