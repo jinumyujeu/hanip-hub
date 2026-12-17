@@ -350,6 +350,7 @@
     .tf-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px}
     .tf-title{font-size:12.5px;font-weight:800;color:var(--navy)}
     .tf-src{font-size:10.8px;color:#64748b;font-weight:600}
+    .empty-reset{margin:8px auto 0;padding:6px 13px;border-radius:999px;border:1px solid #0b6e75;background:#0b6e75;color:#fff;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
     .tf-row{display:flex;align-items:flex-start;gap:6px;padding:5px 0;border-top:1px dashed var(--line)}
     .tf-label{flex:none;width:42px;padding-top:6px;font-size:11.3px;font-weight:800;color:#64748b;letter-spacing:-.01em}
     .tf-chips{display:flex;flex-wrap:wrap;gap:5px;min-width:0}
@@ -359,6 +360,8 @@
     .tf-sort{display:flex;align-items:center;gap:6px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
     .tf-sort label{font-size:11.3px;font-weight:800;color:#64748b;flex:none;width:42px}
     .tf-sort select{flex:1 1 auto;min-width:0;height:36px;border:1.5px solid var(--line-strong);border-radius:9px;background:var(--paper);padding:0 10px;font:inherit;font-size:12.8px;font-weight:700;color:var(--ink)}
+    .tf-select{flex:1 1 auto;min-width:0}
+    .tf-select select{width:100%;height:34px;border:1.5px solid var(--line-strong);border-radius:9px;background:var(--paper);padding:0 10px;font:inherit;font-size:12.8px;font-weight:700;color:var(--ink)}
     .trade-card .card-title .t-area{display:inline-block;font-size:11.5px;font-weight:700;color:#0b6e75;background:#e7f4f4;border:1px solid #c5e3e3;border-radius:6px;padding:0 6px;vertical-align:2px;letter-spacing:-.01em;white-space:nowrap}
     .t-chg{display:inline-flex;align-items:center;gap:3px;padding:3px 8px;border-radius:999px;font-size:11.8px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
     .t-chg.t-up{color:#b42318;background:var(--red-soft)}
@@ -2359,7 +2362,7 @@ const HUB_DATA = {
 
 /* =====================================================================
    📊 실거래 데이터 — 국토교통부 실거래가 신고 자료(house.manuz 2026-12-17 갱신) 기준
-   · 단지 정보(세대수·준공·복도유형·동수·최고층)는 K-apt 공동주택관리정보시스템(2026-12-17 조회)·아실 교차확인
+   · 단지 정보(세대수·준공·복도유형·동수·최고층)는 K-apt 공동주택관리정보시스템(2026-12-17 조회)
    · 금액 단위: 만원
    ===================================================================== */
 HUB_DATA.trades = [
@@ -3667,7 +3670,1745 @@ HUB_DATA.trades = [
       "1,145세대 계단식 단지(2014년, 16개동·최고 33층)입니다."
     ],
     "regionShort": "인천 부평구"
+  },
+
+  {
+    "id": "t-gaepo-xi",
+    "name": "개포자이프레지던스",
+    "band": "59㎡",
+    "areaGroup": "59",
+    "pyeong": "24평",
+    "regionGroup": "서울",
+    "region": "서울 강남구 개포동",
+    "addr": "서울특별시 강남구 삼성로 14",
+    "jibun": "서울특별시 강남구 개포동 189",
+    "lat": 37.4859816,
+    "lng": 127.0730927,
+    "households": 3375,
+    "built": "2023.02.28",
+    "corridor": "혼합식",
+    "dongs": 35,
+    "topFloor": 35,
+    "area": 59,
+    "price": 297000,
+    "date": "2026-12-01",
+    "floor": 6,
+    "prevPrice": 280000,
+    "prevDate": "2026-11-25",
+    "prevFloor": 6,
+    "changePct": 6.07,
+    "changeAmt": 17000,
+    "trade3Total": 7,
+    "trade3Same": 4,
+    "median3": 293000,
+    "min3": 280000,
+    "max3": 297000,
+    "recent": [
+      {
+        "date": "2026-12-01",
+        "area": "59㎡",
+        "floor": 6,
+        "price": 297000
+      },
+      {
+        "date": "2026-11-25",
+        "area": "59㎡",
+        "floor": 6,
+        "price": 280000
+      },
+      {
+        "date": "2026-10-19",
+        "area": "59㎡",
+        "floor": 23,
+        "price": 296000
+      },
+      {
+        "date": "2026-10-17",
+        "area": "59㎡",
+        "floor": 14,
+        "price": 290000
+      },
+      {
+        "date": "2026-08-08",
+        "area": "59㎡",
+        "floor": 11,
+        "price": 280000
+      },
+      {
+        "date": "2026-07-19",
+        "area": "59㎡",
+        "floor": 23,
+        "price": 310500
+      },
+      {
+        "date": "2026-05-28",
+        "area": "59㎡",
+        "floor": 15,
+        "price": 303000
+      },
+      {
+        "date": "2026-05-13",
+        "area": "59㎡",
+        "floor": 14,
+        "price": 298000
+      }
+    ],
+    "factors": [
+      "직전 59㎡ 거래(11.25, 28억원)와 같은 6층에서 1억 7,000만원 높게 신고됐습니다.",
+      "최근 3개월 59㎡ 4건, 중앙값 29억 3,000만원(범위 28억원~29억 7,000만원)입니다.",
+      "3,375세대 혼합식 단지(2023년 준공, 35개동·최고 35층)입니다. 가장 가까운 역은 수인분당선 대모산입구역 직선 약 602m입니다."
+    ],
+    "regionShort": "서울 강남구"
+  },
+  {
+    "id": "t-byeoksan-livepark",
+    "name": "벽산라이브파크",
+    "band": "60㎡",
+    "areaGroup": "59",
+    "pyeong": "24평",
+    "regionGroup": "서울",
+    "region": "서울 강북구 미아동",
+    "addr": "서울특별시 강북구 인수봉로 18",
+    "jibun": "서울특별시 강북구 미아동 1354",
+    "lat": 37.6208256,
+    "lng": 127.0116376,
+    "households": 1946,
+    "built": "2004.08.07",
+    "corridor": "혼합식",
+    "dongs": 19,
+    "topFloor": 25,
+    "area": 60,
+    "price": 74000,
+    "date": "2026-12-04",
+    "floor": 9,
+    "prevPrice": 74000,
+    "prevDate": "2026-11-26",
+    "prevFloor": 3,
+    "changePct": 0.0,
+    "changeAmt": 0,
+    "trade3Total": 22,
+    "trade3Same": 7,
+    "median3": 74000,
+    "min3": 71000,
+    "max3": 77100,
+    "recent": [
+      {
+        "date": "2026-12-04",
+        "area": "60㎡",
+        "floor": 9,
+        "price": 74000
+      },
+      {
+        "date": "2026-11-26",
+        "area": "60㎡",
+        "floor": 3,
+        "price": 74000
+      },
+      {
+        "date": "2026-11-24",
+        "area": "60㎡",
+        "floor": 7,
+        "price": 74400
+      },
+      {
+        "date": "2026-11-21",
+        "area": "60㎡",
+        "floor": 15,
+        "price": 71000
+      },
+      {
+        "date": "2026-11-21",
+        "area": "60㎡",
+        "floor": 22,
+        "price": 77100
+      },
+      {
+        "date": "2026-10-27",
+        "area": "60㎡",
+        "floor": 9,
+        "price": 74000
+      },
+      {
+        "date": "2026-10-25",
+        "area": "60㎡",
+        "floor": 18,
+        "price": 76000
+      }
+    ],
+    "factors": [
+      "직전 60㎡ 거래(11.26, 3층, 7억 4,000만원)와 같은 금액으로 신고됐습니다.",
+      "최근 3개월 60㎡ 7건, 중앙값 7억 4,000만원(범위 7억 1,000만원~7억 7,100만원)입니다.",
+      "1,946세대 혼합식 단지(2004년 준공, 19개동·최고 25층)입니다. 가장 가까운 역은 우이신설선 솔샘역 직선 약 207m입니다."
+    ],
+    "regionShort": "서울 강북구"
+  },
+  {
+    "id": "t-gangseo-hillstate",
+    "name": "강서힐스테이트",
+    "band": "59㎡",
+    "areaGroup": "59",
+    "pyeong": "24평",
+    "regionGroup": "서울",
+    "region": "서울 강서구 화곡동",
+    "addr": "서울특별시 강서구 우현로 67",
+    "jibun": "서울특별시 강서구 화곡동 1025-33",
+    "lat": 37.5472634,
+    "lng": 126.8398288,
+    "households": 2603,
+    "built": "2015.08.19",
+    "corridor": "계단식",
+    "dongs": 37,
+    "topFloor": 21,
+    "area": 59,
+    "price": 129000,
+    "date": "2026-11-28",
+    "floor": 3,
+    "prevPrice": 146500,
+    "prevDate": "2026-11-13",
+    "prevFloor": 7,
+    "changePct": -11.95,
+    "changeAmt": -17500,
+    "trade3Total": 21,
+    "trade3Same": 5,
+    "median3": 143000,
+    "min3": 115000,
+    "max3": 146500,
+    "recent": [
+      {
+        "date": "2026-11-28",
+        "area": "59㎡",
+        "floor": 3,
+        "price": 129000
+      },
+      {
+        "date": "2026-11-13",
+        "area": "59㎡",
+        "floor": 7,
+        "price": 146500
+      },
+      {
+        "date": "2026-10-21",
+        "area": "59㎡",
+        "floor": 9,
+        "price": 144000
+      },
+      {
+        "date": "2026-10-13",
+        "area": "59㎡",
+        "floor": 14,
+        "price": 143000
+      },
+      {
+        "date": "2026-10-07",
+        "area": "59㎡",
+        "floor": 16,
+        "price": 115000
+      },
+      {
+        "date": "2026-08-21",
+        "area": "59㎡",
+        "floor": 2,
+        "price": 143000
+      }
+    ],
+    "factors": [
+      "직전 59㎡ 거래(11.13, 7층, 14억 6,500만원)보다 4개 층 낮은 3층에서 1억 7,500만원 낮게 신고됐습니다.",
+      "최근 3개월 59㎡ 5건, 중앙값 14억 3,000만원(범위 11억 5,000만원~14억 6,500만원)입니다.",
+      "2,603세대 계단식 단지(2015년 준공, 37개동·최고 21층)입니다. 가장 가까운 역은 5호선 우장산역 직선 약 358m입니다."
+    ],
+    "regionShort": "서울 강서구"
+  },
+  {
+    "id": "t-gwanaksan-humensia2",
+    "name": "관악산휴먼시아2단지",
+    "band": "59㎡",
+    "areaGroup": "59",
+    "pyeong": "24평",
+    "regionGroup": "서울",
+    "region": "서울 관악구 신림동",
+    "addr": "서울특별시 관악구 난곡로 55",
+    "jibun": "서울특별시 관악구 신림동 1735",
+    "lat": 37.4600195,
+    "lng": 126.9191176,
+    "households": 4740,
+    "built": "2008.03.13",
+    "corridor": "계단식",
+    "dongs": 39,
+    "topFloor": 20,
+    "area": 59,
+    "price": 71000,
+    "date": "2026-11-25",
+    "floor": 11,
+    "prevPrice": 69000,
+    "prevDate": "2026-11-09",
+    "prevFloor": 6,
+    "changePct": 2.9,
+    "changeAmt": 2000,
+    "trade3Total": 16,
+    "trade3Same": 4,
+    "median3": 70500,
+    "min3": 69000,
+    "max3": 73500,
+    "recent": [
+      {
+        "date": "2026-11-25",
+        "area": "59㎡",
+        "floor": 11,
+        "price": 71000
+      },
+      {
+        "date": "2026-11-09",
+        "area": "59㎡",
+        "floor": 6,
+        "price": 69000
+      },
+      {
+        "date": "2026-10-24",
+        "area": "59㎡",
+        "floor": 17,
+        "price": 73500
+      },
+      {
+        "date": "2026-10-17",
+        "area": "59㎡",
+        "floor": 10,
+        "price": 70000
+      },
+      {
+        "date": "2026-08-27",
+        "area": "59㎡",
+        "floor": 20,
+        "price": 69000
+      },
+      {
+        "date": "2026-08-15",
+        "area": "59㎡",
+        "floor": 16,
+        "price": 69000
+      },
+      {
+        "date": "2026-07-21",
+        "area": "59㎡",
+        "floor": 11,
+        "price": 63000
+      },
+      {
+        "date": "2026-07-17",
+        "area": "59㎡",
+        "floor": 7,
+        "price": 64000
+      }
+    ],
+    "factors": [
+      "직전 59㎡ 거래(11.9, 6층, 6억 9,000만원)보다 5개 층 높은 11층에서 2,000만원 높게 신고됐습니다.",
+      "최근 3개월 59㎡ 4건, 중앙값 7억 500만원(범위 6억 9,000만원~7억 3,500만원)입니다.",
+      "4,740세대 계단식 단지(2008년 준공, 39개동·최고 20층)입니다. 가장 가까운 역은 신림선 서울대벤처타운역 직선 약 1,853m입니다."
+    ],
+    "regionShort": "서울 관악구"
+  },
+  {
+    "id": "t-hyundai-parkville",
+    "name": "광장현대파크빌",
+    "band": "84㎡",
+    "areaGroup": "84",
+    "pyeong": "34평",
+    "regionGroup": "서울",
+    "region": "서울 광진구 광장동",
+    "addr": "서울특별시 광진구 아차산로 549",
+    "jibun": "서울특별시 광진구 광장동 577",
+    "lat": 37.5438979,
+    "lng": 127.1014612,
+    "households": 1968,
+    "built": "2000.08.31",
+    "corridor": "계단식",
+    "dongs": 13,
+    "topFloor": 25,
+    "area": 84,
+    "price": 223000,
+    "date": "2026-11-13",
+    "floor": 22,
+    "prevPrice": 220000,
+    "prevDate": "2026-11-07",
+    "prevFloor": 17,
+    "changePct": 1.36,
+    "changeAmt": 3000,
+    "trade3Total": 7,
+    "trade3Same": 5,
+    "median3": 221000,
+    "min3": 177000,
+    "max3": 224000,
+    "recent": [
+      {
+        "date": "2026-11-13",
+        "area": "84㎡",
+        "floor": 22,
+        "price": 223000
+      },
+      {
+        "date": "2026-11-07",
+        "area": "84㎡",
+        "floor": 17,
+        "price": 220000
+      },
+      {
+        "date": "2026-11-06",
+        "area": "84㎡",
+        "floor": 21,
+        "price": 221000
+      },
+      {
+        "date": "2026-10-24",
+        "area": "84㎡",
+        "floor": 8,
+        "price": 224000
+      },
+      {
+        "date": "2026-10-16",
+        "area": "84㎡",
+        "floor": 20,
+        "price": 177000
+      },
+      {
+        "date": "2026-08-24",
+        "area": "84㎡",
+        "floor": 17,
+        "price": 218000
+      },
+      {
+        "date": "2026-07-22",
+        "area": "84㎡",
+        "floor": 9,
+        "price": 213000
+      },
+      {
+        "date": "2026-07-11",
+        "area": "84㎡",
+        "floor": 17,
+        "price": 232000
+      }
+    ],
+    "factors": [
+      "직전 84㎡ 거래(11.7, 17층, 22억원)보다 5개 층 높은 22층에서 3,000만원 높게 신고됐습니다.",
+      "최근 3개월 84㎡ 5건, 중앙값 22억 1,000만원(범위 17억 7,000만원~22억 4,000만원)입니다.",
+      "1,968세대 계단식 단지(2000년 준공, 13개동·최고 25층)입니다. 가장 가까운 역은 5호선 광나루역 직선 약 240m입니다."
+    ],
+    "regionShort": "서울 광진구"
+  },
+  {
+    "id": "t-geumcheon-castle3",
+    "name": "금천롯데캐슬골드파크3차",
+    "band": "84㎡",
+    "areaGroup": "84",
+    "pyeong": "34평",
+    "regionGroup": "서울",
+    "region": "서울 금천구 독산동",
+    "addr": "서울특별시 금천구 시흥대로 291",
+    "jibun": "서울특별시 금천구 독산동 1155",
+    "lat": 37.4602622,
+    "lng": 126.8974349,
+    "households": 1976,
+    "built": "2018.10.30",
+    "corridor": "계단식",
+    "dongs": 6,
+    "topFloor": 46,
+    "area": 84,
+    "price": 137500,
+    "date": "2026-12-12",
+    "floor": 30,
+    "prevPrice": 135000,
+    "prevDate": "2026-10-20",
+    "prevFloor": 20,
+    "changePct": 1.85,
+    "changeAmt": 2500,
+    "trade3Total": 28,
+    "trade3Same": 8,
+    "median3": 134500,
+    "min3": 122000,
+    "max3": 140000,
+    "recent": [
+      {
+        "date": "2026-12-12",
+        "area": "84㎡",
+        "floor": 30,
+        "price": 137500
+      },
+      {
+        "date": "2026-10-20",
+        "area": "84㎡",
+        "floor": 20,
+        "price": 135000
+      },
+      {
+        "date": "2026-10-12",
+        "area": "84㎡",
+        "floor": 4,
+        "price": 122000
+      },
+      {
+        "date": "2026-10-10",
+        "area": "84㎡",
+        "floor": 19,
+        "price": 130000
+      },
+      {
+        "date": "2026-10-09",
+        "area": "84㎡",
+        "floor": 34,
+        "price": 134000
+      },
+      {
+        "date": "2026-10-05",
+        "area": "84㎡",
+        "floor": 39,
+        "price": 140000
+      },
+      {
+        "date": "2026-10-04",
+        "area": "84㎡",
+        "floor": 26,
+        "price": 135000
+      },
+      {
+        "date": "2026-10-02",
+        "area": "84㎡",
+        "floor": 21,
+        "price": 133000
+      }
+    ],
+    "factors": [
+      "직전 84㎡ 거래(10.20, 20층, 13억 5,000만원)보다 10개 층 높은 30층에서 2,500만원 높게 신고됐습니다.",
+      "최근 3개월 84㎡ 8건, 중앙값 13억 4,500만원(범위 12억 2,000만원~14억원)입니다.",
+      "1,976세대 계단식 단지(2018년 준공, 6개동·최고 46층)입니다. 가장 가까운 역은 1호선 금천구청역 직선 약 585m입니다."
+    ],
+    "regionShort": "서울 금천구"
+  },
+  {
+    "id": "t-raemian-crecity",
+    "name": "래미안크레시티",
+    "band": "84㎡",
+    "areaGroup": "84",
+    "pyeong": "34평",
+    "regionGroup": "서울",
+    "region": "서울 동대문구 전농동",
+    "addr": "서울특별시 동대문구 사가정로 65",
+    "jibun": "서울특별시 동대문구 전농동 440-9",
+    "lat": 37.5761676,
+    "lng": 127.053016,
+    "households": 2397,
+    "built": "2014.10.23",
+    "corridor": "혼합식",
+    "dongs": 31,
+    "topFloor": 22,
+    "area": 84,
+    "price": 171000,
+    "date": "2026-11-26",
+    "floor": 3,
+    "prevPrice": 182500,
+    "prevDate": "2026-11-06",
+    "prevFloor": 21,
+    "changePct": -6.3,
+    "changeAmt": -11500,
+    "trade3Total": 12,
+    "trade3Same": 5,
+    "median3": 174000,
+    "min3": 166000,
+    "max3": 182500,
+    "recent": [
+      {
+        "date": "2026-11-26",
+        "area": "84㎡",
+        "floor": 3,
+        "price": 171000
+      },
+      {
+        "date": "2026-11-06",
+        "area": "84㎡",
+        "floor": 21,
+        "price": 182500
+      },
+      {
+        "date": "2026-10-28",
+        "area": "84㎡",
+        "floor": 1,
+        "price": 166000
+      },
+      {
+        "date": "2026-10-12",
+        "area": "84㎡",
+        "floor": 13,
+        "price": 179000
+      },
+      {
+        "date": "2026-09-21",
+        "area": "84㎡",
+        "floor": 8,
+        "price": 174000
+      },
+      {
+        "date": "2026-09-15",
+        "area": "84㎡",
+        "floor": 4,
+        "price": 174500
+      },
+      {
+        "date": "2026-09-09",
+        "area": "84㎡",
+        "floor": 12,
+        "price": 184000
+      },
+      {
+        "date": "2026-09-09",
+        "area": "84㎡",
+        "floor": 12,
+        "price": 184000
+      }
+    ],
+    "factors": [
+      "직전 84㎡ 거래(11.6, 21층, 18억 2,500만원)보다 18개 층 낮은 3층에서 1억 1,500만원 낮게 신고됐습니다.",
+      "최근 3개월 84㎡ 5건, 중앙값 17억 4,000만원(범위 16억 6,000만원~18억 2,500만원)입니다.",
+      "2,397세대 혼합식 단지(2014년 준공, 31개동·최고 22층)입니다. 가장 가까운 역은 경의중앙선·경춘선·1호선·수인분당선 청량리역 직선 약 647m입니다."
+    ],
+    "regionShort": "서울 동대문구"
+  },
+  {
+    "id": "t-sindonga-riverpark",
+    "name": "신동아리버파크",
+    "band": "84㎡",
+    "areaGroup": "84",
+    "pyeong": "34평",
+    "regionGroup": "서울",
+    "region": "서울 동작구 노량진동",
+    "addr": "서울특별시 동작구 만양로 19",
+    "jibun": "서울특별시 동작구 노량진동 325",
+    "lat": 37.5108669,
+    "lng": 126.9456633,
+    "households": 2220,
+    "built": "2001.02.15",
+    "corridor": "혼합식",
+    "dongs": 7,
+    "topFloor": 28,
+    "area": 84,
+    "price": 160000,
+    "date": "2026-12-05",
+    "floor": 2,
+    "prevPrice": 155000,
+    "prevDate": "2026-10-26",
+    "prevFloor": 1,
+    "changePct": 3.23,
+    "changeAmt": 5000,
+    "trade3Total": 6,
+    "trade3Same": 4,
+    "median3": 163250,
+    "min3": 155000,
+    "max3": 167000,
+    "recent": [
+      {
+        "date": "2026-12-05",
+        "area": "84㎡",
+        "floor": 2,
+        "price": 160000
+      },
+      {
+        "date": "2026-10-26",
+        "area": "84㎡",
+        "floor": 1,
+        "price": 155000
+      },
+      {
+        "date": "2026-10-19",
+        "area": "84㎡",
+        "floor": 5,
+        "price": 167000
+      },
+      {
+        "date": "2026-10-18",
+        "area": "84㎡",
+        "floor": 23,
+        "price": 166500
+      },
+      {
+        "date": "2026-09-04",
+        "area": "84㎡",
+        "floor": 17,
+        "price": 170000
+      },
+      {
+        "date": "2026-08-29",
+        "area": "84㎡",
+        "floor": 16,
+        "price": 165000
+      },
+      {
+        "date": "2026-08-27",
+        "area": "84㎡",
+        "floor": 13,
+        "price": 166000
+      },
+      {
+        "date": "2026-07-31",
+        "area": "84㎡",
+        "floor": 16,
+        "price": 164000
+      }
+    ],
+    "factors": [
+      "직전 84㎡ 거래(10.26, 1층, 15억 5,000만원)보다 1개 층 높은 2층에서 5,000만원 높게 신고됐습니다.",
+      "최근 3개월 84㎡ 4건, 중앙값 16억 3,250만원(범위 15억 5,000만원~16억 7,000만원)입니다.",
+      "2,220세대 혼합식 단지(2001년 준공, 7개동·최고 28층)입니다. 가장 가까운 역은 9호선·1호선 노량진역 직선 약 473m입니다."
+    ],
+    "regionShort": "서울 동작구"
+  },
+  {
+    "id": "t-sangam-worldcup7",
+    "name": "상암월드컵파크7단지",
+    "band": "84㎡",
+    "areaGroup": "84",
+    "pyeong": "34평",
+    "regionGroup": "서울",
+    "region": "서울 마포구 상암동",
+    "addr": "서울특별시 마포구 상암산로1길 92",
+    "jibun": "서울특별시 마포구 상암동 1660",
+    "lat": 37.5817983,
+    "lng": 126.8814408,
+    "households": 1466,
+    "built": "2005.06.02",
+    "corridor": "계단식",
+    "dongs": 17,
+    "topFloor": 15,
+    "area": 84,
+    "price": 140500,
+    "date": "2026-11-28",
+    "floor": 4,
+    "prevPrice": 140000,
+    "prevDate": "2026-11-05",
+    "prevFloor": 6,
+    "changePct": 0.36,
+    "changeAmt": 500,
+    "trade3Total": 9,
+    "trade3Same": 9,
+    "median3": 140000,
+    "min3": 131000,
+    "max3": 146000,
+    "recent": [
+      {
+        "date": "2026-11-28",
+        "area": "84㎡",
+        "floor": 4,
+        "price": 140500
+      },
+      {
+        "date": "2026-11-05",
+        "area": "84㎡",
+        "floor": 6,
+        "price": 140000
+      },
+      {
+        "date": "2026-10-27",
+        "area": "84㎡",
+        "floor": 3,
+        "price": 131000
+      },
+      {
+        "date": "2026-10-12",
+        "area": "84㎡",
+        "floor": 14,
+        "price": 141000
+      },
+      {
+        "date": "2026-10-09",
+        "area": "84㎡",
+        "floor": 3,
+        "price": 133500
+      },
+      {
+        "date": "2026-10-09",
+        "area": "84㎡",
+        "floor": 6,
+        "price": 144500
+      },
+      {
+        "date": "2026-10-08",
+        "area": "84㎡",
+        "floor": 9,
+        "price": 146000
+      },
+      {
+        "date": "2026-10-08",
+        "area": "84㎡",
+        "floor": 2,
+        "price": 139000
+      }
+    ],
+    "factors": [
+      "직전 84㎡ 거래(11.5, 6층, 14억원)보다 2개 층 낮은 4층에서 500만원 높게 신고됐습니다. 층수만으로는 설명되지 않는 거래입니다.",
+      "최근 3개월 84㎡ 9건, 중앙값 14억원(범위 13억 1,000만원~14억 6,000만원)입니다.",
+      "1,466세대 계단식 단지(2005년 준공, 17개동·최고 15층)입니다. 가장 가까운 역은 경의중앙선 수색역 직선 약 1,249m입니다."
+    ],
+    "regionShort": "서울 마포구"
+  },
+  {
+    "id": "t-dmc-raemian",
+    "name": "DMC래미안e편한세상",
+    "band": "84㎡",
+    "areaGroup": "84",
+    "pyeong": "34평",
+    "regionGroup": "서울",
+    "region": "서울 서대문구 북가좌동",
+    "addr": "서울특별시 서대문구 수색로 100",
+    "jibun": "서울특별시 서대문구 북가좌동 481",
+    "lat": 37.5750079,
+    "lng": 126.9098833,
+    "households": 3293,
+    "built": "2012.10.05",
+    "corridor": "혼합식",
+    "dongs": 51,
+    "topFloor": 35,
+    "area": 84,
+    "price": 165000,
+    "date": "2026-12-06",
+    "floor": 23,
+    "prevPrice": 169500,
+    "prevDate": "2026-11-14",
+    "prevFloor": 17,
+    "changePct": -2.65,
+    "changeAmt": -4500,
+    "trade3Total": 22,
+    "trade3Same": 11,
+    "median3": 158500,
+    "min3": 155000,
+    "max3": 169500,
+    "recent": [
+      {
+        "date": "2026-12-06",
+        "area": "84㎡",
+        "floor": 23,
+        "price": 165000
+      },
+      {
+        "date": "2026-11-14",
+        "area": "84㎡",
+        "floor": 17,
+        "price": 169500
+      },
+      {
+        "date": "2026-11-03",
+        "area": "84㎡",
+        "floor": 14,
+        "price": 155000
+      },
+      {
+        "date": "2026-10-31",
+        "area": "84㎡",
+        "floor": 7,
+        "price": 156500
+      },
+      {
+        "date": "2026-10-29",
+        "area": "84㎡",
+        "floor": 21,
+        "price": 160000
+      },
+      {
+        "date": "2026-10-29",
+        "area": "84㎡",
+        "floor": 18,
+        "price": 157000
+      },
+      {
+        "date": "2026-10-20",
+        "area": "84㎡",
+        "floor": 15,
+        "price": 164000
+      },
+      {
+        "date": "2026-10-13",
+        "area": "84㎡",
+        "floor": 9,
+        "price": 158500
+      }
+    ],
+    "factors": [
+      "직전 84㎡ 거래(11.14, 17층, 16억 9,500만원)보다 6개 층 높은 23층에서 4,500만원 낮게 신고됐습니다. 층수만으로는 설명되지 않는 거래입니다.",
+      "최근 3개월 84㎡ 11건, 중앙값 15억 8,500만원(범위 15억 5,000만원~16억 9,500만원)입니다.",
+      "3,293세대 혼합식 단지(2012년 준공, 51개동·최고 35층)입니다. 가장 가까운 역은 공항철도·6호선·경의중앙선 디지털미디어시티역 직선 약 754m입니다."
+    ],
+    "regionShort": "서울 서대문구"
+  },
+  {
+    "id": "t-banpo-xi",
+    "name": "반포자이",
+    "band": "84㎡",
+    "areaGroup": "84",
+    "pyeong": "34평",
+    "regionGroup": "서울",
+    "region": "서울 서초구 반포동",
+    "addr": "서울특별시 서초구 신반포로 270",
+    "jibun": "서울특별시 서초구 반포동 20-43",
+    "lat": 37.5083112,
+    "lng": 127.0150396,
+    "households": 3410,
+    "built": "2009.03.13",
+    "corridor": "계단식",
+    "dongs": 44,
+    "topFloor": 29,
+    "area": 84,
+    "price": 468000,
+    "date": "2026-11-08",
+    "floor": 21,
+    "prevPrice": 455000,
+    "prevDate": "2026-10-19",
+    "prevFloor": 13,
+    "changePct": 2.86,
+    "changeAmt": 13000,
+    "trade3Total": 8,
+    "trade3Same": 3,
+    "median3": 455000,
+    "min3": 420000,
+    "max3": 468000,
+    "recent": [
+      {
+        "date": "2026-11-08",
+        "area": "84㎡",
+        "floor": 21,
+        "price": 468000
+      },
+      {
+        "date": "2026-10-19",
+        "area": "84㎡",
+        "floor": 13,
+        "price": 455000
+      },
+      {
+        "date": "2026-10-01",
+        "area": "84㎡",
+        "floor": 14,
+        "price": 420000
+      },
+      {
+        "date": "2026-09-08",
+        "area": "84㎡",
+        "floor": 8,
+        "price": 505000
+      },
+      {
+        "date": "2026-07-31",
+        "area": "84㎡",
+        "floor": 5,
+        "price": 520000
+      },
+      {
+        "date": "2026-07-23",
+        "area": "84㎡",
+        "floor": 17,
+        "price": 520000
+      },
+      {
+        "date": "2026-06-27",
+        "area": "84㎡",
+        "floor": 29,
+        "price": 470000
+      },
+      {
+        "date": "2026-05-30",
+        "area": "84㎡",
+        "floor": 22,
+        "price": 470000
+      }
+    ],
+    "factors": [
+      "직전 84㎡ 거래(10.19, 13층, 45억 5,000만원)보다 8개 층 높은 21층에서 1억 3,000만원 높게 신고됐습니다.",
+      "최근 3개월 84㎡ 3건, 중앙값 45억 5,000만원(범위 42억원~46억 8,000만원)입니다.",
+      "3,410세대 계단식 단지(2009년 준공, 44개동·최고 29층)입니다. 가장 가까운 역은 7호선 반포역 직선 약 301m입니다."
+    ],
+    "regionShort": "서울 서초구"
+  },
+  {
+    "id": "t-haengdang-hanjin",
+    "name": "행당한진타운",
+    "band": "59㎡",
+    "areaGroup": "59",
+    "pyeong": "24평",
+    "regionGroup": "서울",
+    "region": "서울 성동구 행당동",
+    "addr": "서울특별시 성동구 행당로 82",
+    "jibun": "서울특별시 성동구 행당동 346",
+    "lat": 37.5558801,
+    "lng": 127.0292075,
+    "households": 2693,
+    "built": "2000.11.07",
+    "corridor": "혼합식",
+    "dongs": 21,
+    "topFloor": 25,
+    "area": 59,
+    "price": 164000,
+    "date": "2026-11-06",
+    "floor": 19,
+    "prevPrice": 169000,
+    "prevDate": "2026-10-20",
+    "prevFloor": 16,
+    "changePct": -2.96,
+    "changeAmt": -5000,
+    "trade3Total": 9,
+    "trade3Same": 7,
+    "median3": 164000,
+    "min3": 160500,
+    "max3": 169000,
+    "recent": [
+      {
+        "date": "2026-11-06",
+        "area": "59㎡",
+        "floor": 19,
+        "price": 164000
+      },
+      {
+        "date": "2026-10-20",
+        "area": "59㎡",
+        "floor": 16,
+        "price": 169000
+      },
+      {
+        "date": "2026-10-19",
+        "area": "59㎡",
+        "floor": 4,
+        "price": 160500
+      },
+      {
+        "date": "2026-10-07",
+        "area": "59㎡",
+        "floor": 11,
+        "price": 161000
+      },
+      {
+        "date": "2026-09-23",
+        "area": "59㎡",
+        "floor": 14,
+        "price": 168500
+      },
+      {
+        "date": "2026-09-21",
+        "area": "59㎡",
+        "floor": 14,
+        "price": 163600
+      },
+      {
+        "date": "2026-09-17",
+        "area": "59㎡",
+        "floor": 4,
+        "price": 164500
+      },
+      {
+        "date": "2026-09-12",
+        "area": "59㎡",
+        "floor": 8,
+        "price": 165000
+      }
+    ],
+    "factors": [
+      "직전 59㎡ 거래(10.20, 16층, 16억 9,000만원)보다 3개 층 높은 19층에서 5,000만원 낮게 신고됐습니다. 층수만으로는 설명되지 않는 거래입니다.",
+      "최근 3개월 59㎡ 7건, 중앙값 16억 4,000만원(범위 16억 500만원~16억 9,000만원)입니다.",
+      "2,693세대 혼합식 단지(2000년 준공, 21개동·최고 25층)입니다. 가장 가까운 역은 5호선 행당역 직선 약 204m입니다."
+    ],
+    "regionShort": "서울 성동구"
+  },
+  {
+    "id": "t-jeongneung-pungrim",
+    "name": "정릉풍림아이원",
+    "band": "59㎡",
+    "areaGroup": "59",
+    "pyeong": "24평",
+    "regionGroup": "서울",
+    "region": "서울 성북구 정릉동",
+    "addr": "서울특별시 성북구 솔샘로25길 28",
+    "jibun": "서울특별시 성북구 정릉동 239",
+    "lat": 37.615732,
+    "lng": 127.0078158,
+    "households": 2427,
+    "built": "2005.12.28",
+    "corridor": "혼합식",
+    "dongs": 28,
+    "topFloor": 20,
+    "area": 59,
+    "price": 68500,
+    "date": "2026-12-08",
+    "floor": 9,
+    "prevPrice": 70000,
+    "prevDate": "2026-11-30",
+    "prevFloor": 9,
+    "changePct": -2.14,
+    "changeAmt": -1500,
+    "trade3Total": 27,
+    "trade3Same": 11,
+    "median3": 68500,
+    "min3": 59800,
+    "max3": 70800,
+    "recent": [
+      {
+        "date": "2026-12-08",
+        "area": "59㎡",
+        "floor": 9,
+        "price": 68500
+      },
+      {
+        "date": "2026-11-30",
+        "area": "59㎡",
+        "floor": 9,
+        "price": 70000
+      },
+      {
+        "date": "2026-11-17",
+        "area": "59㎡",
+        "floor": 6,
+        "price": 69200
+      },
+      {
+        "date": "2026-11-12",
+        "area": "59㎡",
+        "floor": 9,
+        "price": 67700
+      },
+      {
+        "date": "2026-11-11",
+        "area": "59㎡",
+        "floor": 17,
+        "price": 70800
+      },
+      {
+        "date": "2026-10-17",
+        "area": "59㎡",
+        "floor": 12,
+        "price": 68000
+      },
+      {
+        "date": "2026-10-09",
+        "area": "59㎡",
+        "floor": 3,
+        "price": 68000
+      },
+      {
+        "date": "2026-10-07",
+        "area": "59㎡",
+        "floor": 11,
+        "price": 67000
+      }
+    ],
+    "factors": [
+      "직전 59㎡ 거래(11.30, 7억원)와 같은 9층에서 1,500만원 낮게 신고됐습니다.",
+      "최근 3개월 59㎡ 11건, 중앙값 6억 8,500만원(범위 5억 9,800만원~7억 800만원)입니다.",
+      "2,427세대 혼합식 단지(2005년 준공, 28개동·최고 20층)입니다. 가장 가까운 역은 우이신설선 북한산보국문역 직선 약 396m입니다."
+    ],
+    "regionShort": "서울 성북구"
+  },
+  {
+    "id": "t-sintri1",
+    "name": "신트리1단지",
+    "band": "59㎡",
+    "areaGroup": "59",
+    "pyeong": "24평",
+    "regionGroup": "서울",
+    "region": "서울 양천구 신정동",
+    "addr": "서울특별시 양천구 신정로 293",
+    "jibun": "서울특별시 양천구 신정동 1259",
+    "lat": 37.5141528,
+    "lng": 126.8545007,
+    "households": 997,
+    "built": "1999.05.21",
+    "corridor": "복도식",
+    "dongs": 9,
+    "topFloor": 15,
+    "area": 59,
+    "price": 103000,
+    "date": "2026-11-05",
+    "floor": 2,
+    "prevPrice": 111500,
+    "prevDate": "2026-10-31",
+    "prevFloor": 11,
+    "changePct": -7.62,
+    "changeAmt": -8500,
+    "trade3Total": 12,
+    "trade3Same": 2,
+    "median3": 107250,
+    "min3": 103000,
+    "max3": 111500,
+    "recent": [
+      {
+        "date": "2026-11-05",
+        "area": "59㎡",
+        "floor": 2,
+        "price": 103000
+      },
+      {
+        "date": "2026-10-31",
+        "area": "59㎡",
+        "floor": 11,
+        "price": 111500
+      },
+      {
+        "date": "2026-07-14",
+        "area": "59㎡",
+        "floor": 5,
+        "price": 105250
+      },
+      {
+        "date": "2026-07-02",
+        "area": "59㎡",
+        "floor": 2,
+        "price": 103800
+      },
+      {
+        "date": "2026-05-22",
+        "area": "59㎡",
+        "floor": 6,
+        "price": 105500
+      },
+      {
+        "date": "2026-05-12",
+        "area": "59㎡",
+        "floor": 6,
+        "price": 103500
+      },
+      {
+        "date": "2026-05-11",
+        "area": "59㎡",
+        "floor": 10,
+        "price": 101000
+      }
+    ],
+    "factors": [
+      "직전 59㎡ 거래(10.31, 11층, 11억 1,500만원)보다 9개 층 낮은 2층에서 8,500만원 낮게 신고됐습니다.",
+      "최근 3개월 59㎡ 2건, 중앙값 10억 7,250만원(범위 10억 3,000만원~11억 1,500만원)입니다.",
+      "997세대 복도식 단지(1999년 준공, 9개동·최고 15층)입니다. 가장 가까운 역은 2호선 신정네거리역 직선 약 661m입니다."
+    ],
+    "regionShort": "서울 양천구"
+  },
+  {
+    "id": "t-shingil-samhwan",
+    "name": "신길삼환",
+    "band": "84㎡",
+    "areaGroup": "84",
+    "pyeong": "34평",
+    "regionGroup": "서울",
+    "region": "서울 영등포구 신길동",
+    "addr": "서울특별시 영등포구 여의대방로43라길 9",
+    "jibun": "서울특별시 영등포구 신길동 897-1",
+    "lat": 37.5081537,
+    "lng": 126.9193316,
+    "households": 1870,
+    "built": "1997.05.10",
+    "corridor": "계단식",
+    "dongs": 11,
+    "topFloor": 25,
+    "area": 84,
+    "price": 148000,
+    "date": "2026-12-01",
+    "floor": 9,
+    "prevPrice": 145000,
+    "prevDate": "2026-11-21",
+    "prevFloor": 20,
+    "changePct": 2.07,
+    "changeAmt": 3000,
+    "trade3Total": 10,
+    "trade3Same": 5,
+    "median3": 145000,
+    "min3": 131000,
+    "max3": 159000,
+    "recent": [
+      {
+        "date": "2026-12-01",
+        "area": "84㎡",
+        "floor": 9,
+        "price": 148000
+      },
+      {
+        "date": "2026-11-21",
+        "area": "84㎡",
+        "floor": 20,
+        "price": 145000
+      },
+      {
+        "date": "2026-11-09",
+        "area": "84㎡",
+        "floor": 7,
+        "price": 159000
+      },
+      {
+        "date": "2026-11-09",
+        "area": "84㎡",
+        "floor": 9,
+        "price": 131000
+      },
+      {
+        "date": "2026-10-19",
+        "area": "84㎡",
+        "floor": 18,
+        "price": 143000
+      },
+      {
+        "date": "2026-09-15",
+        "area": "84㎡",
+        "floor": 17,
+        "price": 141000
+      },
+      {
+        "date": "2026-08-29",
+        "area": "84㎡",
+        "floor": 11,
+        "price": 145000
+      },
+      {
+        "date": "2026-08-25",
+        "area": "84㎡",
+        "floor": 9,
+        "price": 142500
+      }
+    ],
+    "factors": [
+      "직전 84㎡ 거래(11.21, 20층, 14억 5,000만원)보다 11개 층 낮은 9층에서 3,000만원 높게 신고됐습니다. 층수만으로는 설명되지 않는 거래입니다.",
+      "최근 3개월 84㎡ 5건, 중앙값 14억 5,000만원(범위 13억 1,000만원~15억 9,000만원)입니다.",
+      "1,870세대 계단식 단지(1997년 준공, 11개동·최고 25층)입니다. 가장 가까운 역은 신림선 서울지방병무청역 직선 약 386m입니다."
+    ],
+    "regionShort": "서울 영등포구"
+  },
+  {
+    "id": "t-hangang-hangaram",
+    "name": "한가람",
+    "band": "59㎡",
+    "areaGroup": "59",
+    "pyeong": "24평",
+    "regionGroup": "서울",
+    "region": "서울 용산구 이촌동",
+    "addr": "서울특별시 용산구 이촌로 201",
+    "jibun": "서울특별시 용산구 이촌동 404",
+    "lat": 37.5215846,
+    "lng": 126.9702868,
+    "households": 2545,
+    "built": "1998.09.18",
+    "corridor": "혼합식",
+    "dongs": 19,
+    "topFloor": 22,
+    "area": 59,
+    "price": 238000,
+    "date": "2026-11-02",
+    "floor": 8,
+    "prevPrice": 250000,
+    "prevDate": "2026-10-31",
+    "prevFloor": 15,
+    "changePct": -4.8,
+    "changeAmt": -12000,
+    "trade3Total": 5,
+    "trade3Same": 4,
+    "median3": 238000,
+    "min3": 237000,
+    "max3": 250000,
+    "recent": [
+      {
+        "date": "2026-11-02",
+        "area": "59㎡",
+        "floor": 8,
+        "price": 238000
+      },
+      {
+        "date": "2026-10-31",
+        "area": "59㎡",
+        "floor": 15,
+        "price": 250000
+      },
+      {
+        "date": "2026-10-23",
+        "area": "59㎡",
+        "floor": 7,
+        "price": 237000
+      },
+      {
+        "date": "2026-10-03",
+        "area": "59㎡",
+        "floor": 11,
+        "price": 238000
+      },
+      {
+        "date": "2026-09-14",
+        "area": "59㎡",
+        "floor": 13,
+        "price": 249500
+      },
+      {
+        "date": "2026-09-05",
+        "area": "59㎡",
+        "floor": 10,
+        "price": 241000
+      },
+      {
+        "date": "2026-09-02",
+        "area": "59㎡",
+        "floor": 4,
+        "price": 238000
+      },
+      {
+        "date": "2026-08-03",
+        "area": "59㎡",
+        "floor": 21,
+        "price": 249000
+      }
+    ],
+    "factors": [
+      "직전 59㎡ 거래(10.31, 15층, 25억원)보다 7개 층 낮은 8층에서 1억 2,000만원 낮게 신고됐습니다.",
+      "최근 3개월 59㎡ 4건, 중앙값 23억 8,000만원(범위 23억 7,000만원~25억원)입니다.",
+      "2,545세대 혼합식 단지(1998년 준공, 19개동·최고 22층)입니다. 가장 가까운 역은 4호선·경의중앙선 이촌역 직선 약 288m입니다."
+    ],
+    "regionShort": "서울 용산구"
+  },
+  {
+    "id": "t-nokbeon-epyeon",
+    "name": "녹번역e편한세상캐슬",
+    "band": "59㎡",
+    "areaGroup": "59",
+    "pyeong": "24평",
+    "regionGroup": "서울",
+    "region": "서울 은평구 응암동",
+    "addr": "서울특별시 은평구 은평로 220",
+    "jibun": "서울특별시 은평구 응암동 769",
+    "lat": 37.5992761,
+    "lng": 126.9320514,
+    "households": 2611,
+    "built": "2021.05.27",
+    "corridor": "혼합식",
+    "dongs": 32,
+    "topFloor": 23,
+    "area": 59,
+    "price": 139500,
+    "date": "2026-12-03",
+    "floor": 13,
+    "prevPrice": 142000,
+    "prevDate": "2026-11-27",
+    "prevFloor": 8,
+    "changePct": -1.76,
+    "changeAmt": -2500,
+    "trade3Total": 8,
+    "trade3Same": 7,
+    "median3": 139500,
+    "min3": 125000,
+    "max3": 147000,
+    "recent": [
+      {
+        "date": "2026-12-03",
+        "area": "59㎡",
+        "floor": 13,
+        "price": 139500
+      },
+      {
+        "date": "2026-11-27",
+        "area": "59㎡",
+        "floor": 8,
+        "price": 142000
+      },
+      {
+        "date": "2026-11-14",
+        "area": "59㎡",
+        "floor": 2,
+        "price": 135000
+      },
+      {
+        "date": "2026-11-13",
+        "area": "59㎡",
+        "floor": 6,
+        "price": 134500
+      },
+      {
+        "date": "2026-11-10",
+        "area": "59㎡",
+        "floor": 12,
+        "price": 147000
+      },
+      {
+        "date": "2026-10-03",
+        "area": "59㎡",
+        "floor": 4,
+        "price": 140000
+      },
+      {
+        "date": "2026-10-01",
+        "area": "59㎡",
+        "floor": 3,
+        "price": 125000
+      },
+      {
+        "date": "2026-09-12",
+        "area": "59㎡",
+        "floor": 4,
+        "price": 138000
+      }
+    ],
+    "factors": [
+      "직전 59㎡ 거래(11.27, 8층, 14억 2,000만원)보다 5개 층 높은 13층에서 2,500만원 낮게 신고됐습니다. 층수만으로는 설명되지 않는 거래입니다.",
+      "최근 3개월 59㎡ 7건, 중앙값 13억 9,500만원(범위 12억 5,000만원~14억 7,000만원)입니다.",
+      "2,611세대 혼합식 단지(2021년 준공, 32개동·최고 23층)입니다. 가장 가까운 역은 3호선 녹번역 직선 약 375m입니다."
+    ],
+    "regionShort": "서울 은평구"
+  },
+  {
+    "id": "t-gyeonghuigung-xi2",
+    "name": "경희궁자이 2단지",
+    "band": "84㎡",
+    "areaGroup": "84",
+    "pyeong": "34평",
+    "regionGroup": "서울",
+    "region": "서울 종로구 홍파동",
+    "addr": "서울특별시 종로구 송월길 99",
+    "jibun": "서울특별시 종로구 홍파동 199",
+    "lat": 37.5708297,
+    "lng": 126.9635609,
+    "households": 1148,
+    "built": "2017.02.24",
+    "corridor": "계단식",
+    "dongs": 14,
+    "topFloor": 21,
+    "area": 84,
+    "price": 275000,
+    "date": "2026-11-02",
+    "floor": 21,
+    "prevPrice": 260000,
+    "prevDate": "2026-10-14",
+    "prevFloor": 3,
+    "changePct": 5.77,
+    "changeAmt": 15000,
+    "trade3Total": 5,
+    "trade3Same": 2,
+    "median3": 267500,
+    "min3": 260000,
+    "max3": 275000,
+    "recent": [
+      {
+        "date": "2026-11-02",
+        "area": "84㎡",
+        "floor": 21,
+        "price": 275000
+      },
+      {
+        "date": "2026-10-14",
+        "area": "84㎡",
+        "floor": 3,
+        "price": 260000
+      },
+      {
+        "date": "2026-07-23",
+        "area": "84㎡",
+        "floor": 9,
+        "price": 273000
+      },
+      {
+        "date": "2026-06-16",
+        "area": "84㎡",
+        "floor": 7,
+        "price": 277000
+      },
+      {
+        "date": "2026-06-07",
+        "area": "84㎡",
+        "floor": 6,
+        "price": 273000
+      },
+      {
+        "date": "2026-06-05",
+        "area": "84㎡",
+        "floor": 17,
+        "price": 264500
+      },
+      {
+        "date": "2026-05-05",
+        "area": "84㎡",
+        "floor": 9,
+        "price": 263500
+      },
+      {
+        "date": "2026-05-01",
+        "area": "84㎡",
+        "floor": 9,
+        "price": 247000
+      }
+    ],
+    "factors": [
+      "직전 84㎡ 거래(10.14, 3층, 26억원)보다 18개 층 높은 21층에서 1억 5,000만원 높게 신고됐습니다.",
+      "최근 3개월 84㎡ 2건, 중앙값 26억 7,500만원(범위 26억원~27억 5,000만원)입니다.",
+      "1,148세대 계단식 단지(2017년 준공, 14개동·최고 21층)입니다. 가장 가까운 역은 5호선 서대문역 직선 약 622m입니다."
+    ],
+    "regionShort": "서울 종로구"
+  },
+  {
+    "id": "t-namsan-town",
+    "name": "남산타운",
+    "band": "84㎡",
+    "areaGroup": "84",
+    "pyeong": "34평",
+    "regionGroup": "서울",
+    "region": "서울 중구 신당동",
+    "addr": "서울특별시 중구 다산로 32",
+    "jibun": "서울특별시 중구 신당동 844",
+    "lat": 37.5481695,
+    "lng": 127.0083569,
+    "households": 3118,
+    "built": "2002.05.25",
+    "corridor": "혼합식",
+    "dongs": 35,
+    "topFloor": 18,
+    "area": 84,
+    "price": 175000,
+    "date": "2026-12-12",
+    "floor": 12,
+    "prevPrice": 190000,
+    "prevDate": "2026-11-20",
+    "prevFloor": 16,
+    "changePct": -7.89,
+    "changeAmt": -15000,
+    "trade3Total": 24,
+    "trade3Same": 7,
+    "median3": 174000,
+    "min3": 159500,
+    "max3": 190000,
+    "recent": [
+      {
+        "date": "2026-12-12",
+        "area": "84㎡",
+        "floor": 12,
+        "price": 175000
+      },
+      {
+        "date": "2026-11-20",
+        "area": "84㎡",
+        "floor": 16,
+        "price": 190000
+      },
+      {
+        "date": "2026-11-11",
+        "area": "84㎡",
+        "floor": 17,
+        "price": 176000
+      },
+      {
+        "date": "2026-10-31",
+        "area": "84㎡",
+        "floor": 13,
+        "price": 173000
+      },
+      {
+        "date": "2026-10-30",
+        "area": "84㎡",
+        "floor": 1,
+        "price": 159500
+      },
+      {
+        "date": "2026-10-21",
+        "area": "84㎡",
+        "floor": 6,
+        "price": 168000
+      },
+      {
+        "date": "2026-09-29",
+        "area": "84㎡",
+        "floor": 10,
+        "price": 174000
+      },
+      {
+        "date": "2026-08-16",
+        "area": "84㎡",
+        "floor": 18,
+        "price": 183000
+      }
+    ],
+    "factors": [
+      "직전 84㎡ 거래(11.20, 16층, 19억원)보다 4개 층 낮은 12층에서 1억 5,000만원 낮게 신고됐습니다.",
+      "최근 3개월 84㎡ 7건, 중앙값 17억 4,000만원(범위 15억 9,500만원~19억원)입니다.",
+      "3,118세대 혼합식 단지(2002년 준공, 35개동·최고 18층)입니다. 가장 가까운 역은 6호선 버티고개역 직선 약 156m입니다."
+    ],
+    "regionShort": "서울 중구"
+  },
+  {
+    "id": "t-sagajeong-central-ipark",
+    "name": "사가정 센트럴 아이파크",
+    "band": "84㎡",
+    "areaGroup": "84",
+    "pyeong": "34평",
+    "regionGroup": "서울",
+    "region": "서울 중랑구 면목동",
+    "addr": "서울특별시 중랑구 동일로92길 40",
+    "jibun": "서울특별시 중랑구 면목동 1545",
+    "lat": 37.5823687,
+    "lng": 127.0816674,
+    "households": 1592,
+    "built": "2020.07.30",
+    "corridor": "혼합식",
+    "dongs": 11,
+    "topFloor": 30,
+    "area": 84,
+    "price": 154000,
+    "date": "2026-12-02",
+    "floor": 22,
+    "prevPrice": 149000,
+    "prevDate": "2026-10-24",
+    "prevFloor": 2,
+    "changePct": 3.36,
+    "changeAmt": 5000,
+    "trade3Total": 6,
+    "trade3Same": 6,
+    "median3": 153700,
+    "min3": 149000,
+    "max3": 159000,
+    "recent": [
+      {
+        "date": "2026-12-02",
+        "area": "84㎡",
+        "floor": 22,
+        "price": 154000
+      },
+      {
+        "date": "2026-10-24",
+        "area": "84㎡",
+        "floor": 2,
+        "price": 149000
+      },
+      {
+        "date": "2026-10-24",
+        "area": "84㎡",
+        "floor": 7,
+        "price": 153400
+      },
+      {
+        "date": "2026-10-08",
+        "area": "84㎡",
+        "floor": 26,
+        "price": 159000
+      },
+      {
+        "date": "2026-10-05",
+        "area": "84㎡",
+        "floor": 21,
+        "price": 149500
+      },
+      {
+        "date": "2026-09-29",
+        "area": "84㎡",
+        "floor": 22,
+        "price": 154000
+      },
+      {
+        "date": "2026-08-19",
+        "area": "84㎡",
+        "floor": 16,
+        "price": 152000
+      },
+      {
+        "date": "2026-08-15",
+        "area": "84㎡",
+        "floor": 9,
+        "price": 150000
+      }
+    ],
+    "factors": [
+      "직전 84㎡ 거래(10.24, 2층, 14억 9,000만원)보다 20개 층 높은 22층에서 5,000만원 높게 신고됐습니다.",
+      "최근 3개월 84㎡ 6건, 중앙값 15억 3,700만원(범위 14억 9,000만원~15억 9,000만원)입니다.",
+      "1,592세대 혼합식 단지(2020년 준공, 11개동·최고 30층)입니다. 가장 가까운 역은 7호선 사가정역 직선 약 623m입니다."
+    ],
+    "regionShort": "서울 중랑구"
   }
+
 ];
 
 /* =====================================================================
@@ -3699,6 +5440,26 @@ HUB_DATA.nearStations = {
   "h-namhansanseong": [[37.451553, 127.159813, "남한산성입구", "8호선", 160, 0], [37.445085, 127.156778, "단대오거리", "8호선", 663, 0], [37.456868, 127.149933, "산성", "8호선", 1192, 0]],
   "h-siheung-eungye": [[37.43931, 126.7868, "신천", "서해선", 1201, 0]],
   "h-cheonwang": [[37.486367, 126.838922, "천왕", "7호선", 200, 0], [37.494347, 126.844537, "오류동", "1호선", 963, 0], [37.492299, 126.823534, "온수", "1호선·7호선", 1330, 0]],
+  "t-gaepo-xi": [[37.491389, 127.0727494, "대모산입구", "수인분당선", 602, 0], [37.4891009, 127.0660428, "개포동", "수인분당선", 712, 0], [37.4936283, 127.0795515, "대청", "3호선·수인분당선", 1024, 0]],
+  "t-byeoksan-livepark": [[37.6201661, 127.0138408, "솔샘", "우이신설선", 207, 0], [37.6211991, 127.0204924, "삼양사거리", "우이신설선", 781, 0], [37.6269234, 127.0181757, "삼양", "우이신설선", 890, 0]],
+  "t-gangseo-hillstate": [[37.5488943, 126.8363227, "우장산", "5호선", 358, 0], [37.5416728, 126.840397, "화곡", "5호선", 624, 0], [37.5584951, 126.8374653, "발산", "5호선", 1266, 0]],
+  "t-gwanaksan-humensia2": [[37.4720025, 126.9337059, "서울대벤처타운", "신림선", 1853, 0]],
+  "t-hyundai-parkville": [[37.5453014, 127.103527, "광나루", "5호선", 240, 0], [37.5351109, 127.0947415, "강변", "2호선", 1143, 0], [37.5516981, 127.0897955, "아차산", "5호선", 1345, 0]],
+  "t-geumcheon-castle3": [[37.4558132, 126.8939002, "금천구청", "1호선", 585, 0], [37.4660736, 126.8894844, "독산", "1호선", 954, 0]],
+  "t-raemian-crecity": [[37.5805961, 127.0482573, "청량리", "경의중앙선·경춘선·1호선·수인분당선", 647, 0], [37.5697194, 127.0471268, "신답", "2호선·5호선", 885, 0], [37.5668136, 127.0526992, "답십리", "5호선", 1040, 0]],
+  "t-sindonga-riverpark": [[37.5136137, 126.9415727, "노량진", "9호선·1호선", 473, 0], [37.5129744, 126.9535497, "노들", "9호선", 734, 0], [37.5050172, 126.9392793, "장승배기", "7호선", 860, 0]],
+  "t-sangam-worldcup7": [[37.5807582, 126.8955531, "수색", "경의중앙선", 1249, 0], [37.5773957, 126.8980769, "디지털미디어시티", "공항철도", 1546, 0]],
+  "t-dmc-raemian": [[37.5761895, 126.9014558, "디지털미디어시티", "공항철도·6호선·경의중앙선", 754, 0], [37.5686792, 126.915063, "가좌", "공항철도·경의중앙선", 839, 0], [37.5841441, 126.9099118, "증산", "6호선", 1016, 0]],
+  "t-banpo-xi": [[37.5081748, 127.0116346, "반포", "7호선", 301, 0], [37.5042952, 127.0151398, "사평", "9호선", 447, 0], [37.5127513, 127.0111504, "잠원", "3호선", 601, 0]],
+  "t-haengdang-hanjin": [[37.5576063, 127.0299929, "행당", "5호선", 204, 0], [37.5502759, 127.0347279, "응봉", "경의중앙선", 791, 0], [37.554429, 127.0202485, "신금호", "5호선", 806, 0]],
+  "t-jeongneung-pungrim": [[37.6121803, 127.0081741, "북한산보국문", "우이신설선", 396, 0], [37.6201661, 127.0138408, "솔샘", "우이신설선", 724, 0], [37.6211991, 127.0204924, "삼양사거리", "우이신설선", 1271, 0]],
+  "t-sintri1": [[37.5199831, 126.8530463, "신정네거리", "2호선", 661, 0], [37.512295, 126.865945, "양천구청", "2호선", 1030, 0], [37.5250413, 126.8559699, "신정", "5호선", 1218, 0]],
+  "t-shingil-samhwan": [[37.5059628, 126.9227236, "서울지방병무청", "신림선", 386, 0], [37.5125806, 126.9251737, "대방", "1호선·신림선", 713, 0], [37.5002811, 126.9204736, "보라매", "7호선·신림선", 881, 0]],
+  "t-hangang-hangaram": [[37.5224397, 126.9733635, "이촌", "4호선·경의중앙선", 288, 0], [37.5291744, 126.9678569, "신용산", "4호선", 871, 0], [37.5299526, 126.9648271, "용산", "경의중앙선·1호선", 1048, 0]],
+  "t-nokbeon-epyeon": [[37.6009733, 126.9357307, "녹번", "3호선", 375, 0], [37.6060733, 126.9227556, "역촌", "6호선", 1114, 0], [37.6108807, 126.9296307, "불광", "3호선·6호선", 1308, 0]],
+  "t-gyeonghuigung-xi2": [[37.5657953, 126.9666351, "서대문", "5호선", 622, 0], [37.5745584, 126.9578361, "독립문", "3호선", 653, 0], [37.5757873, 126.973526, "경복궁", "3호선", 1037, 0]],
+  "t-namsan-town": [[37.5482323, 127.0065879, "버티고개", "6호선", 156, 0], [37.5479735, 127.0159247, "금호", "3호선", 668, 0], [37.5547501, 127.010623, "약수", "3호선·6호선", 759, 0]],
+  "t-sagajeong-central-ipark": [[37.5806971, 127.0884106, "사가정", "7호선", 623, 0], [37.5884004, 127.0876041, "면목", "7호선", 851, 0], [37.573993, 127.0865798, "용마산", "7호선", 1027, 0]]
 };
 
 (function () {
@@ -3766,7 +5527,7 @@ HUB_DATA.nearStations = {
   /* ---------- render helpers ---------- */
   var PAGE_SIZE = 5;
   var state = { cat: "all", q: "", region: "all", view: "board", showAll: false,
-    tRegion: "all", tHouse: "all", tPrice: "all", tArea: "all", tSort: "recent" };
+    tRegion: "all", tGu: "all", tHouse: "all", tPrice: "all", tArea: "all", tSort: "recent" };
   var els = {
     tabs: document.getElementById("tabs"),
     cards: document.getElementById("cards"),
@@ -4107,6 +5868,85 @@ HUB_DATA.nearStations = {
     { id: "houseDesc", label: "세대수 많은순" }
   ];
 
+  /* 구/시(하위 지역) — 각 단지 region 문자열에서 뽑습니다 (서울 송파구 잠실동 → 송파구 / 경기 성남시 분당구 정자동 → 성남시 분당구) */
+  function tradeDistrict(t) {
+    if (t.district) return t.district;
+    var parts = String(t.region || "").split(/\s+/).filter(Boolean);
+    if (parts.length < 2) return "";
+    if (/시$/.test(parts[1]) && parts[2] && /구$/.test(parts[2])) return parts[1] + " " + parts[2];
+    return parts[1];
+  }
+  var TRADE_DISTRICT_MAP = (function () {
+    var by = {};
+    trades.forEach(function (t) {
+      var d = tradeDistrict(t);
+      if (!d) return;
+      var g = t.regionGroup || "";
+      var prov = String(t.region || "").split(/\s+/)[0];   /* 경기 / 인천 — 같은 지역 안에서 경기 먼저, 그다음 인천 */
+      by[g] = by[g] || [];
+      if (!by[g].some(function (o) { return o.id === d; })) by[g].push({ id: d, prov: prov });
+    });
+    var out = {};
+    Object.keys(by).forEach(function (g) {
+      by[g].sort(function (a, b) {
+        if (a.prov !== b.prov) return a.prov === "인천" ? 1 : -1;
+        return a.id.localeCompare(b.id, "ko");
+      });
+      out[g] = by[g].map(function (o) { return o.id; });
+    });
+    return out;
+  })();
+  function tradeDistrictChips(group) {
+    var list = TRADE_DISTRICT_MAP[group] || [];
+    return [{ id: "all", label: "전체" }].concat(list.map(function (d) { return { id: d, label: d }; }));
+  }
+  /* 서울 25개 구 (가나다순) — 실거래 데이터가 없는 구가 생겨도 목록에는 항상 남깁니다 */
+  var SEOUL_GU = ["강남구", "강동구", "강북구", "강서구", "관악구", "광진구", "구로구", "금천구",
+    "노원구", "도봉구", "동대문구", "동작구", "마포구", "서대문구", "서초구", "성동구", "성북구",
+    "송파구", "양천구", "영등포구", "용산구", "은평구", "종로구", "중구", "중랑구"];
+  function tradeGuList(group) {
+    if (group === "서울") {
+      return SEOUL_GU.concat((TRADE_DISTRICT_MAP["서울"] || []).filter(function (d) { return SEOUL_GU.indexOf(d) < 0; }));
+    }
+    if (group === "all") {
+      var others = [];
+      Object.keys(TRADE_DISTRICT_MAP).forEach(function (g) {
+        if (g === "서울") return;
+        TRADE_DISTRICT_MAP[g].forEach(function (d) { others.push({ group: g, id: d }); });
+      });
+      return others;
+    }
+    return (TRADE_DISTRICT_MAP[group] || []).map(function (d) { return { group: group, id: d }; });
+  }
+  function tradeGuValid() {
+    if (state.tGu === "all") return true;
+    return tradeGuList(state.tRegion === "all" ? "all" : state.tRegion).some(function (x) {
+      return (x.id || x) === state.tGu;
+    });
+  }
+  function tradeGuRow() {
+    var opts = '<option value="all"' + (state.tGu === "all" ? ' selected' : '') + '>전체 구/시</option>';
+    if (state.tRegion === "all" || state.tRegion === "서울") {
+      opts += '<optgroup label="서울 25개 구">' + tradeGuList("서울").map(function (d) {
+        return '<option value="서울|' + esc(d) + '"' + (state.tRegion === "서울" && state.tGu === d ? ' selected' : '') + '>' + esc(d) + '</option>';
+      }).join("") + '</optgroup>';
+    }
+    if (state.tRegion !== "서울") {
+      var others = tradeGuList(state.tRegion === "all" ? "all" : state.tRegion).filter(function (x) { return typeof x === "object"; });
+      if (others.length) {
+        opts += '<optgroup label="경기·인천">' + others.map(function (x) {
+          return '<option value="' + esc(x.group) + '|' + esc(x.id) + '"' + (state.tRegion === x.group && state.tGu === x.id ? ' selected' : '') + '>' + esc(x.id) + '</option>';
+        }).join("") + '</optgroup>';
+      }
+    }
+    return '<div class="tf-row"><span class="tf-label">구/시</span>' +
+      '<div class="tf-select"><select id="tradeGu" aria-label="실거래 구·시 필터">' + opts + '</select></div></div>';
+  }
+  function resetTradeFilters() {
+    state.tRegion = "all"; state.tGu = "all"; state.tHouse = "all";
+    state.tPrice = "all"; state.tArea = "all"; state.tSort = "recent";
+  }
+
   function numComma(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
   function wonLabel(man) {
     man = Math.round(man);
@@ -4132,6 +5972,7 @@ HUB_DATA.nearStations = {
     var q = state.q.trim();
     return trades.filter(function (t) {
       if (state.tRegion !== "all" && t.regionGroup !== state.tRegion) return false;
+      if (state.tGu !== "all" && tradeDistrict(t) !== state.tGu) return false;
       if (state.tHouse === "500" && t.households < 500) return false;
       if (state.tHouse === "1000" && t.households < 1000) return false;
       if (state.tPrice === "under9" && !(t.price <= 90000)) return false;
@@ -4201,9 +6042,12 @@ HUB_DATA.nearStations = {
     if (!bar) return;
     if (state.cat !== "trade") { bar.hidden = true; bar.innerHTML = ""; return; }
     bar.hidden = false;
+    /* 선택한 지역에 없는 구/시는 자동으로 「전체」로 되돌립니다 */
+    if (!tradeGuValid()) state.tGu = "all";
     bar.innerHTML =
       '<div class="tf-head"><span class="tf-title">🔎 조건으로 찾기</span><span class="tf-src">국토부 실거래가 공개 자료 기준 · 2026.12.17 갱신</span></div>' +
       tradeChipRow("지역", "tRegion", TRADE_REGION_CHIPS, state.tRegion) +
+      tradeGuRow() +
       tradeChipRow("세대수", "tHouse", TRADE_HOUSE_CHIPS, state.tHouse) +
       tradeChipRow("가격대", "tPrice", TRADE_PRICE_CHIPS, state.tPrice) +
       tradeChipRow("평형", "tArea", TRADE_AREA_CHIPS, state.tArea) +
@@ -4214,9 +6058,23 @@ HUB_DATA.nearStations = {
       '</select></div>';
     Array.prototype.forEach.call(bar.querySelectorAll(".tchip"), function (btn) {
       btn.addEventListener("click", function () {
-        state[btn.getAttribute("data-tkey")] = btn.getAttribute("data-tval");
+        var key = btn.getAttribute("data-tkey"), val = btn.getAttribute("data-tval");
+        if (key === "tRegion" && val !== state.tRegion) state.tGu = "all";
+        state[key] = val;
         render();
       });
+    });
+    var guSel = document.getElementById("tradeGu");
+    if (guSel) guSel.addEventListener("change", function () {
+      var v = guSel.value;
+      if (v === "all") {
+        state.tGu = "all";
+      } else {
+        var parts = v.split("|");
+        state.tRegion = parts[0];
+        state.tGu = parts[1];
+      }
+      render();
     });
     var sel = document.getElementById("tradeSort");
     if (sel) sel.addEventListener("change", function () { state.tSort = sel.value; render(); });
@@ -4229,8 +6087,16 @@ HUB_DATA.nearStations = {
     els.cards.innerHTML = list.map(renderTradeCard).join("");
     els.moreWrap.innerHTML = "";
     els.empty.classList.toggle("show", list.length === 0);
-    els.empty.textContent = "조건에 맞는 실거래가 없어요. 필터를 바꿔 보세요.";
-    els.boardTitle.textContent = "📊 실거래 · " + tradeSortLabel(state.tSort);
+    if (list.length === 0) {
+      els.empty.innerHTML = "조건에 맞는 실거래가 없어요. 필터를 바꿔 보세요." +
+        '<br><button type="button" class="empty-reset" id="tradeReset">필터 초기화</button>';
+    } else {
+      els.empty.textContent = "조건에 맞는 실거래가 없어요. 필터를 바꿔 보세요.";
+    }
+    var trb = document.getElementById("tradeReset");
+    if (trb) trb.addEventListener("click", function () { resetTradeFilters(); render(); });
+    var scope = state.tRegion === "all" ? "" : state.tRegion + (state.tGu === "all" ? "" : " " + state.tGu) + " · ";
+    els.boardTitle.textContent = "📊 실거래 · " + scope + tradeSortLabel(state.tSort);
     els.resultCount.textContent = "전체 " + trades.length + "곳 중 " + list.length + "곳";
   }
 
@@ -4717,7 +6583,7 @@ HUB_DATA.nearStations = {
           '<section class="dt-sec"><h4><span class="ic">📍</span>위치 · 단지 개요</h4>' +
             '<dl class="dt-kv">' + spec + '</dl>' +
             dtMapHtml({ lat: t.lat, lng: t.lng }, t.name, t.addr, t.id) +
-            '<p class="dt-note">단지 정보(세대수·준공일·복도유형·동수·최고층)는 K-apt 공동주택관리정보시스템(2026-12-17 조회) 기준이고, 세대수는 아실·KB부동산 교차확인 값입니다.</p>' +
+            '<p class="dt-note">단지 정보(세대수·준공일·복도유형·동수·최고층)는 K-apt 공동주택관리정보시스템(2026-12-17 조회) 기준입니다.</p>' +
           '</section>' +
           '<section class="dt-sec"><h4><span class="ic">🏷️</span>최근 실거래 · 직전 동일 평형 비교</h4>' +
             '<div class="dt-trade-hero">' +
@@ -4751,7 +6617,7 @@ HUB_DATA.nearStations = {
           '</section>' +
           '<section class="dt-sec"><h4><span class="ic">🔗</span>출처 · 면책</h4>' +
             '<p class="dt-legal"><strong>국토부 실거래가 등 공개 자료 기준이며 동·향·임대차 승계 등 개별 매물 조건은 포함되지 않습니다. 투자 판단의 최종 책임은 본인에게 있습니다.</strong></p>' +
-            '<p class="dt-src">출처: 국토교통부 실거래가 공개 자료(house.manuz 2026-12-17 갱신) · K-apt 공동주택관리정보시스템(2026-12-17 조회) · 아실 단지정보 교차확인<br>기준일 ' + esc(HUB_DATA.updatedLabel) + ' · 실거래 신고 정정·해제로 내용이 달라질 수 있습니다.</p>' +
+            '<p class="dt-src">출처: 국토교통부 실거래가 공개 자료(house.manuz 2026-12-17 갱신) · K-apt 공동주택관리정보시스템(2026-12-17 조회) · 주변 역 OpenStreetMap<br>기준일 ' + esc(HUB_DATA.updatedLabel) + ' · 실거래 신고 정정·해제로 내용이 달라질 수 있습니다.</p>' +
           '</section>' +
         '</div>' +
       '</section>';
