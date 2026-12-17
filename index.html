@@ -365,8 +365,8 @@
 
     /* ---------- 보기 전환(보드 ↔ 살림 계산기) · 지역 필터 ---------- */
     [hidden]{display:none!important}
-    body[data-view="calc"] .hero{display:none}
-    body[data-view="tradecalc"] .hero{display:none}
+    body[data-view="calc"] main > .hero{display:none}
+    body[data-view="tradecalc"] main > .hero{display:none}
     .region-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 2px 12px}
     .region-label{font-size:12px;font-weight:800;color:#475569;margin-right:1px}
     .rchip{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:999px;border:1px solid var(--line-strong);background:var(--paper);color:var(--ink-2);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
@@ -878,495 +878,524 @@
        🏠 매매·DSR 계산기 임베드 스타일 — 원본 output/realestate-calc 전부를
        #tradeCalc 안으로 스코프했습니다(보드 스타일과 충돌 없음).
        ===================================================================== */
-    /* 매매·DSR 계산기 — output/realestate-calc 이식본. 모든 선택자는 #tradeCalc 로 스코프 */
-#tradeCalc{
---bg:#F6F2E9;
-    --bg-2:#FBF8F1;
-    --surface:#FFFFFF;
-    --surface-2:#FBF6EA;
-    --paper:#FFFFFF;
-    --ink:#0B1120;
-    --ink-2:#39445A;
-    --ink-3:#6B7689;
-    --line:rgba(138,99,20,.22);
-    --line-2:rgba(11,17,32,.10);
-    --accent:#B98A26;
-    --accent-ink:#FFFFFF;
-    --gold-ink:#7A5510;
-    --good:#1F7F66;
-    --shadow:0 16px 40px -26px rgba(11,17,32,.45);
-    color-scheme:light;
-}
-#tradeCalc *{box-sizing:border-box}
-#tradeCalc{margin:0;padding:0}
-#tradeCalc{background:
-    radial-gradient(120% 60% at 50% -10%, rgba(232,184,87,.12), transparent 60%),
-    var(--bg);
-  color:var(--ink);
-  font-family:var(--f-body);
-  font-size:15px;
-  line-height:1.55;
-  -webkit-text-size-adjust:100%;
-  -webkit-font-smoothing:antialiased;}
-#tradeCalc .mono{font-family:var(--f-num);font-feature-settings:"tnum" 1;letter-spacing:-.01em}
-#tradeCalc h1, #tradeCalc h2, #tradeCalc h3, #tradeCalc p, #tradeCalc ul, #tradeCalc ol{margin:0}
-#tradeCalc button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-#tradeCalc a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(232,184,87,.4)}
-#tradeCalc a:focus-visible, #tradeCalc button:focus-visible, #tradeCalc summary:focus-visible, #tradeCalc input:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px;}
-#tradeCalc .wrap{max-width:1080px;margin:0 auto;padding:0 16px}
-#tradeCalc .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-#tradeCalc [hidden]{display:none!important}
-#tradeCalc .top{padding:26px 0 6px}
-#tradeCalc .brand{display:inline-flex;align-items:center;gap:7px;
-  font-family:var(--f-num);font-size:11.5px;letter-spacing:.02em;
-  color:var(--ink-3);
-  border:1px solid var(--line);border-radius:999px;
-  padding:4px 11px 4px 9px;background:var(--surface);}
-#tradeCalc .brand i{width:6px;height:6px;border-radius:50%;background:var(--accent);display:block}
-#tradeCalc .top .tc-h1{font-family:var(--f-disp);font-weight:400;
-  font-size:clamp(27px,7.6vw,40px);
-  line-height:1.18;letter-spacing:-.01em;
-  margin:14px 0 8px;}
-#tradeCalc .top .tc-h1 em{font-style:normal;color:var(--accent)}
-#tradeCalc .top .sub{color:var(--ink-3);font-size:13.5px;max-width:34ch}
-#tradeCalc .ad{display:none;
-  margin:18px 0;
-  border:1px dashed var(--line);
-  border-radius:12px;
-  background:var(--surface);
-  color:var(--ink-3);
-  text-align:center;
-  font-family:var(--f-num);font-size:10.5px;letter-spacing:.06em;
-  padding:10px;}
-#tradeCalc .ad[data-h="50"]{min-height:64px}
-#tradeCalc .ad[data-h="250"]{min-height:190px}
-#tradeCalc.show-ads .ad{display:block}
-#tradeCalc .ad b{display:block;color:var(--ink-2);font-weight:400;margin-bottom:2px}
-#tradeCalc .presets{margin-top:20px;min-width:0}
-#tradeCalc .presets-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
-  margin-bottom:9px;}
-#tradeCalc .presets-head strong{font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--ink-2);}
-#tradeCalc .presets-head span{font-size:11px;color:var(--ink-3);font-family:var(--f-num)}
-#tradeCalc .chips{display:flex;gap:9px;overflow-x:auto;
-  padding:2px 16px 8px;margin:0 -16px;
-  scroll-snap-type:x proximity;
-  -webkit-overflow-scrolling:touch;
-  scrollbar-width:none;}
-#tradeCalc .chips::-webkit-scrollbar{display:none}
-#tradeCalc .chip{scroll-snap-align:start;
-  flex:0 0 auto;
-  text-align:left;
-  border:1px solid var(--line-2);
-  background:var(--surface);
-  border-radius:14px;
-  padding:9px 13px 10px;
-  min-width:132px;
-  transition:border-color .18s,background .18s,transform .12s;}
-#tradeCalc .chip:active{transform:scale(.97)}
-#tradeCalc .chip .nm{display:block;font-size:12.5px;font-weight:600;color:var(--ink);margin-bottom:3px}
-#tradeCalc .chip .pr{display:block;font-family:var(--f-num);font-size:12px;color:var(--accent)}
-#tradeCalc .chip[aria-pressed="true"]{border-color:var(--accent);
-  background:linear-gradient(180deg,rgba(232,184,87,.18),rgba(232,184,87,.06));}
-#tradeCalc .chip[aria-pressed="true"] .nm{color:var(--accent)}
-#tradeCalc .cond{margin-top:16px;min-width:0}
-#tradeCalc .cond-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
-  margin-bottom:9px;}
-#tradeCalc .cond-head strong{font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--ink-2)}
-#tradeCalc .cond-head span{font-size:11px;color:var(--ink-3);font-family:var(--f-num)}
-#tradeCalc .cond-chips{display:flex;gap:8px;overflow-x:auto;
-  padding:2px 16px 8px;margin:0 -16px;
-  scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;
-  scrollbar-width:none;}
-#tradeCalc .cond-chips::-webkit-scrollbar{display:none}
-#tradeCalc .cond-chip{scroll-snap-align:start;flex:0 0 auto;
-  display:flex;align-items:center;gap:8px;text-align:left;
-  border:1px solid var(--line-2);background:var(--surface);
-  border-radius:999px;padding:8px 14px 8px 11px;
-  transition:border-color .18s,background .18s,transform .12s,opacity .18s;}
-#tradeCalc .cond-chip:active{transform:scale(.97)}
-#tradeCalc .cond-chip .em{font-size:16px;line-height:1;flex:0 0 auto}
-#tradeCalc .cond-chip b{display:block;font-size:12px;font-weight:600;color:var(--ink);white-space:nowrap}
-#tradeCalc .cond-chip .sub{display:block;font-family:var(--f-num);font-size:9.5px;letter-spacing:.01em;color:var(--ink-3);white-space:nowrap}
-#tradeCalc .cond-chip[aria-pressed="true"]{border-color:var(--accent);
-  background:linear-gradient(180deg,rgba(232,184,87,.20),rgba(232,184,87,.06));}
-#tradeCalc .cond-chip[aria-pressed="true"] b{color:var(--accent)}
-#tradeCalc .cond-chip[aria-disabled="true"]{opacity:.42}
-#tradeCalc .cond-panel{margin-top:2px;
-  border:1px solid var(--line);border-radius:14px;
-  background:linear-gradient(180deg,rgba(232,184,87,.09),rgba(232,184,87,.02));
-  padding:2px 14px;}
-#tradeCalc .cond-panel[hidden]{display:none}
-#tradeCalc .cond-region{display:flex;align-items:center;gap:10px;padding:11px 0;
-  border-bottom:1px dashed var(--line);}
-#tradeCalc .cond-region .k{font-size:11.5px;color:var(--ink-3);flex:0 0 auto;font-weight:600}
-#tradeCalc .cond-region .seg{flex:1;min-width:0}
-#tradeCalc .cond-region .seg-btn{font-size:11px;padding:7px 2px}
-#tradeCalc .cond-sec{padding:12px 0;border-bottom:1px dashed var(--line)}
-#tradeCalc .cond-sec:last-child{border-bottom:0}
-#tradeCalc .cond-sec-h{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--accent);margin-bottom:4px}
-#tradeCalc .cond-sec-h .em{font-size:14px;line-height:1}
-#tradeCalc .cond-pair{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:3px 0}
-#tradeCalc .cond-pair .k{font-size:12px;color:var(--ink-3);flex:0 0 auto}
-#tradeCalc .cond-pair .v{font-family:var(--f-num);font-size:13.5px;font-weight:600;color:var(--ink);text-align:right;word-break:keep-all}
-#tradeCalc .cond-pair .v small{font-size:.78em;font-weight:400;color:var(--ink-3);margin-left:3px;font-family:var(--f-body)}
-#tradeCalc .cond-note{font-size:11px;color:var(--ink-3);margin-top:5px;line-height:1.55}
-#tradeCalc .cond-note.warn{color:var(--accent)}
-#tradeCalc .cond-acts{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
-#tradeCalc .cond-btn{border:1px solid var(--accent);border-radius:9px;padding:8px 12px;
-  font-size:11.5px;font-weight:700;color:var(--accent-ink);background:var(--accent);
-  transition:transform .12s;}
-#tradeCalc .cond-btn:active{transform:scale(.97)}
-#tradeCalc .cond-btn.ghost{background:transparent;color:var(--accent)}
-#tradeCalc .c-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-#tradeCalc .c-badges[hidden]{display:none}
-#tradeCalc .bdg{display:inline-flex;align-items:center;gap:5px;
-  border:1px solid var(--line);border-radius:999px;padding:4px 9px;
-  font-family:var(--f-num);font-size:10.5px;font-weight:600;
-  color:var(--accent);background:rgba(232,184,87,.1);
-  max-width:100%;}
-#tradeCalc .basis-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
-#tradeCalc .basis-pill{display:inline-flex;align-items:center;gap:6px;
-  border:1px solid var(--accent);border-radius:999px;
-  padding:6px 12px;background:rgba(232,184,87,.13);
-  font-family:var(--f-num);font-size:11px;font-weight:700;color:var(--accent);
-  letter-spacing:.01em;}
-#tradeCalc .basis-pill b{font-weight:700;color:var(--accent)}
-#tradeCalc .basis-pill .dotp{width:6px;height:6px;border-radius:50%;background:var(--accent);display:block}
-#tradeCalc .basis-hint{font-size:10.5px;color:var(--ink-3);font-family:var(--f-num)}
-#tradeCalc .r-basis{margin:10px -18px 0;padding:9px 18px;
-  border-top:1px dashed var(--line);
-  font-family:var(--f-num);font-size:10px;letter-spacing:.02em;
-  color:var(--ink-3);display:flex;flex-wrap:wrap;gap:4px 10px;}
-#tradeCalc .r-basis b{color:var(--accent);font-weight:700}
-#tradeCalc .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;
-  background:var(--surface);
-  border:1px solid var(--line-2);
-  border-radius:14px;padding:5px;
-  margin-top:16px;
-  position:sticky;top:8px;z-index:20;
-  box-shadow:var(--shadow);}
-#tradeCalc .tab{border-radius:10px;padding:11px 8px;
-  font-size:13.5px;font-weight:600;color:var(--ink-3);
-  display:flex;align-items:center;justify-content:center;gap:6px;
-  transition:background .16s,color .16s;}
-#tradeCalc .tab .no{font-family:var(--f-num);font-size:10.5px;
-  width:17px;height:17px;line-height:17px;border-radius:50%;
-  border:1px solid currentColor;display:inline-block;text-align:center;}
-#tradeCalc .tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
-#tradeCalc .tab[aria-selected="true"] .no{border-color:var(--accent-ink)}
-#tradeCalc .panel{padding-top:16px}
-#tradeCalc .panel[hidden]{display:none}
-#tradeCalc .grid2{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
-#tradeCalc .card{background:var(--surface);
-  border:1px solid var(--line-2);
-  border-radius:var(--r);
-  padding:var(--pad);
-  min-width:0;}
-#tradeCalc .card-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-#tradeCalc .card-h h2{font-size:14px;font-weight:700;letter-spacing:.01em}
-#tradeCalc .card-h .tag{font-family:var(--f-num);font-size:10px;color:var(--ink-3);letter-spacing:.06em}
-#tradeCalc .field{padding:12px 0;border-bottom:1px solid var(--line-2)}
-#tradeCalc .field:last-child{border-bottom:0;padding-bottom:2px}
-#tradeCalc .field:first-child{padding-top:2px}
-#tradeCalc .f-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-#tradeCalc .f-top label{font-size:13px;color:var(--ink-2);font-weight:500}
-#tradeCalc .inp{display:inline-flex;align-items:baseline;gap:4px;
-  background:var(--surface-2);
-  border:1px solid var(--line-2);
-  border-radius:10px;padding:7px 10px;
-  transition:border-color .16s;}
-#tradeCalc .inp:focus-within{border-color:var(--accent)}
-#tradeCalc .inp input{border:0;background:transparent;color:var(--ink);
-  font-family:var(--f-num);font-size:16px;font-weight:500;
-  text-align:right;width:100%;min-width:0;padding:0;
-  -webkit-appearance:none;appearance:none;}
-#tradeCalc .inp input::-webkit-outer-spin-button, #tradeCalc .inp input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-#tradeCalc .inp .u{font-family:var(--f-num);font-size:11px;color:var(--ink-3)}
-#tradeCalc .inp.w-in{width:130px}
-#tradeCalc .inp.w-sm{width:96px}
-#tradeCalc .hint{font-size:11.5px;color:var(--ink-3);margin-top:6px;font-family:var(--f-num)}
-#tradeCalc .hint.warn{color:var(--accent);font-family:var(--f-body)}
-#tradeCalc .seg{display:flex;gap:4px;background:var(--surface-2);border-radius:10px;padding:4px}
-#tradeCalc .seg-btn{flex:1;border-radius:7px;padding:8px 4px;font-size:12.5px;font-weight:600;
-  color:var(--ink-3);transition:background .16s,color .16s;white-space:nowrap;}
-#tradeCalc .seg-btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
-#tradeCalc .seg-tight{margin-top:9px;padding:3px;border-radius:9px;gap:3px}
-#tradeCalc .seg-tight .seg-btn{padding:7px 1px;font-size:10.5px;letter-spacing:-.04em;border-radius:6px;font-weight:600}
-#tradeCalc .seg-tight.iseg .seg-btn{font-size:11.5px;padding:7px 1px;letter-spacing:-.04em}
-#tradeCalc .tog{display:inline-flex;align-items:center;gap:5px;
-  border:1px dashed var(--line);border-radius:999px;
-  padding:4px 11px 4px 9px;
-  font-size:11px;font-weight:600;color:var(--ink-3);
-  transition:border-color .16s,background .16s,color .16s;}
-#tradeCalc .tog .pm{font-family:var(--f-num);font-size:12px;line-height:1;opacity:.9}
-#tradeCalc .tog[aria-pressed="true"]{border-style:solid;border-color:var(--accent);
-  background:rgba(232,184,87,.13);color:var(--accent);}
-#tradeCalc .spouse-add{margin-top:8px}
-#tradeCalc .spouse-row{margin-top:10px;padding:8px 10px;
-  border:1px dashed var(--line);border-radius:10px;
-  background:rgba(232,184,87,.05);}
-#tradeCalc .spouse-row .f-top label{font-size:12.5px}
-#tradeCalc .slide-row{display:flex;align-items:center;gap:12px;margin-top:10px}
-#tradeCalc input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:4px;border-radius:2px;
-  background:linear-gradient(90deg,var(--accent) var(--fill,50%),var(--line-2) var(--fill,50%));
-  outline-offset:6px;}
-#tradeCalc input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;
-  background:var(--accent);border:3px solid var(--surface);box-shadow:0 0 0 1px var(--accent);
-  cursor:pointer;}
-#tradeCalc input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--accent);
-  border:3px solid var(--surface);box-shadow:0 0 0 1px var(--accent);cursor:pointer;}
-#tradeCalc .slide-val{font-family:var(--f-num);font-size:15px;min-width:52px;text-align:right;color:var(--ink)}
-#tradeCalc .check{display:flex;align-items:center;gap:10px;padding:10px 0;font-size:13px;color:var(--ink-2)}
-#tradeCalc .check input{-webkit-appearance:none;appearance:none;flex:0 0 auto;
-  width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line);
-  background:var(--surface-2);position:relative;margin:0;cursor:pointer;}
-#tradeCalc .check input:checked{background:var(--accent);border-color:var(--accent)}
-#tradeCalc .check input:checked::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;
-  border:2px solid var(--accent-ink);border-top:0;border-left:0;transform:rotate(42deg);}
-#tradeCalc .check input:disabled{opacity:.4}
-#tradeCalc .receipt{position:relative;
-  background:var(--paper);
-  border:1px solid var(--line);
-  border-radius:var(--r);
-  padding:18px var(--pad) 0;
-  box-shadow:var(--shadow);
-  overflow:hidden;
-  min-width:0;}
-#tradeCalc .receipt::before{content:"";position:absolute;inset:0 0 auto;height:3px;
-  background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.75;}
-#tradeCalc .r-top{display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding-bottom:12px;border-bottom:1px dashed var(--line);}
-#tradeCalc .r-top .lbl{font-family:var(--f-num);font-size:10px;letter-spacing:.12em;color:var(--ink-3)}
-#tradeCalc .r-top .dt{font-family:var(--f-num);font-size:10px;color:var(--ink-3)}
-#tradeCalc .stamp{display:none;align-items:center;gap:6px;
-  margin:12px 0 0;padding:6px 10px;
-  border:1px solid var(--accent);border-radius:6px;
-  color:var(--accent);font-size:11.5px;font-weight:600;
-  width:fit-content;max-width:100%;
-  transform:rotate(-1.6deg);
-  background:rgba(232,184,87,.08);}
-#tradeCalc .stamp.on{display:inline-flex;animation:stampIn .34s cubic-bezier(.2,1.4,.5,1) both}
-#tradeCalc .stamp .dot{font-family:var(--f-num);font-size:10px}
-@keyframes stampIn{from{transform:rotate(-9deg) scale(1.5);opacity:0}
-  to{transform:rotate(-1.6deg) scale(1);opacity:1}}
-#tradeCalc .hero{padding:16px 0 14px}
-#tradeCalc .hero .hl{font-size:11.5px;color:var(--ink-3);letter-spacing:.02em;margin-bottom:4px}
-#tradeCalc .hero .hn{font-family:var(--f-num);font-weight:700;
-  font-size:clamp(32px,10vw,44px);line-height:1.05;letter-spacing:-.03em;
-  color:var(--accent);
-  word-break:keep-all;}
-#tradeCalc .hero .hn small{font-size:.44em;font-weight:500;letter-spacing:0;margin-left:4px;color:var(--ink-2)}
-#tradeCalc .hero .hs{font-family:var(--f-num);font-size:11.5px;color:var(--ink-3);margin-top:6px}
-#tradeCalc .flash{animation:flash .5s ease-out}
-@keyframes flash{0%{opacity:.35;transform:translateY(3px)}100%{opacity:1;transform:none}}
-#tradeCalc .rows{list-style:none;padding:0;margin:0}
-#tradeCalc .rows li{display:flex;align-items:baseline;justify-content:space-between;gap:14px;
-  padding:10px 0;border-bottom:1px dashed var(--line-2);
-  min-width:0;}
-#tradeCalc .rows li:last-child{border-bottom:0}
-#tradeCalc .rows .k{font-size:12.5px;color:var(--ink-3);flex:0 0 auto}
-#tradeCalc .rows .k b{font-weight:600;color:var(--ink-2);display:block;font-size:12.5px}
-#tradeCalc .rows .k i{font-style:normal;font-family:var(--f-num);font-size:10px;opacity:.75}
-#tradeCalc .rows .v{font-family:var(--f-num);font-size:14px;font-weight:500;color:var(--ink);
-  text-align:right;word-break:break-all;}
-#tradeCalc .rows li.key{background:linear-gradient(90deg,transparent,rgba(232,184,87,.10),transparent);margin:0 -18px;padding:11px 18px;border-bottom-color:var(--line)}
-#tradeCalc .rows li.key .k b{color:var(--accent)}
-#tradeCalc .rows li.key .v{color:var(--accent);font-weight:700}
-#tradeCalc .r-total{display:flex;align-items:baseline;justify-content:space-between;gap:14px;
-  margin:6px -18px 0;padding:14px 18px;
-  border-top:1px solid var(--line);
-  background:linear-gradient(180deg,rgba(232,184,87,.06),transparent);}
-#tradeCalc .r-total .k{font-size:12.5px;font-weight:600;color:var(--ink-2)}
-#tradeCalc .r-total .v{font-family:var(--f-num);font-size:17px;font-weight:700;color:var(--accent);text-align:right}
-#tradeCalc .r-note{padding:12px 0 4px;font-size:11px;color:var(--ink-3);line-height:1.55}
-#tradeCalc .r-note b{color:var(--ink-2);font-weight:600}
-#tradeCalc .fund{margin:14px -18px 0;padding:14px 18px 12px;
-  border-top:1px solid var(--line);
-  background:linear-gradient(180deg,rgba(232,184,87,.06),transparent);}
-#tradeCalc .fund-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:6px}
-#tradeCalc .fund-h .t{font-size:12px;font-weight:700;color:var(--ink-2)}
-#tradeCalc .fund-h .tag{font-family:var(--f-num);font-size:9.5px;letter-spacing:.08em;color:var(--ink-3)}
-#tradeCalc .frows{list-style:none;padding:0;margin:0}
-#tradeCalc .frows li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
-  padding:6px 0;border-bottom:1px dotted var(--line-2);min-width:0;}
-#tradeCalc .frows li:last-child{border-bottom:0}
-#tradeCalc .frows .k{font-size:12px;color:var(--ink-3);flex:0 1 auto;min-width:0;line-height:1.35}
-#tradeCalc .frows .k .sub{display:block;font-size:10px;font-weight:700;color:var(--accent);opacity:.9;margin-top:1px;letter-spacing:-.01em}
-#tradeCalc .frows .k i{font-style:normal;font-family:var(--f-num);font-size:10px;opacity:.8;margin-left:2px}
-#tradeCalc .frows .v{font-family:var(--f-num);font-size:12.5px;font-weight:500;color:var(--ink);text-align:right;word-break:break-all;flex:0 0 auto}
-#tradeCalc .frows li.sum .k{color:var(--ink-2);font-weight:600}
-#tradeCalc .frows li.sum .v{font-weight:700}
-#tradeCalc .frows li.pick{margin:2px -18px;padding:7px 18px;
-  background:linear-gradient(90deg,transparent,rgba(232,184,87,.12),transparent);
-  border-bottom-color:var(--line);}
-#tradeCalc .frows li.pick .k{color:var(--ink-2);font-weight:600}
-#tradeCalc .frows li.pick .v{color:var(--accent);font-weight:700}
-#tradeCalc .frows li.final{margin:6px -18px 0;padding:11px 18px 9px;border-bottom:0;
-  border-top:1px solid var(--line);
-  background:linear-gradient(180deg,rgba(232,184,87,.12),transparent);}
-#tradeCalc .frows li.final .k{font-size:12.5px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
-#tradeCalc .frows li.final .v{font-size:17px;font-weight:700;color:var(--accent)}
-#tradeCalc .fund-note{padding:10px 0 0;font-size:10.5px;line-height:1.55;color:var(--ink-3)}
-#tradeCalc .fund-note b{color:var(--ink-2);font-weight:600}
-#tradeCalc .r-disc{margin:10px 0 12px;padding:10px 12px;
-  border:1px solid var(--line);border-radius:10px;
-  background:rgba(232,184,87,.06);
-  font-size:10.5px;line-height:1.6;color:var(--ink-3);}
-#tradeCalc .r-disc b{display:block;font-size:10.5px;color:var(--accent);font-weight:700;margin-bottom:3px;letter-spacing:.01em}
-#tradeCalc .r-disc strong{color:var(--ink-2);font-weight:600}
-#tradeCalc .foot-disc{margin:14px 0 10px;padding:14px 15px;
-  border:1px solid var(--line);border-radius:12px;
-  background:rgba(232,184,87,.06);
-  font-size:12px;line-height:1.7;color:var(--ink-2);
-  text-align:left;}
-#tradeCalc .foot-disc b{display:block;font-size:12.5px;color:var(--accent);font-weight:700;margin-bottom:6px}
-#tradeCalc .foot-disc strong{color:var(--ink);font-weight:700}
-#tradeCalc .btn-copy{display:flex;align-items:center;justify-content:center;gap:8px;
-  width:100%;margin:12px 0 14px;padding:14px;
-  background:var(--accent);color:var(--accent-ink);
-  border-radius:12px;font-weight:700;font-size:14px;
-  transition:transform .12s,filter .16s;}
-#tradeCalc .btn-copy:active{transform:scale(.985)}
-#tradeCalc .btn-copy svg{width:16px;height:16px}
-#tradeCalc .micro{display:block;width:100%;text-align:center;padding:0 0 14px;
-  font-size:11px;color:var(--ink-3);text-decoration:underline;text-underline-offset:2px;}
-#tradeCalc .tear{height:14px;margin:0 -18px;
-  background:
-    radial-gradient(circle at 7px 0, transparent 6px, var(--bg) 6.5px) 0 0/14px 14px repeat-x;
-  opacity:.9;}
-#tradeCalc .check-card{margin-top:18px}
-#tradeCalc .check-card .cc-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:4px}
-#tradeCalc .check-card h2{font-size:14.5px;font-weight:700}
-#tradeCalc .check-card .cc-sub{font-size:11.5px;color:var(--ink-3);margin-bottom:10px}
-#tradeCalc .prog{font-family:var(--f-num);font-size:11px;color:var(--accent);white-space:nowrap}
-#tradeCalc .prog-bar{height:3px;border-radius:2px;background:var(--line-2);margin:8px 0 6px;overflow:hidden}
-#tradeCalc .prog-bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
-#tradeCalc .clist{list-style:none;padding:0;margin:6px 0 0}
-#tradeCalc .clist li{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line-2)}
-#tradeCalc .clist li:last-child{border-bottom:0}
-#tradeCalc .clist input{-webkit-appearance:none;appearance:none;flex:0 0 auto;margin-top:1px;
-  width:19px;height:19px;border-radius:5px;border:1.5px solid var(--line);
-  background:var(--surface-2);position:relative;cursor:pointer;}
-#tradeCalc .clist input:checked{background:var(--accent);border-color:var(--accent)}
-#tradeCalc .clist input:checked::after{content:"";position:absolute;left:5.5px;top:1.5px;width:4px;height:9px;
-  border:2px solid var(--accent-ink);border-top:0;border-left:0;transform:rotate(42deg);}
-#tradeCalc .clist label{font-size:13px;color:var(--ink-2);line-height:1.45;cursor:pointer}
-#tradeCalc .clist input:checked + label{color:var(--ink-3);text-decoration:line-through}
-#tradeCalc .clist .tip{display:block;font-size:11px;color:var(--ink-3);margin-top:2px}
-#tradeCalc .partner{display:flex;align-items:center;justify-content:space-between;gap:10px;
-  margin-top:12px;padding:12px 14px;
-  border:1px solid var(--line);border-radius:12px;
-  background:linear-gradient(90deg,rgba(232,184,87,.10),transparent);
-  border-bottom:1px solid var(--line);}
-#tradeCalc .partner .t{font-size:13px;font-weight:600;color:var(--ink)}
-#tradeCalc .partner .s{display:block;font-size:11px;color:var(--ink-3);font-weight:400;margin-top:1px}
-#tradeCalc .partner .go{font-family:var(--f-num);font-size:11.5px;color:var(--accent);white-space:nowrap}
-#tradeCalc .partner-disc{font-size:11px;color:var(--ink-3);line-height:1.55;margin-top:6px;padding:0 2px;word-break:keep-all}
-#tradeCalc .guide{margin-top:26px}
-#tradeCalc .guide-h{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:4px}
-#tradeCalc .guide-h h2{font-family:var(--f-disp);font-weight:400;font-size:20px;line-height:1.3}
-#tradeCalc .guide-h .st{font-family:var(--f-num);font-size:10px;color:var(--ink-3);text-align:right;line-height:1.5;}
-#tradeCalc .guide-sub{font-size:12px;color:var(--ink-3);margin-bottom:14px}
-#tradeCalc .acc{border:1px solid var(--line-2);border-radius:12px;background:var(--surface);
-  margin-bottom:8px;overflow:hidden;}
-#tradeCalc .acc summary{list-style:none;cursor:pointer;
-  display:flex;align-items:center;gap:10px;
-  padding:14px 16px;font-size:13.5px;font-weight:600;}
-#tradeCalc .acc summary::-webkit-details-marker{display:none}
-#tradeCalc .acc summary .n{font-family:var(--f-num);font-size:10.5px;color:var(--accent);
-  border:1px solid var(--line);border-radius:5px;padding:1px 5px;flex:0 0 auto;}
-#tradeCalc .acc summary .chev{margin-left:auto;flex:0 0 auto;width:9px;height:9px;
-  border-right:1.5px solid var(--ink-3);border-bottom:1.5px solid var(--ink-3);
-  transform:rotate(45deg) translateY(-2px);transition:transform .2s;}
-#tradeCalc .acc[open] summary .chev{transform:rotate(-135deg) translateY(-2px)}
-#tradeCalc .acc[open] summary{background:var(--surface-2)}
-#tradeCalc .body{padding:4px 16px 18px;font-size:13px;color:var(--ink-2);line-height:1.72}
-#tradeCalc .body p{margin:0 0 10px}
-#tradeCalc .body p:last-child{margin-bottom:0}
-#tradeCalc .body h4{font-size:12.5px;color:var(--ink);margin:16px 0 6px;font-weight:700}
-#tradeCalc .body h4:first-child{margin-top:4px}
-#tradeCalc .body ul, #tradeCalc .body ol{margin:0 0 10px;padding-left:17px}
-#tradeCalc .body li{margin-bottom:5px}
-#tradeCalc .body strong{color:var(--ink);font-weight:600}
-#tradeCalc .body .ex{font-family:var(--f-num);font-size:11.5px;
-  background:var(--surface-2);border-left:2px solid var(--accent);
-  padding:9px 11px;border-radius:0 8px 8px 0;margin:0 0 12px;
-  color:var(--ink-2);line-height:1.65;overflow-x:auto;}
-#tradeCalc .tbl-wrap{overflow-x:auto;margin:0 0 12px;-webkit-overflow-scrolling:touch}
-#tradeCalc table{border-collapse:collapse;width:100%;min-width:340px;font-size:12px}
-#tradeCalc th, #tradeCalc td{padding:8px 9px;text-align:left;border-bottom:1px solid var(--line-2);white-space:nowrap}
-#tradeCalc th{color:var(--ink-3);font-weight:600;font-size:11px;letter-spacing:.01em;background:var(--surface-2)}
-#tradeCalc td.num, #tradeCalc th.num{text-align:right;font-family:var(--f-num);font-size:11.5px}
-#tradeCalc tr:last-child td{border-bottom:0}
-#tradeCalc .faq dt{font-size:12.5px;font-weight:600;color:var(--ink);margin-top:12px}
-#tradeCalc .faq dt:first-child{margin-top:2px}
-#tradeCalc .faq dd{margin:3px 0 0;font-size:12.5px;color:var(--ink-2)}
-#tradeCalc .param{font-family:var(--f-num);font-size:11.5px;color:var(--accent);
-  background:var(--surface-2);padding:2px 6px;border-radius:5px;word-break:break-all;}
-#tradeCalc .refs{font-size:11.5px;color:var(--ink-3);line-height:1.9}
-#tradeCalc .refs a{border-bottom-color:rgba(232,184,87,.3)}
-#tradeCalc .foot{margin-top:22px;padding:20px 0 calc(48px + env(safe-area-inset-bottom));
-  border-top:1px solid var(--line-2);
-  font-size:11.5px;color:var(--ink-3);line-height:1.75;}
-#tradeCalc .foot .brandline{font-family:var(--f-num);font-size:11px;color:var(--ink-2);margin-bottom:8px}
-#tradeCalc .foot .disc{margin-bottom:10px}
-#tradeCalc .ad-toggle{display:inline-flex;align-items:center;gap:7px;margin-top:6px;
-  border:1px solid var(--line-2);border-radius:999px;padding:6px 12px;
-  font-family:var(--f-num);font-size:10.5px;color:var(--ink-3);}
-#tradeCalc .ad-toggle[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
-#tradeCalc .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));
-  transform:translate(-50%,14px);
-  background:var(--accent);color:var(--accent-ink);
-  font-size:13px;font-weight:700;padding:11px 18px;border-radius:999px;
-  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60;
-  box-shadow:0 10px 30px -12px rgba(0,0,0,.6);}
-#tradeCalc .toast.on{opacity:1;transform:translate(-50%,0)}
-#tradeCalc .sheet{position:fixed;inset:0;z-index:70;background:rgba(4,8,16,.72);
-  display:flex;align-items:center;justify-content:center;padding:16px;
-  backdrop-filter:blur(4px);}
-#tradeCalc .sheet[hidden]{display:none}
-#tradeCalc .sheet-in{width:100%;max-width:520px;background:var(--surface);
-  border:1px solid var(--line);border-radius:16px;padding:16px;
-  padding-bottom:calc(16px + env(safe-area-inset-bottom));}
-#tradeCalc .sheet-in h3{font-size:13px;margin-bottom:8px}
-#tradeCalc .sheet-in textarea{width:100%;height:170px;resize:none;
-  background:var(--surface-2);border:1px solid var(--line-2);border-radius:10px;
-  color:var(--ink);font-family:var(--f-num);font-size:12px;line-height:1.6;padding:10px;
-  -webkit-user-select:text;user-select:text;}
-#tradeCalc .sheet-in .row{display:flex;gap:8px;margin-top:10px}
-#tradeCalc .sheet-in .row button{flex:1;padding:11px;border-radius:10px;font-size:13px;font-weight:600;
-  border:1px solid var(--line-2);}
-#tradeCalc .sheet-in .row button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-@media (min-width:880px){
-  #tradeCalc{font-size:15.5px}
-  #tradeCalc .top{padding:44px 0 4px}
-  #tradeCalc .top .sub{font-size:14.5px;max-width:48ch}
-  #tradeCalc .presets{margin-top:26px}
-  #tradeCalc .chips{flex-wrap:wrap;overflow:visible;padding:2px 0 6px;margin:0}
-  #tradeCalc .cond-chips{flex-wrap:wrap;overflow:visible;padding:2px 0 6px;margin:0}
-  #tradeCalc .tabs{position:static;max-width:520px}
-  #tradeCalc .grid2{grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:24px;align-items:start}
-  #tradeCalc .col-results{position:sticky;top:24px}
-  #tradeCalc .panel{padding-top:22px}
-  #tradeCalc .guide{margin-top:34px}
-  #tradeCalc .guide-h h2{font-size:24px}
-  #tradeCalc .check-card{margin-top:24px}
-  #tradeCalc .acc summary{padding:16px 20px;font-size:14px}
-  #tradeCalc .body{padding:6px 20px 22px;font-size:13.5px}
-}
-@media (prefers-reduced-motion:reduce){
-  #tradeCalc *{animation:none!important;transition:none!important}
-}
-/* ---- 허브 안에서의 임베드 보정 (원본 계산기 그대로 유지) ---- */
-    #tradeCalc{border-radius:14px;padding-bottom:2px;border:1px solid rgba(138,99,20,.16)}
-    #tradeCalc .wrap{padding-left:0;padding-right:0;max-width:1080px}
-    #tradeCalc .inp .u{white-space:nowrap}
-    #tradeCalc .inp input{min-width:0}
-    #tradeCalc .tabs{top:calc(var(--hub-nav-h, 96px) + 6px)}
-    #tradeCalc .col-results{top:calc(var(--hub-nav-h, 96px) + 8px)}
+        /* 매매·DSR 계산기 — output/realestate-calc 이식본. 클래스 tc- 접두사 + #tradeCalc 스코프 */
+    #tradeCalc{
+    --navy:#0B1120;
+      --gold:#E8B857;
+      --gold-ink:#8A6314;
+    
+      --bg:#0B1120;
+      --bg-2:#0E1526;
+      --surface:#111B2E;
+      --surface-2:#16223A;
+      --paper:#131E33;
+      --ink:#F1F5FB;
+      --ink-2:#C3CDDF;
+      --ink-3:#8C9AB3;
+      --line:rgba(232,184,87,.18);
+      --line-2:rgba(255,255,255,.08);
+      --accent:#E8B857;
+      --accent-ink:#0B1120;
+      --good:#6FD3B4;
+      --warn:#E8B857;
+      --shadow:0 18px 44px -22px rgba(0,0,0,.85);
+    
+      --f-body:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+      --f-disp:'Black Han Sans','Pretendard',sans-serif;
+      --f-num:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+    
+      --r:16px;
+      --pad:18px;
+      
+    }
+    #tradeCalc{
+    --bg:#F6F2E9;
+        --bg-2:#FBF8F1;
+        --surface:#FFFFFF;
+        --surface-2:#FBF6EA;
+        --paper:#FFFFFF;
+        --ink:#0B1120;
+        --ink-2:#39445A;
+        --ink-3:#6B7689;
+        --line:rgba(138,99,20,.22);
+        --line-2:rgba(11,17,32,.10);
+        --accent:#B98A26;
+        --accent-ink:#FFFFFF;
+        --gold-ink:#7A5510;
+        --good:#1F7F66;
+        --shadow:0 16px 40px -26px rgba(11,17,32,.45);
+        color-scheme:light;
+    }
+    #tradeCalc *{box-sizing:border-box}
+    #tradeCalc{margin:0;padding:0}
+    #tradeCalc{background:
+        radial-gradient(120% 60% at 50% -10%, rgba(232,184,87,.12), transparent 60%),
+        var(--bg);
+      color:var(--ink);
+      font-family:var(--f-body);
+      font-size:15px;
+      line-height:1.55;
+      -webkit-text-size-adjust:100%;
+      -webkit-font-smoothing:antialiased;}
+    #tradeCalc .tc-mono{font-family:var(--f-num);font-feature-settings:"tnum" 1;letter-spacing:-.01em}
+    #tradeCalc h1, #tradeCalc h2, #tradeCalc h3, #tradeCalc p, #tradeCalc ul, #tradeCalc ol{margin:0}
+    #tradeCalc button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+    #tradeCalc a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(232,184,87,.4)}
+    #tradeCalc a:focus-visible, #tradeCalc button:focus-visible, #tradeCalc summary:focus-visible, #tradeCalc input:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px;}
+    #tradeCalc .tc-wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+    #tradeCalc .tc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    #tradeCalc [hidden]{display:none!important}
+    #tradeCalc .tc-top{padding:26px 0 6px}
+    #tradeCalc .tc-brand{display:inline-flex;align-items:center;gap:7px;
+      font-family:var(--f-num);font-size:11.5px;letter-spacing:.02em;
+      color:var(--ink-3);
+      border:1px solid var(--line);border-radius:999px;
+      padding:4px 11px 4px 9px;background:var(--surface);}
+    #tradeCalc .tc-brand i{width:6px;height:6px;border-radius:50%;background:var(--accent);display:block}
+    #tradeCalc .tc-top .tc-h1{font-family:var(--f-disp);font-weight:400;
+      font-size:clamp(27px,7.6vw,40px);
+      line-height:1.18;letter-spacing:-.01em;
+      margin:14px 0 8px;}
+    #tradeCalc .tc-top .tc-h1 em{font-style:normal;color:var(--accent)}
+    #tradeCalc .tc-top .tc-sub{color:var(--ink-3);font-size:13.5px;max-width:34ch}
+    #tradeCalc .tc-ad{display:none;
+      margin:18px 0;
+      border:1px dashed var(--line);
+      border-radius:12px;
+      background:var(--surface);
+      color:var(--ink-3);
+      text-align:center;
+      font-family:var(--f-num);font-size:10.5px;letter-spacing:.06em;
+      padding:10px;}
+    #tradeCalc .tc-ad[data-h="50"]{min-height:64px}
+    #tradeCalc .tc-ad[data-h="250"]{min-height:190px}
+    #tradeCalc.tc-show-ads .tc-ad{display:block}
+    #tradeCalc .tc-ad b{display:block;color:var(--ink-2);font-weight:400;margin-bottom:2px}
+    #tradeCalc .tc-presets{margin-top:20px;min-width:0}
+    #tradeCalc .tc-presets-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+      margin-bottom:9px;}
+    #tradeCalc .tc-presets-head strong{font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--ink-2);}
+    #tradeCalc .tc-presets-head span{font-size:11px;color:var(--ink-3);font-family:var(--f-num)}
+    #tradeCalc .tc-chips{display:flex;gap:9px;overflow-x:auto;
+      padding:2px 16px 8px;margin:0 -16px;
+      scroll-snap-type:x proximity;
+      -webkit-overflow-scrolling:touch;
+      scrollbar-width:none;}
+    #tradeCalc .tc-chips::-webkit-scrollbar{display:none}
+    #tradeCalc .tc-chip{scroll-snap-align:start;
+      flex:0 0 auto;
+      text-align:left;
+      border:1px solid var(--line-2);
+      background:var(--surface);
+      border-radius:14px;
+      padding:9px 13px 10px;
+      min-width:132px;
+      transition:border-color .18s,background .18s,transform .12s;}
+    #tradeCalc .tc-chip:active{transform:scale(.97)}
+    #tradeCalc .tc-chip .tc-nm{display:block;font-size:12.5px;font-weight:600;color:var(--ink);margin-bottom:3px}
+    #tradeCalc .tc-chip .tc-pr{display:block;font-family:var(--f-num);font-size:12px;color:var(--accent)}
+    #tradeCalc .tc-chip[aria-pressed="true"]{border-color:var(--accent);
+      background:linear-gradient(180deg,rgba(232,184,87,.18),rgba(232,184,87,.06));}
+    #tradeCalc .tc-chip[aria-pressed="true"] .tc-nm{color:var(--accent)}
+    #tradeCalc .tc-cond{margin-top:16px;min-width:0}
+    #tradeCalc .tc-cond-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+      margin-bottom:9px;}
+    #tradeCalc .tc-cond-head strong{font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--ink-2)}
+    #tradeCalc .tc-cond-head span{font-size:11px;color:var(--ink-3);font-family:var(--f-num)}
+    #tradeCalc .tc-cond-chips{display:flex;gap:8px;overflow-x:auto;
+      padding:2px 16px 8px;margin:0 -16px;
+      scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;
+      scrollbar-width:none;}
+    #tradeCalc .tc-cond-chips::-webkit-scrollbar{display:none}
+    #tradeCalc .tc-cond-chip{scroll-snap-align:start;flex:0 0 auto;
+      display:flex;align-items:center;gap:8px;text-align:left;
+      border:1px solid var(--line-2);background:var(--surface);
+      border-radius:999px;padding:8px 14px 8px 11px;
+      transition:border-color .18s,background .18s,transform .12s,opacity .18s;}
+    #tradeCalc .tc-cond-chip:active{transform:scale(.97)}
+    #tradeCalc .tc-cond-chip .tc-em{font-size:16px;line-height:1;flex:0 0 auto}
+    #tradeCalc .tc-cond-chip b{display:block;font-size:12px;font-weight:600;color:var(--ink);white-space:nowrap}
+    #tradeCalc .tc-cond-chip .tc-sub{display:block;font-family:var(--f-num);font-size:9.5px;letter-spacing:.01em;color:var(--ink-3);white-space:nowrap}
+    #tradeCalc .tc-cond-chip[aria-pressed="true"]{border-color:var(--accent);
+      background:linear-gradient(180deg,rgba(232,184,87,.20),rgba(232,184,87,.06));}
+    #tradeCalc .tc-cond-chip[aria-pressed="true"] b{color:var(--accent)}
+    #tradeCalc .tc-cond-chip[aria-disabled="true"]{opacity:.42}
+    #tradeCalc .tc-cond-panel{margin-top:2px;
+      border:1px solid var(--line);border-radius:14px;
+      background:linear-gradient(180deg,rgba(232,184,87,.09),rgba(232,184,87,.02));
+      padding:2px 14px;}
+    #tradeCalc .tc-cond-panel[hidden]{display:none}
+    #tradeCalc .tc-cond-region{display:flex;align-items:center;gap:10px;padding:11px 0;
+      border-bottom:1px dashed var(--line);}
+    #tradeCalc .tc-cond-region .tc-k{font-size:11.5px;color:var(--ink-3);flex:0 0 auto;font-weight:600}
+    #tradeCalc .tc-cond-region .tc-seg{flex:1;min-width:0}
+    #tradeCalc .tc-cond-region .tc-seg-btn{font-size:11px;padding:7px 2px}
+    #tradeCalc .tc-cond-sec{padding:12px 0;border-bottom:1px dashed var(--line)}
+    #tradeCalc .tc-cond-sec:last-child{border-bottom:0}
+    #tradeCalc .tc-cond-sec-h{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--accent);margin-bottom:4px}
+    #tradeCalc .tc-cond-sec-h .tc-em{font-size:14px;line-height:1}
+    #tradeCalc .tc-cond-pair{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:3px 0}
+    #tradeCalc .tc-cond-pair .tc-k{font-size:12px;color:var(--ink-3);flex:0 0 auto}
+    #tradeCalc .tc-cond-pair .tc-v{font-family:var(--f-num);font-size:13.5px;font-weight:600;color:var(--ink);text-align:right;word-break:keep-all}
+    #tradeCalc .tc-cond-pair .tc-v small{font-size:.78em;font-weight:400;color:var(--ink-3);margin-left:3px;font-family:var(--f-body)}
+    #tradeCalc .tc-cond-note{font-size:11px;color:var(--ink-3);margin-top:5px;line-height:1.55}
+    #tradeCalc .tc-cond-note.tc-warn{color:var(--accent)}
+    #tradeCalc .tc-cond-acts{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+    #tradeCalc .tc-cond-btn{border:1px solid var(--accent);border-radius:9px;padding:8px 12px;
+      font-size:11.5px;font-weight:700;color:var(--accent-ink);background:var(--accent);
+      transition:transform .12s;}
+    #tradeCalc .tc-cond-btn:active{transform:scale(.97)}
+    #tradeCalc .tc-cond-btn.tc-ghost{background:transparent;color:var(--accent)}
+    #tradeCalc .tc-c-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+    #tradeCalc .tc-c-badges[hidden]{display:none}
+    #tradeCalc .tc-bdg{display:inline-flex;align-items:center;gap:5px;
+      border:1px solid var(--line);border-radius:999px;padding:4px 9px;
+      font-family:var(--f-num);font-size:10.5px;font-weight:600;
+      color:var(--accent);background:rgba(232,184,87,.1);
+      max-width:100%;}
+    #tradeCalc .tc-basis-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+    #tradeCalc .tc-basis-pill{display:inline-flex;align-items:center;gap:6px;
+      border:1px solid var(--accent);border-radius:999px;
+      padding:6px 12px;background:rgba(232,184,87,.13);
+      font-family:var(--f-num);font-size:11px;font-weight:700;color:var(--accent);
+      letter-spacing:.01em;}
+    #tradeCalc .tc-basis-pill b{font-weight:700;color:var(--accent)}
+    #tradeCalc .tc-basis-pill .tc-dotp{width:6px;height:6px;border-radius:50%;background:var(--accent);display:block}
+    #tradeCalc .tc-basis-hint{font-size:10.5px;color:var(--ink-3);font-family:var(--f-num)}
+    #tradeCalc .tc-r-basis{margin:10px -18px 0;padding:9px 18px;
+      border-top:1px dashed var(--line);
+      font-family:var(--f-num);font-size:10px;letter-spacing:.02em;
+      color:var(--ink-3);display:flex;flex-wrap:wrap;gap:4px 10px;}
+    #tradeCalc .tc-r-basis b{color:var(--accent);font-weight:700}
+    #tradeCalc .tc-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;
+      background:var(--surface);
+      border:1px solid var(--line-2);
+      border-radius:14px;padding:5px;
+      margin-top:16px;
+      position:sticky;top:8px;z-index:20;
+      box-shadow:var(--shadow);}
+    #tradeCalc .tc-tab{border-radius:10px;padding:11px 8px;
+      font-size:13.5px;font-weight:600;color:var(--ink-3);
+      display:flex;align-items:center;justify-content:center;gap:6px;
+      transition:background .16s,color .16s;}
+    #tradeCalc .tc-tab .tc-no{font-family:var(--f-num);font-size:10.5px;
+      width:17px;height:17px;line-height:17px;border-radius:50%;
+      border:1px solid currentColor;display:inline-block;text-align:center;}
+    #tradeCalc .tc-tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+    #tradeCalc .tc-tab[aria-selected="true"] .tc-no{border-color:var(--accent-ink)}
+    #tradeCalc .tc-panel{padding-top:16px}
+    #tradeCalc .tc-panel[hidden]{display:none}
+    #tradeCalc .tc-grid2{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+    #tradeCalc .tc-card{background:var(--surface);
+      border:1px solid var(--line-2);
+      border-radius:var(--r);
+      padding:var(--pad);
+      min-width:0;}
+    #tradeCalc .tc-card-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+    #tradeCalc .tc-card-h h2{font-size:14px;font-weight:700;letter-spacing:.01em}
+    #tradeCalc .tc-card-h .tc-tag{font-family:var(--f-num);font-size:10px;color:var(--ink-3);letter-spacing:.06em}
+    #tradeCalc .tc-field{padding:12px 0;border-bottom:1px solid var(--line-2)}
+    #tradeCalc .tc-field:last-child{border-bottom:0;padding-bottom:2px}
+    #tradeCalc .tc-field:first-child{padding-top:2px}
+    #tradeCalc .tc-f-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    #tradeCalc .tc-f-top label{font-size:13px;color:var(--ink-2);font-weight:500}
+    #tradeCalc .tc-inp{display:inline-flex;align-items:baseline;gap:4px;
+      background:var(--surface-2);
+      border:1px solid var(--line-2);
+      border-radius:10px;padding:7px 10px;
+      transition:border-color .16s;}
+    #tradeCalc .tc-inp:focus-within{border-color:var(--accent)}
+    #tradeCalc .tc-inp input{border:0;background:transparent;color:var(--ink);
+      font-family:var(--f-num);font-size:16px;font-weight:500;
+      text-align:right;width:100%;min-width:0;padding:0;
+      -webkit-appearance:none;appearance:none;}
+    #tradeCalc .tc-inp input::-webkit-outer-spin-button, #tradeCalc .tc-inp input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+    #tradeCalc .tc-inp .tc-u{font-family:var(--f-num);font-size:11px;color:var(--ink-3)}
+    #tradeCalc .tc-inp.tc-w-in{width:130px}
+    #tradeCalc .tc-inp.tc-w-sm{width:96px}
+    #tradeCalc .tc-hint{font-size:11.5px;color:var(--ink-3);margin-top:6px;font-family:var(--f-num)}
+    #tradeCalc .tc-hint.tc-warn{color:var(--accent);font-family:var(--f-body)}
+    #tradeCalc .tc-seg{display:flex;gap:4px;background:var(--surface-2);border-radius:10px;padding:4px}
+    #tradeCalc .tc-seg-btn{flex:1;border-radius:7px;padding:8px 4px;font-size:12.5px;font-weight:600;
+      color:var(--ink-3);transition:background .16s,color .16s;white-space:nowrap;}
+    #tradeCalc .tc-seg-btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+    #tradeCalc .tc-seg-tight{margin-top:9px;padding:3px;border-radius:9px;gap:3px}
+    #tradeCalc .tc-seg-tight .tc-seg-btn{padding:7px 1px;font-size:10.5px;letter-spacing:-.04em;border-radius:6px;font-weight:600}
+    #tradeCalc .tc-seg-tight.tc-iseg .tc-seg-btn{font-size:11.5px;padding:7px 1px;letter-spacing:-.04em}
+    #tradeCalc .tc-tog{display:inline-flex;align-items:center;gap:5px;
+      border:1px dashed var(--line);border-radius:999px;
+      padding:4px 11px 4px 9px;
+      font-size:11px;font-weight:600;color:var(--ink-3);
+      transition:border-color .16s,background .16s,color .16s;}
+    #tradeCalc .tc-tog .tc-pm{font-family:var(--f-num);font-size:12px;line-height:1;opacity:.9}
+    #tradeCalc .tc-tog[aria-pressed="true"]{border-style:solid;border-color:var(--accent);
+      background:rgba(232,184,87,.13);color:var(--accent);}
+    #tradeCalc .tc-spouse-add{margin-top:8px}
+    #tradeCalc .tc-spouse-row{margin-top:10px;padding:8px 10px;
+      border:1px dashed var(--line);border-radius:10px;
+      background:rgba(232,184,87,.05);}
+    #tradeCalc .tc-spouse-row .tc-f-top label{font-size:12.5px}
+    #tradeCalc .tc-slide-row{display:flex;align-items:center;gap:12px;margin-top:10px}
+    #tradeCalc input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:4px;border-radius:2px;
+      background:linear-gradient(90deg,var(--accent) var(--fill,50%),var(--line-2) var(--fill,50%));
+      outline-offset:6px;}
+    #tradeCalc input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;
+      background:var(--accent);border:3px solid var(--surface);box-shadow:0 0 0 1px var(--accent);
+      cursor:pointer;}
+    #tradeCalc input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--accent);
+      border:3px solid var(--surface);box-shadow:0 0 0 1px var(--accent);cursor:pointer;}
+    #tradeCalc .tc-slide-val{font-family:var(--f-num);font-size:15px;min-width:52px;text-align:right;color:var(--ink)}
+    #tradeCalc .tc-check{display:flex;align-items:center;gap:10px;padding:10px 0;font-size:13px;color:var(--ink-2)}
+    #tradeCalc .tc-check input{-webkit-appearance:none;appearance:none;flex:0 0 auto;
+      width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line);
+      background:var(--surface-2);position:relative;margin:0;cursor:pointer;}
+    #tradeCalc .tc-check input:checked{background:var(--accent);border-color:var(--accent)}
+    #tradeCalc .tc-check input:checked::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;
+      border:2px solid var(--accent-ink);border-top:0;border-left:0;transform:rotate(42deg);}
+    #tradeCalc .tc-check input:disabled{opacity:.4}
+    #tradeCalc .tc-receipt{position:relative;
+      background:var(--paper);
+      border:1px solid var(--line);
+      border-radius:var(--r);
+      padding:18px var(--pad) 0;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      min-width:0;}
+    #tradeCalc .tc-receipt::before{content:"";position:absolute;inset:0 0 auto;height:3px;
+      background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.75;}
+    #tradeCalc .tc-r-top{display:flex;align-items:center;justify-content:space-between;gap:10px;
+      padding-bottom:12px;border-bottom:1px dashed var(--line);}
+    #tradeCalc .tc-r-top .tc-lbl{font-family:var(--f-num);font-size:10px;letter-spacing:.12em;color:var(--ink-3)}
+    #tradeCalc .tc-r-top .tc-dt{font-family:var(--f-num);font-size:10px;color:var(--ink-3)}
+    #tradeCalc .tc-stamp{display:none;align-items:center;gap:6px;
+      margin:12px 0 0;padding:6px 10px;
+      border:1px solid var(--accent);border-radius:6px;
+      color:var(--accent);font-size:11.5px;font-weight:600;
+      width:fit-content;max-width:100%;
+      transform:rotate(-1.6deg);
+      background:rgba(232,184,87,.08);}
+    #tradeCalc .tc-stamp.tc-on{display:inline-flex;animation:stampIn .34s cubic-bezier(.2,1.4,.5,1) both}
+    #tradeCalc .tc-stamp .tc-dot{font-family:var(--f-num);font-size:10px}
+    @keyframes stampIn{from{transform:rotate(-9deg) scale(1.5);opacity:0}
+      to{transform:rotate(-1.6deg) scale(1);opacity:1}}
+    #tradeCalc .tc-hero{padding:16px 0 14px}
+    #tradeCalc .tc-hero .tc-hl{font-size:11.5px;color:var(--ink-3);letter-spacing:.02em;margin-bottom:4px}
+    #tradeCalc .tc-hero .tc-hn{font-family:var(--f-num);font-weight:700;
+      font-size:clamp(32px,10vw,44px);line-height:1.05;letter-spacing:-.03em;
+      color:var(--accent);
+      word-break:keep-all;}
+    #tradeCalc .tc-hero .tc-hn small{font-size:.44em;font-weight:500;letter-spacing:0;margin-left:4px;color:var(--ink-2)}
+    #tradeCalc .tc-hero .tc-hs{font-family:var(--f-num);font-size:11.5px;color:var(--ink-3);margin-top:6px}
+    #tradeCalc .tc-flash{animation:flash .5s ease-out}
+    @keyframes flash{0%{opacity:.35;transform:translateY(3px)}100%{opacity:1;transform:none}}
+    #tradeCalc .tc-rows{list-style:none;padding:0;margin:0}
+    #tradeCalc .tc-rows li{display:flex;align-items:baseline;justify-content:space-between;gap:14px;
+      padding:10px 0;border-bottom:1px dashed var(--line-2);
+      min-width:0;}
+    #tradeCalc .tc-rows li:last-child{border-bottom:0}
+    #tradeCalc .tc-rows .tc-k{font-size:12.5px;color:var(--ink-3);flex:0 0 auto}
+    #tradeCalc .tc-rows .tc-k b{font-weight:600;color:var(--ink-2);display:block;font-size:12.5px}
+    #tradeCalc .tc-rows .tc-k i{font-style:normal;font-family:var(--f-num);font-size:10px;opacity:.75}
+    #tradeCalc .tc-rows .tc-v{font-family:var(--f-num);font-size:14px;font-weight:500;color:var(--ink);
+      text-align:right;word-break:break-all;}
+    #tradeCalc .tc-rows li.tc-key{background:linear-gradient(90deg,transparent,rgba(232,184,87,.10),transparent);margin:0 -18px;padding:11px 18px;border-bottom-color:var(--line)}
+    #tradeCalc .tc-rows li.tc-key .tc-k b{color:var(--accent)}
+    #tradeCalc .tc-rows li.tc-key .tc-v{color:var(--accent);font-weight:700}
+    #tradeCalc .tc-r-total{display:flex;align-items:baseline;justify-content:space-between;gap:14px;
+      margin:6px -18px 0;padding:14px 18px;
+      border-top:1px solid var(--line);
+      background:linear-gradient(180deg,rgba(232,184,87,.06),transparent);}
+    #tradeCalc .tc-r-total .tc-k{font-size:12.5px;font-weight:600;color:var(--ink-2)}
+    #tradeCalc .tc-r-total .tc-v{font-family:var(--f-num);font-size:17px;font-weight:700;color:var(--accent);text-align:right}
+    #tradeCalc .tc-r-note{padding:12px 0 4px;font-size:11px;color:var(--ink-3);line-height:1.55}
+    #tradeCalc .tc-r-note b{color:var(--ink-2);font-weight:600}
+    #tradeCalc .tc-fund{margin:14px -18px 0;padding:14px 18px 12px;
+      border-top:1px solid var(--line);
+      background:linear-gradient(180deg,rgba(232,184,87,.06),transparent);}
+    #tradeCalc .tc-fund-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:6px}
+    #tradeCalc .tc-fund-h .tc-t{font-size:12px;font-weight:700;color:var(--ink-2)}
+    #tradeCalc .tc-fund-h .tc-tag{font-family:var(--f-num);font-size:9.5px;letter-spacing:.08em;color:var(--ink-3)}
+    #tradeCalc .tc-frows{list-style:none;padding:0;margin:0}
+    #tradeCalc .tc-frows li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+      padding:6px 0;border-bottom:1px dotted var(--line-2);min-width:0;}
+    #tradeCalc .tc-frows li:last-child{border-bottom:0}
+    #tradeCalc .tc-frows .tc-k{font-size:12px;color:var(--ink-3);flex:0 1 auto;min-width:0;line-height:1.35}
+    #tradeCalc .tc-frows .tc-k .tc-sub{display:block;font-size:10px;font-weight:700;color:var(--accent);opacity:.9;margin-top:1px;letter-spacing:-.01em}
+    #tradeCalc .tc-frows .tc-k i{font-style:normal;font-family:var(--f-num);font-size:10px;opacity:.8;margin-left:2px}
+    #tradeCalc .tc-frows .tc-v{font-family:var(--f-num);font-size:12.5px;font-weight:500;color:var(--ink);text-align:right;word-break:break-all;flex:0 0 auto}
+    #tradeCalc .tc-frows li.tc-sum .tc-k{color:var(--ink-2);font-weight:600}
+    #tradeCalc .tc-frows li.tc-sum .tc-v{font-weight:700}
+    #tradeCalc .tc-frows li.tc-pick{margin:2px -18px;padding:7px 18px;
+      background:linear-gradient(90deg,transparent,rgba(232,184,87,.12),transparent);
+      border-bottom-color:var(--line);}
+    #tradeCalc .tc-frows li.tc-pick .tc-k{color:var(--ink-2);font-weight:600}
+    #tradeCalc .tc-frows li.tc-pick .tc-v{color:var(--accent);font-weight:700}
+    #tradeCalc .tc-frows li.tc-final{margin:6px -18px 0;padding:11px 18px 9px;border-bottom:0;
+      border-top:1px solid var(--line);
+      background:linear-gradient(180deg,rgba(232,184,87,.12),transparent);}
+    #tradeCalc .tc-frows li.tc-final .tc-k{font-size:12.5px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+    #tradeCalc .tc-frows li.tc-final .tc-v{font-size:17px;font-weight:700;color:var(--accent)}
+    #tradeCalc .tc-fund-note{padding:10px 0 0;font-size:10.5px;line-height:1.55;color:var(--ink-3)}
+    #tradeCalc .tc-fund-note b{color:var(--ink-2);font-weight:600}
+    #tradeCalc .tc-r-disc{margin:10px 0 12px;padding:10px 12px;
+      border:1px solid var(--line);border-radius:10px;
+      background:rgba(232,184,87,.06);
+      font-size:10.5px;line-height:1.6;color:var(--ink-3);}
+    #tradeCalc .tc-r-disc b{display:block;font-size:10.5px;color:var(--accent);font-weight:700;margin-bottom:3px;letter-spacing:.01em}
+    #tradeCalc .tc-r-disc strong{color:var(--ink-2);font-weight:600}
+    #tradeCalc .tc-foot-disc{margin:14px 0 10px;padding:14px 15px;
+      border:1px solid var(--line);border-radius:12px;
+      background:rgba(232,184,87,.06);
+      font-size:12px;line-height:1.7;color:var(--ink-2);
+      text-align:left;}
+    #tradeCalc .tc-foot-disc b{display:block;font-size:12.5px;color:var(--accent);font-weight:700;margin-bottom:6px}
+    #tradeCalc .tc-foot-disc strong{color:var(--ink);font-weight:700}
+    #tradeCalc .tc-btn-copy{display:flex;align-items:center;justify-content:center;gap:8px;
+      width:100%;margin:12px 0 14px;padding:14px;
+      background:var(--accent);color:var(--accent-ink);
+      border-radius:12px;font-weight:700;font-size:14px;
+      transition:transform .12s,filter .16s;}
+    #tradeCalc .tc-btn-copy:active{transform:scale(.985)}
+    #tradeCalc .tc-btn-copy svg{width:16px;height:16px}
+    #tradeCalc .tc-micro{display:block;width:100%;text-align:center;padding:0 0 14px;
+      font-size:11px;color:var(--ink-3);text-decoration:underline;text-underline-offset:2px;}
+    #tradeCalc .tc-tear{height:14px;margin:0 -18px;
+      background:
+        radial-gradient(circle at 7px 0, transparent 6px, var(--bg) 6.5px) 0 0/14px 14px repeat-x;
+      opacity:.9;}
+    #tradeCalc .tc-check-card{margin-top:18px}
+    #tradeCalc .tc-check-card .tc-cc-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:4px}
+    #tradeCalc .tc-check-card h2{font-size:14.5px;font-weight:700}
+    #tradeCalc .tc-check-card .tc-cc-sub{font-size:11.5px;color:var(--ink-3);margin-bottom:10px}
+    #tradeCalc .tc-prog{font-family:var(--f-num);font-size:11px;color:var(--accent);white-space:nowrap}
+    #tradeCalc .tc-prog-bar{height:3px;border-radius:2px;background:var(--line-2);margin:8px 0 6px;overflow:hidden}
+    #tradeCalc .tc-prog-bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+    #tradeCalc .tc-clist{list-style:none;padding:0;margin:6px 0 0}
+    #tradeCalc .tc-clist li{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line-2)}
+    #tradeCalc .tc-clist li:last-child{border-bottom:0}
+    #tradeCalc .tc-clist input{-webkit-appearance:none;appearance:none;flex:0 0 auto;margin-top:1px;
+      width:19px;height:19px;border-radius:5px;border:1.5px solid var(--line);
+      background:var(--surface-2);position:relative;cursor:pointer;}
+    #tradeCalc .tc-clist input:checked{background:var(--accent);border-color:var(--accent)}
+    #tradeCalc .tc-clist input:checked::after{content:"";position:absolute;left:5.5px;top:1.5px;width:4px;height:9px;
+      border:2px solid var(--accent-ink);border-top:0;border-left:0;transform:rotate(42deg);}
+    #tradeCalc .tc-clist label{font-size:13px;color:var(--ink-2);line-height:1.45;cursor:pointer}
+    #tradeCalc .tc-clist input:checked + label{color:var(--ink-3);text-decoration:line-through}
+    #tradeCalc .tc-clist .tc-tip{display:block;font-size:11px;color:var(--ink-3);margin-top:2px}
+    #tradeCalc .tc-partner{display:flex;align-items:center;justify-content:space-between;gap:10px;
+      margin-top:12px;padding:12px 14px;
+      border:1px solid var(--line);border-radius:12px;
+      background:linear-gradient(90deg,rgba(232,184,87,.10),transparent);
+      border-bottom:1px solid var(--line);}
+    #tradeCalc .tc-partner .tc-t{font-size:13px;font-weight:600;color:var(--ink)}
+    #tradeCalc .tc-partner .tc-s{display:block;font-size:11px;color:var(--ink-3);font-weight:400;margin-top:1px}
+    #tradeCalc .tc-partner .tc-go{font-family:var(--f-num);font-size:11.5px;color:var(--accent);white-space:nowrap}
+    #tradeCalc .tc-partner-disc{font-size:11px;color:var(--ink-3);line-height:1.55;margin-top:6px;padding:0 2px;word-break:keep-all}
+    #tradeCalc .tc-guide{margin-top:26px}
+    #tradeCalc .tc-guide-h{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:4px}
+    #tradeCalc .tc-guide-h h2{font-family:var(--f-disp);font-weight:400;font-size:20px;line-height:1.3}
+    #tradeCalc .tc-guide-h .tc-st{font-family:var(--f-num);font-size:10px;color:var(--ink-3);text-align:right;line-height:1.5;}
+    #tradeCalc .tc-guide-sub{font-size:12px;color:var(--ink-3);margin-bottom:14px}
+    #tradeCalc .tc-acc{border:1px solid var(--line-2);border-radius:12px;background:var(--surface);
+      margin-bottom:8px;overflow:hidden;}
+    #tradeCalc .tc-acc summary{list-style:none;cursor:pointer;
+      display:flex;align-items:center;gap:10px;
+      padding:14px 16px;font-size:13.5px;font-weight:600;}
+    #tradeCalc .tc-acc summary::-webkit-details-marker{display:none}
+    #tradeCalc .tc-acc summary .tc-n{font-family:var(--f-num);font-size:10.5px;color:var(--accent);
+      border:1px solid var(--line);border-radius:5px;padding:1px 5px;flex:0 0 auto;}
+    #tradeCalc .tc-acc summary .tc-chev{margin-left:auto;flex:0 0 auto;width:9px;height:9px;
+      border-right:1.5px solid var(--ink-3);border-bottom:1.5px solid var(--ink-3);
+      transform:rotate(45deg) translateY(-2px);transition:transform .2s;}
+    #tradeCalc .tc-acc[open] summary .tc-chev{transform:rotate(-135deg) translateY(-2px)}
+    #tradeCalc .tc-acc[open] summary{background:var(--surface-2)}
+    #tradeCalc .tc-body{padding:4px 16px 18px;font-size:13px;color:var(--ink-2);line-height:1.72}
+    #tradeCalc .tc-body p{margin:0 0 10px}
+    #tradeCalc .tc-body p:last-child{margin-bottom:0}
+    #tradeCalc .tc-body h4{font-size:12.5px;color:var(--ink);margin:16px 0 6px;font-weight:700}
+    #tradeCalc .tc-body h4:first-child{margin-top:4px}
+    #tradeCalc .tc-body ul, #tradeCalc .tc-body ol{margin:0 0 10px;padding-left:17px}
+    #tradeCalc .tc-body li{margin-bottom:5px}
+    #tradeCalc .tc-body strong{color:var(--ink);font-weight:600}
+    #tradeCalc .tc-body .tc-ex{font-family:var(--f-num);font-size:11.5px;
+      background:var(--surface-2);border-left:2px solid var(--accent);
+      padding:9px 11px;border-radius:0 8px 8px 0;margin:0 0 12px;
+      color:var(--ink-2);line-height:1.65;overflow-x:auto;}
+    #tradeCalc .tc-tbl-wrap{overflow-x:auto;margin:0 0 12px;-webkit-overflow-scrolling:touch}
+    #tradeCalc table{border-collapse:collapse;width:100%;min-width:340px;font-size:12px}
+    #tradeCalc th, #tradeCalc td{padding:8px 9px;text-align:left;border-bottom:1px solid var(--line-2);white-space:nowrap}
+    #tradeCalc th{color:var(--ink-3);font-weight:600;font-size:11px;letter-spacing:.01em;background:var(--surface-2)}
+    #tradeCalc td.tc-num, #tradeCalc th.tc-num{text-align:right;font-family:var(--f-num);font-size:11.5px}
+    #tradeCalc tr:last-child td{border-bottom:0}
+    #tradeCalc .tc-faq dt{font-size:12.5px;font-weight:600;color:var(--ink);margin-top:12px}
+    #tradeCalc .tc-faq dt:first-child{margin-top:2px}
+    #tradeCalc .tc-faq dd{margin:3px 0 0;font-size:12.5px;color:var(--ink-2)}
+    #tradeCalc .tc-param{font-family:var(--f-num);font-size:11.5px;color:var(--accent);
+      background:var(--surface-2);padding:2px 6px;border-radius:5px;word-break:break-all;}
+    #tradeCalc .tc-refs{font-size:11.5px;color:var(--ink-3);line-height:1.9}
+    #tradeCalc .tc-refs a{border-bottom-color:rgba(232,184,87,.3)}
+    #tradeCalc .tc-foot{margin-top:22px;padding:20px 0 calc(48px + env(safe-area-inset-bottom));
+      border-top:1px solid var(--line-2);
+      font-size:11.5px;color:var(--ink-3);line-height:1.75;}
+    #tradeCalc .tc-foot .tc-brandline{font-family:var(--f-num);font-size:11px;color:var(--ink-2);margin-bottom:8px}
+    #tradeCalc .tc-foot .tc-disc{margin-bottom:10px}
+    #tradeCalc .tc-ad-toggle{display:inline-flex;align-items:center;gap:7px;margin-top:6px;
+      border:1px solid var(--line-2);border-radius:999px;padding:6px 12px;
+      font-family:var(--f-num);font-size:10.5px;color:var(--ink-3);}
+    #tradeCalc .tc-ad-toggle[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+    #tradeCalc .tc-toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));
+      transform:translate(-50%,14px);
+      background:var(--accent);color:var(--accent-ink);
+      font-size:13px;font-weight:700;padding:11px 18px;border-radius:999px;
+      opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60;
+      box-shadow:0 10px 30px -12px rgba(0,0,0,.6);}
+    #tradeCalc .tc-toast.tc-on{opacity:1;transform:translate(-50%,0)}
+    #tradeCalc .tc-sheet{position:fixed;inset:0;z-index:70;background:rgba(4,8,16,.72);
+      display:flex;align-items:center;justify-content:center;padding:16px;
+      backdrop-filter:blur(4px);}
+    #tradeCalc .tc-sheet[hidden]{display:none}
+    #tradeCalc .tc-sheet-in{width:100%;max-width:520px;background:var(--surface);
+      border:1px solid var(--line);border-radius:16px;padding:16px;
+      padding-bottom:calc(16px + env(safe-area-inset-bottom));}
+    #tradeCalc .tc-sheet-in h3{font-size:13px;margin-bottom:8px}
+    #tradeCalc .tc-sheet-in textarea{width:100%;height:170px;resize:none;
+      background:var(--surface-2);border:1px solid var(--line-2);border-radius:10px;
+      color:var(--ink);font-family:var(--f-num);font-size:12px;line-height:1.6;padding:10px;
+      -webkit-user-select:text;user-select:text;}
+    #tradeCalc .tc-sheet-in .tc-row{display:flex;gap:8px;margin-top:10px}
+    #tradeCalc .tc-sheet-in .tc-row button{flex:1;padding:11px;border-radius:10px;font-size:13px;font-weight:600;
+      border:1px solid var(--line-2);}
+    #tradeCalc .tc-sheet-in .tc-row button.tc-primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+    @media (min-width:880px){
+      #tradeCalc{font-size:15.5px}
+      #tradeCalc .tc-top{padding:44px 0 4px}
+      #tradeCalc .tc-top .tc-sub{font-size:14.5px;max-width:48ch}
+      #tradeCalc .tc-presets{margin-top:26px}
+      #tradeCalc .tc-chips{flex-wrap:wrap;overflow:visible;padding:2px 0 6px;margin:0}
+      #tradeCalc .tc-cond-chips{flex-wrap:wrap;overflow:visible;padding:2px 0 6px;margin:0}
+      #tradeCalc .tc-tabs{position:static;max-width:520px}
+      #tradeCalc .tc-grid2{grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:24px;align-items:start}
+      #tradeCalc .tc-col-results{position:sticky;top:24px}
+      #tradeCalc .tc-panel{padding-top:22px}
+      #tradeCalc .tc-guide{margin-top:34px}
+      #tradeCalc .tc-guide-h h2{font-size:24px}
+      #tradeCalc .tc-check-card{margin-top:24px}
+      #tradeCalc .tc-acc summary{padding:16px 20px;font-size:14px}
+      #tradeCalc .tc-body{padding:6px 20px 22px;font-size:13.5px}
+    }
+    @media (prefers-reduced-motion:reduce){
+      #tradeCalc *{animation:none!important;transition:none!important}
+    }
+    /* ---- 허브 안에서의 임베드 보정 (계산기 자체 스타일은 그대로) ---- */
+    #tradeCalc{border-radius:14px;padding-bottom:2px;border:1px solid rgba(138,99,20,.16);overflow:visible}
+    #tradeCalc .tc-wrap{padding-left:0;padding-right:0;max-width:1080px}
+    #tradeCalc .tc-inp .tc-u{white-space:nowrap}
+    #tradeCalc .tc-inp input{min-width:0}
+    #tradeCalc .tc-tabs{top:calc(var(--hub-nav-h, 96px) + 6px)}
+    #tradeCalc .tc-col-results{top:calc(var(--hub-nav-h, 96px) + 8px)}
     @media(max-width:520px){
       #tradeCalc{border-radius:12px}
-      #tradeCalc .top{padding-top:14px}
+      #tradeCalc .tc-top{padding-top:14px}
     }
   </style>
 </head>
@@ -1503,244 +1532,244 @@
     <span class="tc-bar-k">🏠 매매·DSR 계산기 · 2026.12.16 기준</span>
     <a class="tc-bar-open" href="https://jinumyujeu.github.io/hanip-calc/" target="_blank" rel="noopener">단독 계산기로 열기 ↗</a>
   </div>
-<div class="wrap">
+<div class="tc-wrap">
 
   <!-- ================= 헤더 ================= -->
-  <header class="top">
-    <span class="brand"><i></i>@budongsan.hanip.kr</span>
+  <header class="tc-top">
+    <span class="tc-brand"><i></i>@budongsan.hanip.kr</span>
     <h2 class="tc-h1">부동산 한입<br><em>계산기</em></h2>
-    <p class="sub">매매가 하나만 넣으면 월 상환액·필요 연봉·취득세·복비까지. 서울 아파트·2026.12.16 시행 기준.</p>
-    <div class="basis-row">
-      <span class="basis-pill"><i class="dotp"></i>정책·세율 기준일 <b>2026.12.16</b></span>
-      <span class="basis-hint">생애최초·신생아 특례·스트레스 DSR 반영</span>
+    <p class="tc-sub">매매가 하나만 넣으면 월 상환액·필요 연봉·취득세·복비까지. 서울 아파트·2026.12.16 시행 기준.</p>
+    <div class="tc-basis-row">
+      <span class="tc-basis-pill"><i class="tc-dotp"></i>정책·세율 기준일 <b>2026.12.16</b></span>
+      <span class="tc-basis-hint">생애최초·신생아 특례·스트레스 DSR 반영</span>
     </div>
   </header>
 
   <!-- ===== [AD SLOT A] 카카오 애드핏 320×50 (모바일 상단) =====
-       배포 시: 아래 광고 자리 <div class="ad"> 를 지우고, 애드핏 관리자에서 만든
+       배포 시: 아래 광고 자리 <div class="tc-ad"> 를 지우고, 애드핏 관리자에서 만든
        320×50 단위 코드(ins 태그 + ba.min.js 스크립트 한 줄)를 그 자리에 붙여넣으세요.
        data-ad-unit 에는 발급받은 단위 ID(DAN-XXXXXXXX)가 들어갑니다.
        애드센스 반응형을 쓸 경우에는 같은 자리에 애드센스 ins 태그를 넣으면 됩니다.
   -->
-  <div class="ad" data-h="50" role="complementary" aria-label="광고 자리">
+  <div class="tc-ad" data-h="50" role="complementary" aria-label="광고 자리">
     <b>광고 자리 A · 320×50</b>카카오 애드핏 상단 배너 (코드 주석 참고)
   </div>
 
   <!-- ================= 틱톡 단지 프리셋 ================= -->
-  <section class="presets" aria-label="틱톡 영상 단지 프리셋">
-    <div class="presets-head">
+  <section class="tc-presets" aria-label="틱톡 영상 단지 프리셋">
+    <div class="tc-presets-head">
       <strong>틱톡 영상에 나온 단지</strong>
       <span>탭하면 바로 계산</span>
     </div>
-    <div class="chips" role="group" aria-label="단지 선택">
-      <button class="chip" type="button" data-name="e편한세상염창" data-price="175000" aria-pressed="false">
-        <span class="nm">e편한세상염창</span><span class="pr">17억 5,000</span>
+    <div class="tc-chips" role="group" aria-label="단지 선택">
+      <button class="tc-chip" type="button" data-name="e편한세상염창" data-price="175000" aria-pressed="false">
+        <span class="tc-nm">e편한세상염창</span><span class="tc-pr">17억 5,000</span>
       </button>
-      <button class="chip" type="button" data-name="래미안에스티움" data-price="193750" aria-pressed="false">
-        <span class="nm">래미안에스티움</span><span class="pr">19억 3,750</span>
+      <button class="tc-chip" type="button" data-name="래미안에스티움" data-price="193750" aria-pressed="false">
+        <span class="tc-nm">래미안에스티움</span><span class="tc-pr">19억 3,750</span>
       </button>
-      <button class="chip" type="button" data-name="영등포푸르지오" data-price="157500" aria-pressed="false">
-        <span class="nm">영등포푸르지오</span><span class="pr">15억 7,500</span>
+      <button class="tc-chip" type="button" data-name="영등포푸르지오" data-price="157500" aria-pressed="false">
+        <span class="tc-nm">영등포푸르지오</span><span class="tc-pr">15억 7,500</span>
       </button>
-      <button class="chip" type="button" data-name="아크로타워스퀘어" data-price="218000" aria-pressed="false">
-        <span class="nm">아크로타워스퀘어</span><span class="pr">21억 8,000</span>
+      <button class="tc-chip" type="button" data-name="아크로타워스퀘어" data-price="218000" aria-pressed="false">
+        <span class="tc-nm">아크로타워스퀘어</span><span class="tc-pr">21억 8,000</span>
       </button>
-      <button class="chip" type="button" data-name="구로 대림1·2차" data-price="155000" aria-pressed="false">
-        <span class="nm">구로 대림1·2차</span><span class="pr">15억 5,000</span>
+      <button class="tc-chip" type="button" data-name="구로 대림1·2차" data-price="155000" aria-pressed="false">
+        <span class="tc-nm">구로 대림1·2차</span><span class="tc-pr">15억 5,000</span>
       </button>
-      <button class="chip" type="button" data-name="마포래미안푸르지오" data-price="237000" aria-pressed="false">
-        <span class="nm">마포래미안푸르지오</span><span class="pr">23억 7,000</span>
+      <button class="tc-chip" type="button" data-name="마포래미안푸르지오" data-price="237000" aria-pressed="false">
+        <span class="tc-nm">마포래미안푸르지오</span><span class="tc-pr">23억 7,000</span>
       </button>
-      <button class="chip" type="button" data-name="두산위브" data-price="127000" aria-pressed="false">
-        <span class="nm">두산위브</span><span class="pr">12억 7,000</span>
+      <button class="tc-chip" type="button" data-name="두산위브" data-price="127000" aria-pressed="false">
+        <span class="tc-nm">두산위브</span><span class="tc-pr">12억 7,000</span>
       </button>
     </div>
   </section>
 
   <!-- ================= 실수요 조건 필터 (탭 1·2 공통) ================= -->
-  <section class="cond" id="tc-cond" aria-label="실수요자 조건 필터">
-    <div class="cond-head">
+  <section class="tc-cond" id="tc-cond" aria-label="실수요자 조건 필터">
+    <div class="tc-cond-head">
       <strong>실수요 조건</strong>
       <span>탭 1·2 함께 적용</span>
     </div>
-    <div class="cond-chips" role="group" aria-label="조건 선택">
-      <button class="cond-chip" type="button" id="tc-c-first" aria-pressed="false" aria-disabled="false">
-        <span class="em" aria-hidden="true">🌱</span>
-        <span><b>생애최초</b><span class="sub" id="tc-c-first-sub">LTV 70% · 상한 6억</span></span>
+    <div class="tc-cond-chips" role="group" aria-label="조건 선택">
+      <button class="tc-cond-chip" type="button" id="tc-c-first" aria-pressed="false" aria-disabled="false">
+        <span class="tc-em" aria-hidden="true">🌱</span>
+        <span><b>생애최초</b><span class="tc-sub" id="tc-c-first-sub">LTV 70% · 상한 6억</span></span>
       </button>
-      <button class="cond-chip" type="button" id="tc-c-newborn" aria-pressed="false">
-        <span class="em" aria-hidden="true">👶</span>
-        <span><b>신생아 특례</b><span class="sub" id="tc-c-newborn-sub">9억 이하 · 3.3%</span></span>
+      <button class="tc-cond-chip" type="button" id="tc-c-newborn" aria-pressed="false">
+        <span class="tc-em" aria-hidden="true">👶</span>
+        <span><b>신생아 특례</b><span class="tc-sub" id="tc-c-newborn-sub">9억 이하 · 3.3%</span></span>
       </button>
-      <button class="cond-chip" type="button" id="tc-c-move" aria-pressed="false">
-        <span class="em" aria-hidden="true">🏡</span>
-        <span><b>갈아타기·다주택</b><span class="sub" id="tc-c-move-sub">1주택 보유 → 2주택</span></span>
+      <button class="tc-cond-chip" type="button" id="tc-c-move" aria-pressed="false">
+        <span class="tc-em" aria-hidden="true">🏡</span>
+        <span><b>갈아타기·다주택</b><span class="tc-sub" id="tc-c-move-sub">1주택 보유 → 2주택</span></span>
       </button>
     </div>
-    <div class="cond-panel" id="tc-cond-panel" hidden></div>
+    <div class="tc-cond-panel" id="tc-cond-panel" hidden></div>
   </section>
 
   <!-- ================= 탭 ================= -->
-  <div class="tabs" role="tablist" aria-label="계산기 선택">
-    <button class="tab" role="tab" id="tc-tab-loan" aria-controls="tc-panel-loan" aria-selected="true" data-tab="loan">
-      <span class="no">1</span>월 상환액 · 연봉
+  <div class="tc-tabs" role="tablist" aria-label="계산기 선택">
+    <button class="tc-tab" role="tab" id="tc-tab-loan" aria-controls="tc-panel-loan" aria-selected="true" data-tab="loan">
+      <span class="tc-no">1</span>월 상환액 · 연봉
     </button>
-    <button class="tab" role="tab" id="tc-tab-cost" aria-controls="tc-panel-cost" aria-selected="false" data-tab="cost">
-      <span class="no">2</span>초기자금 · 세금
+    <button class="tc-tab" role="tab" id="tc-tab-cost" aria-controls="tc-panel-cost" aria-selected="false" data-tab="cost">
+      <span class="tc-no">2</span>초기자금 · 세금
     </button>
   </div>
 
   <!-- ================= 패널 1: 대출 ================= -->
-  <section class="panel" id="tc-panel-loan" role="tabpanel" aria-labelledby="tc-tab-loan">
-    <div class="grid2">
+  <section class="tc-panel" id="tc-panel-loan" role="tabpanel" aria-labelledby="tc-tab-loan">
+    <div class="tc-grid2">
 
-      <div class="col-inputs">
-        <div class="card">
-          <div class="card-h"><h2>대출 조건</h2><span class="tag">STEP 1</span></div>
+      <div class="tc-col-inputs">
+        <div class="tc-card">
+          <div class="tc-card-h"><h2>대출 조건</h2><span class="tc-tag">STEP 1</span></div>
 
-          <div class="field">
-            <div class="f-top">
+          <div class="tc-field">
+            <div class="tc-f-top">
               <label for="tc-price1">매매가</label>
-              <span class="inp w-in"><input id="tc-price1" class="js-price" type="text" inputmode="numeric" autocomplete="off" value="157,500"><span class="u">만원</span></span>
+              <span class="tc-inp tc-w-in"><input id="tc-price1" class="tc-js-price" type="text" inputmode="numeric" autocomplete="off" value="157,500"><span class="tc-u">만원</span></span>
             </div>
-            <p class="hint" id="tc-price1-hint">15억 7,500만원</p>
+            <p class="tc-hint" id="tc-price1-hint">15억 7,500만원</p>
           </div>
 
-          <div class="field">
-            <div class="f-top">
+          <div class="tc-field">
+            <div class="tc-f-top">
               <label for="tc-cash" id="tc-cash-label">보유 현금</label>
-              <span class="inp w-in"><input id="tc-cash" type="text" inputmode="numeric" autocomplete="off" value="94,500"><span class="u">만원</span></span>
+              <span class="tc-inp tc-w-in"><input id="tc-cash" type="text" inputmode="numeric" autocomplete="off" value="94,500"><span class="tc-u">만원</span></span>
             </div>
-            <p class="hint" id="tc-cash-hint">대출 6억 3,000만원 · LTV 40.0%</p>
+            <p class="tc-hint" id="tc-cash-hint">대출 6억 3,000만원 · LTV 40.0%</p>
           </div>
 
-          <div class="field">
-            <div class="f-top">
+          <div class="tc-field">
+            <div class="tc-f-top">
               <label for="tc-rate">금리 (연)</label>
-              <span class="inp w-sm"><input id="tc-rate" type="text" inputmode="decimal" autocomplete="off" value="4.5"><span class="u">%</span></span>
+              <span class="tc-inp tc-w-sm"><input id="tc-rate" type="text" inputmode="decimal" autocomplete="off" value="4.5"><span class="tc-u">%</span></span>
             </div>
-            <div class="seg seg-tight" role="group" aria-label="금리 유형">
-              <button class="seg-btn" type="button" data-rate-type="cycle" aria-pressed="true">주기형(+1.2%p)</button>
-              <button class="seg-btn" type="button" data-rate-type="mixed" aria-pressed="false">혼합형(+2.4%p)</button>
-              <button class="seg-btn" type="button" data-rate-type="variable" aria-pressed="false">변동형(+3.0%p)</button>
+            <div class="tc-seg tc-seg-tight" role="group" aria-label="금리 유형">
+              <button class="tc-seg-btn" type="button" data-rate-type="cycle" aria-pressed="true">주기형(+1.2%p)</button>
+              <button class="tc-seg-btn" type="button" data-rate-type="mixed" aria-pressed="false">혼합형(+2.4%p)</button>
+              <button class="tc-seg-btn" type="button" data-rate-type="variable" aria-pressed="false">변동형(+3.0%p)</button>
             </div>
-            <p class="hint" id="tc-rate-hint">5년 주기형 +1.2%p → 심사금리 5.7%</p>
+            <p class="tc-hint" id="tc-rate-hint">5년 주기형 +1.2%p → 심사금리 5.7%</p>
           </div>
 
-          <div class="field">
-            <div class="f-top">
+          <div class="tc-field">
+            <div class="tc-f-top">
               <label for="tc-years">대출기간</label>
-              <span class="slide-val" id="tc-years-val">30년</span>
+              <span class="tc-slide-val" id="tc-years-val">30년</span>
             </div>
-            <div class="slide-row">
+            <div class="tc-slide-row">
               <input id="tc-years" type="range" min="10" max="40" step="1" value="30" aria-label="대출기간">
             </div>
-            <p class="hint">10 ~ 40년 · 360개월 = 30년</p>
+            <p class="tc-hint">10 ~ 40년 · 360개월 = 30년</p>
           </div>
 
-          <div class="field">
-            <div class="f-top"><label id="tc-method-label">상환방식</label></div>
-            <div class="seg" role="group" aria-labelledby="tc-method-label">
-              <button class="seg-btn" type="button" data-method="equal" aria-pressed="true">원리금균등</button>
-              <button class="seg-btn" type="button" data-method="principal" aria-pressed="false">원금균등</button>
+          <div class="tc-field">
+            <div class="tc-f-top"><label id="tc-method-label">상환방식</label></div>
+            <div class="tc-seg" role="group" aria-labelledby="tc-method-label">
+              <button class="tc-seg-btn" type="button" data-method="equal" aria-pressed="true">원리금균등</button>
+              <button class="tc-seg-btn" type="button" data-method="principal" aria-pressed="false">원금균등</button>
             </div>
           </div>
 
-          <div class="field">
-            <div class="f-top">
+          <div class="tc-field">
+            <div class="tc-f-top">
               <label for="tc-other">기존 대출 연 원리금</label>
-              <span class="inp w-sm"><input id="tc-other" type="text" inputmode="numeric" autocomplete="off" value="0"><span class="u">만원</span></span>
+              <span class="tc-inp tc-w-sm"><input id="tc-other" type="text" inputmode="numeric" autocomplete="off" value="0"><span class="tc-u">만원</span></span>
             </div>
-            <p class="hint" id="tc-other-hint">신용대출·자동차 할부 등 1년 상환액. 없으면 0</p>
+            <p class="tc-hint" id="tc-other-hint">신용대출·자동차 할부 등 1년 상환액. 없으면 0</p>
           </div>
 
-          <div class="field">
-            <div class="f-top">
+          <div class="tc-field">
+            <div class="tc-f-top">
               <label for="tc-income">내 연소득 (연)</label>
-              <span class="inp w-in"><input id="tc-income" type="text" inputmode="numeric" autocomplete="off" value="10,000"><span class="u">만원</span></span>
+              <span class="tc-inp tc-w-in"><input id="tc-income" type="text" inputmode="numeric" autocomplete="off" value="10,000"><span class="tc-u">만원</span></span>
             </div>
-            <div class="spouse-add">
-              <button class="tog" type="button" id="tc-couple-toggle" aria-pressed="false"><span class="pm">+</span>배우자 소득</button>
+            <div class="tc-spouse-add">
+              <button class="tc-tog" type="button" id="tc-couple-toggle" aria-pressed="false"><span class="tc-pm">+</span>배우자 소득</button>
             </div>
-            <div class="spouse-row" id="tc-spouse-row" hidden>
-              <div class="f-top">
+            <div class="tc-spouse-row" id="tc-spouse-row" hidden>
+              <div class="tc-f-top">
                 <label for="tc-spouse">배우자 연소득 (연)</label>
-                <span class="inp w-in"><input id="tc-spouse" type="text" inputmode="numeric" autocomplete="off" value="5,000"><span class="u">만원</span></span>
+                <span class="tc-inp tc-w-in"><input id="tc-spouse" type="text" inputmode="numeric" autocomplete="off" value="5,000"><span class="tc-u">만원</span></span>
               </div>
             </div>
-            <p class="hint" id="tc-income-hint">1억원 · DSR 40%로 빌릴 수 있는 최대 금액을 역산합니다</p>
+            <p class="tc-hint" id="tc-income-hint">1억원 · DSR 40%로 빌릴 수 있는 최대 금액을 역산합니다</p>
           </div>
         </div>
       </div>
 
-      <div class="col-results">
-        <article class="receipt" aria-label="월 상환액 계산 결과">
-          <div class="r-top">
-            <span class="lbl">MONTHLY · DSR</span>
-            <span class="dt">2026.12.16 기준</span>
+      <div class="tc-col-results">
+        <article class="tc-receipt" aria-label="월 상환액 계산 결과">
+          <div class="tc-r-top">
+            <span class="tc-lbl">MONTHLY · DSR</span>
+            <span class="tc-dt">2026.12.16 기준</span>
           </div>
-          <div class="stamp" id="tc-stamp-loan"><span class="dot">●</span><span id="tc-stamp-loan-name">영등포푸르지오</span></div>
-          <div class="c-badges" id="tc-lv-cond" hidden></div>
+          <div class="tc-stamp" id="tc-stamp-loan"><span class="tc-dot">●</span><span id="tc-stamp-loan-name">영등포푸르지오</span></div>
+          <div class="tc-c-badges" id="tc-lv-cond" hidden></div>
 
-          <div class="hero">
-            <div class="hl">월 상환액</div>
-            <div class="hn" id="tc-lv-hero">–</div>
-            <div class="hs" id="tc-lv-hero-sub">–</div>
+          <div class="tc-hero">
+            <div class="tc-hl">월 상환액</div>
+            <div class="tc-hn" id="tc-lv-hero">–</div>
+            <div class="tc-hs" id="tc-lv-hero-sub">–</div>
           </div>
 
-          <ul class="rows">
-            <li><span class="k">대출 원금</span><span class="v" id="tc-lv-principal">–</span></li>
-            <li><span class="k">LTV <i>(대출 ÷ 매매가)</i></span><span class="v" id="tc-lv-ltv">–</span></li>
-            <li><span class="k">월 상환액 첫 달</span><span class="v" id="tc-lv-first">–</span></li>
-            <li><span class="k">월 상환액 평균</span><span class="v" id="tc-lv-avg">–</span></li>
-            <li><span class="k">총 이자</span><span class="v" id="tc-lv-interest">–</span></li>
-            <li><span class="k">총 상환액</span><span class="v" id="tc-lv-total">–</span></li>
-            <li class="key"><span class="k"><b>DSR 40% 최소 연소득</b><i id="tc-lv-dsr-basis">연 원리금 기준</i></span><span class="v" id="tc-lv-dsr">–</span></li>
+          <ul class="tc-rows">
+            <li><span class="tc-k">대출 원금</span><span class="tc-v" id="tc-lv-principal">–</span></li>
+            <li><span class="tc-k">LTV <i>(대출 ÷ 매매가)</i></span><span class="tc-v" id="tc-lv-ltv">–</span></li>
+            <li><span class="tc-k">월 상환액 첫 달</span><span class="tc-v" id="tc-lv-first">–</span></li>
+            <li><span class="tc-k">월 상환액 평균</span><span class="tc-v" id="tc-lv-avg">–</span></li>
+            <li><span class="tc-k">총 이자</span><span class="tc-v" id="tc-lv-interest">–</span></li>
+            <li><span class="tc-k">총 상환액</span><span class="tc-v" id="tc-lv-total">–</span></li>
+            <li class="tc-key"><span class="tc-k"><b>DSR 40% 최소 연소득</b><i id="tc-lv-dsr-basis">연 원리금 기준</i></span><span class="tc-v" id="tc-lv-dsr">–</span></li>
           </ul>
 
-          <div class="r-total">
-            <span class="k">월 상환 한도 (DSR 40% 안)</span>
-            <span class="v" id="tc-lv-budget">–</span>
+          <div class="tc-r-total">
+            <span class="tc-k">월 상환 한도 (DSR 40% 안)</span>
+            <span class="tc-v" id="tc-lv-budget">–</span>
           </div>
 
-          <div class="fund" role="group" aria-label="최대 대출과 잔여 필요 자금">
-            <div class="fund-h"><span class="t">최대 대출 · 잔여 필요 자금</span><span class="tag">LTV vs DSR</span></div>
-            <ul class="frows">
-              <li><span class="k">매매가</span><span class="v" id="tc-lv-f-price">–</span></li>
-              <li><span class="k">+ 취득세·중개보수 등</span><span class="v" id="tc-lv-f-fee">–</span></li>
-              <li id="tc-lv-f-int-row" hidden><span class="k">+ 인테리어 예상비용</span><span class="v" id="tc-lv-f-interior">–</span></li>
-              <li class="sum"><span class="k">= 총 필요 비용</span><span class="v" id="tc-lv-f-total">–</span></li>
-              <li><span class="k">− LTV <i id="tc-lv-f-ltvpct">70%</i> 한도</span><span class="v" id="tc-lv-f-ltv">–</span></li>
-              <li><span class="k">− DSR 40% 한도</span><span class="v" id="tc-lv-f-dsr">–</span></li>
-              <li class="pick"><span class="k">→ 실제 최대 대출<span class="sub" id="tc-lv-f-bind">LTV 한도 제한</span></span><span class="v" id="tc-lv-f-loan">–</span></li>
-              <li class="final"><span class="k">= 최종 잔여 필요 자금</span><span class="v" id="tc-lv-f-remain">–</span></li>
+          <div class="tc-fund" role="group" aria-label="최대 대출과 잔여 필요 자금">
+            <div class="tc-fund-h"><span class="tc-t">최대 대출 · 잔여 필요 자금</span><span class="tc-tag">LTV vs DSR</span></div>
+            <ul class="tc-frows">
+              <li><span class="tc-k">매매가</span><span class="tc-v" id="tc-lv-f-price">–</span></li>
+              <li><span class="tc-k">+ 취득세·중개보수 등</span><span class="tc-v" id="tc-lv-f-fee">–</span></li>
+              <li id="tc-lv-f-int-row" hidden><span class="tc-k">+ 인테리어 예상비용</span><span class="tc-v" id="tc-lv-f-interior">–</span></li>
+              <li class="tc-sum"><span class="tc-k">= 총 필요 비용</span><span class="tc-v" id="tc-lv-f-total">–</span></li>
+              <li><span class="tc-k">− LTV <i id="tc-lv-f-ltvpct">70%</i> 한도</span><span class="tc-v" id="tc-lv-f-ltv">–</span></li>
+              <li><span class="tc-k">− DSR 40% 한도</span><span class="tc-v" id="tc-lv-f-dsr">–</span></li>
+              <li class="tc-pick"><span class="tc-k">→ 실제 최대 대출<span class="tc-sub" id="tc-lv-f-bind">LTV 한도 제한</span></span><span class="tc-v" id="tc-lv-f-loan">–</span></li>
+              <li class="tc-final"><span class="tc-k">= 최종 잔여 필요 자금</span><span class="tc-v" id="tc-lv-f-remain">–</span></li>
             </ul>
-            <p class="fund-note" id="tc-lv-f-note"></p>
+            <p class="tc-fund-note" id="tc-lv-f-note"></p>
           </div>
 
-          <div class="r-note" id="tc-lv-note"></div>
+          <div class="tc-r-note" id="tc-lv-note"></div>
 
-          <div class="r-disc">
+          <div class="tc-r-disc">
             <b>※ 유의 사항</b>
             본 계산기는 <strong>참고용 추정치</strong>이며, 실제 대출 한도·금리(신용도·방공제 MCI/MCG·우대금리·소득 인정 기준 등) 및 세금·등기 비용은 금융기관 심사 및 관할 지자체·세무 신고 시 차이가 발생할 수 있습니다. 실제 계약·대출 실행 전 반드시 해당 금융기관·세무사·법무사를 통해 최종 확인하시기 바라며, 본 서비스는 계산 결과에 따른 거래·투자 판단에 대해 법적 책임을 지지 않습니다.
           </div>
 
           <!-- ===== [AD SLOT B] 300×250 (계산 결과 바로 아래 — 노출·클릭이 가장 많은 자리) =====
-               배포 시: 아래 광고 자리 <div class="ad"> 를 지우고 애드핏 300×250 단위 코드를 붙여넣기.
+               배포 시: 아래 광고 자리 <div class="tc-ad"> 를 지우고 애드핏 300×250 단위 코드를 붙여넣기.
                복사 버튼과 결과 사이에 두면 체류시간이 가장 길어 단가가 좋습니다.
                애드센스 디스플레이 광고로 바꿔도 같은 자리입니다.
           -->
-          <div class="ad" data-h="250" role="complementary" aria-label="광고 자리">
+          <div class="tc-ad" data-h="250" role="complementary" aria-label="광고 자리">
             <b>광고 자리 B · 300×250</b>결과 하단 애드핏/애드센스
           </div>
 
-          <button class="btn-copy" type="button" id="tc-copy-loan">
+          <button class="tc-btn-copy" type="button" id="tc-copy-loan">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
             결과 한 줄 복사
           </button>
-          <button class="micro" type="button" id="tc-text-loan">복사가 안 되면 텍스트로 열기</button>
-          <div class="r-basis"><span>정책·세율 기준일 <b>2026.12.16</b></span><span>스트레스 DSR 2026.7.1~12.31 고시</span></div>
-          <div class="tear" aria-hidden="true"></div>
+          <button class="tc-micro" type="button" id="tc-text-loan">복사가 안 되면 텍스트로 열기</button>
+          <div class="tc-r-basis"><span>정책·세율 기준일 <b>2026.12.16</b></span><span>스트레스 DSR 2026.7.1~12.31 고시</span></div>
+          <div class="tc-tear" aria-hidden="true"></div>
         </article>
       </div>
 
@@ -1748,126 +1777,126 @@
   </section>
 
   <!-- ================= 패널 2: 초기자금 ================= -->
-  <section class="panel" id="tc-panel-cost" role="tabpanel" aria-labelledby="tc-tab-cost" hidden>
-    <div class="grid2">
+  <section class="tc-panel" id="tc-panel-cost" role="tabpanel" aria-labelledby="tc-tab-cost" hidden>
+    <div class="tc-grid2">
 
-      <div class="col-inputs">
-        <div class="card">
-          <div class="card-h"><h2>취득 조건</h2><span class="tag">STEP 2</span></div>
+      <div class="tc-col-inputs">
+        <div class="tc-card">
+          <div class="tc-card-h"><h2>취득 조건</h2><span class="tc-tag">STEP 2</span></div>
 
-          <div class="field">
-            <div class="f-top">
+          <div class="tc-field">
+            <div class="tc-f-top">
               <label for="tc-price2">매매가</label>
-              <span class="inp w-in"><input id="tc-price2" class="js-price" type="text" inputmode="numeric" autocomplete="off" value="157,500"><span class="u">만원</span></span>
+              <span class="tc-inp tc-w-in"><input id="tc-price2" class="tc-js-price" type="text" inputmode="numeric" autocomplete="off" value="157,500"><span class="tc-u">만원</span></span>
             </div>
-            <p class="hint" id="tc-price2-hint">15억 7,500만원</p>
+            <p class="tc-hint" id="tc-price2-hint">15억 7,500만원</p>
           </div>
 
-          <div class="field">
-            <div class="f-top"><label id="tc-houses-label">취득 후 주택 수</label></div>
-            <div class="seg" role="group" aria-labelledby="tc-houses-label">
-              <button class="seg-btn" type="button" data-houses="1" aria-pressed="true">1주택</button>
-              <button class="seg-btn" type="button" data-houses="2" aria-pressed="false">조정 2주택</button>
-              <button class="seg-btn" type="button" data-houses="3" aria-pressed="false">3주택+</button>
+          <div class="tc-field">
+            <div class="tc-f-top"><label id="tc-houses-label">취득 후 주택 수</label></div>
+            <div class="tc-seg" role="group" aria-labelledby="tc-houses-label">
+              <button class="tc-seg-btn" type="button" data-houses="1" aria-pressed="true">1주택</button>
+              <button class="tc-seg-btn" type="button" data-houses="2" aria-pressed="false">조정 2주택</button>
+              <button class="tc-seg-btn" type="button" data-houses="3" aria-pressed="false">3주택+</button>
             </div>
-            <p class="hint">서울(조정대상지역) 기준 · 2주택 8% · 3주택+ 12%</p>
+            <p class="tc-hint">서울(조정대상지역) 기준 · 2주택 8% · 3주택+ 12%</p>
           </div>
 
-          <div class="field">
-            <div class="f-top"><label id="tc-area-label">전용면적</label></div>
-            <div class="seg" role="group" aria-labelledby="tc-area-label">
-              <button class="seg-btn" type="button" data-over85="0" aria-pressed="true">85㎡ 이하</button>
-              <button class="seg-btn" type="button" data-over85="1" aria-pressed="false">85㎡ 초과</button>
+          <div class="tc-field">
+            <div class="tc-f-top"><label id="tc-area-label">전용면적</label></div>
+            <div class="tc-seg" role="group" aria-labelledby="tc-area-label">
+              <button class="tc-seg-btn" type="button" data-over85="0" aria-pressed="true">85㎡ 이하</button>
+              <button class="tc-seg-btn" type="button" data-over85="1" aria-pressed="false">85㎡ 초과</button>
             </div>
-            <p class="hint">84㎡(국민평형)는 85㎡ 이하 → 농어촌특별세 없음</p>
+            <p class="tc-hint">84㎡(국민평형)는 85㎡ 이하 → 농어촌특별세 없음</p>
           </div>
 
-          <div class="field">
-            <div class="f-top">
+          <div class="tc-field">
+            <div class="tc-f-top">
               <label>인테리어 예상비용</label>
-              <span class="inp w-sm" id="tc-interior-inp" hidden><input id="tc-interior-cost" type="text" inputmode="numeric" autocomplete="off" value="0"><span class="u">만원</span></span>
+              <span class="tc-inp tc-w-sm" id="tc-interior-inp" hidden><input id="tc-interior-cost" type="text" inputmode="numeric" autocomplete="off" value="0"><span class="tc-u">만원</span></span>
             </div>
-            <div class="seg seg-tight iseg" role="group" aria-label="인테리어 예상비용">
-              <button class="seg-btn" type="button" data-interior="none" aria-pressed="true">안 함</button>
-              <button class="seg-btn" type="button" data-interior="wallpaper" aria-pressed="false">도배·장판</button>
-              <button class="seg-btn" type="button" data-interior="part" aria-pressed="false">부분 수리</button>
-              <button class="seg-btn" type="button" data-interior="full" aria-pressed="false">올수리</button>
+            <div class="tc-seg tc-seg-tight tc-iseg" role="group" aria-label="인테리어 예상비용">
+              <button class="tc-seg-btn" type="button" data-interior="none" aria-pressed="true">안 함</button>
+              <button class="tc-seg-btn" type="button" data-interior="wallpaper" aria-pressed="false">도배·장판</button>
+              <button class="tc-seg-btn" type="button" data-interior="part" aria-pressed="false">부분 수리</button>
+              <button class="tc-seg-btn" type="button" data-interior="full" aria-pressed="false">올수리</button>
             </div>
-            <p class="hint" id="tc-interior-hint">34평 아파트 평균 기준 · 직접 금액 수정 가능</p>
+            <p class="tc-hint" id="tc-interior-hint">34평 아파트 평균 기준 · 직접 금액 수정 가능</p>
           </div>
 
-          <div class="field">
-            <div class="f-top"><label>생애최초 취득세 감면</label></div>
-            <label class="check" for="tc-first">
+          <div class="tc-field">
+            <div class="tc-f-top"><label>생애최초 취득세 감면</label></div>
+            <label class="tc-check" for="tc-first">
               <input type="checkbox" id="tc-first">
               <span>본인·배우자 무주택 · 12억원 이하 (200만원 한도)</span>
             </label>
-            <p class="hint" id="tc-first-hint">해당하면 취득세에서 최대 200만원을 뺍니다</p>
+            <p class="tc-hint" id="tc-first-hint">해당하면 취득세에서 최대 200만원을 뺍니다</p>
           </div>
         </div>
       </div>
 
-      <div class="col-results">
-        <article class="receipt" aria-label="초기자금 계산 결과">
-          <div class="r-top">
-            <span class="lbl">CASH · TAX</span>
-            <span class="dt">2026.12.16 기준</span>
+      <div class="tc-col-results">
+        <article class="tc-receipt" aria-label="초기자금 계산 결과">
+          <div class="tc-r-top">
+            <span class="tc-lbl">CASH · TAX</span>
+            <span class="tc-dt">2026.12.16 기준</span>
           </div>
-          <div class="stamp" id="tc-stamp-cost"><span class="dot">●</span><span id="tc-stamp-cost-name">영등포푸르지오</span></div>
-          <div class="c-badges" id="tc-cs-cond" hidden></div>
+          <div class="tc-stamp" id="tc-stamp-cost"><span class="tc-dot">●</span><span id="tc-stamp-cost-name">영등포푸르지오</span></div>
+          <div class="tc-c-badges" id="tc-cs-cond" hidden></div>
 
-          <div class="hero">
-            <div class="hl">매매가 외 추가 현금</div>
-            <div class="hn" id="tc-cs-hero">–</div>
-            <div class="hs" id="tc-cs-hero-sub">–</div>
+          <div class="tc-hero">
+            <div class="tc-hl">매매가 외 추가 현금</div>
+            <div class="tc-hn" id="tc-cs-hero">–</div>
+            <div class="tc-hs" id="tc-cs-hero-sub">–</div>
           </div>
 
-          <ul class="rows">
-            <li><span class="k"><b>취득세</b><i id="tc-cs-acq-rate">3%</i></span><span class="v" id="tc-cs-acq">–</span></li>
-            <li><span class="k">지방교육세</span><span class="v" id="tc-cs-edu">–</span></li>
-            <li><span class="k">농어촌특별세</span><span class="v" id="tc-cs-farm">–</span></li>
-            <li><span class="k">생애최초 감면</span><span class="v" id="tc-cs-relief">–</span></li>
-            <li><span class="k"><b>중개보수 상한</b><i id="tc-cs-broker-rate">0.7%</i></span><span class="v" id="tc-cs-broker">–</span></li>
-            <li><span class="k">중개보수 부가세</span><span class="v" id="tc-cs-vat">–</span></li>
-            <li><span class="k"><b>채권·등기 등 기타</b><i id="tc-cs-etc-basis">추정</i></span><span class="v" id="tc-cs-etc">–</span></li>
-            <li id="tc-cs-int-row" hidden><span class="k"><b>인테리어 예상비용</b><i id="tc-cs-int-mode">안 함</i></span><span class="v" id="tc-cs-interior">–</span></li>
+          <ul class="tc-rows">
+            <li><span class="tc-k"><b>취득세</b><i id="tc-cs-acq-rate">3%</i></span><span class="tc-v" id="tc-cs-acq">–</span></li>
+            <li><span class="tc-k">지방교육세</span><span class="tc-v" id="tc-cs-edu">–</span></li>
+            <li><span class="tc-k">농어촌특별세</span><span class="tc-v" id="tc-cs-farm">–</span></li>
+            <li><span class="tc-k">생애최초 감면</span><span class="tc-v" id="tc-cs-relief">–</span></li>
+            <li><span class="tc-k"><b>중개보수 상한</b><i id="tc-cs-broker-rate">0.7%</i></span><span class="tc-v" id="tc-cs-broker">–</span></li>
+            <li><span class="tc-k">중개보수 부가세</span><span class="tc-v" id="tc-cs-vat">–</span></li>
+            <li><span class="tc-k"><b>채권·등기 등 기타</b><i id="tc-cs-etc-basis">추정</i></span><span class="tc-v" id="tc-cs-etc">–</span></li>
+            <li id="tc-cs-int-row" hidden><span class="tc-k"><b>인테리어 예상비용</b><i id="tc-cs-int-mode">안 함</i></span><span class="tc-v" id="tc-cs-interior">–</span></li>
           </ul>
 
-          <div class="r-total">
-            <span class="k">매매가 포함 총 필요자금</span>
-            <span class="v" id="tc-cs-all">–</span>
+          <div class="tc-r-total">
+            <span class="tc-k">매매가 포함 총 필요자금</span>
+            <span class="tc-v" id="tc-cs-all">–</span>
           </div>
 
-          <div class="fund" role="group" aria-label="최대 대출과 잔여 필요 자금">
-            <div class="fund-h"><span class="t">최대 대출 · 잔여 필요 자금</span><span class="tag">LTV vs DSR</span></div>
-            <ul class="frows">
-              <li><span class="k">매매가</span><span class="v" id="tc-cs-f-price">–</span></li>
-              <li><span class="k">+ 취득세·중개보수 등</span><span class="v" id="tc-cs-f-fee">–</span></li>
-              <li id="tc-cs-f-int-row" hidden><span class="k">+ 인테리어 예상비용</span><span class="v" id="tc-cs-f-interior">–</span></li>
-              <li class="sum"><span class="k">= 총 필요 비용</span><span class="v" id="tc-cs-f-total">–</span></li>
-              <li><span class="k">− LTV <i id="tc-cs-f-ltvpct">70%</i> 한도</span><span class="v" id="tc-cs-f-ltv">–</span></li>
-              <li><span class="k">− DSR 40% 한도</span><span class="v" id="tc-cs-f-dsr">–</span></li>
-              <li class="pick"><span class="k">→ 실제 최대 대출<span class="sub" id="tc-cs-f-bind">LTV 한도 제한</span></span><span class="v" id="tc-cs-f-loan">–</span></li>
-              <li class="final"><span class="k">= 최종 잔여 필요 자금</span><span class="v" id="tc-cs-f-remain">–</span></li>
+          <div class="tc-fund" role="group" aria-label="최대 대출과 잔여 필요 자금">
+            <div class="tc-fund-h"><span class="tc-t">최대 대출 · 잔여 필요 자금</span><span class="tc-tag">LTV vs DSR</span></div>
+            <ul class="tc-frows">
+              <li><span class="tc-k">매매가</span><span class="tc-v" id="tc-cs-f-price">–</span></li>
+              <li><span class="tc-k">+ 취득세·중개보수 등</span><span class="tc-v" id="tc-cs-f-fee">–</span></li>
+              <li id="tc-cs-f-int-row" hidden><span class="tc-k">+ 인테리어 예상비용</span><span class="tc-v" id="tc-cs-f-interior">–</span></li>
+              <li class="tc-sum"><span class="tc-k">= 총 필요 비용</span><span class="tc-v" id="tc-cs-f-total">–</span></li>
+              <li><span class="tc-k">− LTV <i id="tc-cs-f-ltvpct">70%</i> 한도</span><span class="tc-v" id="tc-cs-f-ltv">–</span></li>
+              <li><span class="tc-k">− DSR 40% 한도</span><span class="tc-v" id="tc-cs-f-dsr">–</span></li>
+              <li class="tc-pick"><span class="tc-k">→ 실제 최대 대출<span class="tc-sub" id="tc-cs-f-bind">LTV 한도 제한</span></span><span class="tc-v" id="tc-cs-f-loan">–</span></li>
+              <li class="tc-final"><span class="tc-k">= 최종 잔여 필요 자금</span><span class="tc-v" id="tc-cs-f-remain">–</span></li>
             </ul>
-            <p class="fund-note" id="tc-cs-f-note"></p>
-            <button class="micro" type="button" id="tc-to-income" style="padding-top:8px">탭 1에서 내 연소득 수정</button>
+            <p class="tc-fund-note" id="tc-cs-f-note"></p>
+            <button class="tc-micro" type="button" id="tc-to-income" style="padding-top:8px">탭 1에서 내 연소득 수정</button>
           </div>
 
-          <div class="r-note" id="tc-cs-note"></div>
+          <div class="tc-r-note" id="tc-cs-note"></div>
 
-          <div class="r-disc">
+          <div class="tc-r-disc">
             <b>※ 유의 사항</b>
             본 계산기는 <strong>참고용 추정치</strong>이며, 실제 대출 한도·금리(신용도·방공제 MCI/MCG·우대금리·소득 인정 기준 등) 및 세금·등기 비용은 금융기관 심사 및 관할 지자체·세무 신고 시 차이가 발생할 수 있습니다. 실제 계약·대출 실행 전 반드시 해당 금융기관·세무사·법무사를 통해 최종 확인하시기 바라며, 본 서비스는 계산 결과에 따른 거래·투자 판단에 대해 법적 책임을 지지 않습니다.
           </div>
 
-          <button class="btn-copy" type="button" id="tc-copy-cost">
+          <button class="tc-btn-copy" type="button" id="tc-copy-cost">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
             결과 한 줄 복사
           </button>
-          <button class="micro" type="button" id="tc-text-cost">복사가 안 되면 텍스트로 열기</button>
-          <div class="r-basis"><span>정책·세율 기준일 <b>2026.12.16</b></span><span>지방세법·지특법·서울 조례 반영</span></div>
-          <div class="tear" aria-hidden="true"></div>
+          <button class="tc-micro" type="button" id="tc-text-cost">복사가 안 되면 텍스트로 열기</button>
+          <div class="tc-r-basis"><span>정책·세율 기준일 <b>2026.12.16</b></span><span>지방세법·지특법·서울 조례 반영</span></div>
+          <div class="tc-tear" aria-hidden="true"></div>
         </article>
       </div>
 
@@ -1875,25 +1904,25 @@
   </section>
 
   <!-- ================= 체크리스트 (쿠팡 파트너스 슬롯) ================= -->
-  <section class="card check-card" aria-label="내 집 마련 이사 체크리스트">
-    <div class="cc-h">
+  <section class="tc-card tc-check-card" aria-label="내 집 마련 이사 체크리스트">
+    <div class="tc-cc-h">
       <div>
         <h2>내 집 마련 · 이사 필수 체크리스트</h2>
-        <p class="cc-sub">잔금 치른 날부터 2주 안에 끝내야 하는 것들</p>
+        <p class="tc-cc-sub">잔금 치른 날부터 2주 안에 끝내야 하는 것들</p>
       </div>
-      <span class="prog" id="tc-chk-prog">0 / 9</span>
+      <span class="tc-prog" id="tc-chk-prog">0 / 9</span>
     </div>
-    <div class="prog-bar"><i id="tc-chk-bar"></i></div>
-    <ul class="clist" id="tc-chk-list">
-      <li><input type="checkbox" id="tc-chk1" data-key="chk.1"><label for="tc-chk1">이사 견적 3곳 비교<span class="tip">포장이사·반포장이사 단가 차이 확인</span></label></li>
-      <li><input type="checkbox" id="tc-chk2" data-key="chk.2"><label for="tc-chk2">도배·장판·인테리어 견적<span class="tip">입주 전에 해야 공사비가 적게 듭니다</span></label></li>
-      <li><input type="checkbox" id="tc-chk3" data-key="chk.3"><label for="tc-chk3">입주청소 예약<span class="tip">이사 1~2일 전이 보통</span></label></li>
-      <li><input type="checkbox" id="tc-chk4" data-key="chk.4"><label for="tc-chk4">에어컨·세탁기·냉장고 설치 일정<span class="tip">배송·설치 예약은 2주 전에 마감되기도</span></label></li>
-      <li><input type="checkbox" id="tc-chk5" data-key="chk.5"><label for="tc-chk5">인터넷·TV 설치 신청<span class="tip">이사 당일 설치로 잡으면 하루가 편합니다</span></label></li>
-      <li><input type="checkbox" id="tc-chk6" data-key="chk.6"><label for="tc-chk6">전입신고 + 확정일자<span class="tip">주민센터 또는 정부24, 잔금일 당일이 안전</span></label></li>
-      <li><input type="checkbox" id="tc-chk7" data-key="chk.7"><label for="tc-chk7">화재보험·주택보험 가입<span class="tip">대출받았다면 은행 요구 조건 확인</span></label></li>
-      <li><input type="checkbox" id="tc-chk8" data-key="chk.8"><label for="tc-chk8">관리사무소 입주 신고 · 주차 등록<span class="tip">이사 차량 사전 신고하면 통행이 수월합니다</span></label></li>
-      <li><input type="checkbox" id="tc-chk9" data-key="chk.9"><label for="tc-chk9">공과금·관리비 명의 변경<span class="tip">전기·가스·수도·정수기</span></label></li>
+    <div class="tc-prog-bar"><i id="tc-chk-bar"></i></div>
+    <ul class="tc-clist" id="tc-chk-list">
+      <li><input type="checkbox" id="tc-chk1" data-key="chk.1"><label for="tc-chk1">이사 견적 3곳 비교<span class="tc-tip">포장이사·반포장이사 단가 차이 확인</span></label></li>
+      <li><input type="checkbox" id="tc-chk2" data-key="chk.2"><label for="tc-chk2">도배·장판·인테리어 견적<span class="tc-tip">입주 전에 해야 공사비가 적게 듭니다</span></label></li>
+      <li><input type="checkbox" id="tc-chk3" data-key="chk.3"><label for="tc-chk3">입주청소 예약<span class="tc-tip">이사 1~2일 전이 보통</span></label></li>
+      <li><input type="checkbox" id="tc-chk4" data-key="chk.4"><label for="tc-chk4">에어컨·세탁기·냉장고 설치 일정<span class="tc-tip">배송·설치 예약은 2주 전에 마감되기도</span></label></li>
+      <li><input type="checkbox" id="tc-chk5" data-key="chk.5"><label for="tc-chk5">인터넷·TV 설치 신청<span class="tc-tip">이사 당일 설치로 잡으면 하루가 편합니다</span></label></li>
+      <li><input type="checkbox" id="tc-chk6" data-key="chk.6"><label for="tc-chk6">전입신고 + 확정일자<span class="tc-tip">주민센터 또는 정부24, 잔금일 당일이 안전</span></label></li>
+      <li><input type="checkbox" id="tc-chk7" data-key="chk.7"><label for="tc-chk7">화재보험·주택보험 가입<span class="tc-tip">대출받았다면 은행 요구 조건 확인</span></label></li>
+      <li><input type="checkbox" id="tc-chk8" data-key="chk.8"><label for="tc-chk8">관리사무소 입주 신고 · 주차 등록<span class="tc-tip">이사 차량 사전 신고하면 통행이 수월합니다</span></label></li>
+      <li><input type="checkbox" id="tc-chk9" data-key="chk.9"><label for="tc-chk9">공과금·관리비 명의 변경<span class="tc-tip">전기·가스·수도·정수기</span></label></li>
     </ul>
 
     <!-- ===== [PARTNERS] 쿠팡 파트너스 링크 =====
@@ -1903,84 +1932,84 @@
          항목별로 나누려면 clist의 각 label 뒤에 <a>를 하나씩 추가하세요.
          ※ 파트너스 링크 바로 아래 대가성 문구(.partner-disc)는 삭제하지 마세요.
     -->
-    <a class="partner" href="https://link.coupang.com/a/jwfgFPMM9I" target="_blank" rel="noopener sponsored">
-      <span class="t">이사 준비물 모아보기<span class="s">포장박스·청소용품·설치 자재 (제휴 링크)</span></span>
-      <span class="go">바로가기 →</span>
+    <a class="tc-partner" href="https://link.coupang.com/a/jwfgFPMM9I" target="_blank" rel="noopener sponsored">
+      <span class="tc-t">이사 준비물 모아보기<span class="tc-s">포장박스·청소용품·설치 자재 (제휴 링크)</span></span>
+      <span class="tc-go">바로가기 →</span>
     </a>
-    <p class="partner-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    <p class="tc-partner-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
   </section>
 
   <!-- ================= 가이드 ================= -->
-  <section class="guide" aria-label="서울 아파트 매수 실전 가이드">
-    <div class="guide-h">
+  <section class="tc-guide" aria-label="서울 아파트 매수 실전 가이드">
+    <div class="tc-guide-h">
       <h2>서울 아파트 매수<br>실전 가이드</h2>
-      <span class="st">2026.12.16 기준<br>세율·요율 확인</span>
+      <span class="tc-st">2026.12.16 기준<br>세율·요율 확인</span>
     </div>
-    <p class="guide-sub">DSR·취득세·복비를 계산기로 뽑은 다음, 계약 전에 이 여섯 가지만 확인하세요.</p>
+    <p class="tc-guide-sub">DSR·취득세·복비를 계산기로 뽑은 다음, 계약 전에 이 여섯 가지만 확인하세요.</p>
 
-    <details class="acc" open>
-      <summary><span class="n">01</span>매수 예산 3분 점검 — LTV·DSR·취득세·복비<span class="chev"></span></summary>
-      <div class="body">
+    <details class="tc-acc" open>
+      <summary><span class="tc-n">01</span>매수 예산 3분 점검 — LTV·DSR·취득세·복비<span class="tc-chev"></span></summary>
+      <div class="tc-body">
         <p>집을 살 때 돈이 새는 곳은 딱 네 군데입니다. <strong>① 얼마까지 빌릴 수 있는가(LTV) ② 갚을 수 있는가(DSR) ③ 세금(취득세) ④ 수수료(중개보수)</strong>. 이 계산기는 ②③④를 바로 뽑고, ①은 내가 넣은 현금으로 계산한 LTV를 보여줍니다.</p>
-        <div class="tbl-wrap">
+        <div class="tc-tbl-wrap">
           <table>
-            <thead><tr><th>단계</th><th>무엇을 보나</th><th class="num">2026 하반기 기준</th></tr></thead>
+            <thead><tr><th>단계</th><th>무엇을 보나</th><th class="tc-num">2026 하반기 기준</th></tr></thead>
             <tbody>
-              <tr><td>LTV</td><td>담보가치 대비 대출 비율</td><td class="num">규제지역 무주택 40%<br>그 밖 70%<br>생애최초 수도권·규제 70%<br>생애최초 비수도권 80%</td></tr>
-              <tr><td>대출 한도</td><td>주택가격별 금액 상한</td><td class="num">15억 이하 6억<br>15~25억 4억<br>25억 초과 2억</td></tr>
-              <tr><td>DSR</td><td>연소득 대비 연 원리금</td><td class="num">은행권 40%<br>(총대출 1억 초과)</td></tr>
-              <tr><td>취득세</td><td>취득 후 주택 수·면적</td><td class="num">1 ~ 12%</td></tr>
-              <tr><td>중개보수</td><td>거래금액 구간</td><td class="num">0.4 ~ 0.7% + 부가세</td></tr>
+              <tr><td>LTV</td><td>담보가치 대비 대출 비율</td><td class="tc-num">규제지역 무주택 40%<br>그 밖 70%<br>생애최초 수도권·규제 70%<br>생애최초 비수도권 80%</td></tr>
+              <tr><td>대출 한도</td><td>주택가격별 금액 상한</td><td class="tc-num">15억 이하 6억<br>15~25억 4억<br>25억 초과 2억</td></tr>
+              <tr><td>DSR</td><td>연소득 대비 연 원리금</td><td class="tc-num">은행권 40%<br>(총대출 1억 초과)</td></tr>
+              <tr><td>취득세</td><td>취득 후 주택 수·면적</td><td class="tc-num">1 ~ 12%</td></tr>
+              <tr><td>중개보수</td><td>거래금액 구간</td><td class="tc-num">0.4 ~ 0.7% + 부가세</td></tr>
             </tbody>
           </table>
         </div>
         <p>서울은 2026년 12월 16일 기준 25개 자치구가 모두 조정대상지역이라, 2주택을 사면 취득세가 곧바로 8%로 뜁니다(반기마다 재검토·변경되니 계약 전에 국토교통부 고시 확인). 같은 집이라도 <strong>1주택 3%와 2주택 8%의 차이는 15억 기준 7,500만원</strong>입니다. 계약 전에 '내가 사면 몇 주택이 되는지'를 먼저 세어보세요.</p>
-        <p class="ex">예: 15억 7,500만원 · 현금 9억 4,500만원 → 대출 6억 3,000만원 · LTV 40.0%</p>
+        <p class="tc-ex">예: 15억 7,500만원 · 현금 9억 4,500만원 → 대출 6억 3,000만원 · LTV 40.0%</p>
       </div>
     </details>
 
-    <details class="acc">
-      <summary><span class="n">02</span>DSR 40%, 내 연봉으로 얼마까지 빌리나<span class="chev"></span></summary>
-      <div class="body">
+    <details class="tc-acc">
+      <summary><span class="tc-n">02</span>DSR 40%, 내 연봉으로 얼마까지 빌리나<span class="tc-chev"></span></summary>
+      <div class="tc-body">
         <p><strong>DSR(Debt Service Ratio)</strong>은 1년 동안 갚는 원금+이자를 연소득으로 나눈 비율입니다. 은행권은 총대출이 1억원을 넘으면 DSR 40% 안에서만 빌려주고, 2금융권은 50%입니다.</p>
         <h4>필요 연소득 구하는 공식</h4>
-        <p class="ex">필요 연소득 = (새 대출의 연 원리금 + 기존 대출의 연 원리금) ÷ 0.4</p>
+        <p class="tc-ex">필요 연소득 = (새 대출의 연 원리금 + 기존 대출의 연 원리금) ÷ 0.4</p>
         <p>이 계산기의 'DSR 40% 최소 연소득'이 이 값입니다. 신용대출·자동차 할부가 있으면 '기존 대출 연 원리금'에 넣으세요. 신용대출은 실제로는 이자만 내도, DSR에서는 <strong>잔액을 5년으로 나눈 원금</strong>까지 상환액으로 잡힙니다. 그래서 3,000만원 신용대출도 연 600만원어치 부담으로 계산됩니다.</p>
         <h4>원금균등이 필요 연소득이 더 높은 이유</h4>
         <p>DSR은 '앞으로 12개월 동안 실제로 갚을 원리금'으로 계산합니다. 원금균등은 첫 달 상환액이 가장 크기 때문에, 총이자는 원리금균등보다 9,000만원 넘게 적어도 <strong>필요 연소득은 더 높게</strong> 나옵니다(같은 조건에서 9,576만원 → 1억 2,229만원). 이 계산기는 원금균등일 때 첫 12개월 원리금 합계로 필요 연소득을 뽑습니다.</p>
         <h4>스트레스 DSR — 심사할 때만 금리를 더합니다</h4>
         <p>3단계 스트레스 DSR이 2025년 7월부터 시행 중입니다. 실제로 내는 이자는 그대로이고, <strong>한도를 계산할 때만</strong> 금리를 얹습니다.</p>
-        <div class="tbl-wrap">
+        <div class="tc-tbl-wrap">
           <table>
-            <thead><tr><th>대출 유형 (2026 하반기)</th><th class="num">심사 시 가산</th></tr></thead>
+            <thead><tr><th>대출 유형 (2026 하반기)</th><th class="tc-num">심사 시 가산</th></tr></thead>
             <tbody>
-              <tr><td>수도권·규제지역 변동형</td><td class="num">+3.00%p</td></tr>
-              <tr><td>수도권·규제지역 5년 혼합형</td><td class="num">+2.40%p</td></tr>
-              <tr><td>수도권·규제지역 5년 주기형</td><td class="num">+1.20%p</td></tr>
-              <tr><td>전 기간 고정형 (만기의 70% 이상)</td><td class="num">0%p</td></tr>
-              <tr><td>지방·비규제 변동형 (2026.12.31까지)</td><td class="num">+0.75%p</td></tr>
+              <tr><td>수도권·규제지역 변동형</td><td class="tc-num">+3.00%p</td></tr>
+              <tr><td>수도권·규제지역 5년 혼합형</td><td class="tc-num">+2.40%p</td></tr>
+              <tr><td>수도권·규제지역 5년 주기형</td><td class="tc-num">+1.20%p</td></tr>
+              <tr><td>전 기간 고정형 (만기의 70% 이상)</td><td class="tc-num">0%p</td></tr>
+              <tr><td>지방·비규제 변동형 (2026.12.31까지)</td><td class="tc-num">+0.75%p</td></tr>
             </tbody>
           </table>
         </div>
         <p>서울에서 변동금리로 30년을 빌리면 심사금리가 3%p 올라가, 같은 연봉으로 빌릴 수 있는 금액이 20~30% 줄어듭니다. 계산기 <strong>금리 (연) 아래 금리 유형</strong>을 바꾸면 심사 기준으로 바로 다시 계산됩니다 (기본값 주기형 +1.2%p).</p>
-        <p class="ex">예: 대출 6억 3,000만원 · 4.5% · 30년 원리금균등 → 월 319만원<br>필요 연소득 약 9,576만원 (심사금리 7.5%면 약 1억 3,215만원)</p>
+        <p class="tc-ex">예: 대출 6억 3,000만원 · 4.5% · 30년 원리금균등 → 월 319만원<br>필요 연소득 약 9,576만원 (심사금리 7.5%면 약 1억 3,215만원)</p>
       </div>
     </details>
 
-    <details class="acc">
-      <summary><span class="n">03</span>취득세 — 6억·9억 경계와 8%·12% 중과<span class="chev"></span></summary>
-      <div class="body">
+    <details class="tc-acc">
+      <summary><span class="tc-n">03</span>취득세 — 6억·9억 경계와 8%·12% 중과<span class="tc-chev"></span></summary>
+      <div class="tc-body">
         <p>취득세는 <strong>취득 후 주택 수</strong>와 <strong>취득가액</strong>으로 정해집니다. 1주택(중과 아님)은 6억원 이하 1%, 9억원 초과 3%, 그 사이는 경계에서 세율이 튀지 않도록 식으로 계산합니다.</p>
-        <p class="ex">6억 초과 ~ 9억 이하 세율 = (취득가액 ÷ 3억원 × 2 − 3)%<br>7억원이면 7÷3×2−3 = <b>1.6667%</b></p>
+        <p class="tc-ex">6억 초과 ~ 9억 이하 세율 = (취득가액 ÷ 3억원 × 2 − 3)%<br>7억원이면 7÷3×2−3 = <b>1.6667%</b></p>
         <p>주의할 점은 이 방식이 <strong>누진이 아니라는 것</strong>입니다. 6억~9억 구간은 초과분에만 높은 세율을 매기는 게 아니라, 식으로 구한 세율 하나를 집값 전체에 곱합니다.</p>
-        <div class="tbl-wrap">
+        <div class="tc-tbl-wrap">
           <table>
             <thead><tr><th>취득 후</th><th>조정대상지역(서울)</th><th>그 밖의 지역</th></tr></thead>
             <tbody>
               <tr><td>1주택</td><td>1 ~ 3%</td><td>1 ~ 3%</td></tr>
-              <tr><td>2주택</td><td class="num">8%</td><td>1 ~ 3%</td></tr>
-              <tr><td>3주택</td><td class="num">12%</td><td class="num">8%</td></tr>
-              <tr><td>4주택 이상 · 법인</td><td class="num">12%</td><td class="num">12%</td></tr>
+              <tr><td>2주택</td><td class="tc-num">8%</td><td>1 ~ 3%</td></tr>
+              <tr><td>3주택</td><td class="tc-num">12%</td><td class="tc-num">8%</td></tr>
+              <tr><td>4주택 이상 · 법인</td><td class="tc-num">12%</td><td class="tc-num">12%</td></tr>
             </tbody>
           </table>
         </div>
@@ -1989,14 +2018,14 @@
           <li><strong>지방교육세</strong> — 1~3% 구간은 취득세의 10%(0.1~0.3%), 8%·12% 중과는 <strong>0.4% 고정</strong></li>
           <li><strong>농어촌특별세</strong> — 전용 85㎡ <strong>초과</strong>만. 1~3% 구간 0.2%, 8% 중과 0.6%, 12% 중과 1.0%. 84㎡(국민평형)는 내지 않습니다</li>
         </ul>
-        <div class="tbl-wrap">
+        <div class="tc-tbl-wrap">
           <table>
-            <thead><tr><th>구분</th><th class="num">85㎡ 이하</th><th class="num">85㎡ 초과</th></tr></thead>
+            <thead><tr><th>구분</th><th class="tc-num">85㎡ 이하</th><th class="tc-num">85㎡ 초과</th></tr></thead>
             <tbody>
-              <tr><td>1주택 · 6억 이하</td><td class="num">1.1%</td><td class="num">1.3%</td></tr>
-              <tr><td>1주택 · 9억 초과</td><td class="num">3.3%</td><td class="num">3.5%</td></tr>
-              <tr><td>중과 8%</td><td class="num">8.4%</td><td class="num">9.0%</td></tr>
-              <tr><td>중과 12%</td><td class="num">12.4%</td><td class="num">13.4%</td></tr>
+              <tr><td>1주택 · 6억 이하</td><td class="tc-num">1.1%</td><td class="tc-num">1.3%</td></tr>
+              <tr><td>1주택 · 9억 초과</td><td class="tc-num">3.3%</td><td class="tc-num">3.5%</td></tr>
+              <tr><td>중과 8%</td><td class="tc-num">8.4%</td><td class="tc-num">9.0%</td></tr>
+              <tr><td>중과 12%</td><td class="tc-num">12.4%</td><td class="tc-num">13.4%</td></tr>
             </tbody>
           </table>
         </div>
@@ -2006,46 +2035,46 @@
       </div>
     </details>
 
-    <details class="acc">
-      <summary><span class="n">04</span>중개보수 — 상한요율표와 부가세<span class="chev"></span></summary>
-      <div class="body">
+    <details class="tc-acc">
+      <summary><span class="tc-n">04</span>중개보수 — 상한요율표와 부가세<span class="tc-chev"></span></summary>
+      <div class="tc-body">
         <p>중개보수는 법이 정한 <strong>상한</strong> 안에서 협의해 정하는 돈이고, 매수자와 매도자가 <strong>각각</strong> 냅니다. 2021년 10월 19일 시행 요율표가 서울시 조례(2021.12.30 시행)에도 그대로 들어가 있습니다.</p>
-        <div class="tbl-wrap">
+        <div class="tc-tbl-wrap">
           <table>
-            <thead><tr><th>매매가</th><th class="num">상한요율</th><th class="num">한도액</th></tr></thead>
+            <thead><tr><th>매매가</th><th class="tc-num">상한요율</th><th class="tc-num">한도액</th></tr></thead>
             <tbody>
-              <tr><td>5천만원 미만</td><td class="num">0.6%</td><td class="num">25만원</td></tr>
-              <tr><td>5천만 ~ 2억원 미만</td><td class="num">0.5%</td><td class="num">80만원</td></tr>
-              <tr><td>2억 ~ 9억원 미만</td><td class="num">0.4%</td><td class="num">–</td></tr>
-              <tr><td>9억 ~ 12억원 미만</td><td class="num">0.5%</td><td class="num">–</td></tr>
-              <tr><td>12억 ~ 15억원 미만</td><td class="num">0.6%</td><td class="num">–</td></tr>
-              <tr><td>15억원 이상</td><td class="num">0.7%</td><td class="num">–</td></tr>
+              <tr><td>5천만원 미만</td><td class="tc-num">0.6%</td><td class="tc-num">25만원</td></tr>
+              <tr><td>5천만 ~ 2억원 미만</td><td class="tc-num">0.5%</td><td class="tc-num">80만원</td></tr>
+              <tr><td>2억 ~ 9억원 미만</td><td class="tc-num">0.4%</td><td class="tc-num">–</td></tr>
+              <tr><td>9억 ~ 12억원 미만</td><td class="tc-num">0.5%</td><td class="tc-num">–</td></tr>
+              <tr><td>12억 ~ 15억원 미만</td><td class="tc-num">0.6%</td><td class="tc-num">–</td></tr>
+              <tr><td>15억원 이상</td><td class="tc-num">0.7%</td><td class="tc-num">–</td></tr>
             </tbody>
           </table>
         </div>
         <p>구간은 '이상·미만'이라 <strong>정확히 9억원은 0.5%</strong>, 8억 9,900만원은 0.4%입니다. 15억 경계에서는 매매가 100만원 차이로 중개보수가 166만원쯤 벌어집니다.</p>
-        <p class="ex">15억원 → 0.7% = 1,050만원 (+부가세 105만원) = 1,155만원<br>14억 9,900만원 → 0.6% = 899만원 (+부가세) = 989만원</p>
+        <p class="tc-ex">15억원 → 0.7% = 1,050만원 (+부가세 105만원) = 1,155만원<br>14억 9,900만원 → 0.6% = 899만원 (+부가세) = 989만원</p>
         <p>부가가치세는 <strong>별도</strong>입니다. 중개사무소가 일반과세자면 10%가 더 붙고, 간이과세자면 계산 방식이 다릅니다. 사무실에 물어보고 영수증으로 확인하세요.</p>
       </div>
     </details>
 
-    <details class="acc">
-      <summary><span class="n">05</span>초기자금은 매매가의 몇 %인가<span class="chev"></span></summary>
-      <div class="body">
+    <details class="tc-acc">
+      <summary><span class="tc-n">05</span>초기자금은 매매가의 몇 %인가<span class="tc-chev"></span></summary>
+      <div class="tc-body">
         <p>매매가 말고도 현금이 나갑니다. 15억 7,500만원 · 1주택 · 84㎡ 기준으로 이 계산기가 뽑는 값은 이렇습니다.</p>
-        <div class="tbl-wrap">
+        <div class="tc-tbl-wrap">
           <table>
-            <thead><tr><th>항목</th><th class="num">금액</th><th>근거</th></tr></thead>
+            <thead><tr><th>항목</th><th class="tc-num">금액</th><th>근거</th></tr></thead>
             <tbody>
-              <tr><td>취득세</td><td class="num">4,725만원</td><td>3%</td></tr>
-              <tr><td>지방교육세</td><td class="num">472.5만원</td><td>취득세의 10%</td></tr>
-              <tr><td>농어촌특별세</td><td class="num">0원</td><td>84㎡ (85㎡ 이하)</td></tr>
-              <tr><td>중개보수</td><td class="num">1,102.5만원</td><td>0.7% 상한</td></tr>
-              <tr><td>중개보수 부가세</td><td class="num">110.2만원</td><td>10%</td></tr>
-              <tr><td>법무사·등기 실비</td><td class="num">80만원</td><td>추정</td></tr>
-              <tr><td>국민주택채권 손실</td><td class="num">512.7만원</td><td>공시가 70% 가정 · 매입률 3.1% · 할인율 15%</td></tr>
-              <tr><td>인지세(매수인 몫)</td><td class="num">17.5만원</td><td>10억 초과 계약서 35만원의 절반</td></tr>
-              <tr><td><strong>합계</strong></td><td class="num"><strong>약 7,020만원</strong></td><td>매매가의 약 4.5%</td></tr>
+              <tr><td>취득세</td><td class="tc-num">4,725만원</td><td>3%</td></tr>
+              <tr><td>지방교육세</td><td class="tc-num">472.5만원</td><td>취득세의 10%</td></tr>
+              <tr><td>농어촌특별세</td><td class="tc-num">0원</td><td>84㎡ (85㎡ 이하)</td></tr>
+              <tr><td>중개보수</td><td class="tc-num">1,102.5만원</td><td>0.7% 상한</td></tr>
+              <tr><td>중개보수 부가세</td><td class="tc-num">110.2만원</td><td>10%</td></tr>
+              <tr><td>법무사·등기 실비</td><td class="tc-num">80만원</td><td>추정</td></tr>
+              <tr><td>국민주택채권 손실</td><td class="tc-num">512.7만원</td><td>공시가 70% 가정 · 매입률 3.1% · 할인율 15%</td></tr>
+              <tr><td>인지세(매수인 몫)</td><td class="tc-num">17.5만원</td><td>10억 초과 계약서 35만원의 절반</td></tr>
+              <tr><td><strong>합계</strong></td><td class="tc-num"><strong>약 7,020만원</strong></td><td>매매가의 약 4.5%</td></tr>
             </tbody>
           </table>
         </div>
@@ -2055,9 +2084,9 @@
       </div>
     </details>
 
-    <details class="acc">
-      <summary><span class="n">06</span>자주 묻는 질문<span class="chev"></span></summary>
-      <div class="body faq">
+    <details class="tc-acc">
+      <summary><span class="tc-n">06</span>자주 묻는 질문<span class="tc-chev"></span></summary>
+      <div class="tc-body tc-faq">
         <dl>
           <dt>필요 연소득만 맞으면 대출이 나오나요?</dt>
           <dd>아닙니다. DSR은 세 축 중 하나입니다. LTV(담보 비율), 은행 자체 구입한도(수도권·규제지역은 시가 15억 이하 6억 / 25억 이하 4억 / 25억 초과 2억), 신용점수, 소득 증빙이 함께 걸립니다. 계산 결과는 '이 정도 소득이면 DSR 문턱은 넘는다'는 뜻으로만 보세요.</dd>
@@ -2089,33 +2118,33 @@
       </div>
     </details>
 
-    <details class="acc">
-      <summary><span class="n">07</span>틱톡 영상 → 이 계산기로 바로 연결하기<span class="chev"></span></summary>
-      <div class="body">
+    <details class="tc-acc">
+      <summary><span class="tc-n">07</span>틱톡 영상 → 이 계산기로 바로 연결하기<span class="tc-chev"></span></summary>
+      <div class="tc-body">
         <p>주소 뒤에 값을 붙이면 그 단지의 매매가로 자동 세팅됩니다. 영상 고정댓글·프로필 링크에 단지별로 다른 주소를 넣어두면, 시청자가 누르자마자 자기 집 계산이 뜹니다.</p>
-        <p class="ex">?price=175000&amp;name=e편한세상염창<br>?price=193750&amp;name=래미안에스티움<br>?price=157500&amp;name=영등포푸르지오<br>?price=218000&amp;name=아크로타워스퀘어<br>?price=155000&amp;name=구로 대림1·2차<br>?price=237000&amp;name=마포래미안푸르지오<br>?price=127000&amp;name=두산위브</p>
-        <div class="tbl-wrap">
+        <p class="tc-ex">?price=175000&amp;name=e편한세상염창<br>?price=193750&amp;name=래미안에스티움<br>?price=157500&amp;name=영등포푸르지오<br>?price=218000&amp;name=아크로타워스퀘어<br>?price=155000&amp;name=구로 대림1·2차<br>?price=237000&amp;name=마포래미안푸르지오<br>?price=127000&amp;name=두산위브</p>
+        <div class="tc-tbl-wrap">
           <table>
             <thead><tr><th>파라미터</th><th>값</th></tr></thead>
             <tbody>
-              <tr><td><span class="param">price</span></td><td>매매가 (만원 단위)</td></tr>
-              <tr><td><span class="param">name</span></td><td>단지명 (결과 영수증에 찍힙니다)</td></tr>
-              <tr><td><span class="param">tab</span></td><td>1 = 월 상환액, 2 = 초기자금</td></tr>
-              <tr><td><span class="param">cash</span></td><td>보유 현금 (만원)</td></tr>
-              <tr><td><span class="param">rate</span></td><td>금리 (연 %)</td></tr>
-              <tr><td><span class="param">years</span></td><td>기간 (10~40)</td></tr>
+              <tr><td><span class="tc-param">price</span></td><td>매매가 (만원 단위)</td></tr>
+              <tr><td><span class="tc-param">name</span></td><td>단지명 (결과 영수증에 찍힙니다)</td></tr>
+              <tr><td><span class="tc-param">tab</span></td><td>1 = 월 상환액, 2 = 초기자금</td></tr>
+              <tr><td><span class="tc-param">cash</span></td><td>보유 현금 (만원)</td></tr>
+              <tr><td><span class="tc-param">rate</span></td><td>금리 (연 %)</td></tr>
+              <tr><td><span class="tc-param">years</span></td><td>기간 (10~40)</td></tr>
             </tbody>
           </table>
         </div>
-        <p>예를 들어 두산위브 영상을 올리고 초기자금 탭으로 바로 보내고 싶다면 <span class="param">?price=127000&amp;name=두산위브&amp;tab=2</span> 를 붙이면 됩니다. 값은 저장된 입력을 덮어쓰지 않고 이번 방문에만 적용됩니다.</p>
+        <p>예를 들어 두산위브 영상을 올리고 초기자금 탭으로 바로 보내고 싶다면 <span class="tc-param">?price=127000&amp;name=두산위브&amp;tab=2</span> 를 붙이면 됩니다. 값은 저장된 입력을 덮어쓰지 않고 이번 방문에만 적용됩니다.</p>
       </div>
     </details>
 
-    <details class="acc">
-      <summary><span class="n">08</span>기준일과 참고자료<span class="chev"></span></summary>
-      <div class="body">
+    <details class="tc-acc">
+      <summary><span class="tc-n">08</span>기준일과 참고자료<span class="tc-chev"></span></summary>
+      <div class="tc-body">
         <p><strong>조회·확인 기준일 2026년 12월 16일.</strong> 세율은 지방세법·농어촌특별세법·지방세특례제한법 2026년 시행분, 중개보수는 공인중개사법 시행규칙 별표1(2021.10.19 시행)과 서울시 조례, 대출 규제는 2026년 하반기 금융위원회 행정지도와 은행연합회 스트레스 금리 공시를 따랐습니다.</p>
-        <p class="refs">
+        <p class="tc-refs">
           · 국가법령정보센터 — 지방세법·지방세특례제한법·공인중개사법 시행규칙 <a href="https://www.law.go.kr" target="_blank" rel="noopener">law.go.kr</a><br>
           · 서울시 이택스 — 취득세 세율 안내 <a href="https://etax.seoul.go.kr" target="_blank" rel="noopener">etax.seoul.go.kr</a><br>
           · 금융위원회 — 스트레스 DSR 단계별 시행 <a href="https://www.fsc.go.kr" target="_blank" rel="noopener">fsc.go.kr</a><br>
@@ -2126,70 +2155,70 @@
       </div>
     </details>
 
-    <details class="acc" id="tc-acc-refs">
-      <summary><span class="n">09</span>별첨 · 참고 정책 및 법령 근거자료<span class="chev"></span></summary>
-      <div class="body">
+    <details class="tc-acc" id="tc-acc-refs">
+      <summary><span class="tc-n">09</span>별첨 · 참고 정책 및 법령 근거자료<span class="tc-chev"></span></summary>
+      <div class="tc-body">
         <p><strong>조회·확인 기준일 2026년 12월 16일.</strong> 아래 수치는 각 기관 공식 자료·공고로 확인한 값이고, 계산기의 생애최초·신생아 특례·스트레스 DSR·취득세 로직도 이 표를 따릅니다. 고시가 바뀌면 표와 계산기를 함께 고칩니다.</p>
-        <div class="tbl-wrap">
+        <div class="tc-tbl-wrap">
           <table>
             <thead><tr><th>정책명</th><th>소관기관</th><th>시행일 · 기준일</th><th>적용 수치</th><th>비고</th></tr></thead>
             <tbody>
-              <tr><td>생애최초 주택구입 주담대 LTV</td><td>금융위원회</td><td>2025.6.28 시행<br>(2026.12.16 확인)</td><td class="num">수도권·규제 70%<br>비수도권·비규제 80%</td><td>수도권·규제는 6개월 내 전입 의무</td></tr>
-              <tr><td>수도권·규제지역 주택구입 목적 주담대 금액상한</td><td>금융위원회</td><td>2025.10.16 시행<br>(2026.12.16 확인)</td><td class="num">15억 이하 6억<br>15~25억 4억<br>25억 초과 2억</td><td>LTV와 별개로 함께 적용</td></tr>
-              <tr><td>생애최초 주택 취득세 감면</td><td>행정안전부<br>지특법 제36조의3</td><td>법률 제21738호<br>2026.6.2 시행<br>일몰 2028.12.31</td><td class="num">12억 이하<br>200만원 한도<br>(소형·인구감소 300만)</td><td>2026.1.1부터 3개월 전입 요건 삭제<br>3년 내 매각·증여·임대 시 추징</td></tr>
-              <tr><td>2026년 지방세제 개편안(40세 미만 300만원)</td><td>행정안전부</td><td>국회 계류<br>(2026.12.3 확인)</td><td class="num">미시행</td><td>통과 시 2027.1.1 취득분부터, 현 계산기 미반영</td></tr>
-              <tr><td>신생아 특례 디딤돌대출</td><td>국토교통부<br>주택도시기금</td><td>금리 2026.11.26 고시<br>(2026.12.16 확인)</td><td class="num">9억 이하·85㎡ 이하<br>한도 4억<br>LTV 70%(생애최초 80%)<br>DTI 60%<br>금리 1.8~4.5%</td><td>소득 1.3억(맞벌이 2억)·순자산 5.11억<br>'25.6.27 이전 계약은 5억</td></tr>
-              <tr><td>3단계 스트레스 DSR</td><td>금융위원회<br>공고 제2026-362호</td><td>2026.7.1~12.31</td><td class="num">수도권 변동 +3.0%p<br>5년혼합 +2.4%p<br>5년주기 +1.2%p<br>지방 변동 +0.75%p</td><td>지방 2단계 유예, 2027년 값 미공표</td></tr>
-              <tr><td>취득세 표준세율</td><td>지방세법 제11조</td><td>2026.7.1 시행</td><td class="num">6억 이하 1%<br>6~9억 (가액/3억×2−3)%<br>9억 초과 3%</td><td>세율 소수 넷째 자리, 세액 10원 미만 절사</td></tr>
-              <tr><td>다주택 중과세율</td><td>지방세법 제13조의2</td><td>2026.7.1 시행</td><td class="num">조정 2주택 8%<br>조정 3주택+ 12%<br>비조정 3주택 8%</td><td>세대 단위 주택 수, 취득하는 집 소재지 기준</td></tr>
-              <tr><td>지방교육세·농어촌특별세</td><td>지방세법 제151조<br>농특세법 제5조</td><td>2026.7.1 시행</td><td class="num">교육세 10%(중과 0.4%)<br>농특세 85㎡ 초과 0.2%<br>8%중과 0.6% · 12%중과 1.0%</td><td>85㎡ 이하 농특세 없음</td></tr>
-              <tr><td>조정대상지역 지정 현황</td><td>국토교통부</td><td>2026.7.1 시행<br>(2026.12.16 확인)</td><td class="num">서울 25개 자치구 전역<br>경기 15곳</td><td>반기마다 재검토, 계약 전 고시 확인</td></tr>
-              <tr><td>일시적 2주택 중과 제외</td><td>지방세법 시행령 제28조의5</td><td>2026.10.1 시행</td><td class="num">3년 내 처분<br>(둘 다 조정지역 2년)</td><td>기한 초과 시 중과세액 추징</td></tr>
-              <tr><td>주택 매매 중개보수 상한요율</td><td>서울시 조례 별표1<br>공인중개사법 시행규칙</td><td>2021.12.30 시행<br>(2026.12.16 확인)</td><td class="num">0.4~0.7%<br>5천만 미만 0.6%(25만)<br>2억 미만 0.5%(80만)</td><td>부가세 별도, 상한 안에서 협의</td></tr>
+              <tr><td>생애최초 주택구입 주담대 LTV</td><td>금융위원회</td><td>2025.6.28 시행<br>(2026.12.16 확인)</td><td class="tc-num">수도권·규제 70%<br>비수도권·비규제 80%</td><td>수도권·규제는 6개월 내 전입 의무</td></tr>
+              <tr><td>수도권·규제지역 주택구입 목적 주담대 금액상한</td><td>금융위원회</td><td>2025.10.16 시행<br>(2026.12.16 확인)</td><td class="tc-num">15억 이하 6억<br>15~25억 4억<br>25억 초과 2억</td><td>LTV와 별개로 함께 적용</td></tr>
+              <tr><td>생애최초 주택 취득세 감면</td><td>행정안전부<br>지특법 제36조의3</td><td>법률 제21738호<br>2026.6.2 시행<br>일몰 2028.12.31</td><td class="tc-num">12억 이하<br>200만원 한도<br>(소형·인구감소 300만)</td><td>2026.1.1부터 3개월 전입 요건 삭제<br>3년 내 매각·증여·임대 시 추징</td></tr>
+              <tr><td>2026년 지방세제 개편안(40세 미만 300만원)</td><td>행정안전부</td><td>국회 계류<br>(2026.12.3 확인)</td><td class="tc-num">미시행</td><td>통과 시 2027.1.1 취득분부터, 현 계산기 미반영</td></tr>
+              <tr><td>신생아 특례 디딤돌대출</td><td>국토교통부<br>주택도시기금</td><td>금리 2026.11.26 고시<br>(2026.12.16 확인)</td><td class="tc-num">9억 이하·85㎡ 이하<br>한도 4억<br>LTV 70%(생애최초 80%)<br>DTI 60%<br>금리 1.8~4.5%</td><td>소득 1.3억(맞벌이 2억)·순자산 5.11억<br>'25.6.27 이전 계약은 5억</td></tr>
+              <tr><td>3단계 스트레스 DSR</td><td>금융위원회<br>공고 제2026-362호</td><td>2026.7.1~12.31</td><td class="tc-num">수도권 변동 +3.0%p<br>5년혼합 +2.4%p<br>5년주기 +1.2%p<br>지방 변동 +0.75%p</td><td>지방 2단계 유예, 2027년 값 미공표</td></tr>
+              <tr><td>취득세 표준세율</td><td>지방세법 제11조</td><td>2026.7.1 시행</td><td class="tc-num">6억 이하 1%<br>6~9억 (가액/3억×2−3)%<br>9억 초과 3%</td><td>세율 소수 넷째 자리, 세액 10원 미만 절사</td></tr>
+              <tr><td>다주택 중과세율</td><td>지방세법 제13조의2</td><td>2026.7.1 시행</td><td class="tc-num">조정 2주택 8%<br>조정 3주택+ 12%<br>비조정 3주택 8%</td><td>세대 단위 주택 수, 취득하는 집 소재지 기준</td></tr>
+              <tr><td>지방교육세·농어촌특별세</td><td>지방세법 제151조<br>농특세법 제5조</td><td>2026.7.1 시행</td><td class="tc-num">교육세 10%(중과 0.4%)<br>농특세 85㎡ 초과 0.2%<br>8%중과 0.6% · 12%중과 1.0%</td><td>85㎡ 이하 농특세 없음</td></tr>
+              <tr><td>조정대상지역 지정 현황</td><td>국토교통부</td><td>2026.7.1 시행<br>(2026.12.16 확인)</td><td class="tc-num">서울 25개 자치구 전역<br>경기 15곳</td><td>반기마다 재검토, 계약 전 고시 확인</td></tr>
+              <tr><td>일시적 2주택 중과 제외</td><td>지방세법 시행령 제28조의5</td><td>2026.10.1 시행</td><td class="tc-num">3년 내 처분<br>(둘 다 조정지역 2년)</td><td>기한 초과 시 중과세액 추징</td></tr>
+              <tr><td>주택 매매 중개보수 상한요율</td><td>서울시 조례 별표1<br>공인중개사법 시행규칙</td><td>2021.12.30 시행<br>(2026.12.16 확인)</td><td class="tc-num">0.4~0.7%<br>5천만 미만 0.6%(25만)<br>2억 미만 0.5%(80만)</td><td>부가세 별도, 상한 안에서 협의</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="refs">
+        <p class="tc-refs">
           · 금융위원회 보도자료·행정지도 <a href="https://www.fsc.go.kr" target="_blank" rel="noopener">fsc.go.kr</a><br>
           · 국가법령정보센터 — 지방세법·지방세특례제한법·농어촌특별세법 <a href="https://www.law.go.kr" target="_blank" rel="noopener">law.go.kr</a><br>
           · 주택도시기금 — 신생아 특례 디딤돌 <a href="https://nhuf.molit.go.kr" target="_blank" rel="noopener">nhuf.molit.go.kr</a><br>
           · 서울시 이택스 — 취득세·중개보수 <a href="https://etax.seoul.go.kr" target="_blank" rel="noopener">etax.seoul.go.kr</a> · <a href="https://land.seoul.go.kr/land/broker/brokerageCommission.do" target="_blank" rel="noopener">서울부동산정보광장</a><br>
           · 국토교통부 — 조정대상지역·실거래가 <a href="https://rt.molit.go.kr" target="_blank" rel="noopener">rt.molit.go.kr</a>
         </p>
-        <p>같은 근거자료를 파일로도 남겨 둡니다(제작용 <span class="param">POLICY_REFERENCES.md</span>). 숫자가 하나라도 다르면 이 표를 먼저 고치고, 그다음 계산기 상수를 고칩니다.</p>
+        <p>같은 근거자료를 파일로도 남겨 둡니다(제작용 <span class="tc-param">POLICY_REFERENCES.md</span>). 숫자가 하나라도 다르면 이 표를 먼저 고치고, 그다음 계산기 상수를 고칩니다.</p>
       </div>
     </details>
 
     <!-- ===== [AD SLOT C] 300×250 (가이드 하단) =====
-         배포 시: 위 '광고 자리 C' <div class="ad"> 를 지우고 300×250 단위 코드를 붙여넣기.
+         배포 시: 위 '광고 자리 C' <div class="tc-ad"> 를 지우고 300×250 단위 코드를 붙여넣기.
     -->
-    <div class="ad" data-h="250" role="complementary" aria-label="광고 자리">
+    <div class="tc-ad" data-h="250" role="complementary" aria-label="광고 자리">
       <b>광고 자리 C · 300×250</b>가이드 하단 배너
     </div>
   </section>
 
   <!-- ================= 푸터 ================= -->
-  <footer class="foot">
-    <p class="brandline">@budongsan.hanip.kr · 부동산 한입</p>
-    <div class="foot-disc">
+  <footer class="tc-foot">
+    <p class="tc-brandline">@budongsan.hanip.kr · 부동산 한입</p>
+    <div class="tc-foot-disc">
       <b>※ 면책 및 유의 사항</b>
       본 계산기는 참고용 추정치이며, 실제 대출 한도·금리(신용도·방공제 MCI/MCG·우대금리·소득 인정 기준 등) 및 세금·등기 비용은 금융기관 심사 및 관할 지자체·세무 신고 시 차이가 발생할 수 있습니다. 실제 계약·대출 실행 전 반드시 해당 금융기관·세무사·법무사를 통해 최종 확인하시기 바라며, 본 서비스는 계산 결과에 따른 거래·투자 판단에 대해 <strong>법적 책임을 지지 않습니다.</strong>
     </div>
-    <p class="disc">이 계산기는 공개된 세율·요율로 만든 <strong>참고용 추정 도구</strong>입니다. 실제 세액·수수료·대출 한도는 개별 요건과 금융기관 심사에 따라 달라지며, 결과에 대한 법적 효력이 없습니다. 투자 권유가 아닙니다.</p>
-    <p class="disc">기준일 2026년 12월 16일 · 계산은 이 기기 안에서만 이뤄지고, 입력값은 이 브라우저에만 저장되며 서버로 보내지 않습니다.</p>
-    <button class="ad-toggle" type="button" id="tc-ad-toggle" aria-pressed="false">광고 자리 보기</button>
+    <p class="tc-disc">이 계산기는 공개된 세율·요율로 만든 <strong>참고용 추정 도구</strong>입니다. 실제 세액·수수료·대출 한도는 개별 요건과 금융기관 심사에 따라 달라지며, 결과에 대한 법적 효력이 없습니다. 투자 권유가 아닙니다.</p>
+    <p class="tc-disc">기준일 2026년 12월 16일 · 계산은 이 기기 안에서만 이뤄지고, 입력값은 이 브라우저에만 저장되며 서버로 보내지 않습니다.</p>
+    <button class="tc-ad-toggle" type="button" id="tc-ad-toggle" aria-pressed="false">광고 자리 보기</button>
   </footer>
 
 </div>
 
-<div class="toast" id="tc-toast" role="status" aria-live="polite">복사했어요</div>
+<div class="tc-toast" id="tc-toast" role="status" aria-live="polite">복사했어요</div>
 
-<div class="sheet" id="tc-sheet" hidden>
-  <div class="sheet-in">
+<div class="tc-sheet" id="tc-sheet" hidden>
+  <div class="tc-sheet-in">
     <h3>아래 내용을 길게 눌러 복사하세요</h3>
     <textarea id="tc-sheet-text" readonly spellcheck="false"></textarea>
-    <div class="row">
-      <button type="button" class="primary" id="tc-sheet-copy">전체 선택해서 복사</button>
+    <div class="tc-row">
+      <button type="button" class="tc-primary" id="tc-sheet-copy">전체 선택해서 복사</button>
       <button type="button" id="tc-sheet-close">닫기</button>
     </div>
   </div>
@@ -9219,24 +9248,24 @@ HUB_DATA.nearStations = {
   }
   function ensureNameChip(){
     if(!S.name) return null;
-    var box = document.querySelector(".chips");
+    var box = document.querySelector(".tc-chips");
     if(!box || typeof box.insertBefore !== "function") return null;
-    var list = box.querySelectorAll(".chip"), match = null;
+    var list = box.querySelectorAll(".tc-chip"), match = null;
     for(var i = 0; i < list.length; i++){
       if(list[i].dataset && list[i].dataset.name === S.name){ match = list[i]; break; }
     }
     if(match) return match;
     var btn = document.createElement("button");
-    btn.className = "chip";
+    btn.className = "tc-chip";
     btn.type = "button";
     btn.dataset.name = S.name;
     btn.dataset.price = String(S.price);
     btn.setAttribute("aria-pressed", "true");
     var nm = document.createElement("span");
-    nm.className = "nm";
+    nm.className = "tc-nm";
     nm.textContent = S.name;
     var pr = document.createElement("span");
-    pr.className = "pr";
+    pr.className = "tc-pr";
     pr.textContent = chipPriceText(S.price);
     btn.appendChild(nm);
     btn.appendChild(pr);
@@ -9322,7 +9351,7 @@ HUB_DATA.nearStations = {
       hint += " · 서울 무주택 LTV 40% 초과"; warn = true;
     }
     $("cash-hint").textContent = hint;
-    $("cash-hint").className = warn ? "hint warn" : "hint";
+    $("cash-hint").className = warn ? "tc-hint tc-warn" : "tc-hint";
   }
 
   /* ---------- 렌더: 초기자금 ---------- */
@@ -9428,7 +9457,7 @@ HUB_DATA.nearStations = {
     });
   }
   function pairHTML(k, v){
-    return '<div class="cond-pair"><span class="k">' + k + '</span><span class="v">' + v + '</span></div>';
+    return '<div class="tc-cond-pair"><span class="tc-k">' + k + '</span><span class="tc-v">' + v + '</span></div>';
   }
 
   function renderCond(){
@@ -9448,11 +9477,11 @@ HUB_DATA.nearStations = {
       : (S.houses === 2 ? "2주택 · 취득세 8%" : "3주택+ · 취득세 12%");
 
     if(S.first || S.newborn || S.houses > 1){
-      H.push('<div class="cond-region">');
-      H.push('<span class="k">지역 기준</span>');
-      H.push('<div class="seg" role="group" aria-label="지역 기준">');
-      H.push('<button class="seg-btn" type="button" data-act="rg-metro" aria-pressed="' + (S.region === "metro" ? "true" : "false") + '">수도권·규제 70%</button>');
-      H.push('<button class="seg-btn" type="button" data-act="rg-local" aria-pressed="' + (S.region === "local" ? "true" : "false") + '">비수도권 80%</button>');
+      H.push('<div class="tc-cond-region">');
+      H.push('<span class="tc-k">지역 기준</span>');
+      H.push('<div class="tc-seg" role="group" aria-label="지역 기준">');
+      H.push('<button class="tc-seg-btn" type="button" data-act="rg-metro" aria-pressed="' + (S.region === "metro" ? "true" : "false") + '">수도권·규제 70%</button>');
+      H.push('<button class="tc-seg-btn" type="button" data-act="rg-local" aria-pressed="' + (S.region === "local" ? "true" : "false") + '">비수도권 80%</button>');
       H.push('</div>');
       H.push('</div>');
     }
@@ -9460,47 +9489,47 @@ HUB_DATA.nearStations = {
     // 생애최초
     if(S.first && d.first.on){
       var incl = d.first.minCash * MAN + costCalc({ price: S.price, houses: S.houses, over85: S.over85, first: S.first }).total;
-      H.push('<div class="cond-sec">');
-      H.push('<div class="cond-sec-h"><span class="em">🌱</span>생애최초 · LTV ' + ltvPct + '%</div>');
+      H.push('<div class="tc-cond-sec">');
+      H.push('<div class="tc-cond-sec-h"><span class="tc-em">🌱</span>생애최초 · LTV ' + ltvPct + '%</div>');
       H.push(pairHTML("최대 대출 가능액", toMan(d.first.max * MAN)));
       H.push(pairHTML("최소 필요 현금", toMan(d.first.minCash * MAN) + '<small>집값 기준</small>'));
       H.push(pairHTML("취득세·비용 포함", "약 " + toMan(incl)));
       H.push(pairHTML("금액 상한", toMan(d.first.cap * MAN) + '<small>' + (S.region === "metro" ? (S.price <= 150000 ? "15억 이하 주택" : S.price <= 250000 ? "15~25억 주택" : "25억 초과 주택") : "지방·은행 자체") + '</small>'));
-      H.push('<p class="cond-note' + (d.first.taxEligible ? '' : ' warn') + '">' + (d.first.taxEligible
+      H.push('<p class="tc-cond-note' + (d.first.taxEligible ? '' : ' tc-warn') + '">' + (d.first.taxEligible
         ? "취득세 감면(최대 200만원)도 탭 2에 함께 적용됩니다. 지방교육세·농특세는 감면되지 않습니다."
         : "매매가 12억 초과 → 취득세 감면은 대상이 아닙니다. 대출 한도만 적용됩니다.") + '</p>');
-      H.push('<p class="cond-note">' + (S.region === "local"
+      H.push('<p class="tc-cond-note">' + (S.region === "local"
         ? "비수도권·비규제지역은 LTV 80%까지 가능하지만, 실제 한도는 은행 심사로 정해집니다."
         : "수도권·규제지역 생애최초는 70%이고 6개월 내 전입 의무가 있습니다(2025.6.28~).") + '</p>');
-      H.push('<div class="cond-acts"><button class="cond-btn" type="button" data-act="fill">LTV ' + ltvPct + '% 한도 채우기</button></div>');
+      H.push('<div class="tc-cond-acts"><button class="tc-cond-btn" type="button" data-act="fill">LTV ' + ltvPct + '% 한도 채우기</button></div>');
       H.push('</div>');
     }
 
     // 신생아 특례
     if(S.newborn){
-      H.push('<div class="cond-sec">');
-      H.push('<div class="cond-sec-h"><span class="em">👶</span>신생아 특례 · 9억 이하</div>');
+      H.push('<div class="tc-cond-sec">');
+      H.push('<div class="tc-cond-sec-h"><span class="tc-em">👶</span>신생아 특례 · 9억 이하</div>');
       if(d.newborn.eligible){
         H.push(pairHTML("특례 한도", toMan(d.newborn.cap * MAN) + '<small>2025.6.27 이전 계약 5억</small>'));
         H.push(pairHTML("특례 기준 최대 대출", toMan(d.newborn.max * MAN)));
         H.push(pairHTML("특례 금리", d.newborn.rateMin + "~" + d.newborn.rateMax + "%" + '<small>2026.11.26 고시</small>'));
-        H.push('<p class="cond-note">부부합산 소득 1억 3,000만원(맞벌이 2억)·순자산 5억 1,100만원·전용 85㎡ 이하 요건입니다. 금리는 소득·만기별로 달라집니다.</p>');
-        H.push('<div class="cond-acts"><button class="cond-btn ghost" type="button" data-act="rate">특례 금리 ' + d.newborn.rateRef + '% 적용</button></div>');
+        H.push('<p class="tc-cond-note">부부합산 소득 1억 3,000만원(맞벌이 2억)·순자산 5억 1,100만원·전용 85㎡ 이하 요건입니다. 금리는 소득·만기별로 달라집니다.</p>');
+        H.push('<div class="tc-cond-acts"><button class="tc-cond-btn tc-ghost" type="button" data-act="rate">특례 금리 ' + d.newborn.rateRef + '% 적용</button></div>');
       } else {
-        H.push('<p class="cond-note warn">매매가가 9억원을 넘어 신생아 특례 대상이 아닙니다. 평가액 9억원 이하 주택만 신청할 수 있습니다.</p>');
+        H.push('<p class="tc-cond-note tc-warn">매매가가 9억원을 넘어 신생아 특례 대상이 아닙니다. 평가액 9억원 이하 주택만 신청할 수 있습니다.</p>');
       }
       H.push('</div>');
     }
 
     // 갈아타기 · 다주택
     if(S.houses > 1){
-      H.push('<div class="cond-sec">');
-      H.push('<div class="cond-sec-h"><span class="em">🏡</span>' + (S.houses === 2 ? "1주택 갈아타기 · 취득 후 2주택" : "다주택 · 취득 후 3주택+") + '</div>');
+      H.push('<div class="tc-cond-sec">');
+      H.push('<div class="tc-cond-sec-h"><span class="tc-em">🏡</span>' + (S.houses === 2 ? "1주택 갈아타기 · 취득 후 2주택" : "다주택 · 취득 후 3주택+") + '</div>');
       H.push(pairHTML("취득세율", S.houses === 2 ? "8%" : "12%"));
       H.push(pairHTML("지방교육세", "0.4% (중과 고정)"));
       H.push(pairHTML("농어촌특별세", S.over85 ? (S.houses === 2 ? "0.6%" : "1.0%") : "없음 (85㎡ 이하)"));
-      H.push('<p class="cond-note">생애최초·신생아 특례는 1주택 취득일 때만 쓸 수 있습니다. 일시적 2주택은 기간 내 처분하면 기본세율로 돌아갑니다(둘 다 조정대상지역 2년, 그 밖 3년).</p>');
-      H.push('<div class="cond-acts"><button class="cond-btn ghost" type="button" data-act="houses1">1주택으로 되돌리기</button></div>');
+      H.push('<p class="tc-cond-note">생애최초·신생아 특례는 1주택 취득일 때만 쓸 수 있습니다. 일시적 2주택은 기간 내 처분하면 기본세율로 돌아갑니다(둘 다 조정대상지역 2년, 그 밖 3년).</p>');
+      H.push('<div class="tc-cond-acts"><button class="tc-cond-btn tc-ghost" type="button" data-act="houses1">1주택으로 되돌리기</button></div>');
       H.push('</div>');
     }
 
@@ -9513,17 +9542,17 @@ HUB_DATA.nearStations = {
     var d = demandOf();
     var loan = [], cost = [];
     if(d.first.on){
-      loan.push('<span class="bdg">🌱 생애최초 LTV ' + Math.round(d.ltv*100) + '% · 최대 ' + toManShort(d.first.max * MAN) + '</span>');
-      cost.push('<span class="bdg">🌱 생애최초 감면 · ' + (d.first.taxEligible ? '최대 200만원' : '12억 초과 대상 아님') + '</span>');
+      loan.push('<span class="tc-bdg">🌱 생애최초 LTV ' + Math.round(d.ltv*100) + '% · 최대 ' + toManShort(d.first.max * MAN) + '</span>');
+      cost.push('<span class="tc-bdg">🌱 생애최초 감면 · ' + (d.first.taxEligible ? '최대 200만원' : '12억 초과 대상 아님') + '</span>');
     }
     if(S.newborn){
       var nb = d.newborn.eligible
-        ? '<span class="bdg">👶 신생아 특례 한도 ' + toManShort(d.newborn.cap * MAN) + ' · 참고 ' + d.newborn.rateRef + '%</span>'
-        : '<span class="bdg">👶 신생아 특례 · 9억 초과 대상 아님</span>';
+        ? '<span class="tc-bdg">👶 신생아 특례 한도 ' + toManShort(d.newborn.cap * MAN) + ' · 참고 ' + d.newborn.rateRef + '%</span>'
+        : '<span class="tc-bdg">👶 신생아 특례 · 9억 초과 대상 아님</span>';
       loan.push(nb); cost.push(nb);
     }
     if(S.houses > 1){
-      var hb = '<span class="bdg">🏡 ' + (S.houses === 2 ? '갈아타기 2주택 · 취득세 8%' : '다주택 · 취득세 12%') + '</span>';
+      var hb = '<span class="tc-bdg">🏡 ' + (S.houses === 2 ? '갈아타기 2주택 · 취득세 8%' : '다주택 · 취득세 12%') + '</span>';
       loan.push(hb); cost.push(hb);
     }
     $("lv-cond").innerHTML = loan.join("");
@@ -9534,7 +9563,7 @@ HUB_DATA.nearStations = {
 
   /* ---------- 입력창에 상태 반영 (사용자 입력 중에는 부르지 않음) ---------- */
   function paintInputs(){
-    document.querySelectorAll(".js-price").forEach(function(inp){
+    document.querySelectorAll(".tc-js-price").forEach(function(inp){
       inp.value = S.price ? comma(S.price) : "";
     });
     $("cash").value = S.cash ? comma(S.cash) : "";
@@ -9580,7 +9609,7 @@ HUB_DATA.nearStations = {
       : (S.price > 120000 ? "12억원 초과라 대상이 아닙니다" : "해당하면 취득세에서 최대 200만원을 뺍니다");
 
     // 프리셋 칩 상태 (?name= 으로 들어온 단지명이 있으면 이름 일치로 활성화)
-    document.querySelectorAll(".chip").forEach(function(chip){
+    document.querySelectorAll(".tc-chip").forEach(function(chip){
       var on = S.name ? (chip.dataset.name === S.name) : (+chip.dataset.price === S.price);
       chip.setAttribute("aria-pressed", on ? "true" : "false");
     });
@@ -9590,7 +9619,7 @@ HUB_DATA.nearStations = {
     ["stamp-loan","stamp-cost"].forEach(function(id){
       var el = $(id);
       el.querySelector("span:last-child").textContent = stampText;
-      if(S.name) el.classList.add("on"); else el.classList.remove("on");
+      if(S.name) el.classList.add("tc-on"); else el.classList.remove("tc-on");
     });
 
     renderLoan();
@@ -9700,9 +9729,9 @@ HUB_DATA.nearStations = {
   function toast(msg){
     var t = $("toast");
     t.textContent = msg;
-    t.classList.add("on");
+    t.classList.add("tc-on");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ t.classList.remove("on"); }, 1600);
+    toastTimer = setTimeout(function(){ t.classList.remove("tc-on"); }, 1600);
   }
 
   function showSheet(text){
@@ -9737,14 +9766,14 @@ HUB_DATA.nearStations = {
   /* ---------- 이벤트 ---------- */
   function bind(){
     // 매매가 (두 탭 공유)
-    document.querySelectorAll(".js-price").forEach(function(inp){
+    document.querySelectorAll(".tc-js-price").forEach(function(inp){
       inp.addEventListener("input", function(){
         fmtCaret(inp);
         S.price = Math.min(intOf(inp), 999999);
         S.name = "";
         save("price", S.price);
         save("name", "");
-        document.querySelectorAll(".js-price").forEach(function(o){
+        document.querySelectorAll(".tc-js-price").forEach(function(o){
           if(o !== inp) o.value = inp.value;
         });
         renderAll(false);
@@ -9938,7 +9967,7 @@ HUB_DATA.nearStations = {
     });
 
     // 프리셋
-    document.querySelectorAll(".chip").forEach(function(chip){
+    document.querySelectorAll(".tc-chip").forEach(function(chip){
       chip.addEventListener("click", function(){
         S.price = +chip.dataset.price;
         S.name = chip.dataset.name;
@@ -9948,14 +9977,14 @@ HUB_DATA.nearStations = {
         // 스탬프 다시 찍기
         ["stamp-loan","stamp-cost"].forEach(function(id){
           var el = $(id);
-          el.classList.remove("on");
+          el.classList.remove("tc-on");
           void el.offsetWidth;
-          el.classList.add("on");
+          el.classList.add("tc-on");
         });
         var hero = document.getElementById("tc-panel-cost").hidden ? $("lv-hero") : $("cs-hero");
-        hero.classList.remove("flash");
+        hero.classList.remove("tc-flash");
         void hero.offsetWidth;
-        hero.classList.add("flash");
+        hero.classList.add("tc-flash");
         toast(chip.dataset.name + " 적용");
       });
     });
@@ -9996,8 +10025,8 @@ HUB_DATA.nearStations = {
 
     // 광고 자리 보기
     $("ad-toggle").addEventListener("click", function(){
-      var on = !TC_ROOT() && TC_ROOT().classList.contains("show-ads");
-      TC_ROOT() && TC_ROOT().classList.toggle("show-ads", on);
+      var on = !document.body.classList.contains("tc-show-ads");
+      TC_ROOT() && TC_ROOT().classList.toggle("tc-show-ads", on);
       $("ad-toggle").setAttribute("aria-pressed", on ? "true" : "false");
       $("ad-toggle").textContent = on ? "광고 자리 숨기기" : "광고 자리 보기";
     });
@@ -10034,7 +10063,7 @@ HUB_DATA.nearStations = {
   if(params && params.touched && params.touched.name){
     ["stamp-loan","stamp-cost"].forEach(function(id){
       var el = $(id);
-      el.classList.remove("on"); void el.offsetWidth; el.classList.add("on");
+      el.classList.remove("tc-on"); void el.offsetWidth; el.classList.add("tc-on");
     });
   }
 })();
