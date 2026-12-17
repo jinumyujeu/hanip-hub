@@ -151,14 +151,15 @@
 
     /* ---------- Tabs (sticky segmented tab bar) ---------- */
     .tabs-wrap{position:sticky;top:0;z-index:40;margin:8px -18px 0;padding:0;background:rgba(245,246,248,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);border-bottom:1px solid var(--line-strong);box-shadow:0 4px 14px rgba(15,23,42,.06)}
-    .tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;max-width:1120px;margin:0 auto;padding:6px 10px 0}
+    .tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;max-width:1120px;margin:0 auto;padding:6px 10px 0}
     .tab{position:relative;display:flex;align-items:center;justify-content:center;gap:5px;min-width:0;padding:10px 2px 9px;border:0;border-radius:10px 10px 0 0;background:transparent;color:var(--ink-2);font:inherit;font-size:13.5px;font-weight:700;letter-spacing:-.03em;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
     .tab:hover{background:rgba(11,31,58,.06);color:var(--navy)}
     .tab[aria-pressed="true"]{background:var(--navy);color:#fbf7ec;box-shadow:inset 0 -3px 0 #c2562c}
     .tab .cnt{font-size:11.5px;font-weight:600;padding:0;border-radius:0;background:none;color:inherit;opacity:.58;font-variant-numeric:tabular-nums;line-height:1.35}
     .tab[aria-pressed="true"] .cnt{background:none;color:inherit;opacity:.85}
     .tab[data-cat="life"][aria-pressed="true"]{background:#c2562c;box-shadow:inset 0 -3px 0 #0b1f3a}
-    @media(max-width:420px){.tabs{padding:5px 6px 0;gap:3px}.tab{font-size:13.5px;padding:10px 1px 9px;gap:4px}.tab .cnt{font-size:11.5px}}
+    @media(max-width:420px){.tabs{padding:5px 5px 0;gap:2px}.tab{font-size:12px;padding:9px 1px 8px;gap:3px;letter-spacing:-.045em}.tab .cnt{font-size:10.5px}}
+    @media(max-width:350px){.tab{font-size:11px;gap:2px}.tab .cnt{font-size:9.5px}}
     @media(min-width:820px){.tab{font-size:14px;padding:11px 4px 10px}.tab .cnt{font-size:12px}}
 
     /* ---------- Briefing ---------- */
@@ -207,6 +208,7 @@
     .cat-events{color:#b54708}
     .cat-life{color:var(--blue)}
     .cat-deals{color:#8a6512}
+    .cat-trade{color:#0b6e75}
     .new-mark{flex:none;margin-left:6px;font-size:10px;font-weight:800;letter-spacing:.06em;color:#067647;line-height:1.35}
     .badge-row{display:inline-flex;align-items:center;gap:4px;flex-wrap:nowrap;flex:none}
     .badge-dday{display:inline-flex;align-items:center;font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;line-height:1.25;white-space:nowrap}
@@ -340,6 +342,70 @@
     .rchip[aria-pressed="true"] .rcnt{background:rgba(255,255,255,.24)}
     .card-foot .cta-btn,.card-foot .cta-sub-btn{font-family:inherit;cursor:pointer;border:0}
     .card-foot .cta-sub-btn{background:none;padding:0}
+
+
+    /* ---------- 📊 실거래 탭: 필터 · 카드 ---------- */
+    .trade-bar{margin:0 2px 12px;padding:12px 12px 10px;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+    .trade-bar[hidden]{display:none}
+    .tf-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+    .tf-title{font-size:12.5px;font-weight:800;color:var(--navy)}
+    .tf-src{font-size:10.8px;color:#64748b;font-weight:600}
+    .tf-row{display:flex;align-items:flex-start;gap:6px;padding:5px 0;border-top:1px dashed var(--line)}
+    .tf-label{flex:none;width:42px;padding-top:6px;font-size:11.3px;font-weight:800;color:#64748b;letter-spacing:-.01em}
+    .tf-chips{display:flex;flex-wrap:wrap;gap:5px;min-width:0}
+    .tchip{display:inline-flex;align-items:center;padding:5px 10px;border-radius:999px;border:1px solid var(--line-strong);background:var(--paper);color:var(--ink-2);font:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+    .tchip:hover{border-color:#0b6e75}
+    .tchip[aria-pressed="true"]{background:#0b6e75;border-color:#0b6e75;color:#fff;box-shadow:0 4px 12px rgba(11,110,117,.2)}
+    .tf-sort{display:flex;align-items:center;gap:6px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+    .tf-sort label{font-size:11.3px;font-weight:800;color:#64748b;flex:none;width:42px}
+    .tf-sort select{flex:1 1 auto;min-width:0;height:36px;border:1.5px solid var(--line-strong);border-radius:9px;background:var(--paper);padding:0 10px;font:inherit;font-size:12.8px;font-weight:700;color:var(--ink)}
+    .trade-card .card-title .t-area{display:inline-block;font-size:11.5px;font-weight:700;color:#0b6e75;background:#e7f4f4;border:1px solid #c5e3e3;border-radius:6px;padding:0 6px;vertical-align:2px;letter-spacing:-.01em;white-space:nowrap}
+    .t-chg{display:inline-flex;align-items:center;gap:3px;padding:3px 8px;border-radius:999px;font-size:11.8px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+    .t-chg.t-up{color:#b42318;background:var(--red-soft)}
+    .t-chg.t-down{color:#1d4ed8;background:var(--blue-soft)}
+    .t-chg.t-flat{color:#475569;background:#eef2f6}
+    .t-price{margin:7px 0 0;font-family:var(--serif);font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--navy);line-height:1.2}
+    .t-when{margin:2px 0 0;font-size:12.5px;color:#475569;font-weight:700}
+    .t-compare{margin:7px 0 0;padding:7px 9px;border-radius:9px;background:#f4f8f8;border:1px solid #dcecec;font-size:12.3px;line-height:1.55;color:#334155;word-break:keep-all}
+    .t-compare span{white-space:nowrap}
+    .t-compare b{font-weight:800;color:var(--navy)}
+    .t-compare em{font-style:normal;font-weight:800}
+    .trade-card .card-meta{-webkit-line-clamp:2}
+    .trade-card .card-summary{-webkit-line-clamp:3}
+
+    /* ---------- 위치 지도 (OSM embed + 좌표 카드 fallback) ---------- */
+    .dt-map{margin-top:10px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#f8fafc}
+    .dt-map-frame{position:relative;width:100%;height:190px;background:#e8eef3}
+    .dt-map-frame iframe{width:100%;height:100%;border:0;display:block}
+    .dt-map-fallback{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:11px 12px;background:linear-gradient(135deg,#f2f8f8,#eef4fa);min-height:78px}
+    .dt-map-pin{flex:none;font-size:19px;line-height:1}
+    .dt-map-tx{display:flex;flex-direction:column;min-width:0;flex:1 1 170px}
+    .dt-map-tx strong{font-size:12.8px;font-weight:800;color:var(--navy);line-height:1.35}
+    .dt-map-tx small{font-size:11.2px;color:#64748b;line-height:1.4;word-break:keep-all}
+    .dt-map-coord{flex:none;font-size:10.8px;font-weight:700;color:#475569;font-variant-numeric:tabular-nums;white-space:nowrap;margin-left:auto}
+    .dt-map-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 10px;border-top:1px solid var(--line);background:#fff}
+    .dt-map-links a{display:inline-flex;align-items:center;gap:3px;padding:5px 9px;border-radius:8px;border:1px solid var(--line-strong);background:#fff;font-size:11.6px;font-weight:800;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+    .dt-map-links a:hover{border-color:var(--emerald);color:var(--emerald)}
+    .dt-map-osm{margin-left:auto;font-size:10px;color:#94a3b8;font-weight:600}
+    .dt-map-note{margin:0;padding:7px 10px;border-top:1px dashed var(--line);font-size:11px;color:#64748b;line-height:1.5;background:#fff}
+
+    /* ---------- 실거래 상세 ---------- */
+    .dt-trade-hero{display:flex;flex-direction:column;gap:1px;padding:12px 13px;border-radius:12px;background:#0f2a44;color:#f7f3e7}
+    .dt-trade-k{font-size:11px;font-weight:700;color:#b8c6da}
+    .dt-trade-price{font-family:var(--serif);font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+    .dt-trade-when{font-size:12px;color:#dce3ee;font-weight:600}
+    .dt-compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+    .dt-compare-grid>div{padding:9px 11px;border-radius:11px;background:#f8fafc;border:1px solid var(--line);min-width:0}
+    .dt-compare-grid span{display:block;font-size:11px;font-weight:800;color:#64748b}
+    .dt-compare-grid strong{display:block;font-size:12.5px;font-weight:800;color:#0f172a;margin-top:2px}
+    .dt-compare-grid em{display:block;font-style:normal;font-size:12px;font-weight:800;color:#334155;margin-top:1px}
+    .dt-compare-grid strong.t-up{color:#b42318}
+    .dt-compare-grid strong.t-down{color:#1d4ed8}
+    .dt-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+    .dt-stat{padding:9px 11px;border-radius:11px;background:#f8fafc;border:1px solid var(--line);min-width:0}
+    .dt-stat span{display:block;font-size:11px;font-weight:700;color:#64748b}
+    .dt-stat strong{display:block;font-size:13px;font-weight:800;color:var(--navy);margin-top:1px;font-variant-numeric:tabular-nums;word-break:keep-all}
+    @media(min-width:560px){.dt-stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
     /* ---------- 살림 calculator: 원본(movein-calc) 스타일을 .movein-wrap 안으로 스코프 ---------- */
     .movein-wrap{--bg:#FAF6EF;
@@ -762,7 +828,7 @@
       <span class="brand-mark" aria-hidden="true">한</span>
       <span>
         <p class="brand-name">한입 생활·재테크 보드</p>
-        <p class="brand-sub">청약 · 무료 이벤트 · 계산기 · 특가를 매주 한입에</p>
+        <p class="brand-sub">실거래 · 청약 · 무료 이벤트 · 계산기 · 특가를 매주 한입에</p>
       </span>
     </a>
     <nav class="sns-nav" aria-label="부동산 한입 SNS">
@@ -794,7 +860,7 @@
   <!-- Hero (compact) -->
   <section class="hero" aria-labelledby="heroTitle">
     <div class="hero-top">
-      <h1 class="hero-title" id="heroTitle">이번 주 <em>청약·이벤트·계산기</em> 한입에</h1>
+      <h1 class="hero-title" id="heroTitle">이번 주 <em>실거래·청약·이벤트</em> 한입에</h1>
       <span class="hero-kicker">WEEKLY HUB · 매주 목요일 갱신</span>
     </div>
     <div class="hero-sum">
@@ -804,7 +870,7 @@
     <div class="search-box">
       <svg class="search-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4" stroke-linecap="round"/></svg>
       <label class="skip" for="q">검색</label>
-      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="청약·지역, 이벤트, 계산기 검색" />
+      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="실거래·청약·지역, 이벤트, 계산기 검색" />
       <button class="search-clear" id="clearQ" type="button" aria-label="검색어 지우기">✕</button>
     </div>
   </section>
@@ -832,6 +898,7 @@
       <span class="board-count" id="resultCount" aria-live="polite"></span>
     </div>
     <div class="region-bar" id="regionBar" role="group" aria-label="청약 지역 필터" hidden></div>
+    <div class="trade-bar" id="tradeBar" role="group" aria-label="실거래 필터·정렬" hidden></div>
     <div class="cards" id="cards"></div>
     <div class="more-wrap" id="moreWrap"></div>
     <p class="empty" id="empty">검색 결과가 없어요. 다른 키워드로 검색하거나 카테고리를 바꿔 보세요.</p>
@@ -1357,12 +1424,14 @@ const HUB_DATA = {
   ftcDisclosure: "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
   categories: [
     { id: "all",     icon: "🗂️", label: "전체" },
+    { id: "trade",   icon: "📊", label: "실거래" },
     { id: "housing", icon: "🏘️", label: "청약" },
     { id: "events",  icon: "🎁", label: "이벤트" },
     { id: "life",    icon: "🧮", label: "계산기" },
     { id: "deals",   icon: "🏷️", label: "특가" }
   ],
   catMeta: {
+    trade:   { label: "실거래", cls: "cat-trade",   listTitle: "📊 실거래" },
     housing: { label: "청약",   cls: "cat-housing", listTitle: "🏘️ 청약" },
     events:  { label: "이벤트", cls: "cat-events",  listTitle: "🎁 무료 이벤트" },
     life:    { label: "계산기", cls: "cat-life",    listTitle: "🧮 계산기" },
@@ -1400,6 +1469,7 @@ const HUB_DATA = {
       chips: ["서울 서초", "146세대", "상한제", "입주 2027.02"],
       /* 상세 요약 — 청약홈 공고(2026-12-17 조회)·사업주체 자료로 확인한 값만 입력. 미확인 항목은 문구로 명시 */
       detail: {
+        geo: { lat: 37.482184, lng: 127.016224 },
         headline: "3호선 남부터미널역 도보 1분 초역세권 · 분양가상한제 후분양 — 계약금 10%만 내고 2027년 2월 입주",
         spec: [
           ["위치", "서울 서초구 서초동 1448번지"],
@@ -1470,6 +1540,7 @@ const HUB_DATA = {
       summary: "분양가 4억 3,000만~5억 6,130만원. 특별공급 12.14, 1순위 12.16, 2순위 12.17 · 발표 12.23 · 입주 2029년 8월.",
       chips: ["경기 용인", "564세대", "상한제", "입주 2029.08"],
       detail: {
+        geo: { lat: 37.161467, lng: 127.316129 },
         headline: "SK하이닉스 공장 바로 앞 산업단지 564세대 — 특별공급이 96%, 비규제지역이라 전국에서 청약할 수 있습니다",
         spec: [
           ["위치", "경기 용인시 처인구 원삼면 · 용인반도체클러스터 일반산업단지 D2블록"],
@@ -1535,6 +1606,7 @@ const HUB_DATA = {
       summary: "분양가 5억 5,700만~9억 6,200만원. 1순위 12.15, 2순위 12.17 · 발표 12.23 · 입주 2029년 6월. 소수 취소분 공고입니다.",
       chips: ["경기 의왕", "16세대", "조합원 취소분", "입주 2029.06"],
       detail: {
+        geo: { lat: 37.32088, lng: 126.955831 },
         headline: "총 297세대 중 조합원이 포기한 16세대만 나온 취소분 — 84㎡A가 9억 2,600만~9억 6,200만원",
         spec: [
           ["위치", "경기 의왕시 삼동 244-1번지 일원"],
@@ -1604,6 +1676,7 @@ const HUB_DATA = {
       summary: "분양가 4억 4,770만~6억 1,581만원. 1순위 12.15 · 2순위 12.17 · 발표 2027.1.6 · 입주 2030년 8월.",
       chips: ["경기 의정부", "354세대", "공공분양", "입주 2030.08"],
       detail: {
+        geo: { lat: 37.727221, lng: 127.098576 },
         headline: "LH 공공분양 354세대 — 59㎡가 4억 4,700만원대, 계약금 10%에 중도금은 6회 분납",
         spec: [
           ["위치", "경기 의정부시 고산동 698번지 일원 · 의정부법조타운 공공주택지구 S1블록"],
@@ -1669,6 +1742,7 @@ const HUB_DATA = {
       summary: "분양가 4억 4,794만~5억 9,374만원. 1순위 12.15 · 2순위 12.17 · 발표 2027.1.5 · 입주 2030년 1월.",
       chips: ["경기 의정부", "544세대", "공공분양", "입주 2030.01"],
       detail: {
+        geo: { lat: 37.724572, lng: 127.102013 },
         headline: "LH 공공분양 544세대 — 59㎡ 4억 4,800만원대·81㎡ 5억 9,300만원대, S1블록과 함께 12.18 접수 마감",
         spec: [
           ["위치", "경기 의정부시 고산동 536번지 일원 · 의정부법조타운 공공주택지구 S3블록"],
@@ -1735,6 +1809,7 @@ const HUB_DATA = {
       summary: "분양가 4억 534만~4억 7,048만원. 1순위 12.21 · 입주 2030년 4월. 접수기간과 일정은 청약홈 공고문에서 한 번 더 확인하세요.",
       chips: ["경기 시흥", "301세대", "공공분양 본청약", "입주 2030.04"],
       detail: {
+        geo: { lat: 37.34221, lng: 126.775127 },
         headline: "301세대 중 이번에 새로 나온 건 110세대 — 59㎡ 4억 2,900만원대, 나머지 191세대는 사전청약 당첨자 몫",
         spec: [
           ["위치", "경기 시흥시 거모동·군자동 일원 · 시흥거모 공공주택지구 A-10블록"],
@@ -1800,6 +1875,7 @@ const HUB_DATA = {
       summary: "분양가 1억 9,540만~14억 9,330만원. 특공 12.21 · 1순위 12.22 · 2순위 12.24 · 발표 12.31 · 입주 2030년 5월.",
       chips: ["경기 성남", "140세대", "규제지역", "입주 2030.05"],
       detail: {
+        geo: { lat: 37.450236, lng: 127.16055 },
         headline: "8호선 남한산성입구역 직선 150m 초역세권 140세대 — 59㎡가 11억원대, 계약금은 5%",
         spec: [
           ["위치", "경기 성남시 중원구 금광동 4071번지 일원"],
@@ -1869,6 +1945,7 @@ const HUB_DATA = {
       summary: "분양가 3억 977만~4억 4,600만원. 당첨자 발표 12.29 · 입주 2027년 1월.",
       chips: ["경기 시흥", "3세대", "조합원 취소분", "입주 2027.01"],
       detail: {
+        geo: { lat: 37.430798, lng: 126.795182 },
         headline: "이미 지어진 218세대 중 3세대만 — 계약금 10% 내고 30일 뒤 잔금 90%, 바로 입주",
         spec: [
           ["위치", "경기 시흥시 은행동 289-31번지 일원"],
@@ -1933,6 +2010,7 @@ const HUB_DATA = {
       summary: "이번 주 금요일 당첨자 발표. 청약통장 없이도 신청할 수 있는 무순위 청약이었습니다. 다음 차수 공고는 청약홈에서 확인하세요.",
       chips: ["서울 구로", "18세대", "무순위", "발표 12.18"],
       detail: {
+        geo: { lat: 37.487746, lng: 126.837469 },
         headline: "12차까지 나온 무순위 18세대 — 청약통장 없이 추첨, 접수는 끝났고 12.18 발표만 남았습니다",
         spec: [
           ["위치", "서울 구로구 오리로 1165"],
@@ -2261,6 +2339,1319 @@ const HUB_DATA = {
   ]
 };
 
+/* =====================================================================
+   📊 실거래 데이터 — 국토교통부 실거래가 신고 자료(house.manuz 2026-12-17 갱신) 기준
+   · 단지 정보(세대수·준공·복도유형·동수·최고층)는 K-apt 공동주택관리정보시스템(2026-12-17 조회)·아실 교차확인
+   · 금액 단위: 만원
+   ===================================================================== */
+HUB_DATA.trades = [
+  {
+    "id": "t-jamsil-els",
+    "name": "잠실엘스",
+    "band": "84㎡",
+    "areaGroup": "84",
+    "pyeong": "34평",
+    "regionGroup": "서울",
+    "region": "서울 송파구 잠실동",
+    "addr": "서울특별시 송파구 올림픽로 99",
+    "jibun": "서울특별시 송파구 잠실동 19",
+    "lat": 37.5153679,
+    "lng": 127.0823929,
+    "households": 5678,
+    "built": "2008.09.30",
+    "corridor": "계단식",
+    "dongs": 72,
+    "topFloor": 34,
+    "area": 84,
+    "price": 334000,
+    "date": "2026-12-05",
+    "floor": 5,
+    "prevPrice": 318000,
+    "prevDate": "2026-11-23",
+    "prevFloor": 20,
+    "changePct": 5.03,
+    "changeAmt": 16000,
+    "trade3Total": 27,
+    "trade3Same": 20,
+    "median3": 319000,
+    "min3": 310000,
+    "max3": 337000,
+    "recent": [
+      {
+        "date": "2026-12-05",
+        "area": "84㎡",
+        "floor": 5,
+        "price": 334000
+      },
+      {
+        "date": "2026-11-23",
+        "area": "84㎡",
+        "floor": 20,
+        "price": 318000
+      },
+      {
+        "date": "2026-11-23",
+        "area": "84㎡",
+        "floor": 8,
+        "price": 312000
+      },
+      {
+        "date": "2026-11-14",
+        "area": "84㎡",
+        "floor": 21,
+        "price": 320000
+      },
+      {
+        "date": "2026-11-11",
+        "area": "84㎡",
+        "floor": 28,
+        "price": 315000
+      },
+      {
+        "date": "2026-11-11",
+        "area": "84㎡",
+        "floor": 7,
+        "price": 312500
+      },
+      {
+        "date": "2026-11-11",
+        "area": "84㎡",
+        "floor": 9,
+        "price": 315000
+      },
+      {
+        "date": "2026-11-10",
+        "area": "84㎡",
+        "floor": 15,
+        "price": 328000
+      }
+    ],
+    "factors": [
+      "직전 84㎡ 거래(11.23, 20층, 31억8,000만원)보다 15개 층 낮은 5층에서 1억6,000만원 높게 신고됐습니다. 층수만으로는 설명되지 않는 거래입니다.",
+      "최근 3개월 84㎡ 20건 · 중앙값 31억9,000만원, 범위 31억~33억7,000만원으로 31억~33억대에 형성됐습니다.",
+      "5,678세대 계단식 대단지(2008년 준공, 72개동·최고 34층)입니다."
+    ],
+    "regionShort": "서울 송파구"
+  },
+  {
+    "id": "t-jamsil-lecents",
+    "name": "잠실리센츠",
+    "band": "84㎡",
+    "areaGroup": "84",
+    "pyeong": "34평",
+    "regionGroup": "서울",
+    "region": "서울 송파구 잠실동",
+    "addr": "서울특별시 송파구 올림픽로 135",
+    "jibun": "서울특별시 송파구 잠실동 22",
+    "lat": 37.5131532,
+    "lng": 127.0865228,
+    "households": 5563,
+    "built": "2008.07.31",
+    "corridor": "혼합식",
+    "dongs": 65,
+    "topFloor": 33,
+    "area": 84,
+    "price": 310000,
+    "date": "2026-11-28",
+    "floor": 21,
+    "prevPrice": 322000,
+    "prevDate": "2026-11-27",
+    "prevFloor": 7,
+    "changePct": -3.73,
+    "changeAmt": -12000,
+    "trade3Total": 27,
+    "trade3Same": 15,
+    "median3": 336000,
+    "min3": 310000,
+    "max3": 355000,
+    "recent": [
+      {
+        "date": "2026-11-28",
+        "area": "84㎡",
+        "floor": 21,
+        "price": 310000
+      },
+      {
+        "date": "2026-11-27",
+        "area": "84㎡",
+        "floor": 7,
+        "price": 322000
+      },
+      {
+        "date": "2026-11-10",
+        "area": "84㎡",
+        "floor": 18,
+        "price": 339000
+      },
+      {
+        "date": "2026-11-09",
+        "area": "84㎡",
+        "floor": 22,
+        "price": 348000
+      },
+      {
+        "date": "2026-11-07",
+        "area": "84㎡",
+        "floor": 21,
+        "price": 325000
+      },
+      {
+        "date": "2026-11-07",
+        "area": "84㎡",
+        "floor": 14,
+        "price": 333000
+      },
+      {
+        "date": "2026-11-05",
+        "area": "84㎡",
+        "floor": 20,
+        "price": 340000
+      },
+      {
+        "date": "2026-11-02",
+        "area": "84㎡",
+        "floor": 17,
+        "price": 352000
+      }
+    ],
+    "factors": [
+      "직전 84㎡ 거래(11.27, 7층, 32억2,000만원)보다 14개 층 높은 21층에서 1억2,000만원 낮게 신고됐습니다.",
+      "같은 21층 거래가 11.7 32억5,000만원에서 11.28 31억원으로 3주 만에 1억5,000만원 하락했습니다.",
+      "최근 3개월 84㎡ 15건 · 중앙값 33억6,000만원(31억~35억5,000만원). 5,563세대 혼합식 단지(2008년, 65개동·최고 33층)입니다."
+    ],
+    "regionShort": "서울 송파구"
+  },
+  {
+    "id": "t-godeok-gracium",
+    "name": "고덕 그라시움",
+    "band": "84㎡",
+    "areaGroup": "84",
+    "pyeong": "34평",
+    "regionGroup": "서울",
+    "region": "서울 강동구 고덕동",
+    "addr": "서울특별시 강동구 고덕로 333",
+    "jibun": "서울특별시 강동구 고덕동 212",
+    "lat": 37.5580523,
+    "lng": 127.1685971,
+    "households": 4932,
+    "built": "2019.09.27",
+    "corridor": "계단식",
+    "dongs": 53,
+    "topFloor": 35,
+    "area": 84,
+    "price": 249500,
+    "date": "2026-12-12",
+    "floor": 13,
+    "prevPrice": 250000,
+    "prevDate": "2026-11-21",
+    "prevFloor": 8,
+    "changePct": -0.2,
+    "changeAmt": -500,
+    "trade3Total": 13,
+    "trade3Same": 5,
+    "median3": 250000,
+    "min3": 225000,
+    "max3": 255000,
+    "recent": [
+      {
+        "date": "2026-12-12",
+        "area": "84㎡",
+        "floor": 13,
+        "price": 249500
+      },
+      {
+        "date": "2026-11-21",
+        "area": "84㎡",
+        "floor": 8,
+        "price": 250000
+      },
+      {
+        "date": "2026-11-14",
+        "area": "84㎡",
+        "floor": 29,
+        "price": 250000
+      },
+      {
+        "date": "2026-11-10",
+        "area": "84㎡",
+        "floor": 20,
+        "price": 225000
+      },
+      {
+        "date": "2026-10-03",
+        "area": "84㎡",
+        "floor": 13,
+        "price": 255000
+      },
+      {
+        "date": "2026-09-12",
+        "area": "84㎡",
+        "floor": 5,
+        "price": 245000
+      },
+      {
+        "date": "2026-07-16",
+        "area": "84㎡",
+        "floor": 22,
+        "price": 249000
+      },
+      {
+        "date": "2026-06-27",
+        "area": "84㎡",
+        "floor": 18,
+        "price": 254500
+      }
+    ],
+    "factors": [
+      "직전 84㎡ 거래(11.21, 8층, 25억원)보다 5개 층 높은 13층에서 5,000만원 낮게 거래돼 변동 폭이 작았습니다.",
+      "같은 13층 거래가 10.3 25억5,000만원에서 12.12 24억9,500만원으로 5,500만원 하락했습니다.",
+      "최근 3개월 84㎡ 5건 · 중앙값 25억원(22억5,000만~25억5,000만원). 4,932세대 계단식 대단지(2019년, 53개동·최고 35층)입니다."
+    ],
+    "note": "11.10 20층 22억5,000만원 1건은 같은 기간 84㎡의 다른 거래(24억5,000만~25억5,000만원)보다 2억원 이상 낮게 신고돼 공개자료상 사유는 확인되지 않습니다.",
+    "regionShort": "서울 강동구"
+  },
+  {
+    "id": "t-gwacheon-xi",
+    "name": "과천자이",
+    "band": "84㎡",
+    "areaGroup": "84",
+    "pyeong": "34평",
+    "regionGroup": "경기·인천",
+    "region": "경기 과천시 별양동",
+    "addr": "경기도 과천시 별양로 110",
+    "jibun": "경기도 과천시 별양동 52",
+    "lat": 37.4285103,
+    "lng": 126.9987844,
+    "households": 2099,
+    "built": "2022.03.18",
+    "corridor": "계단식",
+    "dongs": 27,
+    "topFloor": 35,
+    "area": 84,
+    "price": 248000,
+    "date": "2026-11-29",
+    "floor": 8,
+    "prevPrice": 261500,
+    "prevDate": "2026-11-07",
+    "prevFloor": 32,
+    "changePct": -5.16,
+    "changeAmt": -13500,
+    "trade3Total": 5,
+    "trade3Same": 4,
+    "median3": 251500,
+    "min3": 245000,
+    "max3": 261500,
+    "recent": [
+      {
+        "date": "2026-11-29",
+        "area": "84㎡",
+        "floor": 8,
+        "price": 248000
+      },
+      {
+        "date": "2026-11-07",
+        "area": "84㎡",
+        "floor": 32,
+        "price": 261500
+      },
+      {
+        "date": "2026-10-30",
+        "area": "84㎡",
+        "floor": 24,
+        "price": 245000
+      },
+      {
+        "date": "2026-10-17",
+        "area": "84㎡",
+        "floor": 25,
+        "price": 255000
+      },
+      {
+        "date": "2026-08-29",
+        "area": "84㎡",
+        "floor": 28,
+        "price": 259000
+      },
+      {
+        "date": "2026-08-08",
+        "area": "84㎡",
+        "floor": 32,
+        "price": 255000
+      },
+      {
+        "date": "2026-07-06",
+        "area": "84㎡",
+        "floor": 1,
+        "price": 229500
+      },
+      {
+        "date": "2026-05-25",
+        "area": "84㎡",
+        "floor": 28,
+        "price": 239000
+      }
+    ],
+    "factors": [
+      "직전 84㎡ 거래(11.7, 32층, 26억1,500만원)보다 24개 층 낮은 8층 거래로 1억3,500만원 낮게 신고됐습니다.",
+      "최근 3개월 84㎡ 4건 · 중앙값 25억1,500만원(24억5,000만~26억1,500만원)입니다.",
+      "2,099세대 계단식 대단지(2022년 준공, 27개동·최고 35층)입니다."
+    ],
+    "regionShort": "경기 과천시"
+  },
+  {
+    "id": "t-raemian-hillstate-godeok",
+    "name": "래미안힐스테이트 고덕",
+    "band": "59㎡",
+    "areaGroup": "59",
+    "pyeong": "24평",
+    "regionGroup": "서울",
+    "region": "서울 강동구 고덕동",
+    "addr": "서울특별시 강동구 아리수로50길 50",
+    "jibun": "서울특별시 강동구 고덕동 670",
+    "lat": 37.5594482,
+    "lng": 127.149423,
+    "households": 3658,
+    "built": "2016.12.29",
+    "corridor": "계단식",
+    "dongs": 51,
+    "topFloor": 35,
+    "area": 59,
+    "price": 194500,
+    "date": "2026-11-27",
+    "floor": 6,
+    "prevPrice": 189000,
+    "prevDate": "2026-11-06",
+    "prevFloor": 15,
+    "changePct": 2.91,
+    "changeAmt": 5500,
+    "trade3Total": 11,
+    "trade3Same": 3,
+    "median3": 191000,
+    "min3": 189000,
+    "max3": 194500,
+    "recent": [
+      {
+        "date": "2026-11-27",
+        "area": "59㎡",
+        "floor": 6,
+        "price": 194500
+      },
+      {
+        "date": "2026-11-06",
+        "area": "59㎡",
+        "floor": 15,
+        "price": 189000
+      },
+      {
+        "date": "2026-10-07",
+        "area": "59㎡",
+        "floor": 11,
+        "price": 191000
+      },
+      {
+        "date": "2026-09-10",
+        "area": "59㎡",
+        "floor": 34,
+        "price": 180000
+      },
+      {
+        "date": "2026-08-15",
+        "area": "59㎡",
+        "floor": 11,
+        "price": 195000
+      },
+      {
+        "date": "2026-08-12",
+        "area": "59㎡",
+        "floor": 25,
+        "price": 189000
+      },
+      {
+        "date": "2026-05-23",
+        "area": "59㎡",
+        "floor": 2,
+        "price": 169000
+      }
+    ],
+    "factors": [
+      "직전 59㎡ 거래(11.6, 15층, 18억9,000만원)보다 9개 층 낮은 6층에서 5,500만원 높게 거래됐습니다.",
+      "최근 3개월 59㎡ 3건 · 중앙값 19억1,000만원(18억9,000만~19억4,500만원)으로 완만한 상승 흐름입니다.",
+      "3,658세대 계단식 대단지(2016년, 51개동·최고 35층)입니다. 참고로 84㎡는 11.28 24층 21억원으로 직전 84㎡(11.7, 27층, 22억원)보다 1억원 낮게 거래됐습니다."
+    ],
+    "regionShort": "서울 강동구"
+  },
+  {
+    "id": "t-sindorim-taeyoung",
+    "name": "신도림태영타운",
+    "band": "84㎡",
+    "areaGroup": "84",
+    "pyeong": "34평",
+    "regionGroup": "서울",
+    "region": "서울 구로구 구로동",
+    "addr": "서울특별시 구로구 새말로 93",
+    "jibun": "서울특별시 구로구 구로동 1267",
+    "lat": 37.5060762,
+    "lng": 126.8886287,
+    "households": 1252,
+    "built": "2000.12.22",
+    "corridor": "계단식",
+    "dongs": 13,
+    "topFloor": 27,
+    "area": 84,
+    "price": 149000,
+    "date": "2026-11-05",
+    "floor": 9,
+    "prevPrice": 148500,
+    "prevDate": "2026-10-25",
+    "prevFloor": 17,
+    "changePct": 0.34,
+    "changeAmt": 500,
+    "trade3Total": 9,
+    "trade3Same": 8,
+    "median3": 148500,
+    "min3": 140000,
+    "max3": 149500,
+    "recent": [
+      {
+        "date": "2026-11-05",
+        "area": "84㎡",
+        "floor": 9,
+        "price": 149000
+      },
+      {
+        "date": "2026-10-25",
+        "area": "84㎡",
+        "floor": 17,
+        "price": 148500
+      },
+      {
+        "date": "2026-10-24",
+        "area": "84㎡",
+        "floor": 8,
+        "price": 149000
+      },
+      {
+        "date": "2026-10-23",
+        "area": "84㎡",
+        "floor": 11,
+        "price": 148500
+      },
+      {
+        "date": "2026-10-01",
+        "area": "84㎡",
+        "floor": 21,
+        "price": 143000
+      },
+      {
+        "date": "2026-10-01",
+        "area": "84㎡",
+        "floor": 9,
+        "price": 143000
+      },
+      {
+        "date": "2026-09-30",
+        "area": "84㎡",
+        "floor": 15,
+        "price": 149500
+      },
+      {
+        "date": "2026-09-27",
+        "area": "84㎡",
+        "floor": 16,
+        "price": 140000
+      }
+    ],
+    "factors": [
+      "직전 84㎡ 거래(10.25, 17층, 14억8,500만원)보다 8개 층 낮은 9층에서 500만원 높게 거래됐습니다. 같은 9층 거래(10.1) 14억3,000만원보다는 6,000만원 높습니다.",
+      "최근 3개월 84㎡ 8건 · 중앙값 14억8,500만원(14억~14억9,500만원)으로 14억~15억원대에 모여 있습니다.",
+      "1,252세대 계단식 단지(2000년, 13개동·최고 27층)입니다."
+    ],
+    "note": "9.4 3층 8억3,200만원 1건은 다른 84㎡ 거래와 크게 달라 공개자료상 사유가 확인되지 않으며, 최근 3개월(9.17 이후) 집계에도 포함되지 않습니다.",
+    "regionShort": "서울 구로구"
+  },
+  {
+    "id": "t-bundang-parkriver",
+    "name": "분당더샵파크리버",
+    "band": "85㎡",
+    "areaGroup": "84",
+    "pyeong": "34평",
+    "regionGroup": "경기·인천",
+    "region": "경기 성남시 분당구 정자동",
+    "addr": "경기도 성남시 분당구 돌마로 171",
+    "jibun": "경기도 성남시 분당구 정자동 215",
+    "lat": 37.3551269,
+    "lng": 127.1172616,
+    "households": 506,
+    "built": "2021.10.21",
+    "corridor": "계단식",
+    "dongs": 5,
+    "topFloor": 34,
+    "area": 85,
+    "price": 189000,
+    "date": "2026-12-02",
+    "floor": 25,
+    "prevPrice": 184000,
+    "prevDate": "2026-10-30",
+    "prevFloor": 27,
+    "changePct": 2.72,
+    "changeAmt": 5000,
+    "trade3Total": 4,
+    "trade3Same": 2,
+    "median3": 186500,
+    "min3": 184000,
+    "max3": 189000,
+    "recent": [
+      {
+        "date": "2026-12-02",
+        "area": "85㎡",
+        "floor": 25,
+        "price": 189000
+      },
+      {
+        "date": "2026-10-30",
+        "area": "85㎡",
+        "floor": 27,
+        "price": 184000
+      },
+      {
+        "date": "2026-08-17",
+        "area": "85㎡",
+        "floor": 11,
+        "price": 184500
+      },
+      {
+        "date": "2026-05-16",
+        "area": "85㎡",
+        "floor": 14,
+        "price": 177000
+      },
+      {
+        "date": "2026-04-10",
+        "area": "85㎡",
+        "floor": 8,
+        "price": 175000
+      },
+      {
+        "date": "2026-01-30",
+        "area": "85㎡",
+        "floor": 26,
+        "price": 180000
+      },
+      {
+        "date": "2026-01-03",
+        "area": "85㎡",
+        "floor": 24,
+        "price": 177000
+      },
+      {
+        "date": "2025-12-20",
+        "area": "85㎡",
+        "floor": 3,
+        "price": 155000
+      }
+    ],
+    "factors": [
+      "직전 85㎡ 거래(10.30, 27층, 18억4,000만원)보다 2개 층 낮은 25층에서 5,000만원 높게 거래됐습니다.",
+      "최근 3개월 85㎡ 2건(18억4,000만~18억9,000만원) · 같은 기간 84㎡ 1건(11.4, 18억7,500만원), 59㎡ 1건(10.11, 16억7,000만원)입니다.",
+      "506세대 계단식 단지(2021년, 5개동·최고 34층)로 500세대 이상·1,000세대 미만입니다."
+    ],
+    "regionShort": "경기 성남시"
+  },
+  {
+    "id": "t-misa-prugio",
+    "name": "미사강변푸르지오",
+    "band": "84㎡",
+    "areaGroup": "84",
+    "pyeong": "34평",
+    "regionGroup": "경기·인천",
+    "region": "경기 하남시 망월동",
+    "addr": "경기도 하남시 미사강변대로 165",
+    "jibun": "경기도 하남시 망월동 1060",
+    "lat": 37.5647437,
+    "lng": 127.1840831,
+    "households": 1188,
+    "built": "2016.04.22",
+    "corridor": "계단식",
+    "dongs": 15,
+    "topFloor": 29,
+    "area": 84,
+    "price": 168000,
+    "date": "2026-11-14",
+    "floor": 14,
+    "prevPrice": 149000,
+    "prevDate": "2026-11-13",
+    "prevFloor": 6,
+    "changePct": 12.75,
+    "changeAmt": 19000,
+    "trade3Total": 7,
+    "trade3Same": 7,
+    "median3": 152000,
+    "min3": 135000,
+    "max3": 168000,
+    "recent": [
+      {
+        "date": "2026-11-14",
+        "area": "84㎡",
+        "floor": 14,
+        "price": 168000
+      },
+      {
+        "date": "2026-11-13",
+        "area": "84㎡",
+        "floor": 6,
+        "price": 149000
+      },
+      {
+        "date": "2026-10-31",
+        "area": "84㎡",
+        "floor": 22,
+        "price": 166000
+      },
+      {
+        "date": "2026-10-31",
+        "area": "84㎡",
+        "floor": 1,
+        "price": 135000
+      },
+      {
+        "date": "2026-10-16",
+        "area": "84㎡",
+        "floor": 5,
+        "price": 152000
+      },
+      {
+        "date": "2026-10-08",
+        "area": "84㎡",
+        "floor": 21,
+        "price": 159000
+      },
+      {
+        "date": "2026-09-23",
+        "area": "84㎡",
+        "floor": 19,
+        "price": 138000
+      },
+      {
+        "date": "2026-08-24",
+        "area": "84㎡",
+        "floor": 8,
+        "price": 146000
+      }
+    ],
+    "factors": [
+      "직전 84㎡ 거래(11.13, 6층, 14억9,000만원)보다 8개 층 높은 14층에서 1억9,000만원 높게 신고돼 최근 3개월 84㎡ 최고가입니다.",
+      "최근 3개월 84㎡ 7건 · 중앙값 15억2,000만원(13억5,000만~16억8,000만원)으로 층수·가격 편차가 큽니다(10.31 1층 13억5,000만원).",
+      "1,188세대 계단식 단지(2016년, 15개동·최고 29층)입니다."
+    ],
+    "regionShort": "경기 하남시"
+  },
+  {
+    "id": "t-chowon-daerim",
+    "name": "초원대림",
+    "band": "59㎡",
+    "areaGroup": "59",
+    "pyeong": "24평",
+    "regionGroup": "경기·인천",
+    "region": "경기 안양시 동안구 평촌동",
+    "addr": "경기도 안양시 동안구 귀인로 237",
+    "jibun": "경기도 안양시 동안구 평촌동 898-2",
+    "lat": 37.3878811,
+    "lng": 126.9646411,
+    "households": 1035,
+    "built": "1993.11.15",
+    "corridor": "혼합식",
+    "dongs": 12,
+    "topFloor": 25,
+    "area": 59,
+    "price": 107200,
+    "date": "2026-11-21",
+    "floor": 10,
+    "prevPrice": 104800,
+    "prevDate": "2026-11-12",
+    "prevFloor": 12,
+    "changePct": 2.29,
+    "changeAmt": 2400,
+    "trade3Total": 12,
+    "trade3Same": 7,
+    "median3": 104800,
+    "min3": 94500,
+    "max3": 107200,
+    "recent": [
+      {
+        "date": "2026-11-21",
+        "area": "59㎡",
+        "floor": 10,
+        "price": 107200
+      },
+      {
+        "date": "2026-11-12",
+        "area": "59㎡",
+        "floor": 12,
+        "price": 104800
+      },
+      {
+        "date": "2026-11-07",
+        "area": "59㎡",
+        "floor": 11,
+        "price": 100700
+      },
+      {
+        "date": "2026-11-04",
+        "area": "59㎡",
+        "floor": 3,
+        "price": 94500
+      },
+      {
+        "date": "2026-10-31",
+        "area": "59㎡",
+        "floor": 4,
+        "price": 107000
+      },
+      {
+        "date": "2026-10-19",
+        "area": "59㎡",
+        "floor": 11,
+        "price": 106200
+      },
+      {
+        "date": "2026-10-15",
+        "area": "59㎡",
+        "floor": 3,
+        "price": 100000
+      },
+      {
+        "date": "2026-09-06",
+        "area": "59㎡",
+        "floor": 15,
+        "price": 105000
+      }
+    ],
+    "factors": [
+      "직전 59㎡ 거래(11.12, 12층, 10억4,800만원)보다 2개 층 낮은 10층에서 2,400만원 높게 거래됐습니다.",
+      "최근 3개월 59㎡ 7건 · 중앙값 10억4,800만원(9억4,500만~10억7,200만원). 3층 거래 2건(9억4,500만원·10억원)이 낮게 형성됐습니다.",
+      "1,035세대 혼합식 단지(1993년, 12개동·최고 25층)입니다."
+    ],
+    "regionShort": "경기 안양시"
+  },
+  {
+    "id": "t-hillstate-jungdong",
+    "name": "힐스테이트 중동",
+    "band": "84㎡",
+    "areaGroup": "84",
+    "pyeong": "34평",
+    "regionGroup": "경기·인천",
+    "region": "경기 부천시 원미구 중동",
+    "addr": "경기도 부천시 원미구 길주로 234",
+    "jibun": "경기도 부천시 원미구 중동 1301",
+    "lat": 37.5031065,
+    "lng": 126.7680972,
+    "households": 999,
+    "built": "2022.02.16",
+    "corridor": "기타",
+    "dongs": 6,
+    "topFloor": 49,
+    "area": 84,
+    "price": 118000,
+    "date": "2026-12-09",
+    "floor": 21,
+    "prevPrice": 119000,
+    "prevDate": "2026-11-21",
+    "prevFloor": 47,
+    "changePct": -0.84,
+    "changeAmt": -1000,
+    "trade3Total": 12,
+    "trade3Same": 11,
+    "median3": 120000,
+    "min3": 111800,
+    "max3": 129000,
+    "recent": [
+      {
+        "date": "2026-12-09",
+        "area": "84㎡",
+        "floor": 21,
+        "price": 118000
+      },
+      {
+        "date": "2026-11-21",
+        "area": "84㎡",
+        "floor": 47,
+        "price": 119000
+      },
+      {
+        "date": "2026-10-30",
+        "area": "84㎡",
+        "floor": 32,
+        "price": 123500
+      },
+      {
+        "date": "2026-10-27",
+        "area": "84㎡",
+        "floor": 38,
+        "price": 120000
+      },
+      {
+        "date": "2026-10-26",
+        "area": "84㎡",
+        "floor": 33,
+        "price": 119000
+      },
+      {
+        "date": "2026-10-21",
+        "area": "84㎡",
+        "floor": 23,
+        "price": 116000
+      },
+      {
+        "date": "2026-10-12",
+        "area": "84㎡",
+        "floor": 34,
+        "price": 120800
+      },
+      {
+        "date": "2026-10-03",
+        "area": "84㎡",
+        "floor": 44,
+        "price": 124500
+      }
+    ],
+    "factors": [
+      "직전 84㎡ 거래(11.21, 47층, 11억9,000만원)보다 26개 층 낮은 21층에서 1,000만원 낮게 거래됐습니다. 같은 21층 거래(9.1) 11억7,000만원보다는 1,000만원 높습니다.",
+      "최근 3개월 84㎡ 11건 · 중앙값 12억원(11억1,800만~12억9,000만원)입니다.",
+      "999세대(6개동·최고 49층, 2022년 준공)로 500세대 이상·1,000세대 미만입니다. K-apt 복도유형은 '기타'로 표기돼 계단식·복도식 구분이 확인되지 않습니다."
+    ],
+    "note": "K-apt 복도유형이 '기타'로 표기돼 있어 계단식·복도식 여부는 확인되지 않습니다.",
+    "regionShort": "경기 부천시"
+  },
+  {
+    "id": "t-sanggye-jugong6",
+    "name": "상계주공6단지",
+    "band": "58㎡",
+    "areaGroup": "59",
+    "pyeong": "24평",
+    "regionGroup": "서울",
+    "region": "서울 노원구 상계동",
+    "addr": "서울특별시 노원구 노해로 508",
+    "jibun": "서울특별시 노원구 상계동 720",
+    "lat": 37.653276,
+    "lng": 127.0664862,
+    "households": 2646,
+    "built": "1988.05.13",
+    "corridor": "복도식",
+    "dongs": 28,
+    "topFloor": 15,
+    "area": 58,
+    "price": 78900,
+    "date": "2026-12-05",
+    "floor": 15,
+    "prevPrice": 83500,
+    "prevDate": "2026-12-02",
+    "prevFloor": 9,
+    "changePct": -5.51,
+    "changeAmt": -4600,
+    "trade3Total": 21,
+    "trade3Same": 9,
+    "median3": 82000,
+    "min3": 78900,
+    "max3": 86000,
+    "recent": [
+      {
+        "date": "2026-12-05",
+        "area": "58㎡",
+        "floor": 15,
+        "price": 78900
+      },
+      {
+        "date": "2026-12-02",
+        "area": "58㎡",
+        "floor": 9,
+        "price": 83500
+      },
+      {
+        "date": "2026-11-19",
+        "area": "58㎡",
+        "floor": 14,
+        "price": 83000
+      },
+      {
+        "date": "2026-11-09",
+        "area": "58㎡",
+        "floor": 9,
+        "price": 86000
+      },
+      {
+        "date": "2026-10-31",
+        "area": "58㎡",
+        "floor": 2,
+        "price": 80500
+      },
+      {
+        "date": "2026-10-23",
+        "area": "58㎡",
+        "floor": 12,
+        "price": 80500
+      },
+      {
+        "date": "2026-10-10",
+        "area": "58㎡",
+        "floor": 5,
+        "price": 83000
+      },
+      {
+        "date": "2026-09-29",
+        "area": "58㎡",
+        "floor": 2,
+        "price": 82000
+      }
+    ],
+    "factors": [
+      "직전 58㎡ 거래(12.2, 9층, 8억3,500만원)보다 6개 층 높은 15층에서 4,600만원 낮게 거래돼 최근 3개월 58㎡ 최저가입니다.",
+      "같은 15층 거래(9.4, 7억6,500만원)보다는 2,400만원 높습니다.",
+      "최근 3개월 58㎡ 9건 · 중앙값 8억2,000만원(7억8,900만~8억6,000만원). 2,646세대 복도식 단지(1988년, 28개동·최고 15층)입니다."
+    ],
+    "regionShort": "서울 노원구"
+  },
+  {
+    "id": "t-banghak-cheonggu",
+    "name": "방학청구",
+    "band": "84㎡",
+    "areaGroup": "84",
+    "pyeong": "34평",
+    "regionGroup": "서울",
+    "region": "서울 도봉구 방학동",
+    "addr": "서울특별시 도봉구 해등로 264",
+    "jibun": "서울특별시 도봉구 방학동 734",
+    "lat": 37.6580108,
+    "lng": 127.0261432,
+    "households": 978,
+    "built": "1994.06.20",
+    "corridor": "계단식",
+    "dongs": 10,
+    "topFloor": 15,
+    "area": 84,
+    "price": 59000,
+    "date": "2026-12-03",
+    "floor": 5,
+    "prevPrice": 60000,
+    "prevDate": "2026-11-26",
+    "prevFloor": 7,
+    "changePct": -1.67,
+    "changeAmt": -1000,
+    "trade3Total": 11,
+    "trade3Same": 11,
+    "median3": 59500,
+    "min3": 53000,
+    "max3": 65000,
+    "recent": [
+      {
+        "date": "2026-12-03",
+        "area": "84㎡",
+        "floor": 5,
+        "price": 59000
+      },
+      {
+        "date": "2026-11-26",
+        "area": "84㎡",
+        "floor": 7,
+        "price": 60000
+      },
+      {
+        "date": "2026-11-26",
+        "area": "84㎡",
+        "floor": 14,
+        "price": 63000
+      },
+      {
+        "date": "2026-11-18",
+        "area": "84㎡",
+        "floor": 9,
+        "price": 58000
+      },
+      {
+        "date": "2026-11-10",
+        "area": "84㎡",
+        "floor": 7,
+        "price": 60000
+      },
+      {
+        "date": "2026-10-29",
+        "area": "84㎡",
+        "floor": 3,
+        "price": 59500
+      },
+      {
+        "date": "2026-10-06",
+        "area": "84㎡",
+        "floor": 6,
+        "price": 59500
+      },
+      {
+        "date": "2026-09-30",
+        "area": "84㎡",
+        "floor": 2,
+        "price": 62500
+      }
+    ],
+    "factors": [
+      "직전 84㎡ 거래(11.26, 7층, 6억원)보다 2개 층 낮은 5층에서 1,000만원 낮게 거래됐고, 같은 5층 거래(7.10, 6억1,800만원)보다 2,800만원 낮습니다.",
+      "최근 3개월 84㎡ 11건 · 중앙값 5억9,500만원(5억3,000만~6억5,000만원)입니다.",
+      "978세대 계단식 단지(1994년, 10개동·최고 15층)로 500세대 이상·1,000세대 미만입니다."
+    ],
+    "regionShort": "서울 도봉구"
+  },
+  {
+    "id": "t-halla-vivaldi",
+    "name": "한라비발디캠퍼스",
+    "band": "84㎡",
+    "areaGroup": "84",
+    "pyeong": "34평",
+    "regionGroup": "경기·인천",
+    "region": "경기 시흥시 배곧동",
+    "addr": "경기도 시흥시 배곧1로 27-15",
+    "jibun": "경기도 시흥시 배곧동 243",
+    "lat": 37.3652236,
+    "lng": 126.7128022,
+    "households": 2701,
+    "built": "2017.08.23",
+    "corridor": "계단식",
+    "dongs": 12,
+    "topFloor": 40,
+    "area": 84,
+    "price": 56700,
+    "date": "2026-12-05",
+    "floor": 23,
+    "prevPrice": 51000,
+    "prevDate": "2026-11-24",
+    "prevFloor": 2,
+    "changePct": 11.18,
+    "changeAmt": 5700,
+    "trade3Total": 26,
+    "trade3Same": 15,
+    "median3": 54500,
+    "min3": 50000,
+    "max3": 61000,
+    "recent": [
+      {
+        "date": "2026-12-05",
+        "area": "84㎡",
+        "floor": 23,
+        "price": 56700
+      },
+      {
+        "date": "2026-11-24",
+        "area": "84㎡",
+        "floor": 2,
+        "price": 51000
+      },
+      {
+        "date": "2026-11-23",
+        "area": "84㎡",
+        "floor": 29,
+        "price": 55000
+      },
+      {
+        "date": "2026-11-23",
+        "area": "84㎡",
+        "floor": 6,
+        "price": 52000
+      },
+      {
+        "date": "2026-11-21",
+        "area": "84㎡",
+        "floor": 29,
+        "price": 52500
+      },
+      {
+        "date": "2026-11-16",
+        "area": "84㎡",
+        "floor": 34,
+        "price": 61000
+      },
+      {
+        "date": "2026-11-03",
+        "area": "84㎡",
+        "floor": 12,
+        "price": 55000
+      },
+      {
+        "date": "2026-11-03",
+        "area": "84㎡",
+        "floor": 31,
+        "price": 55000
+      }
+    ],
+    "factors": [
+      "직전 84㎡ 거래(11.24, 2층, 5억1,000만원)보다 21개 층 높은 23층에서 5,700만원 높게 거래됐습니다.",
+      "최근 3개월 84㎡ 15건 · 중앙값 5억4,500만원(5억~6억1,000만원). 11.16 34층 6억1,000만원이 최고, 10.27 18층·10.22 4층 5억원이 최저입니다.",
+      "2,701세대 계단식 대단지(2017년, 12개동·최고 40층)입니다."
+    ],
+    "regionShort": "경기 시흥시"
+  },
+  {
+    "id": "t-songdo-thesharp",
+    "name": "송도더샵센트럴시티",
+    "band": "59㎡",
+    "areaGroup": "59",
+    "pyeong": "24평",
+    "regionGroup": "경기·인천",
+    "region": "인천 연수구 송도동",
+    "addr": "인천광역시 연수구 송도국제대로 261",
+    "jibun": "인천광역시 연수구 송도동 190-4",
+    "lat": 37.3737593,
+    "lng": 126.6510384,
+    "households": 2610,
+    "built": "2018.09.21",
+    "corridor": "계단식",
+    "dongs": 15,
+    "topFloor": 47,
+    "area": 59,
+    "price": 74000,
+    "date": "2026-12-11",
+    "floor": 18,
+    "prevPrice": 68700,
+    "prevDate": "2026-12-05",
+    "prevFloor": 6,
+    "changePct": 7.71,
+    "changeAmt": 5300,
+    "trade3Total": 25,
+    "trade3Same": 18,
+    "median3": 71250,
+    "min3": 67250,
+    "max3": 75500,
+    "recent": [
+      {
+        "date": "2026-12-11",
+        "area": "59㎡",
+        "floor": 18,
+        "price": 74000
+      },
+      {
+        "date": "2026-12-05",
+        "area": "59㎡",
+        "floor": 6,
+        "price": 68700
+      },
+      {
+        "date": "2026-12-05",
+        "area": "59㎡",
+        "floor": 20,
+        "price": 72000
+      },
+      {
+        "date": "2026-12-02",
+        "area": "59㎡",
+        "floor": 24,
+        "price": 72500
+      },
+      {
+        "date": "2026-11-28",
+        "area": "59㎡",
+        "floor": 12,
+        "price": 71500
+      },
+      {
+        "date": "2026-11-27",
+        "area": "59㎡",
+        "floor": 6,
+        "price": 70900
+      },
+      {
+        "date": "2026-11-26",
+        "area": "59㎡",
+        "floor": 8,
+        "price": 71000
+      },
+      {
+        "date": "2026-11-22",
+        "area": "59㎡",
+        "floor": 41,
+        "price": 72500
+      }
+    ],
+    "factors": [
+      "직전 59㎡ 거래(12.5, 6층, 6억8,700만원)보다 12개 층 높은 18층에서 5,300만원 높게 거래됐습니다.",
+      "최근 3개월 59㎡ 18건 · 중앙값 7억1,250만원(6억7,250만~7억5,500만원)으로 7억원 내외에서 거래가 활발했습니다.",
+      "2,610세대 계단식 대단지(2018년, 15개동·최고 47층)입니다."
+    ],
+    "regionShort": "인천 연수구"
+  },
+  {
+    "id": "t-raemian-bupyeong",
+    "name": "래미안부평",
+    "band": "59㎡",
+    "areaGroup": "59",
+    "pyeong": "24평",
+    "regionGroup": "경기·인천",
+    "region": "인천 부평구 부평동",
+    "addr": "인천광역시 부평구 길주남로10번길 21",
+    "jibun": "인천광역시 부평구 부평동 947",
+    "lat": 37.5033609,
+    "lng": 126.7240176,
+    "households": 1145,
+    "built": "2014.09.29",
+    "corridor": "계단식",
+    "dongs": 16,
+    "topFloor": 33,
+    "area": 59,
+    "price": 53000,
+    "date": "2026-11-29",
+    "floor": 21,
+    "prevPrice": 54500,
+    "prevDate": "2026-11-28",
+    "prevFloor": 16,
+    "changePct": -2.75,
+    "changeAmt": -1500,
+    "trade3Total": 17,
+    "trade3Same": 3,
+    "median3": 53000,
+    "min3": 52500,
+    "max3": 54500,
+    "recent": [
+      {
+        "date": "2026-11-29",
+        "area": "59㎡",
+        "floor": 21,
+        "price": 53000
+      },
+      {
+        "date": "2026-11-28",
+        "area": "59㎡",
+        "floor": 16,
+        "price": 54500
+      },
+      {
+        "date": "2026-11-21",
+        "area": "59㎡",
+        "floor": 5,
+        "price": 52500
+      },
+      {
+        "date": "2026-09-07",
+        "area": "59㎡",
+        "floor": 3,
+        "price": 54000
+      },
+      {
+        "date": "2026-08-10",
+        "area": "59㎡",
+        "floor": 15,
+        "price": 54500
+      },
+      {
+        "date": "2026-06-23",
+        "area": "59㎡",
+        "floor": 19,
+        "price": 54500
+      }
+    ],
+    "factors": [
+      "직전 59㎡ 거래(11.28, 16층, 5억4,500만원)보다 5개 층 높은 21층에서 1,500만원 낮게 거래됐습니다.",
+      "최근 3개월 59㎡ 3건(5억2,500만~5억4,500만원) · 중앙값 5억3,000만원입니다.",
+      "1,145세대 계단식 단지(2014년, 16개동·최고 33층)입니다."
+    ],
+    "regionShort": "인천 부평구"
+  }
+];
+
 (function () {
   "use strict";
 
@@ -2325,7 +3716,8 @@ const HUB_DATA = {
 
   /* ---------- render helpers ---------- */
   var PAGE_SIZE = 5;
-  var state = { cat: "all", q: "", region: "all", view: "board", showAll: false };
+  var state = { cat: "all", q: "", region: "all", view: "board", showAll: false,
+    tRegion: "all", tHouse: "all", tPrice: "all", tArea: "all", tSort: "recent" };
   var els = {
     tabs: document.getElementById("tabs"),
     cards: document.getElementById("cards"),
@@ -2351,6 +3743,11 @@ const HUB_DATA = {
   /* 청약 상세 요약 데이터 (HUB_DATA.items[].detail) — 공고로 확인한 값만 들어 있습니다 */
   var detailMap = {};
   items.forEach(function (it) { if (it.detail) detailMap[it.id] = it; });
+
+  /* 📊 실거래 데이터 (HUB_DATA.trades) — 최신 59·84㎡ 거래 1건씩, 직전 동일 평형 대비 변동률 포함 */
+  var trades = (HUB_DATA.trades || []).slice();
+  var tradeMap = {};
+  trades.forEach(function (t) { tradeMap[t.id] = t; });
   var detailDeepLink = "";
 
   /* URL 파라미터(?cat=events&region=서울&view=calc&q=...) 지원 — SNS 공유용 */
@@ -2367,6 +3764,9 @@ const HUB_DATA = {
     if (pdet && detailMap[pdet]) {
       if (!pc) state.cat = "housing";
       detailDeepLink = pdet;
+    } else if (pdet && tradeMap[pdet]) {
+      if (!pc) state.cat = "trade";
+      detailDeepLink = pdet;
     }
   } catch (e) {}
   state.view = state.cat === "life" ? "calc" : "board";
@@ -2374,7 +3774,9 @@ const HUB_DATA = {
   function renderTabs() {
     var html = "";
     HUB_DATA.categories.forEach(function (c) {
-      var n = c.id === "all" ? items.length : items.filter(function (it) { return it.category === c.id; }).length;
+      var n = c.id === "all" ? (items.length + trades.length)
+        : c.id === "trade" ? trades.length
+        : items.filter(function (it) { return it.category === c.id; }).length;
       html += '<button type="button" class="tab" data-cat="' + esc(c.id) + '" aria-pressed="' + (state.cat === c.id ? "true" : "false") + '">' +
         esc(c.label) + ' <span class="cnt">' + n + '</span></button>';
     });
@@ -2632,20 +4034,173 @@ const HUB_DATA = {
     });
   }
 
+  /* =====================================================================
+     📊 실거래 — 필터(지역·세대수·가격대·평형) · 정렬 · 카드 · 상세
+     ===================================================================== */
+  var TRADE_REGION_CHIPS = [
+    { id: "all", label: "전체" }, { id: "서울", label: "서울" }, { id: "경기·인천", label: "경기/인천" }
+  ];
+  var TRADE_HOUSE_CHIPS = [
+    { id: "all", label: "전체" }, { id: "500", label: "500세대+" }, { id: "1000", label: "1,000세대+" }
+  ];
+  var TRADE_PRICE_CHIPS = [
+    { id: "all", label: "전체" }, { id: "under9", label: "9억 이하" }, { id: "mid", label: "10억~20억" }, { id: "over20", label: "20억+" }
+  ];
+  var TRADE_AREA_CHIPS = [
+    { id: "all", label: "전체" }, { id: "59", label: "24평(59㎡)" }, { id: "84", label: "34평(84㎡)" }
+  ];
+  var TRADE_SORTS = [
+    { id: "recent", label: "최신 거래순" },
+    { id: "up", label: "상승률 높은순" },
+    { id: "down", label: "하락률 높은순" },
+    { id: "priceAsc", label: "거래가 낮은순" },
+    { id: "priceDesc", label: "거래가 높은순" },
+    { id: "houseDesc", label: "세대수 많은순" }
+  ];
+
+  function numComma(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function wonLabel(man) {
+    man = Math.round(man);
+    var eok = Math.floor(man / 10000), rest = man % 10000;
+    if (eok > 0) return rest ? (eok + "억 " + numComma(rest) + "만원") : (eok + "억원");
+    return numComma(man) + "만원";
+  }
+  function dateDots(iso) { return String(iso || "").replace(/-/g, "."); }
+  function dateMD(iso) {
+    var p = String(iso || "").split("-");
+    return p.length === 3 ? (Number(p[1]) + "." + Number(p[2])) : String(iso || "");
+  }
+  function pctTxt(v) { return (v > 0 ? "+" : v < 0 ? "-" : "") + Math.abs(v).toFixed(2) + "%"; }
+  function tradeCls(v) { return v > 0 ? "t-up" : v < 0 ? "t-down" : "t-flat"; }
+
+  function tradeMatches(t, q) {
+    if (!q) return true;
+    var hay = [t.name, t.region, t.regionShort || "", t.addr, t.jibun || "", t.band, t.pyeong, t.corridor,
+      String(t.built), String(t.households), (t.factors || []).join(" ")].join(" ").toLowerCase();
+    return q.toLowerCase().split(/\s+/).every(function (w) { return !w || hay.indexOf(w) >= 0; });
+  }
+  function tradeFiltered() {
+    var q = state.q.trim();
+    return trades.filter(function (t) {
+      if (state.tRegion !== "all" && t.regionGroup !== state.tRegion) return false;
+      if (state.tHouse === "500" && t.households < 500) return false;
+      if (state.tHouse === "1000" && t.households < 1000) return false;
+      if (state.tPrice === "under9" && !(t.price <= 90000)) return false;
+      if (state.tPrice === "mid" && !(t.price > 90000 && t.price <= 200000)) return false;
+      if (state.tPrice === "over20" && !(t.price > 200000)) return false;
+      if (state.tArea !== "all" && t.areaGroup !== state.tArea) return false;
+      if (q && !tradeMatches(t, q)) return false;
+      return true;
+    });
+  }
+  function cmpTradeRecent(a, b) {
+    if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+    if (a.price !== b.price) return b.price - a.price;
+    return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+  }
+  function sortTradeList(list) {
+    var arr = list.slice();
+    var s = state.tSort;
+    if (s === "up") arr.sort(function (a, b) { return b.changePct - a.changePct || cmpTradeRecent(a, b); });
+    else if (s === "down") arr.sort(function (a, b) { return a.changePct - b.changePct || cmpTradeRecent(a, b); });
+    else if (s === "priceAsc") arr.sort(function (a, b) { return a.price - b.price || cmpTradeRecent(a, b); });
+    else if (s === "priceDesc") arr.sort(function (a, b) { return b.price - a.price || cmpTradeRecent(a, b); });
+    else if (s === "houseDesc") arr.sort(function (a, b) { return b.households - a.households || cmpTradeRecent(a, b); });
+    else arr.sort(cmpTradeRecent);
+    return arr;
+  }
+  function tradeSortLabel(id) {
+    for (var i = 0; i < TRADE_SORTS.length; i++) if (TRADE_SORTS[i].id === id) return TRADE_SORTS[i].label;
+    return "";
+  }
+
+  function renderTradeCard(t) {
+    var p = t.changePct;
+    var pct = pctTxt(p);
+    var amt = (t.changeAmt > 0 ? "+" : t.changeAmt < 0 ? "-" : "") + wonLabel(Math.abs(t.changeAmt));
+    var arrow = p > 0 ? "▲" : p < 0 ? "▼" : "•";
+    return '<article class="card trade-card card-detailable" data-cat="trade" data-id="' + esc(t.id) + '">' +
+      '<div class="card-main" role="button" tabindex="0" aria-haspopup="dialog" aria-label="' + esc(t.name) + ' 실거래 상세 열기">' +
+        '<div class="card-top">' +
+          '<span class="card-eyebrow"><span class="cat-tag cat-trade">실거래 · ' + esc(t.regionShort || t.region) + '</span></span>' +
+          '<span class="badge-row"><span class="t-chg ' + tradeCls(p) + '">' + arrow + ' ' + pct + '</span></span>' +
+        '</div>' +
+        '<h3 class="card-title">' + esc(t.name) + ' <span class="t-area">전용 ' + t.area + '㎡ · ' + esc(t.pyeong) + '</span></h3>' +
+        '<p class="t-price">' + esc(wonLabel(t.price)) + '</p>' +
+        '<p class="t-when">' + esc(dateDots(t.date)) + ' 계약 · ' + t.floor + '층 · 전용 ' + esc(t.band) + '</p>' +
+        '<p class="t-compare">직전 동일 평형 <span>' + esc(dateMD(t.prevDate)) + ' ' + t.prevFloor + '층 ' + esc(wonLabel(t.prevPrice)) + '</span> → <b>' + esc(amt) + '</b> <em>(' + pct + ')</em></p>' +
+        '<p class="card-meta">' + esc(t.region) + ' · ' + numComma(t.households) + '세대 · ' + esc(t.corridor) + ' · ' + esc(String(t.built).slice(0, 4)) + '년 준공</p>' +
+        '<p class="card-summary">' + esc(t.factors && t.factors[0] ? t.factors[0] : "") + '</p>' +
+      '</div>' +
+      '<div class="card-foot">' +
+        '<button type="button" class="cta-detail" data-detail="' + esc(t.id) + '" aria-label="' + esc(t.name) + ' 실거래 상세 보기">📋 실거래 상세 보기</button>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function tradeChipRow(label, key, chips, current) {
+    return '<div class="tf-row"><span class="tf-label">' + esc(label) + '</span>' +
+      '<div class="tf-chips" role="group" aria-label="실거래 ' + esc(label) + ' 필터">' +
+      chips.map(function (c) {
+        return '<button type="button" class="tchip" data-tkey="' + key + '" data-tval="' + esc(c.id) + '" aria-pressed="' + (current === c.id ? "true" : "false") + '">' + esc(c.label) + '</button>';
+      }).join("") +
+      '</div></div>';
+  }
+
+  function renderTradeBar() {
+    var bar = document.getElementById("tradeBar");
+    if (!bar) return;
+    if (state.cat !== "trade") { bar.hidden = true; bar.innerHTML = ""; return; }
+    bar.hidden = false;
+    bar.innerHTML =
+      '<div class="tf-head"><span class="tf-title">🔎 조건으로 찾기</span><span class="tf-src">국토부 실거래가 공개 자료 기준 · 2026.12.17 갱신</span></div>' +
+      tradeChipRow("지역", "tRegion", TRADE_REGION_CHIPS, state.tRegion) +
+      tradeChipRow("세대수", "tHouse", TRADE_HOUSE_CHIPS, state.tHouse) +
+      tradeChipRow("가격대", "tPrice", TRADE_PRICE_CHIPS, state.tPrice) +
+      tradeChipRow("평형", "tArea", TRADE_AREA_CHIPS, state.tArea) +
+      '<div class="tf-sort"><label for="tradeSort">정렬</label><select id="tradeSort" aria-label="실거래 정렬">' +
+        TRADE_SORTS.map(function (s) {
+          return '<option value="' + s.id + '"' + (state.tSort === s.id ? ' selected' : '') + '>' + esc(s.label) + '</option>';
+        }).join("") +
+      '</select></div>';
+    Array.prototype.forEach.call(bar.querySelectorAll(".tchip"), function (btn) {
+      btn.addEventListener("click", function () {
+        state[btn.getAttribute("data-tkey")] = btn.getAttribute("data-tval");
+        render();
+      });
+    });
+    var sel = document.getElementById("tradeSort");
+    if (sel) sel.addEventListener("change", function () { state.tSort = sel.value; render(); });
+  }
+
+  function renderTrades() {
+    renderTradeBar();
+    var list = sortTradeList(tradeFiltered());
+    els.cards.className = "cards cards-trades";
+    els.cards.innerHTML = list.map(renderTradeCard).join("");
+    els.moreWrap.innerHTML = "";
+    els.empty.classList.toggle("show", list.length === 0);
+    els.empty.textContent = "조건에 맞는 실거래가 없어요. 필터를 바꿔 보세요.";
+    els.boardTitle.textContent = "📊 실거래 · " + tradeSortLabel(state.tSort);
+    els.resultCount.textContent = "전체 " + trades.length + "곳 중 " + list.length + "곳";
+  }
+
   /* ---------- 전체 탭: 주제별 핵심 3건 + 전체 보기 버튼 ---------- */
   function renderSections() {
     var housing = sortHousing(items.filter(function (it) { return it.category === "housing"; }));
     var events = sortByDeadline(items.filter(function (it) { return it.category === "events"; }));
     var deals = items.filter(function (it) { return it.category === "deals"; });
+    var tradeTop = trades.slice().sort(cmpTradeRecent).slice(0, 3);
     var defs = [
-      { cat: "housing", title: "🏘️ 청약 TOP 3", note: "서울 우선 · 마감 임박 순", list: housing.slice(0, 3), total: housing.length },
-      { cat: "events", title: "🎁 마감 임박 이벤트 TOP 3", note: "오늘 마감부터", list: events.slice(0, 3), total: events.length },
-      { cat: "deals", title: "🏷️ 특가 비교", note: "품목별 최저가 검색", list: deals.slice(0, 3), total: deals.length }
+      { cat: "trade", title: "📊 실거래 최신 3건", note: "국토부 신고 · 최신 계약순", list: tradeTop, total: trades.length, render: renderTradeCard },
+      { cat: "housing", title: "🏘️ 청약 TOP 3", note: "서울 우선 · 마감 임박 순", list: housing.slice(0, 3), total: housing.length, render: renderCard },
+      { cat: "events", title: "🎁 마감 임박 이벤트 TOP 3", note: "오늘 마감부터", list: events.slice(0, 3), total: events.length, render: renderCard },
+      { cat: "deals", title: "🏷️ 특가 비교", note: "품목별 최저가 검색", list: deals.slice(0, 3), total: deals.length, render: renderCard }
     ];
     var html = defs.map(function (d) {
       return '<section class="hub-sec hub-sec--' + d.cat + '" data-sec="' + d.cat + '">' +
         '<div class="sec-head"><h3>' + d.title + '</h3><span>' + d.note + '</span></div>' +
-        '<div class="sec-grid">' + d.list.map(renderCard).join("") + '</div>' +
+        '<div class="sec-grid">' + d.list.map(d.render || renderCard).join("") + '</div>' +
         '<div class="sec-more-row"><button type="button" class="more-btn" data-goto-cat="' + d.cat + '">전체 ' + d.total + '건 보기 →</button></div>' +
       '</section>';
     }).join("");
@@ -2662,6 +4217,14 @@ const HUB_DATA = {
     if (state.cat === "life") return;
     var q = state.q.trim();
     var cat = state.cat;
+    if (cat === "trade") {
+      renderBriefing(cat, q);
+      renderRegionBar([]);
+      renderTrades();
+      return;
+    }
+    var tbar = document.getElementById("tradeBar");
+    if (tbar) { tbar.hidden = true; tbar.innerHTML = ""; }
     var pool = items.filter(function (it) {
       return (cat === "all" || it.category === cat) && matches(it, q);
     });
@@ -2708,7 +4271,7 @@ const HUB_DATA = {
     els.boardTitle.textContent = catInfo.listTitle +
       (cat === "housing" ? " · 서울 먼저" : "") + (q ? " · 검색 결과" : "");
     if (sectionMode) {
-      els.resultCount.textContent = "총 " + items.length + "개 항목 · 주제별 핵심 3건";
+      els.resultCount.textContent = "총 " + (items.length + trades.length) + "개 항목 · 주제별 핵심 3건";
     } else {
       els.resultCount.textContent = (isSearch || cat !== "all" || state.region !== "all")
         ? "전체 " + items.length + "개 중 " + list.length + "개"
@@ -2794,6 +4357,156 @@ const HUB_DATA = {
       '<a class="dt-btn" href="' + esc(href) + '" target="_blank" rel="noopener">매매·DSR 계산기로 내 자금 계산하기 →</a>';
   }
 
+  /* ---------- 위치 지도: OSM embed iframe + 좌표 카드 fallback ----------
+     · https 환경에서만 iframe을 붙입니다(file://·미니앱 등에서는 좌표 카드만 → 외부 요청·콘솔 에러 0)
+     · iframe 로드 실패/차단 시 wireMapFallback()이 좌표 카드로 전환합니다. */
+  function dtMapHtml(geo, title, addr) {
+    if (!geo || typeof geo.lat !== "number" || typeof geo.lng !== "number" ||
+        !isFinite(geo.lat) || !isFinite(geo.lng)) return "";
+    var lat = geo.lat, lng = geo.lng;
+    var canFrame = (location.protocol === "https:" || location.protocol === "http:") && navigator.onLine !== false;
+    var dLat = 0.0030, dLng = 0.0042;
+    var bbox = [(lng - dLng).toFixed(5), (lat - dLat).toFixed(5), (lng + dLng).toFixed(5), (lat + dLat).toFixed(5)].join(",");
+    var frameSrc = "https://www.openstreetmap.org/export/embed.html?bbox=" + encodeURIComponent(bbox) +
+      "&layer=mapnik&marker=" + encodeURIComponent(lat.toFixed(6) + "," + lng.toFixed(6));
+    var naver = "https://map.naver.com/p/search/" + encodeURIComponent(title);
+    var kakao = "https://map.kakao.com/?q=" + encodeURIComponent(title);
+    var osm = "https://www.openstreetmap.org/?mlat=" + lat.toFixed(6) + "&mlon=" + lng.toFixed(6) + "#map=17/" + lat.toFixed(6) + "/" + lng.toFixed(6);
+    var coord = "위도 " + lat.toFixed(4) + " · 경도 " + lng.toFixed(4);
+    return '<div class="dt-map" data-lat="' + lat + '" data-lng="' + lng + '" data-frame="' + (canFrame ? "1" : "0") + '">' +
+      (canFrame ? '<div class="dt-map-frame"><iframe title="' + esc(title) + ' 위치 지도" loading="lazy" referrerpolicy="no-referrer" src="' + esc(frameSrc) + '"></iframe></div>' : "") +
+      '<div class="dt-map-fallback"' + (canFrame ? ' hidden' : '') + '>' +
+        '<span class="dt-map-pin" aria-hidden="true">📍</span>' +
+        '<span class="dt-map-tx"><strong>' + esc(title) + '</strong><small>' + esc(addr || "") + '</small></span>' +
+        '<span class="dt-map-coord">' + esc(coord) + '</span>' +
+      '</div>' +
+      '<div class="dt-map-links">' +
+        '<a href="' + esc(naver) + '" target="_blank" rel="noopener">네이버지도 열기 ↗</a>' +
+        '<a href="' + esc(kakao) + '" target="_blank" rel="noopener">카카오맵 열기 ↗</a>' +
+        '<a href="' + esc(osm) + '" target="_blank" rel="noopener">OSM ↗</a>' +
+      '</div>' +
+      (canFrame ? "" : '<p class="dt-map-note">오프라인·파일 미리보기 환경이라 위치 지도를 iframe으로 불러오지 않고 좌표 카드로 표시합니다. 위 버튼으로 네이버지도·카카오맵에서 확인하세요.</p>') +
+    '</div>';
+  }
+
+  function wireMapFallback() {
+    if (!detailRoot) return;
+    var box = detailRoot.querySelector(".dt-map");
+    if (!box) return;
+    var ifr = box.querySelector(".dt-map-frame iframe");
+    if (!ifr) return;
+    var done = false;
+    function toFallback() {
+      if (done) return;
+      done = true;
+      var fr = box.querySelector(".dt-map-frame");
+      if (fr && fr.parentNode) fr.parentNode.removeChild(fr);
+      var fb = box.querySelector(".dt-map-fallback");
+      if (fb) fb.hidden = false;
+      if (!box.querySelector(".dt-map-note")) {
+        var note = document.createElement("p");
+        note.className = "dt-map-note";
+        note.textContent = "위치 지도를 불러오지 못해 좌표 카드로 표시합니다.";
+        box.appendChild(note);
+      }
+      box.setAttribute("data-frame", "0");
+    }
+    ifr.addEventListener("load", function () { done = true; box.setAttribute("data-loaded", "1"); });
+    ifr.addEventListener("error", toFallback);
+    setTimeout(function () { if (!done) toFallback(); }, 5000);
+  }
+
+  function dtTradeBodyHtml(t) {
+    var p = t.changePct;
+    var pct = pctTxt(p);
+    var amt = (t.changeAmt > 0 ? "+" : t.changeAmt < 0 ? "-" : "") + wonLabel(Math.abs(t.changeAmt));
+    var arrow = p > 0 ? "▲" : p < 0 ? "▼" : "•";
+    var corridor = t.corridor === "기타" ? "기타 (K-apt 표기 — 계단식·복도식 구분 미확인)" : t.corridor;
+    var specRows = [
+      ["지역", t.region],
+      ["주소", t.addr + (t.jibun ? " (" + t.jibun + ")" : "")],
+      ["총 세대수", numComma(t.households) + "세대 (" + t.dongs + "개동 · 최고 " + t.topFloor + "층)"],
+      ["준공", dateDots(t.built) + " (사용승인일)"],
+      ["복도 유형", corridor],
+      ["평형·구조", "전용 " + t.area + "㎡ (" + t.pyeong + ") · 향(방향)은 공개 자료에 없음"]
+    ];
+    var spec = specRows.map(function (r) {
+      return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>';
+    }).join("");
+
+    var recentRows = (t.recent || []).map(function (r) {
+      var isLatest = (r.date === t.date && r.floor === t.floor && r.price === t.price);
+      return '<tr' + (isLatest ? ' class="is-latest"' : '') + '>' +
+        '<td class="num">' + esc(dateDots(r.date)) + '</td>' +
+        '<td class="num">' + esc(r.area) + '</td>' +
+        '<td class="num">' + r.floor + '층</td>' +
+        '<td class="num">' + esc(wonLabel(r.price)) + '</td></tr>';
+    }).join("");
+    var recentTable = '<div class="dt-tablewrap"><table class="dt-table dt-trade-table">' +
+      '<colgroup><col style="width:27%"><col style="width:17%"><col style="width:15%"><col style="width:41%"></colgroup>' +
+      '<thead><tr><th>계약일</th><th>전용</th><th>층</th><th>거래금액</th></tr></thead>' +
+      '<tbody>' + recentRows + '</tbody></table></div>' +
+      '<p class="dt-note">최근 동일 평형(전용 ' + esc(t.band) + ') 실거래 ' + (t.recent || []).length + '건입니다. 국토부 실거래가 공개 자료 기준이며 계약 해제·정정으로 달라질 수 있습니다.</p>';
+
+    var calcHref = "https://jinumyujeu.github.io/hanip-calc/?price=" + encodeURIComponent(String(t.price)) +
+      "&name=" + encodeURIComponent(t.name);
+
+    return '<div class="dt-bg" data-dt-close="1"></div>' +
+      '<section class="dt-sheet" role="dialog" aria-modal="true" aria-labelledby="dtTitle" tabindex="-1">' +
+        '<header class="dt-head">' +
+          '<div class="dt-eyebrow">' +
+            '<span class="cat-tag cat-trade">실거래 · ' + esc(t.regionShort || t.region) + '</span>' +
+            '<span class="t-chg ' + tradeCls(p) + '">' + arrow + ' ' + pct + '</span>' +
+            '<span style="font-weight:700;color:#475569">· ' + esc(t.name) + '</span>' +
+          '</div>' +
+          '<h2 class="dt-title" id="dtTitle">' + esc(t.name) + ' · 전용 ' + t.area + '㎡ (' + esc(t.pyeong) + ')</h2>' +
+          '<p class="dt-headline">' + esc(dateDots(t.date)) + ' ' + t.floor + '층 ' + esc(wonLabel(t.price)) + ' 계약 · 직전 동일 평형 대비 ' + esc(amt) + ' (' + esc(pct) + ')</p>' +
+          '<button type="button" class="dt-close" data-dt-close="1" aria-label="실거래 상세 닫기">✕</button>' +
+        '</header>' +
+        '<div class="dt-body">' +
+          '<section class="dt-sec"><h4><span class="ic">📍</span>위치 · 단지 개요</h4>' +
+            '<dl class="dt-kv">' + spec + '</dl>' +
+            dtMapHtml({ lat: t.lat, lng: t.lng }, t.name, t.addr) +
+            '<p class="dt-note">단지 정보(세대수·준공일·복도유형·동수·최고층)는 K-apt 공동주택관리정보시스템(2026-12-17 조회) 기준이고, 세대수는 아실·KB부동산 교차확인 값입니다.</p>' +
+          '</section>' +
+          '<section class="dt-sec"><h4><span class="ic">🏷️</span>최근 실거래 · 직전 동일 평형 비교</h4>' +
+            '<div class="dt-trade-hero">' +
+              '<span class="dt-trade-k">최근 실거래 · 전용 ' + esc(t.band) + ' (' + esc(t.pyeong) + ')</span>' +
+              '<strong class="dt-trade-price">' + esc(wonLabel(t.price)) + '</strong>' +
+              '<span class="dt-trade-when">' + esc(dateDots(t.date)) + ' 계약 · ' + t.floor + '층</span>' +
+            '</div>' +
+            '<div class="dt-compare-grid">' +
+              '<div><span>직전 동일 평형</span><strong>' + esc(dateDots(t.prevDate)) + ' · ' + t.prevFloor + '층</strong><em>' + esc(wonLabel(t.prevPrice)) + '</em></div>' +
+              '<div><span>변동</span><strong class="' + tradeCls(p) + '">' + arrow + ' ' + esc(amt) + '</strong><em>' + esc(pct) + '</em></div>' +
+            '</div>' +
+            recentTable +
+          '</section>' +
+          '<section class="dt-sec"><h4><span class="ic">🔍</span>변동 요인 분석 (확인된 사실만)</h4>' +
+            dtListHtml(t.factors || []) +
+            (t.note ? '<p class="dt-warn">' + esc(t.note) + '</p>' : "") +
+            '<p class="dt-note">계약일·전용면적·층·거래금액과 K-apt 단지 정보만 근거로 정리했습니다. 동·호수, 향, 수리 상태, 임대차 승계 여부 등 개별 매물 조건은 국토부 실거래가 공개 자료에 없어 기재하지 않았습니다.</p>' +
+          '</section>' +
+          '<section class="dt-sec"><h4><span class="ic">📈</span>최근 3개월 거래 추이</h4>' +
+            '<div class="dt-stats">' +
+              '<div class="dt-stat"><span>단지 전체 거래</span><strong>' + t.trade3Total + '건</strong></div>' +
+              '<div class="dt-stat"><span>동일 평형 거래</span><strong>' + t.trade3Same + '건</strong></div>' +
+              '<div class="dt-stat"><span>동일 평형 중앙값</span><strong>' + esc(wonLabel(t.median3)) + '</strong></div>' +
+              '<div class="dt-stat"><span>동일 평형 범위</span><strong>' + esc(wonLabel(t.min3)) + ' ~ ' + esc(wonLabel(t.max3)) + '</strong></div>' +
+            '</div>' +
+            '<p class="dt-note">2026.9.17~2026.12.17 계약(신고 기준) · house.manuz가 국토교통부 실거래 신고 자료를 정리한 값입니다. 신고 지연·해제로 달라질 수 있습니다.</p>' +
+          '</section>' +
+          '<section class="dt-sec"><h4><span class="ic">🧮</span>계산기 연동 · 위치 링크</h4>' +
+            '<a class="dt-btn" href="' + esc(calcHref) + '" target="_blank" rel="noopener">매매·DSR 계산기로 내 자금 계산하기 →</a>' +
+            '<p class="dt-note">계산기에 이 실거래가(' + esc(wonLabel(t.price)) + ')와 단지명이 자동으로 들어갑니다.</p>' +
+          '</section>' +
+          '<section class="dt-sec"><h4><span class="ic">🔗</span>출처 · 면책</h4>' +
+            '<p class="dt-legal"><strong>국토부 실거래가 등 공개 자료 기준이며 동·향·임대차 승계 등 개별 매물 조건은 포함되지 않습니다. 투자 판단의 최종 책임은 본인에게 있습니다.</strong></p>' +
+            '<p class="dt-src">출처: 국토교통부 실거래가 공개 자료(house.manuz 2026-12-17 갱신) · K-apt 공동주택관리정보시스템(2026-12-17 조회) · 아실 단지정보 교차확인<br>기준일 ' + esc(HUB_DATA.updatedLabel) + ' · 실거래 신고 정정·해제로 내용이 달라질 수 있습니다.</p>' +
+          '</section>' +
+        '</div>' +
+      '</section>';
+  }
+
   function dtBodyHtml(it) {
     var d = it.detail;
     var dd = getDday(it);
@@ -2823,6 +4536,8 @@ const HUB_DATA = {
         '<div class="dt-body">' +
           '<section class="dt-sec"><h4><span class="ic">📍</span>위치 · 단지 개요</h4>' +
             '<dl class="dt-kv">' + spec + '</dl>' +
+            dtMapHtml(d.geo, String(it.title || "").split(" — ")[0].trim(),
+              (d.spec || []).filter(function (r) { return r[0] === "위치"; }).map(function (r) { return r[1]; })[0] || "") +
             (d.access ? '<p class="dt-access">' + esc(d.access) + '</p>' : "") +
           '</section>' +
           '<section class="dt-sec"><h4><span class="ic">🏠</span>평형대별 분양가 · 공급호수</h4>' + dtTypesHtml(d) + '</section>' +
@@ -2857,10 +4572,11 @@ const HUB_DATA = {
 
   function openDetail(id, opts) {
     var it = detailMap[id];
-    if (!it || !detailRoot) return false;
+    var tr = tradeMap[id];
+    if (!detailRoot || ((!it || !it.detail) && !tr)) return false;
     opts = opts || {};
     dtLastFocus = document.activeElement;
-    detailRoot.innerHTML = dtBodyHtml(it);
+    detailRoot.innerHTML = tr ? dtTradeBodyHtml(tr) : dtBodyHtml(it);
     detailRoot.classList.add("open");
     detailRoot.setAttribute("aria-hidden", "false");
     document.body.classList.add("dt-open");
@@ -2868,6 +4584,7 @@ const HUB_DATA = {
     if (!opts.keepParam) setDetailParam(id);
     var body = detailRoot.querySelector(".dt-body");
     if (body) body.scrollTop = 0;
+    wireMapFallback();
     var sheet = detailRoot.querySelector(".dt-sheet");
     if (sheet && sheet.focus) { try { sheet.focus({ preventScroll: true }); } catch (e) { sheet.focus(); } }
     return true;
@@ -2913,7 +4630,7 @@ const HUB_DATA = {
 
   /* ---------- init ---------- */
   els.asOfLabel.textContent = HUB_DATA.updatedLabel;
-  els.totalCount.textContent = items.length;
+  els.totalCount.textContent = items.length + trades.length;
   els.q.addEventListener("input", function () {
     state.q = els.q.value;
     state.showAll = false;
