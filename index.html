@@ -159,9 +159,9 @@
       .search-box input{height:36px;font-size:13px}
     }
 
-    /* ---------- 4대 축 내비게이션 (sticky) ---------- */
+    /* ---------- 5대 축 내비게이션 (sticky) ---------- */
     .tabs-wrap{position:sticky;top:0;z-index:40;margin:8px -18px 0;padding:0 0 6px;background:rgba(245,246,248,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);border-bottom:1px solid var(--line-strong);box-shadow:0 4px 14px rgba(15,23,42,.06)}
-    .pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;max-width:1120px;margin:0 auto;padding:6px 10px 0}
+    .pillars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;max-width:1120px;margin:0 auto;padding:6px 10px 0}
     .pillar{position:relative;display:flex;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:44px;padding:10px 2px 9px;border:0;border-radius:10px 10px 0 0;background:transparent;color:var(--ink-2);font:inherit;font-size:14px;font-weight:800;letter-spacing:-.03em;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
     .pillar .pic{font-size:14px;line-height:1;flex:none}
     .pillar:hover{background:rgba(11,31,58,.06);color:var(--navy)}
@@ -175,8 +175,8 @@
     .subtab[aria-pressed="true"]{background:#eef2f8;border-color:var(--navy);color:var(--navy);box-shadow:inset 0 -2px 0 var(--emerald)}
     .subtab .scnt{font-size:11.5px;font-weight:700;opacity:.6;font-variant-numeric:tabular-nums}
     .subtab[aria-pressed="true"] .scnt{opacity:.88}
-    @media(max-width:420px){.pillars{padding:5px 6px 0;gap:3px}.pillar{font-size:13px;padding:9px 1px 8px;gap:4px}.subbar{padding:0 3px;gap:1px;margin-top:6px}.subtab{font-size:11px;padding:6px 4px;gap:2px;letter-spacing:-.04em}.subtab .sic{font-size:11px}.subtab .scnt{font-size:9.8px}}
-    @media(max-width:380px){.subbar{padding:0 3px;gap:1px}.subtab{font-size:11px;padding:6px 4px}}
+    @media(max-width:420px){.pillars{padding:5px 4px 0;gap:2px}.pillar{font-size:13px;padding:9px 0 8px;gap:4px;letter-spacing:-.045em}.subbar{padding:0 3px;gap:1px;margin-top:6px}.subtab{font-size:11px;padding:6px 4px;gap:2px;letter-spacing:-.04em}.subtab .sic{font-size:11px}.subtab .scnt{font-size:9.8px}}
+    @media(max-width:380px){.pillar{font-size:12.4px;letter-spacing:-.05em}.subbar{padding:0 3px;gap:1px}.subtab{font-size:11px;padding:6px 4px}}
     @media(min-width:820px){.pillar{font-size:15px;padding:11px 4px 10px}.subtab{font-size:13.5px}}
 
     /* ---------- 홈: 빠른 서비스 바로가기 ---------- */
@@ -1584,6 +1584,9 @@
     .pv-title{margin:0;font-family:var(--serif);font-size:18.5px;font-weight:800;letter-spacing:-.02em;color:var(--navy);line-height:1.3}
     .pv-asof{font-size:10.8px;font-weight:800;color:#0b6e75;background:#e7f4f4;border:1px solid #c5e3e3;border-radius:999px;padding:2px 8px;white-space:nowrap}
     .pv-sub{margin:4px 0 0;font-size:12.2px;color:#475569;font-weight:600;line-height:1.5}
+    .pv-legend{margin:7px 0 0;padding:8px 9px 7px;border-radius:10px;background:#f8fafc;border:1px solid var(--line);display:flex;flex-direction:column;gap:3px}
+    .pv-lg{display:block;font-size:10.8px;line-height:1.5;font-weight:600;color:#475569;word-break:keep-all;overflow-wrap:anywhere}
+    .pv-lg b{display:inline-block;margin-right:5px;padding:1px 6px;border-radius:6px;background:#e8eef7;color:var(--navy);font-weight:800;font-size:10.4px;letter-spacing:-.01em}
     .pv-notice{margin:7px 0 0;padding:7px 9px;border-radius:9px;background:#fbf4e3;border:1px solid #f0dfb8;color:#7a5b12;font-size:10.8px;font-weight:700;line-height:1.5}
     .pv-filters{margin-top:8px;display:flex;flex-direction:column;gap:6px}
     .pv-chiprow{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:1px 0 2px}
@@ -1796,7 +1799,7 @@
     </div>
   </section>
 
-  <!-- 4대 축 내비게이션 (홈 · 부동산 · 계산기 · 혜택) — 하단 서브 탭은 JS가 렌더 -->
+  <!-- 5대 축 내비게이션 (홈 · 지도 · 부동산 · 계산기 · 혜택) — 하단 서브 탭은 JS가 렌더 -->
   <div class="tabs-wrap" id="navWrap">
     <div class="pillars" id="tabs" role="group" aria-label="주요 메뉴"></div>
     <div class="subbar" id="subTabs" role="group" aria-label="하위 메뉴" hidden></div>
@@ -1875,6 +1878,7 @@
 
   <!-- =====================================================================
        🗺️ v6: 지도로 찾기 — 통합 아파트 검색(1,653곳) + MapLibre 가격 핀
+       · v9: 상단 메인 탭 🗺️ 지도 (?tab=map) · 예전 주소 ?tab=realestate&rsub=map 자동 연결
        · data/apt_index.json 지연 로드(초기 로딩 경량 유지) · 무료 Positron 타일
        · 검색창 자동완성은 전국 1,653곳 대상, 구·시 드롭다운은 핀 표시 범위
        ===================================================================== -->
@@ -1918,7 +1922,8 @@
 
   <!-- =====================================================================
        ⚖️ v7: 법·제도 — 부동산 > ⚖️ 법·제도 (?tab=realestate&rsub=policy)
-       · 유형(신규·일반/생애최초/주택 보유자/전세·월세/정책지원형) × 확정 단계(확정/예정/심사/거론)
+       · v9: 유형 '무주택 매수'(?pcat=buy 유지) + 5개 분류 안내(.pv-legend)
+       · 유형(무주택 매수/생애최초/주택 보유자/전세·월세/정책지원형) × 확정 단계(확정/예정/심사/거론)
        · 데이터: index.html 인라인 POLICY (외부 fetch 0 → GitHub Pages·피클 미니앱 모두 동작)
        ===================================================================== -->
   <section class="pv-view" id="policyView" hidden aria-label="부동산 법·제도 최신화">
@@ -1928,6 +1933,13 @@
         <span class="pv-asof">기준일 2026.12.19</span>
       </div>
       <p class="pv-sub">유형별로 지금 집을 사고 · 보유하고 · 빌리는 데 관련된 제도를 모았어요. 카드를 누르면 핵심 수치 · 대상 · 시행일 · 출처가 펼쳐져요.</p>
+      <div class="pv-legend" id="pvLegend" aria-label="유형 5가지 안내">
+        <span class="pv-lg"><b>무주택 매수</b> 무주택자가 집을 살 때 공통 적용되는 제도 — 취득세·대출 규제·거래 허가 등</span>
+        <span class="pv-lg"><b>생애최초</b> 평생 첫 집 매수자 전용 우대 혜택 — LTV·취득세 감면·우대 대출 등</span>
+        <span class="pv-lg"><b>주택 보유자</b> 집을 보유하거나 추가로 살 때의 세금·규제 — 종부세·양도세·다주택 중과 등</span>
+        <span class="pv-lg"><b>전세·월세</b> 세입자를 위한 전세대출·월세 지원·임대차 제도</span>
+        <span class="pv-lg"><b>정책지원형</b> 소득·연령·가구 조건에 따라 받는 정책대출·공공분양</span>
+      </div>
       <p class="pv-notice">⚠️ 투자·법률 자문이 아닌 참고용 요약이에요. 미확정·거론 항목은 실제 확정 시 달라질 수 있어요.</p>
       <div class="pv-filters">
         <div class="pv-chiprow" id="pvCatChips" role="group" aria-label="유형 필터"></div>
@@ -16774,7 +16786,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
       "cat": "buy",
       "status": "confirmed",
       "title": "취득세 표준세율 — 6억↓ 1% · 9억↑ 3%",
-      "summary": "집을 살 때 내는 취득세는 6억 원 이하 1%, 6~9억 원은 1~3% 슬라이딩, 9억 원 초과는 3% 예요. 지방교육세 10%가 더 붙어요.",
+      "summary": "무주택자가 1주택을 살 때 내는 취득세는 6억 원 이하 1%, 6~9억 원은 1~3% 슬라이딩, 9억 원 초과는 3% 예요. 지방교육세 10%가 더 붙어요.",
       "nums": [
         [
           "6억 원 이하",
@@ -16797,7 +16809,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
           "전용 85㎡ 초과 0.2% (지방세법상 주택)"
         ]
       ],
-      "target": "1주택 취득자 (다주택·법인은 중과 별도)",
+      "target": "무주택 1주택 매수자 (다주택·법인 중과는 '주택 보유자' 분류 참고)",
       "date": "2026.7.1 시행 (현행)",
       "source": "지방세법 §11①8 · §151 (2026.12.19 확인)",
       "rel": [
@@ -16810,10 +16822,10 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
     },
     {
       "id": "p-buy-heavy",
-      "cat": "buy",
+      "cat": "owner",
       "status": "confirmed",
       "title": "다주택·법인 취득세 중과 — 최대 12%",
-      "summary": "조정대상지역 2주택 8%·3주택 이상 12%, 비조정지역 3주택 8%·4주택 이상 12%, 법인은 주택 수와 관계없이 12% 예요.",
+      "summary": "무주택자가 1주택을 살 때는 표준세율(1~3%)이 적용되고, 이미 주택을 보유한 세대가 추가로 살 때는 조정대상지역 2주택 8%·3주택 이상 12%, 비조정지역 3주택 8%·4주택 이상 12%, 법인은 주택 수와 관계없이 12% 예요.",
       "nums": [
         [
           "조정대상지역 2주택",
@@ -16836,7 +16848,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
           "1세대 기준 (배우자·미혼 30세 미만 자녀 합산)"
         ]
       ],
-      "target": "1세대 기준 다주택자·법인",
+      "target": "1세대 기준 다주택자·법인 (무주택 1주택 매수는 표준세율)",
       "date": "현행",
       "source": "지방세법 §13의2 · §11①8 (2026.12.19 확인)",
       "rel": [
@@ -16852,7 +16864,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
       "cat": "buy",
       "status": "confirmed",
       "title": "LTV·주담대 금액상한 — 규제 40% · 비규제 70%",
-      "summary": "규제지역 무주택 주담대는 LTV 40%, 비규제는 70% 예요. 시가 15억 초과부터는 금액상한이 4억·2억으로 줄어요.",
+      "summary": "무주택자가 집을 살 때 받는 주택담보대출은 규제지역 LTV 40%, 비규제 70% 예요. 시가 15억 원 초과부터는 금액상한이 4억·2억 원으로 줄어요.",
       "nums": [
         [
           "LTV 규제지역",
@@ -16871,7 +16883,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
           "수도권·규제지역 구입 목적 주담대는 6개월 내 전입"
         ]
       ],
-      "target": "주택구입 목적 주택담보대출 이용자",
+      "target": "무주택 주택구입 목적 주담대 이용자 (생애최초·서민 실수요 우대는 별도)",
       "date": "2025.10.16 시행 · 2026.8.13 대책서 유지",
       "source": "금융위 2025.10.15 대책 FAQ · 2026.8.13 대책 (2026.12.19 확인)",
       "rel": [
@@ -16892,7 +16904,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
       "cat": "buy",
       "status": "confirmed",
       "title": "DSR 40% — 연 소득으로 갚을 수 있는 만큼만",
-      "summary": "은행 주담대 한도는 연 소득 대비 연간 원리금 상환액이 40%를 넘지 않게 정해요(제2금융 50%). 여기에 스트레스 금리를 더해 심사해요.",
+      "summary": "무주택자가 집을 살 때 받는 주담대도 은행 한도는 연 소득 대비 연간 원리금 상환액이 40%를 넘지 않게 정해요(제2금융 50%). 여기에 스트레스 금리를 더해 심사해요.",
       "nums": [
         [
           "은행권 DSR",
@@ -16927,7 +16939,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
       "cat": "buy",
       "status": "scheduled",
       "title": "2027 상반기 스트레스 DSR — 지방 2단계 연장",
-      "summary": "수도권·규제지역(오피스텔 포함)은 스트레스금리 3.0%p 이상을 100% 반영해요. 지방 비규제는 스트레스금리의 50%(2단계)를 2027.6.30까지 유지해요.",
+      "summary": "2027년 상반기 주담대 심사에서 수도권·규제지역(오피스텔 포함)은 스트레스금리 3.0%p 이상을 100% 반영해요. 지방 비규제는 스트레스금리의 50%(2단계)를 2027.6.30까지 유지해요.",
       "nums": [
         [
           "수도권·규제지역",
@@ -16955,7 +16967,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
       "cat": "buy",
       "status": "scheduled",
       "title": "DSR 소득산정 개편 — 2027.1.25 예정",
-      "summary": "소득이 전년보다 20% 넘게 늘면 2개년 평균, 30% 넘게 늘면 2·3개년 평균 중 작은 값으로 심사해요. 최근 3년 증빙소득도 확인해요.",
+      "summary": "집을 살 때 받는 주담대의 소득 심사에서 소득이 전년보다 20% 넘게 늘면 2개년 평균, 30% 넘게 늘면 2·3개년 평균 중 작은 값으로 반영해요. 최근 3년 증빙소득도 확인해요.",
       "nums": [
         [
           "원칙",
@@ -17010,7 +17022,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
           "2년 이하 징역 또는 토지가격 30% 이하 벌금"
         ]
       ],
-      "target": "허가구역 내 아파트·아파트가 있는 연립·다세대 매수자",
+      "target": "허가구역 안 아파트·아파트가 있는 연립·다세대 매수자 (무주택 매수 포함)",
       "date": "2027.1.1~6.30 (2026.12.18 발표)",
       "source": "국토부 2026.12.17 의결·12.18 발표 · 부동산거래신고법 §11 (2026.12.19 확인)"
     },
@@ -18502,12 +18514,13 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
      4대 축 내비게이션 — 홈 · 부동산 · 계산기 · 혜택
      · PILLARS / SUBTABS / QUICK_SERVICES 배열에 항목을 추가하면
        내비게이션·바로가기·서브 탭이 그대로 함께 확장됩니다.
-     · 딥링크: ?tab=home|realestate|calc|benefit · ?calc=trade|movein
-       (예전 주소) ?tab=trade|cheongyak|event|deal · ?cat= · ?view=calc
+     · 딥링크: ?tab=home|map|realestate|calc|benefit · ?calc=trade|movein
+       (예전 주소) ?tab=trade|cheongyak|event|deal · ?tab=realestate&rsub=map(→지도) · ?cat= · ?view=calc
        · 계산기 프리셋: ?price=175000&name=e편한세상염창
      ===================================================================== */
   var PILLARS = [
     { id: "home",       icon: "🏠", label: "홈" },
+    { id: "map",        icon: "🗺️", label: "지도" },
     { id: "realestate", icon: "🏢", label: "부동산" },
     { id: "calc",       icon: "🧮", label: "계산기" },
     { id: "benefit",    icon: "🎁", label: "혜택" }
@@ -18516,7 +18529,6 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
     realestate: [
       { id: "trade",   icon: "📊", label: "실거래 분석", cat: "trade" },
       { id: "housing", icon: "🏘️", label: "청약 요약",   cat: "housing" },
-      { id: "map",     icon: "🗺️", label: "지도로 찾기" },
       { id: "policy",  icon: "⚖️", label: "법·제도" },
       { id: "youtube", icon: "📺", label: "유튜버" }
     ],
@@ -18558,7 +18570,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
   /* ---------- 딥링크 → (필러, 서브) ---------- */
   var LEGACY_TAB = {
     home: ["home", ""], all: ["home", ""], board: ["home", ""],
-    realestate: ["realestate", "trade"], trade: ["realestate", "trade"], map: ["realestate", "map"],
+    realestate: ["realestate", "trade"], trade: ["realestate", "trade"], map: ["map", ""],
     policy: ["realestate", "policy"],
     housing: ["realestate", "housing"], cheongyak: ["realestate", "housing"],
     calc: ["calc", "trade-calc"], life: ["calc", "movein"],
@@ -18574,7 +18586,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
     if (LEGACY_TAB[tab]) to = LEGACY_TAB[tab].slice();
     if (!to && cat && LEGACY_TAB[cat]) to = LEGACY_TAB[cat].slice();
     if (!to && view === "calc") to = ["calc", "trade-calc"];
-    if (String(sp.get("rsub") || "").toLowerCase() === "map") to = ["realestate", "map"];
+    if (String(sp.get("rsub") || "").toLowerCase() === "map") to = ["map", ""];
     if (String(sp.get("rsub") || "").toLowerCase() === "policy") to = ["realestate", "policy"];
     if (String(sp.get("rsub") || "").toLowerCase() === "youtube") to = ["realestate", "youtube"];
     if (String(sp.get("rsub") || "").toLowerCase() === "yt") to = ["realestate", "youtube"];
@@ -18667,7 +18679,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
   /* ---------- 화면 전환 (보드 / 매매·DSR / 살림) ---------- */
   function showViews() {
     var p = state.pillar, s = state.sub;
-    var isMap = (p === "realestate" && s === "map");
+    var isMap = (p === "map");
     var isPolicy = (p === "realestate" && s === "policy");
     var isYoutube = (p === "realestate" && s === "youtube");
     var isBoard = p !== "calc" && !isMap && !isPolicy && !isYoutube;
@@ -18682,10 +18694,10 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
     syncPackBanner();
   }
 
-  /* 🛒 실전팩 v2 컴팩트 배너: 부동산 탭 목록 하단에서만 표시(검색 중·지도 탭·다른 탭은 숨김) */
+  /* 🛒 실전팩 v2 컴팩트 배너: 부동산 탭 목록 하단에서만 표시(검색 중·법·제도·유튜버·다른 탭은 숨김) */
   function syncPackBanner() {
     if (!els.packBannerBoard) return;
-    els.packBannerBoard.hidden = !(state.pillar === "realestate" && state.sub !== "map" && state.sub !== "policy" && state.sub !== "youtube" && !state.q.trim());
+    els.packBannerBoard.hidden = !(state.pillar === "realestate" && state.sub !== "policy" && state.sub !== "youtube" && !state.q.trim());
   }
 
   /* ---------- 📈 GA4 커스텀 이벤트: 실전팩 v2 배너 클릭 (계산기 결과 아래=calc · 부동산 탭 하단=board) ---------- */
@@ -18709,9 +18721,12 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
       sp.set("tab", state.pillar);
       if (state.pillar === "calc") sp.set("calc", state.sub === "movein" ? "movein" : "trade");
       else sp.delete("calc");
-      if (state.pillar === "realestate" && state.sub === "map") {
-        sp.set("rsub", "map");
-        if (MV && MV.d && MV.d.slug && MV.d.slug !== "seoul/gangseo") sp.set("mgu", MV.d.slug); else sp.delete("mgu");
+      if (state.pillar === "map") {
+        sp.delete("rsub");
+        /* mgu 는 apt_index 를 받은 뒤(MV.paramRead)에 읽으므로, 그 전에는 주소의 mgu 를 건드리지 않는다 */
+        if (MV && MV.paramRead) {
+          if (MV.d && MV.d.slug && MV.d.slug !== "seoul/gangseo") sp.set("mgu", MV.d.slug); else sp.delete("mgu");
+        }
         sp.delete("pcat"); sp.delete("pstat"); sp.delete("pq"); sp.delete("ys"); sp.delete("yk");
       } else if (state.pillar === "realestate" && state.sub === "policy") {
         sp.set("rsub", "policy"); sp.delete("mgu");
@@ -20134,7 +20149,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
 
   function render() {
     syncPackBanner();
-    if (state.pillar === "realestate" && state.sub === "map") { mapEnter(); return; }
+    if (state.pillar === "map") { mapEnter(); return; }
     if (state.pillar === "realestate" && state.sub === "policy") { policyEnter(); return; }
     if (state.pillar === "realestate" && state.sub === "youtube") { ytEnter(); return; }
     var q = state.q.trim();
@@ -21215,6 +21230,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
           var mgu = sp.get("mgu");
           if (mgu && MV.dindex[mgu]) MV.d.slug = mgu;
         } catch (e) {}
+        syncUrl();
       }
       if (!MV.controlsBound) { MV.controlsBound = true; buildGuSelect(); bindMapView(); }
       if (MV.map) {
@@ -21471,7 +21487,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
      ===================================================================== */
   var PV_CATS = [
     { id: "all", label: "전체" },
-    { id: "buy", label: "신규·일반" },
+    { id: "buy", label: "무주택 매수" },
     { id: "first", label: "생애최초" },
     { id: "owner", label: "주택 보유자" },
     { id: "rent", label: "전세·월세" },
@@ -21490,7 +21506,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
     pending:   { cls: "st-pending",   label: "🔍 추진·심사 중" },
     rumor:     { cls: "st-rumor",     label: "💬 시장 거론(미확정)" }
   };
-  var PV_CAT_LABEL = { buy: "신규·일반", first: "생애최초", owner: "주택 보유자", rent: "전세·월세", support: "정책지원형" };
+  var PV_CAT_LABEL = { buy: "무주택 매수", first: "생애최초", owner: "주택 보유자", rent: "전세·월세", support: "정책지원형" };
   var pvState = { cat: "all", status: "all", q: "", open: "", shown: 8 };
   var PV_PAGE = 8, PV_MORE = 10;
   var pvBound = false, pvParamRead = false;
