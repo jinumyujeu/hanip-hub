@@ -1,4 +1,4 @@
-<!;DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
@@ -175,7 +175,8 @@
     .subtab[aria-pressed="true"]{background:#eef2f8;border-color:var(--navy);color:var(--navy);box-shadow:inset 0 -2px 0 var(--emerald)}
     .subtab .scnt{font-size:11.5px;font-weight:700;opacity:.6;font-variant-numeric:tabular-nums}
     .subtab[aria-pressed="true"] .scnt{opacity:.88}
-    @media(max-width:420px){.pillars{padding:5px 6px 0;gap:3px}.pillar{font-size:13px;padding:9px 1px 8px;gap:4px}.subbar{padding:0 6px;gap:5px;margin-top:6px}.subtab{font-size:12.5px;padding:7px 11px}}
+    @media(max-width:420px){.pillars{padding:5px 6px 0;gap:3px}.pillar{font-size:13px;padding:9px 1px 8px;gap:4px}.subbar{padding:0 4px;gap:3px;margin-top:6px}.subtab{font-size:11.5px;padding:7px 7px;gap:3px;letter-spacing:-.03em}.subtab .sic{font-size:11.5px}.subtab .scnt{font-size:10px}}
+    @media(max-width:380px){.subbar{padding:0 3px;gap:2px}.subtab{font-size:11.1px;padding:7px 6px}}
     @media(min-width:820px){.pillar{font-size:15px;padding:11px 4px 10px}.subtab{font-size:13.5px}}
 
     /* ---------- 홈: 빠른 서비스 바로가기 ---------- */
@@ -1573,6 +1574,88 @@
     #tradeCalc .pack-ad a.pa-btn{color:#fbf7ec;border:0;border-bottom:0;text-decoration:none}
     #tradeCalc .pack-ad a.pa-btn:hover{color:#ffffff}
     #tradeCalc .pack-ad a.pa-btn:focus-visible{outline:2px solid #0f6b4a;outline-offset:2px}
+
+    /* ---------- ⚖️ v7 법·제도 (부동산 > 법·제도) ---------- */
+    body[data-view="policy"] main > .hero{display:none}
+    .pv-view{margin:6px 2px 16px}
+    .pv-view[hidden]{display:none}
+    .pv-head{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 13px 11px;box-shadow:var(--shadow)}
+    .pv-title-row{display:flex;align-items:baseline;justify-content:space-between;gap:6px 8px;flex-wrap:wrap}
+    .pv-title{margin:0;font-family:var(--serif);font-size:18.5px;font-weight:800;letter-spacing:-.02em;color:var(--navy);line-height:1.3}
+    .pv-asof{font-size:10.8px;font-weight:800;color:#0b6e75;background:#e7f4f4;border:1px solid #c5e3e3;border-radius:999px;padding:2px 8px;white-space:nowrap}
+    .pv-sub{margin:4px 0 0;font-size:12.2px;color:#475569;font-weight:600;line-height:1.5}
+    .pv-notice{margin:7px 0 0;padding:7px 9px;border-radius:9px;background:#fbf4e3;border:1px solid #f0dfb8;color:#7a5b12;font-size:10.8px;font-weight:700;line-height:1.5}
+    .pv-filters{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+    .pv-chiprow{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:1px 0 2px}
+    .pv-chiprow::-webkit-scrollbar{display:none}
+    .pv-chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:6px 11px;border-radius:999px;border:1.5px solid var(--line-strong);background:#fff;color:var(--ink-2);font:inherit;font-size:12px;font-weight:800;letter-spacing:-.02em;cursor:pointer;white-space:nowrap}
+    .pv-chip:hover{border-color:var(--navy)}
+    .pv-chip .n{font-size:10.3px;font-weight:800;opacity:.6;font-variant-numeric:tabular-nums}
+    .pv-chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fbf7ec}
+    .pv-chip[aria-pressed="true"] .n{opacity:.9}
+    .pv-stchip[data-pstat="confirmed"][aria-pressed="true"]{background:#0f6b4a;border-color:#0f6b4a}
+    .pv-stchip[data-pstat="scheduled"][aria-pressed="true"]{background:#1d3fa8;border-color:#1d3fa8}
+    .pv-stchip[data-pstat="pending"][aria-pressed="true"]{background:#b54708;border-color:#b54708}
+    .pv-stchip[data-pstat="rumor"][aria-pressed="true"]{background:#475569;border-color:#475569}
+    .pv-search{position:relative}
+    .pv-search .ic{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:13px;line-height:1;opacity:.75;pointer-events:none}
+    .pv-search input{width:100%;height:40px;border:1.5px solid var(--line-strong);border-radius:10px;background:#fff;padding:0 36px 0 31px;font:inherit;font-size:13px;font-weight:700;color:var(--ink);-webkit-appearance:none;appearance:none}
+    .pv-search input::placeholder{font-weight:600;color:#98a2b3}
+    .pv-search input:focus{outline:none;border-color:#0b6e75;box-shadow:0 0 0 3px rgba(11,110,117,.14)}
+    .pv-search input::-webkit-search-cancel-button,.pv-search input::-webkit-search-decoration{display:none}
+    .pv-search .clr{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:28px;height:28px;border:0;border-radius:50%;background:#eef2f6;color:#475569;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+    .pv-search .clr[hidden]{display:none}
+    .pv-income{margin-top:9px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:11px 12px 10px;box-shadow:var(--shadow)}
+    .pv-income[hidden]{display:none}
+    .pv-inc-head{display:flex;align-items:baseline;justify-content:space-between;gap:4px 8px;flex-wrap:wrap;margin-bottom:7px}
+    .pv-inc-head strong{font-size:14px;font-weight:800;letter-spacing:-.02em;color:var(--navy)}
+    .pv-inc-head span{font-size:10.6px;font-weight:700;color:#64748b}
+    .pv-inc-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px}
+    .pv-inc-table{border-collapse:collapse;width:100%;min-width:540px;font-size:11.2px;line-height:1.45}
+    .pv-inc-table th,.pv-inc-table td{padding:6px 7px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+    .pv-inc-table tr:last-child th,.pv-inc-table tr:last-child td{border-bottom:0}
+    .pv-inc-table thead th{background:#f1f5f9;color:var(--navy);font-weight:800;white-space:nowrap;font-size:10.8px}
+    .pv-inc-table tbody th{white-space:nowrap;font-weight:800;color:#0b3d5c;background:#f8fafc;font-variant-numeric:tabular-nums}
+    .pv-inc-table td{color:#334155;font-weight:600;word-break:keep-all}
+    .pv-inc-note{margin:7px 0 0;font-size:10.4px;font-weight:600;color:#64748b;line-height:1.5}
+    .pv-count{margin:10px 2px 0;font-size:11.4px;font-weight:700;color:#64748b}
+    .pv-list{display:grid;grid-template-columns:1fr;gap:7px;margin-top:7px}
+    .pv-card{background:var(--paper);border:1px solid var(--line);border-radius:13px;box-shadow:0 1px 2px rgba(15,23,42,.04);min-width:0;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+    .pv-card.is-open{border-color:var(--navy);box-shadow:0 8px 20px rgba(11,31,58,.10)}
+    .pv-card-btn{display:block;width:100%;text-align:left;border:0;background:none;font:inherit;color:inherit;padding:11px 12px 10px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+    .pv-top{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-bottom:5px}
+    .pv-badge{display:inline-flex;align-items:center;gap:3px;font-size:10.2px;font-weight:800;padding:2px 7px;border-radius:999px;white-space:nowrap;line-height:1.5;letter-spacing:-.01em}
+    .pv-badge.st-confirmed{background:#e7f3ec;color:#0f5a3f;border:1px solid #bfe0cf}
+    .pv-badge.st-scheduled{background:#eaf0fe;color:#1d3fa8;border:1px solid #c3d3fb}
+    .pv-badge.st-pending{background:#fdf0e3;color:#8a3d06;border:1px solid #f5d3ae}
+    .pv-badge.st-rumor{background:#eef2f6;color:#475569;border:1px dashed #b6c2cf}
+    .pv-tag{display:inline-flex;align-items:center;font-size:10.2px;font-weight:800;color:#64748b;background:#f1f5f9;border-radius:6px;padding:2px 6px;white-space:nowrap}
+    .pv-chev{margin-left:auto;width:7px;height:7px;border-right:1.8px solid #94a3b8;border-bottom:1.8px solid #94a3b8;transform:rotate(45deg);transition:transform .15s;flex:none}
+    .pv-card.is-open .pv-chev{transform:rotate(-135deg)}
+    .pv-t{display:block;font-size:14.6px;font-weight:800;letter-spacing:-.02em;color:#0f172a;line-height:1.36}
+    .pv-s{margin:4px 0 0;font-size:12.4px;color:#475569;line-height:1.52;font-weight:500;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .pv-card.is-open .pv-s{display:block;-webkit-line-clamp:unset}
+    .pv-detail{padding:10px 12px 12px;border-top:1px dashed var(--line-strong);background:#fbfcfe}
+    .pv-detail[hidden]{display:none}
+    .pv-warn{margin:0 0 8px;padding:6px 8px;border-radius:8px;background:#eef2f6;border:1px dashed #b6c2cf;color:#334155;font-size:10.8px;font-weight:700;line-height:1.5}
+    .pv-kvs{display:grid;grid-template-columns:1fr;gap:4px;margin:0}
+    .pv-kv{display:grid;grid-template-columns:minmax(72px,auto) minmax(0,1fr);gap:8px;padding:5px 8px;border-radius:8px;background:#fff;border:1px solid var(--line)}
+    .pv-kv dt{font-size:10.8px;font-weight:800;color:#0b3d5c;line-height:1.45}
+    .pv-kv dd{margin:0;font-size:11.8px;font-weight:600;color:#1e293b;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+    .pv-meta{display:grid;grid-template-columns:1fr;gap:4px;margin:7px 0 0}
+    .pv-meta>div{display:grid;grid-template-columns:minmax(56px,auto) minmax(0,1fr);gap:8px;padding:0 2px}
+    .pv-meta dt{font-size:10.4px;font-weight:800;color:#64748b;line-height:1.55}
+    .pv-meta dd{margin:0;font-size:11.2px;font-weight:600;color:#334155;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+    .pv-rels{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+    .pv-rel{display:inline-flex;align-items:center;min-height:34px;padding:6px 11px;border-radius:999px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font:inherit;font-size:11.4px;font-weight:800;cursor:pointer;white-space:nowrap}
+    .pv-rel:hover{background:#eef2f8}
+    .pv-empty{text-align:center;padding:22px 12px;color:var(--muted);font-size:13px;background:var(--paper);border:1px dashed var(--line-strong);border-radius:14px;margin:8px 0 0}
+    .pv-empty[hidden]{display:none}
+    @media(min-width:820px){
+      .pv-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+      .pv-head{padding:14px 16px 13px}
+      .pv-title{font-size:20px}
+    }
   </style>
 </head>
 <body>
@@ -1748,6 +1831,38 @@
       <div class="mv-msg" id="mvMsg" role="status" hidden></div>
       <div class="mv-card" id="mvCard" hidden></div>
     </div>
+  </section>
+
+
+  <!-- =====================================================================
+       ⚖️ v7: 법·제도 — 부동산 > ⚖️ 법·제도 (?tab=realestate&rsub=policy)
+       · 유형(신규·일반/생애최초/주택 보유자/전세·월세/정책지원형) × 확정 단계(확정/예정/심사/거론)
+       · 데이터: index.html 인라인 POLICY (외부 fetch 0 → GitHub Pages·피클 미니앱 모두 동작)
+       ===================================================================== -->
+  <section class="pv-view" id="policyView" hidden aria-label="부동산 법·제도 최신화">
+    <div class="pv-head">
+      <div class="pv-title-row">
+        <h2 class="pv-title">⚖️ 부동산 법·제도 최신화</h2>
+        <span class="pv-asof">기준일 2026.12.19</span>
+      </div>
+      <p class="pv-sub">유형별로 지금 집을 사고 · 보유하고 · 빌리는 데 관련된 제도를 모았어요. 카드를 누르면 핵심 수치 · 대상 · 시행일 · 출처가 펼쳐져요.</p>
+      <p class="pv-notice">⚠️ 투자·법률 자문이 아닌 참고용 요약이에요. 미확정·거론 항목은 실제 확정 시 달라질 수 있어요.</p>
+      <div class="pv-filters">
+        <div class="pv-chiprow" id="pvCatChips" role="group" aria-label="유형 필터"></div>
+        <div class="pv-chiprow" id="pvStatChips" role="group" aria-label="확정 단계 필터"></div>
+        <div class="pv-search">
+          <span class="ic" aria-hidden="true">🔎</span>
+          <label class="skip" for="pvQ">법·제도 검색</label>
+          <input id="pvQ" type="search" autocomplete="off" inputmode="search" placeholder="제목·요약·대상 검색 (예: 디딤돌, 취득세, 전세)" aria-label="법·제도 키워드 검색" />
+          <button type="button" class="clr" id="pvQClear" aria-label="검색어 지우기" hidden>✕</button>
+        </div>
+      </div>
+    </div>
+    <div class="pv-income" id="pvIncome" hidden></div>
+    <p class="pv-count" id="pvCount" aria-live="polite"></p>
+    <div class="pv-list" id="pvList"></div>
+    <div class="more-wrap" id="pvMoreWrap"></div>
+    <p class="pv-empty" id="pvEmpty" hidden>조건에 맞는 제도가 없어요. 필터를 바꾸거나 다른 키워드로 검색해 보세요.</p>
   </section>
 
   <!-- =====================================================================
@@ -16540,6 +16655,1240 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
 
 (function () {
   "use strict";
+  /* ⚖️ v7 법·제도 데이터 (기준일 2026.12.19 · 인라인) */
+  var POLICY = {
+  "asOf": "2026.12.19",
+  "items": [
+    {
+      "id": "p-buy-acqtax",
+      "cat": "buy",
+      "status": "confirmed",
+      "title": "취득세 표준세율 — 6억↓ 1% · 9억↑ 3%",
+      "summary": "집을 살 때 내는 취득세는 6억 원 이하 1%, 6~9억 원은 1~3% 슬라이딩, 9억 원 초과는 3% 예요. 지방교육세 10%가 더 붙어요.",
+      "nums": [
+        [
+          "6억 원 이하",
+          "1%"
+        ],
+        [
+          "6억 초과~9억 원 이하",
+          "(가액÷3억×2−3)%"
+        ],
+        [
+          "9억 원 초과",
+          "3%"
+        ],
+        [
+          "지방교육세",
+          "취득세의 10% (다주택 중과 8·12%면 0.4% 고정)"
+        ],
+        [
+          "농어촌특별세",
+          "전용 85㎡ 초과 0.2% (지방세법상 주택)"
+        ]
+      ],
+      "target": "1주택 취득자 (다주택·법인은 중과 별도)",
+      "date": "2026.7.1 시행 (현행)",
+      "source": "지방세법 §11①8 · §151 (2026.12.19 확인)",
+      "rel": [
+        [
+          "🧮 매매·DSR 계산기로 계산해 보기",
+          "calc",
+          "trade-calc"
+        ]
+      ]
+    },
+    {
+      "id": "p-buy-heavy",
+      "cat": "buy",
+      "status": "confirmed",
+      "title": "다주택·법인 취득세 중과 — 최대 12%",
+      "summary": "조정대상지역 2주택 8%·3주택 이상 12%, 비조정지역 3주택 8%·4주택 이상 12%, 법인은 주택 수와 관계없이 12% 예요.",
+      "nums": [
+        [
+          "조정대상지역 2주택",
+          "8%"
+        ],
+        [
+          "조정대상지역 3주택 이상",
+          "12%"
+        ],
+        [
+          "비조정지역",
+          "3주택 8% · 4주택 이상 12%"
+        ],
+        [
+          "법인",
+          "12% (주택 수 무관)"
+        ],
+        [
+          "세대 판정",
+          "1세대 기준 (배우자·미혼 30세 미만 자녀 합산)"
+        ]
+      ],
+      "target": "1세대 기준 다주택자·법인",
+      "date": "현행",
+      "source": "지방세법 §13의2 · §11①8 (2026.12.19 확인)",
+      "rel": [
+        [
+          "🧮 매매·DSR 계산기로 계산해 보기",
+          "calc",
+          "trade-calc"
+        ]
+      ]
+    },
+    {
+      "id": "p-buy-ltv",
+      "cat": "buy",
+      "status": "confirmed",
+      "title": "LTV·주담대 금액상한 — 규제 40% · 비규제 70%",
+      "summary": "규제지역 무주택 주담대는 LTV 40%, 비규제는 70% 예요. 시가 15억 초과부터는 금액상한이 4억·2억으로 줄어요.",
+      "nums": [
+        [
+          "LTV 규제지역",
+          "40% (처분조건부 1주택자 포함 · 서민·실수요 60%)"
+        ],
+        [
+          "LTV 비규제지역",
+          "70%"
+        ],
+        [
+          "금액상한",
+          "시가 15억↓ 6억 · 15~25억 4억 · 25억↑ 2억"
+        ],
+        [
+          "전입 의무",
+          "수도권·규제지역 구입 목적 주담대는 6개월 내 전입"
+        ]
+      ],
+      "target": "주택구입 목적 주택담보대출 이용자",
+      "date": "2025.10.16 시행 · 2026.8.13 대책서 유지",
+      "source": "금융위 2025.10.15 대책 FAQ · 2026.8.13 대책 (2026.12.19 확인)",
+      "rel": [
+        [
+          "🧮 매매·DSR 계산기로 계산해 보기",
+          "calc",
+          "trade-calc"
+        ],
+        [
+          "📊 실거래 분석 보기",
+          "realestate",
+          "trade"
+        ]
+      ]
+    },
+    {
+      "id": "p-buy-dsr",
+      "cat": "buy",
+      "status": "confirmed",
+      "title": "DSR 40% — 연 소득으로 갚을 수 있는 만큼만",
+      "summary": "은행 주담대 한도는 연 소득 대비 연간 원리금 상환액이 40%를 넘지 않게 정해요(제2금융 50%). 여기에 스트레스 금리를 더해 심사해요.",
+      "nums": [
+        [
+          "은행권 DSR",
+          "40%"
+        ],
+        [
+          "제2금융",
+          "50%"
+        ],
+        [
+          "스트레스 DSR",
+          "수도권·규제 3.0%p 이상 · 3단계 100% / 지방 2단계"
+        ],
+        [
+          "정책모기지",
+          "보금자리론·디딤돌 등은 DTI 60% 기준으로 별도 심사"
+        ]
+      ],
+      "target": "주담대·신용대출 등 가계대출 차주",
+      "date": "현행 (스트레스 DSR 3단계 2025.7 시행)",
+      "source": "금융위 2025.10.15 대책 · 2026.12.10 가계부채 점검회의 (2026.12.19 확인)",
+      "rel": [
+        [
+          "🧮 매매·DSR 계산기로 계산해 보기",
+          "calc",
+          "trade-calc"
+        ]
+      ]
+    },
+    {
+      "id": "p-buy-stress",
+      "cat": "buy",
+      "status": "scheduled",
+      "title": "2027 상반기 스트레스 DSR — 지방 2단계 연장",
+      "summary": "수도권·규제지역(오피스텔 포함)은 스트레스금리 3.0%p 이상을 100% 반영해요. 지방 비규제는 스트레스금리의 50%(2단계)를 2027.6.30까지 유지해요.",
+      "nums": [
+        [
+          "수도권·규제지역",
+          "3.0%p 이상 · 3단계 100%"
+        ],
+        [
+          "지방 비규제",
+          "산출 스트레스금리 × 50% · 2027.6.30까지"
+        ],
+        [
+          "2027 상반기 스트레스 금리",
+          "12월 말 은행연합회 고시 예정 (미확정)"
+        ],
+        [
+          "절차",
+          "행정지도 변경 공고 제2026-848호 · 의견 2026.12.28까지"
+        ]
+      ],
+      "target": "2027년 상반기 주담대 차주 (신용대출은 잔액 1억 초과 시 적용)",
+      "date": "2027.1.1 예정 (공고 예고 단계 · 의견 ~12.28)",
+      "source": "금융위 공고 제2026-848호 (2026.12.18) · 12.10 보도자료 (2026.12.19 확인)"
+    },
+    {
+      "id": "p-buy-dsr-income",
+      "cat": "buy",
+      "status": "scheduled",
+      "title": "DSR 소득산정 개편 — 2027.1.25 예정",
+      "summary": "소득이 전년보다 20% 넘게 늘면 2개년 평균, 30% 넘게 늘면 2·3개년 평균 중 작은 값으로 심사해요. 최근 3년 증빙소득도 확인해요.",
+      "nums": [
+        [
+          "원칙",
+          "최근 1개년 소득"
+        ],
+        [
+          "20% 초과 증가",
+          "최근 2개년 평균"
+        ],
+        [
+          "30% 초과 증가",
+          "2·3개년 평균 중 작은 값"
+        ],
+        [
+          "소득 감소",
+          "최근 1개년"
+        ],
+        [
+          "시행·경과",
+          "2027.1.25 예정 · 2027.1.24까지 접수·계약금 납부분은 종전 기준"
+        ]
+      ],
+      "target": "소득이 늘어난 차주 (휴·복직자는 보금자리론 소득산정 기준 준용)",
+      "date": "2027.1.25 시행 예정 (사전예고 · 의견 ~12.31)",
+      "source": "금감원 세칙 사전예고 #1056~1059 (2026.12.11) (2026.12.19 확인)"
+    },
+    {
+      "id": "p-buy-landpermit",
+      "cat": "buy",
+      "status": "confirmed",
+      "title": "토지거래허가구역 재지정 — 서울 25구·경기 12곳",
+      "summary": "서울 25개 자치구와 경기 12곳이 2027.1.1~6.30 재지정됐어요. 경기 3곳(화성 동탄·용인 기흥·구리)은 2027.12.31까지 유지돼요.",
+      "nums": [
+        [
+          "서울",
+          "25개 자치구 전역 · 2027.1.1~6.30"
+        ],
+        [
+          "경기 12곳",
+          "2027.1.1~6.30 재지정"
+        ],
+        [
+          "경기 3곳",
+          "화성 동탄구·용인 기흥구·구리시 · 2027.12.31까지"
+        ],
+        [
+          "의무",
+          "허가일부터 4개월 내 입주 · 취득일부터 2년 실거주"
+        ],
+        [
+          "위반",
+          "2년 이하 징역 또는 토지가격 30% 이하 벌금"
+        ]
+      ],
+      "target": "허가구역 내 아파트·아파트가 있는 연립·다세대 매수자",
+      "date": "2027.1.1~6.30 (2026.12.18 발표)",
+      "source": "국토부 2026.12.17 의결·12.18 발표 · 부동산거래신고법 §11 (2026.12.19 확인)"
+    },
+    {
+      "id": "p-first-acqtax",
+      "cat": "first",
+      "status": "confirmed",
+      "title": "생애최초 취득세 감면 — 최대 200만~300만 원",
+      "summary": "12억 이하 첫 주택을 사면 취득세를 200만 원(소형 비아파트·인구감소지역은 300만 원)까지 감면받아요. 소득 기준은 없어요.",
+      "nums": [
+        [
+          "대상 가액",
+          "12억 원 이하"
+        ],
+        [
+          "감면 한도",
+          "200만 원 (아파트)"
+        ],
+        [
+          "300만 원 대상",
+          "전용 60㎡ 이하 비아파트(수도권 6억·지방 3억 이하)·도시형생활주택·인구감소지역 주택"
+        ],
+        [
+          "기한",
+          "2028.12.31 취득분까지"
+        ],
+        [
+          "추징",
+          "취득일부터 3년 내 매각·증여·임대 시"
+        ],
+        [
+          "전액 면제",
+          "산출세액이 200만 원 이하면 취득세 전액 면제(지방교육세 포함)"
+        ]
+      ],
+      "target": "본인·배우자 모두 주택 소유 이력이 없는 생애최초 구입자 (소득 기준 없음)",
+      "date": "2026.1.1 개정 시행 · 일몰 2028.12.31",
+      "source": "지방세특례제한법 §36조의3 · 농어촌특별세법 §5①1호 (2026.12.19 확인)",
+      "rel": [
+        [
+          "🧮 매매·DSR 계산기로 계산해 보기",
+          "calc",
+          "trade-calc"
+        ]
+      ]
+    },
+    {
+      "id": "p-first-acqtax-bill",
+      "cat": "first",
+      "status": "pending",
+      "title": "생애최초 취득세 확대안 — 40세 미만 300만·오피스텔 포함",
+      "summary": "40세 미만은 300만 원, 주거용 오피스텔도 감면 대상에 넣는 개정안이 국회 행안위 심사 중이에요. 통과하면 2027.1.1 이후 취득분부터(소급 없음).",
+      "nums": [
+        [
+          "40세 미만",
+          "감면 한도 300만 원"
+        ],
+        [
+          "오피스텔",
+          "취득가 12억 이하 주거용 포함"
+        ],
+        [
+          "재감면",
+          "소형주택 처분 후 1회 추가 감면"
+        ],
+        [
+          "상태",
+          "의안 2221925 · 행안위 심사 중 (12.22·12.29 본회의 예정 보도)"
+        ]
+      ],
+      "target": "생애최초 구입자 (특히 40세 미만·오피스텔 구입자)",
+      "date": "미확정 (통과 시 2027.1.1 이후 납세의무 성립분)",
+      "source": "행안부 2026.8.26 지방세제 개편안 · 국회 의안 2221925 (2026.12.19 확인)",
+      "rel": [
+        [
+          "🧮 매매·DSR 계산기로 계산해 보기",
+          "calc",
+          "trade-calc"
+        ]
+      ]
+    },
+    {
+      "id": "p-first-ltv",
+      "cat": "first",
+      "status": "confirmed",
+      "title": "생애최초 LTV 70~80% · 금액상한",
+      "summary": "생애최초 구입자는 LTV 80%(수도권·규제지역 70%)를 받아요. 다만 주담대 금액상한은 시가 15억 이하 6억·15~25억 4억·25억 초과 2억이에요.",
+      "nums": [
+        [
+          "LTV 수도권·규제",
+          "70%"
+        ],
+        [
+          "LTV 비수도권",
+          "80%"
+        ],
+        [
+          "금액상한",
+          "15억↓ 6억 · 15~25억 4억 · 25억↑ 2억"
+        ],
+        [
+          "전입 의무",
+          "수도권·규제지역은 6개월 내 전입"
+        ]
+      ],
+      "target": "생애최초 주택구입자",
+      "date": "2025.10.16 시행 · 2026.8.13 대책서 유지",
+      "source": "금융위 2025.10.15 대책 FAQ · 2026.8.13 대책 (2026.12.19 확인)",
+      "rel": [
+        [
+          "🧮 매매·DSR 계산기로 계산해 보기",
+          "calc",
+          "trade-calc"
+        ]
+      ]
+    },
+    {
+      "id": "p-first-bogeumjari",
+      "cat": "first",
+      "status": "confirmed",
+      "title": "생애최초 보금자리론 — 한도 4.2억",
+      "summary": "소득 7,000만 원 이하·6억 이하 주택이면 한도 4억 2,000만 원, LTV 최대 80%(수도권·규제지역 70%)를 받아요.",
+      "nums": [
+        [
+          "한도",
+          "4억 2,000만 원"
+        ],
+        [
+          "LTV",
+          "최대 80% (수도권·규제지역 70%)"
+        ],
+        [
+          "소득",
+          "부부합산 7,000만 원 이하"
+        ],
+        [
+          "주택",
+          "6억 원 이하 (면적 제한 없음)"
+        ],
+        [
+          "금리",
+          "아낌e 5.00~5.30% (2026.12 공시 · 만기 고정)"
+        ]
+      ],
+      "target": "부부 모두 무주택·주택 취득 이력이 없는 생애최초 구입자",
+      "date": "현행 (금리 2026.12 공시)",
+      "source": "한국주택금융공사 보금자리론 안내 (2026.12.19 확인)",
+      "rel": [
+        [
+          "🧮 매매·DSR 계산기로 계산해 보기",
+          "calc",
+          "trade-calc"
+        ]
+      ]
+    },
+    {
+      "id": "p-first-didimdol",
+      "cat": "first",
+      "status": "confirmed",
+      "title": "생애최초 디딤돌대출 — 한도 2.4억",
+      "summary": "소득 7,000만 원 이하·5억 이하·85㎡ 이하 주택이면 한도 2억 4,000만 원·LTV 80%(수도권·규제 70%)에 0.2%p 우대까지 받아요.",
+      "nums": [
+        [
+          "소득",
+          "부부합산 7,000만 원 이하"
+        ],
+        [
+          "순자산",
+          "5.11억 원 이하 (2026년 기준)"
+        ],
+        [
+          "한도",
+          "2억 4,000만 원"
+        ],
+        [
+          "금리",
+          "2.85~4.15% (소득·만기별 · 생애최초 0.2%p 우대)"
+        ],
+        [
+          "주택",
+          "평가액 5억 이하 · 전용 85㎡ 이하"
+        ],
+        [
+          "LTV·DTI",
+          "80%·60% (수도권·규제지역 LTV 70%)"
+        ]
+      ],
+      "target": "무주택 세대주 생애최초 주택구입자",
+      "date": "현행 (2026.12.19 기준)",
+      "source": "주택도시기금 내집마련 디딤돌대출 안내 (2026.12.19 확인)",
+      "rel": [
+        [
+          "🧮 매매·DSR 계산기로 계산해 보기",
+          "calc",
+          "trade-calc"
+        ]
+      ]
+    },
+    {
+      "id": "p-first-quota",
+      "cat": "first",
+      "status": "rumor",
+      "title": "청약 가점 '세대별 쿼터제' 도입 검토",
+      "summary": "부양가족·무주택 기간이 긴 40~50대에 유리한 84점 가점제를 연령대별 물량 배분으로 바꾸자는 국토부 내부 검토가 보도됐어요. 확정된 제도가 아니에요.",
+      "nums": [
+        [
+          "현행 가점",
+          "무주택 32 + 부양가족 35 + 청약통장 17 = 84점"
+        ],
+        [
+          "거론",
+          "30·40·50대 세대별 물량 배분"
+        ],
+        [
+          "상태",
+          "국토부 내부 검토 (공청회 예정 단계 · 확정 없음)"
+        ]
+      ],
+      "target": "20~30대 청약 준비자",
+      "date": "미확정 (내부 검토)",
+      "source": "한국경제 2026.9.8 · 청약정보 2026.9.8 정리 (2026.12.19 확인)",
+      "rel": [
+        [
+          "🏘️ 청약 요약 보기",
+          "realestate",
+          "housing"
+        ]
+      ]
+    },
+    {
+      "id": "p-owner-jongbu",
+      "cat": "owner",
+      "status": "confirmed",
+      "title": "종합부동산세 2027 개정 — 실거주 14억·비거주 12억",
+      "summary": "실거주 1주택 기본공제가 14억 원으로 오르고 비거주는 12억 원이에요. 과세 기준선은 모두 공시가 14억, 공정시장가액비율 하한은 60→70%로 올라요.",
+      "nums": [
+        [
+          "실거주 1주택",
+          "기본공제 14억 (부부 공동명의 각 9억)"
+        ],
+        [
+          "비거주 1주택",
+          "기본공제 12억 (공동명의 각 6억)"
+        ],
+        [
+          "과세 기준선",
+          "공시가 14억"
+        ],
+        [
+          "공정시장가액비율",
+          "하한 60% → 70%"
+        ],
+        [
+          "세액공제 한도",
+          "2027년 800만 · 2028년~ 600만 원"
+        ],
+        [
+          "시행",
+          "2027.1.1 (2027.6.1 과세기준일부터)"
+        ]
+      ],
+      "target": "공시가 14억 초과 1주택자·다주택자",
+      "date": "2027.1.1 시행 (12.2 국회 의결 · 12.15 공포안)",
+      "source": "종합부동산세법 개정(의안 2223417) (2026.12.19 확인)"
+    },
+    {
+      "id": "p-owner-transfer",
+      "cat": "owner",
+      "status": "confirmed",
+      "title": "양도세 다주택 중과 완화 — 2027~2028 한시",
+      "summary": "조정대상지역 다주택 중과가 2027년 +5%p/+10%p, 2028년 +10%p/+15%p로 낮아졌다가 2029년 원래대로 돌아가요.",
+      "nums": [
+        [
+          "2주택",
+          "2027 +5%p · 2028 +10%p · 2029 원복"
+        ],
+        [
+          "3주택 이상",
+          "2027 +10%p · 2028 +15%p · 2029 원복"
+        ],
+        [
+          "2026년 양도분",
+          "2027.1.1 이후 신고 시 완화세율 적용"
+        ],
+        [
+          "장기보유특별공제",
+          "한시 완화 기간에도 다주택자는 미적용"
+        ],
+        [
+          "대상",
+          "보유기간 등을 고려해 시행령으로 정하는 주택"
+        ]
+      ],
+      "target": "조정대상지역 다주택 양도자",
+      "date": "2027.1.1 시행 (2026.5.10~12.31 양도분 포함)",
+      "source": "소득세법 개정(의안 2223414) 부칙 §14 (2026.12.19 확인)"
+    },
+    {
+      "id": "p-owner-ltcg",
+      "cat": "owner",
+      "status": "confirmed",
+      "title": "1주택 장기보유특별공제 → 거주 중심으로",
+      "summary": "2027년까지는 현행(보유 4%+거주 4%)이 유지돼요. 2028년부터 거주 중심으로 바뀌고, 2029년부터는 거주기간만 따져 최대 80%(한도 10억)예요.",
+      "nums": [
+        [
+          "2027년",
+          "현행 유지 (보유 연 4% + 거주 연 4%)"
+        ],
+        [
+          "2028년",
+          "보유 연 2% + 거주 연 6% · 공제한도 20억"
+        ],
+        [
+          "2029년~",
+          "거주 연 8% · 최대 80% · 공제한도 10억"
+        ],
+        [
+          "비거주 인정",
+          "취학·전근·질병치료 등 최대 4년"
+        ]
+      ],
+      "target": "1세대 1주택(비거주 포함) 양도자",
+      "date": "2028~2029년 단계 시행",
+      "source": "소득세법 개정(의안 2223414) · 국회 조세소위 11.30 (2026.12.19 확인)"
+    },
+    {
+      "id": "p-owner-assessed",
+      "cat": "owner",
+      "status": "confirmed",
+      "title": "2027 공시가격 현실화율 동결 — 공동주택 69%",
+      "summary": "2027년 공시가격 현실화율은 올해와 같게 유지되고, 시세 변동만 반영돼요. 형평성 조정은 전년 공시가격의 1.5% 이내로 제한돼요.",
+      "nums": [
+        [
+          "공동주택",
+          "69% (5년 연속 동결)"
+        ],
+        [
+          "표준단독주택",
+          "53.6%"
+        ],
+        [
+          "표준지",
+          "65.5%"
+        ],
+        [
+          "추가 조정",
+          "전년 공시가격의 1.5% 이내 (균형성 개선 물건)"
+        ]
+      ],
+      "target": "재산세·종부세 등 보유세 납부자",
+      "date": "2027년 공시가격 (2026.11.20 의결)",
+      "source": "국토부 2027년 부동산 가격공시 추진방안 (2026.12.19 확인)"
+    },
+    {
+      "id": "p-owner-proptax",
+      "cat": "owner",
+      "status": "pending",
+      "title": "1주택 재산세 특례 2029년까지 연장안",
+      "summary": "공시가 9억 이하 1주택의 재산세 세율을 0.05%p 낮춰주는 특례를 2029년까지 3년 더 연장하는 지방세 개편안이 국회 심사 중이에요.",
+      "nums": [
+        [
+          "대상",
+          "공시가 9억 원 이하 1주택"
+        ],
+        [
+          "특례",
+          "표준세율보다 0.05%p 인하"
+        ],
+        [
+          "기한",
+          "2029년까지 연장안"
+        ],
+        [
+          "상태",
+          "의안 2221925 · 행안위 심사 중"
+        ]
+      ],
+      "target": "1세대 1주택 보유자",
+      "date": "미확정 (통과 시 2027년 과세분부터)",
+      "source": "행안부 2026.8.26 지방세제 개편안 · 국회 의안 2221925 (2026.12.19 확인)"
+    },
+    {
+      "id": "p-owner-redev",
+      "cat": "owner",
+      "status": "pending",
+      "title": "재건축초과이익환수제 폐지 청원 — 국회 심사",
+      "summary": "재초환 폐지 청원이 5만 명을 넘어 국회 국토위에 회부됐어요. 정부는 '국회 논의 사안'이라며 신중한 입장이고, 강남구는 감경 확대 등 개선안을 건의할 예정이에요.",
+      "nums": [
+        [
+          "청원",
+          "5만 명 돌파 → 국회 국토위 회부 (12.9)"
+        ],
+        [
+          "정부 입장",
+          "찬반 양론 · 국회 논의 사안 (12.16)"
+        ],
+        [
+          "현행",
+          "재건축 초과이익 일부를 부담금으로 환수"
+        ],
+        [
+          "개선 논의",
+          "면제기준·부과구간 물가 반영, 감경 확대, 산정 시작 시점 조정"
+        ]
+      ],
+      "target": "재건축 정비사업 조합·조합원·예정자",
+      "date": "미확정 (국회 청원·심사 단계)",
+      "source": "국회 국민동의청원 · 국토부 12.16 · 강남구 12.18 (2026.12.19 확인)"
+    },
+    {
+      "id": "p-owner-rumor-rate",
+      "cat": "owner",
+      "status": "rumor",
+      "title": "종부세 공정시장가액비율 80% 상향설",
+      "summary": "확정된 개정안은 하한을 70%로 올렸지만, 시행령에서 80%까지 올릴 수 있다는 관측이 보도됐어요. 확정된 제도가 아니에요.",
+      "nums": [
+        [
+          "확정",
+          "공정시장가액비율 하한 60→70%"
+        ],
+        [
+          "거론",
+          "80%까지 상향 가능성 (시행령 사항)"
+        ],
+        [
+          "시점",
+          "시행령 개정은 2027년 1분기 예상"
+        ]
+      ],
+      "target": "종부세 대상자",
+      "date": "미확정 (시행령 개정 사항)",
+      "source": "뉴스핌 2026.11.23 (국토부 관계자 '70~80% 가능성') (2026.12.19 확인)"
+    },
+    {
+      "id": "p-owner-rumor-gop",
+      "cat": "owner",
+      "status": "rumor",
+      "title": "다주택 중과·종부세 폐지·LTV 완화 (야당 제안)",
+      "summary": "국민의힘이 종부세·다주택 양도세 중과·재초환을 폐지하고 LTV·대출한도를 완화하는 '주거 사다리 복원 특별법'을 추진하겠다고 밝혔어요. 확정된 제도가 아니에요.",
+      "nums": [
+        [
+          "세제",
+          "종부세 폐지 · 다주택 양도세 중과 폐지 · 재초환 폐지"
+        ],
+        [
+          "금융",
+          "가격별 대출한도 규제 폐지 · 청년·신혼 LTV·한도 완화"
+        ],
+        [
+          "방식",
+          "불법·투기 외 원칙 허용 '네거티브' 세제 개편"
+        ],
+        [
+          "상태",
+          "야당 정책 제안 (법안·통과 아님)"
+        ]
+      ],
+      "target": "다주택·고가주택 보유자, 청년·신혼 실수요자",
+      "date": "미확정 (제안 단계)",
+      "source": "매일경제·이데일리 2026.12.1 (국민의힘 경기도당·서울시 세미나) (2026.12.19 확인)"
+    },
+    {
+      "id": "p-rent-guarantee",
+      "cat": "rent",
+      "status": "scheduled",
+      "title": "전세대출 보증 규제 강화 — 2027.1.1 시행",
+      "summary": "비거주 1주택자가 수도권·규제지역 아파트를 임대 중이고 실거주 이력이 없으면 전세대출 보증이 원칙적으로 막혀요. 1주택자 보증비율도 10%p 내려가요.",
+      "nums": [
+        [
+          "제한 3요건",
+          "① 수도권·규제 APT 보유 1주택자(부부합산) ② 그 집 임대 중(직계존비속 제외) ③ 본인·배우자 모두 실거주 이력 없음 → 모두 해당 시"
+        ],
+        [
+          "보증비율",
+          "1주택자 수도권·규제 80→70% · 그 외 90→80% (무주택 현행 유지)"
+        ],
+        [
+          "한도",
+          "1주택자 수도권·규제 전세대출 2억 원 (2025.9.8~)"
+        ],
+        [
+          "시행",
+          "2027.1.1 확정"
+        ]
+      ],
+      "target": "전세대출 받으려는 1주택자 (전세 끼고 매수 포함)",
+      "date": "2027.1.1 시행 확정",
+      "source": "금융위 2026.8.13 대책 (2026.12.19 확인)"
+    },
+    {
+      "id": "p-rent-beotimmok",
+      "cat": "rent",
+      "status": "confirmed",
+      "title": "버팀목 전세자금대출 — 소득 5,000만·한도 1.2억",
+      "summary": "부부합산 5,000만 원 이하·순자산 3.45억 이하 무주택 세대주가 수도권 1.2억·지방 8,000만 원까지, 금리 2.5~3.5%로 전세자금을 빌릴 수 있어요.",
+      "nums": [
+        [
+          "소득",
+          "부부합산 5,000만 원 이하 (신혼 7,500만 · 2자녀 6,000만)"
+        ],
+        [
+          "순자산",
+          "3.45억 원 이하 (2026년 기준)"
+        ],
+        [
+          "한도",
+          "수도권 1.2억 · 그 외 8,000만 (신혼·2자녀 수도권 2.5억·1.6억)"
+        ],
+        [
+          "금리",
+          "연 2.5~3.5% (지방 -0.2%p)"
+        ],
+        [
+          "보증금",
+          "수도권 3억·그 외 2억 이하 (70% 이내)"
+        ]
+      ],
+      "target": "무주택 세대주 전세 세입자",
+      "date": "현행 (2026.12.19 기준)",
+      "source": "주택도시기금 버팀목 전세자금 안내 (2026.12.19 확인)"
+    },
+    {
+      "id": "p-rent-youth-beotimmok",
+      "cat": "rent",
+      "status": "confirmed",
+      "title": "청년 버팀목 전세대출 — 만 19~34세·한도 1.5억",
+      "summary": "만 19~34세 무주택 세대주가 소득 5,000만 원 이하이면 한도 1.5억 원(25세 미만 단독 1.2억), 금리 2.2~3.3%를 받아요.",
+      "nums": [
+        [
+          "나이",
+          "만 19~34세 (병역 이행 시 최대 39세)"
+        ],
+        [
+          "소득",
+          "부부합산 5,000만 원 이하"
+        ],
+        [
+          "한도",
+          "1.5억 원 (만 25세 미만 단독 1.2억·전용 60㎡ 이하)"
+        ],
+        [
+          "금리",
+          "연 2.2~3.3%"
+        ],
+        [
+          "보증금",
+          "3억 원 이하 (80% 이내)"
+        ]
+      ],
+      "target": "청년 무주택 세입자",
+      "date": "현행 (2026.12.19 기준)",
+      "source": "주택도시기금 청년전용 버팀목 전세대출 안내 (2026.12.19 확인)"
+    },
+    {
+      "id": "p-rent-newborn-beotimmok",
+      "cat": "rent",
+      "status": "confirmed",
+      "title": "신생아 특례 버팀목대출 — 한도 2.4억",
+      "summary": "2년 내 출산·입양한 무주택 가구가 소득 1.3억(맞벌이 2억)·순자산 3.45억 이하이면 2.4억 원까지, 특례금리 1.3~4.3%로 전세자금을 빌릴 수 있어요.",
+      "nums": [
+        [
+          "소득",
+          "부부합산 1.3억 (맞벌이 2억 · 각 1.3억 이하)"
+        ],
+        [
+          "순자산",
+          "3.45억 원 이하 (2026년 기준)"
+        ],
+        [
+          "한도",
+          "2.4억 원 (보증금의 80% 이내)"
+        ],
+        [
+          "금리",
+          "연 1.3~4.3% (특례금리 기본 4년)"
+        ],
+        [
+          "보증금",
+          "수도권 5억·그 외 4억 이하"
+        ]
+      ],
+      "target": "대출 접수일 기준 2년 내 출산·입양한 무주택 세대주",
+      "date": "현행 (2026.12.19 기준)",
+      "source": "주택도시기금 신생아 특례 버팀목대출 안내 (2026.12.19 확인)"
+    },
+    {
+      "id": "p-rent-monthly-loan",
+      "cat": "rent",
+      "status": "confirmed",
+      "title": "주거안정 월세대출 — 월 60만·최대 1,440만 원",
+      "summary": "보증금 1억·월세 60만 원 이하 집에 사는 무주택 세대주에게 월세를 최대 24개월 빌려줘요. 금리는 우대형 1.3%·일반형 1.8%예요.",
+      "nums": [
+        [
+          "한도",
+          "월 60만 원 · 최대 1,440만 원 (24회)"
+        ],
+        [
+          "금리",
+          "우대형 1.3% · 일반형 1.8%"
+        ],
+        [
+          "대상 주택",
+          "전용 85㎡ 이하 · 보증금 1억 · 월세 60만 이하"
+        ],
+        [
+          "소득",
+          "일반형 부부합산 5,000만 원 이하"
+        ],
+        [
+          "순자산",
+          "3.45억 원 이하 (2026년 기준)"
+        ]
+      ],
+      "target": "무주택 세대주 월세 세입자 (취업준비생·사회초년생 우대형)",
+      "date": "현행 (2026.12.19 기준)",
+      "source": "주택도시기금 주거안정 월세대출 안내 (2026.12.19 확인)"
+    },
+    {
+      "id": "p-rent-monthly-tax",
+      "cat": "rent",
+      "status": "scheduled",
+      "title": "월세 세액공제 대상 월세 한도 1,000→1,400만 원",
+      "summary": "2027년 1월 1일 이후 지급하는 월세부터 세액공제 대상 월세 한도가 1,400만 원으로 올라요.",
+      "nums": [
+        [
+          "대상 월세 한도",
+          "1,000 → 1,400만 원"
+        ],
+        [
+          "시행",
+          "2027.1.1 이후 지급분"
+        ],
+        [
+          "공제율",
+          "총급여에 따라 15~17% (청년 17% 2027~2029)"
+        ],
+        [
+          "대상",
+          "총급여 8,000만 원 이하 무주택 세대주 (세대원 포함)"
+        ]
+      ],
+      "target": "월세를 내는 무주택 세대주",
+      "date": "2027.1.1 이후 지급분",
+      "source": "조세특례제한법 §95의2 개정(의안 2223419) (2026.12.19 확인)"
+    },
+    {
+      "id": "p-rent-rumor-renewal",
+      "cat": "rent",
+      "status": "rumor",
+      "title": "계약갱신청구권 3+3+3(최장 9년) 확대 논의",
+      "summary": "갱신청구권을 두 번으로 늘려 최장 9년 거주를 허용하는 법안이 법사위 소위에 계류 중이지만, 국토부는 '2+2+2는 검토하지 않는다'는 입장을 밝혔어요. 확정된 제도가 아니에요.",
+      "nums": [
+        [
+          "현행",
+          "갱신 1회 · 2년 (최장 4년)"
+        ],
+        [
+          "거론",
+          "기간 3년·갱신 2회 (최장 9년)"
+        ],
+        [
+          "정부 입장",
+          "국토부 '현재 검토하지 않음' (10.23)"
+        ],
+        [
+          "상태",
+          "법안 계류 (소위 미상정)"
+        ]
+      ],
+      "target": "전월세 세입자",
+      "date": "미확정 (법안 계류)",
+      "source": "조선비즈 2026.10.23 · NEXT 2026.10.8 (2026.12.19 확인)"
+    },
+    {
+      "id": "p-support-didimdol",
+      "cat": "support",
+      "status": "confirmed",
+      "title": "내집마련 디딤돌대출 — 소득 6,000만·한도 2~3.2억",
+      "summary": "무주택 세대주가 소득 6,000만 원(생애최초·2자녀 7,000만·신혼 8,500만)·순자산 5.11억 이하이면 2억~3.2억 원을 금리 2.85~4.15%로 빌릴 수 있어요.",
+      "nums": [
+        [
+          "소득",
+          "6,000만 (생애최초·2자녀 7,000만 · 신혼 8,500만)"
+        ],
+        [
+          "순자산",
+          "5.11억 원 이하 (2026년 기준)"
+        ],
+        [
+          "한도",
+          "일반 2억 · 생애최초 2.4억 · 신혼·2자녀 3.2억"
+        ],
+        [
+          "금리",
+          "2.85~4.15% (소득·만기별 · 지방 -0.2%p)"
+        ],
+        [
+          "주택",
+          "평가액 5억(신혼·2자녀 6억) · 전용 85㎡ 이하"
+        ]
+      ],
+      "target": "무주택 세대주",
+      "date": "현행 (2026.12.19 기준)",
+      "source": "주택도시기금 내집마련 디딤돌대출 (2026.12.19 확인)",
+      "rel": [
+        [
+          "🧮 매매·DSR 계산기로 계산해 보기",
+          "calc",
+          "trade-calc"
+        ]
+      ]
+    },
+    {
+      "id": "p-support-newborn-didimdol",
+      "cat": "support",
+      "status": "confirmed",
+      "title": "신생아 특례 디딤돌대출 — 한도 4억·금리 1.8~4.5%",
+      "summary": "2년 내 출산·입양 가구가 소득 1.3억(맞벌이 2억)·순자산 5.11억 이하이면 9억 이하 주택을 4억 원까지 특례금리로 살 수 있어요.",
+      "nums": [
+        [
+          "소득",
+          "1.3억 (맞벌이 2억 · 각 1.3억 이하)"
+        ],
+        [
+          "순자산",
+          "5.11억 → 2027.1.1 접수분부터 5.39억"
+        ],
+        [
+          "한도",
+          "4억 원 (LTV 70% · 생애최초 80%)"
+        ],
+        [
+          "금리",
+          "1.8~4.5% (특례 기본 5년 · 추가 출산 1명당 +5년, 최장 20년)"
+        ],
+        [
+          "주택",
+          "평가액 9억 · 전용 85㎡ 이하"
+        ]
+      ],
+      "target": "대출 접수일 기준 2년 내 출산·입양한 무주택 세대주",
+      "date": "현행 · 순자산 기준 2027.1.1 변경",
+      "source": "주택도시기금 신생아 특례 디딤돌대출 · 공지 2026.12.15 (2026.12.19 확인)",
+      "rel": [
+        [
+          "🧮 매매·DSR 계산기로 계산해 보기",
+          "calc",
+          "trade-calc"
+        ]
+      ]
+    },
+    {
+      "id": "p-support-bogeumjari",
+      "cat": "support",
+      "status": "confirmed",
+      "title": "보금자리론(아낌e) — 한도 3.6~4.2억·만기 고정",
+      "summary": "소득 7,000만(신혼 8,500만·1자녀 9,000만·다자녀 1억) 이하·6억 이하 주택이면 한도 3.6억(생애최초 4.2억), 만기까지 고정금리 5.00~5.30%예요.",
+      "nums": [
+        [
+          "소득",
+          "7,000만 (신혼 8,500만 · 1자녀 9,000만 · 다자녀 1억)"
+        ],
+        [
+          "주택",
+          "6억 원 이하 (면적 제한 없음)"
+        ],
+        [
+          "한도",
+          "3.6억 (다자녀·전세사기 피해자 4억 · 생애최초 4.2억)"
+        ],
+        [
+          "금리",
+          "아낌e 5.00~5.30% (2026.12 · 만기 고정)"
+        ],
+        [
+          "우대",
+          "최대 1.0%p (신혼 0.3%p · 다자녀 0.5~0.7%p 등)"
+        ],
+        [
+          "신혼 소득 완화",
+          "합산 초과해도 1인 7,000만 이하면 신청 (2026.10.19~)"
+        ]
+      ],
+      "target": "무주택 또는 일시적 2주택(3년 내 처분) 가구",
+      "date": "현행 (금리 2026.12 공시)",
+      "source": "한국주택금융공사 보금자리론 안내 (2026.12.19 확인)",
+      "rel": [
+        [
+          "🧮 매매·DSR 계산기로 계산해 보기",
+          "calc",
+          "trade-calc"
+        ]
+      ]
+    },
+    {
+      "id": "p-support-youth-dream",
+      "cat": "support",
+      "status": "confirmed",
+      "title": "청년 주택드림 디딤돌대출 — 한도 3~4억",
+      "summary": "청년 주택드림 통장으로 청약에 당첨되면 6억 이하·85㎡ 이하 주택을 미혼 3억·신혼 4억까지 금리 2.4~4.15%로 살 수 있어요.",
+      "nums": [
+        [
+          "대상",
+          "만 39세 이하 청년 주택드림 통장 당첨자 (가입 1년·납입 1,000만 이상)"
+        ],
+        [
+          "소득",
+          "미혼 7,000만 · 신혼 부부합산 1억 (1인 7,000만 이하)"
+        ],
+        [
+          "한도",
+          "미혼 3억 · 신혼 4억"
+        ],
+        [
+          "금리",
+          "2.4~4.15% (40년 만기는 소득 4,000만 이하)"
+        ],
+        [
+          "주택",
+          "6억 이하 · 전용 85㎡ 이하"
+        ]
+      ],
+      "target": "청년 주택드림 통장 청약 당첨자",
+      "date": "현행 (2026.12.19 기준)",
+      "source": "주택도시기금 · KB국민은행 상품안내 (2026.12.19 확인)",
+      "rel": [
+        [
+          "🏘️ 청약 요약 보기",
+          "realestate",
+          "housing"
+        ]
+      ]
+    },
+    {
+      "id": "p-support-newhome",
+      "cat": "support",
+      "status": "confirmed",
+      "title": "공공분양 뉴:홈 — 나눔형·선택형·일반형",
+      "summary": "무주택 세대구성원이 소득·자산 기준을 채우면 시세보다 낮은 가격으로 공공분양에 청약할 수 있어요. 일반형 전용 60㎡ 초과 일반공급은 소득·자산 기준이 없어요.",
+      "nums": [
+        [
+          "나눔형",
+          "시세 70% 수준 분양 · 되팔 때 공공에 환매하고 차익 70% 수령"
+        ],
+        [
+          "선택형",
+          "6년 임대 후 분양전환"
+        ],
+        [
+          "일반형",
+          "시세 80% 수준 · 자산 부동산 2억 1,550만·자동차 4,542만 이하 (2026년)"
+        ],
+        [
+          "소득",
+          "전년도 도시근로자 월평균소득 100~140% (유형별)"
+        ],
+        [
+          "출산가구 완화",
+          "2023.3.28 이후 출생 자녀 1명 +10%p · 2명 이상 +20%p"
+        ]
+      ],
+      "target": "무주택 세대구성원 (청년·신혼·신생아·생애최초 특별공급 별도)",
+      "date": "2026년 공급 기준 (현행)",
+      "source": "LH 공공분양주택 안내 · 마이홈포털 (2026.12.19 확인)",
+      "rel": [
+        [
+          "🏘️ 청약 요약 보기",
+          "realestate",
+          "housing"
+        ]
+      ]
+    },
+    {
+      "id": "p-support-youthfuture",
+      "cat": "support",
+      "status": "scheduled",
+      "title": "청년미래보금자리론 — 4억 이하 비아파트·LTV 80% (2027.1 예정)",
+      "summary": "만 39세 이하·소득 7,000만 원 이하 생애최초 청년이 4억 이하·85㎡ 이하 비아파트를 살 때 LTV 최대 80%, 일반 보금자리론보다 약 2%p 낮은 금리(잠정)로 2027년 1월 출시 예정이에요.",
+      "nums": [
+        [
+          "대상",
+          "만 39세 이하 · 연소득 7,000만 원 이하 (신혼은 부부 중 1명이면 충족)"
+        ],
+        [
+          "주택",
+          "4억 원 이하 · 전용 85㎡ 이하 비아파트"
+        ],
+        [
+          "LTV",
+          "최대 80%"
+        ],
+        [
+          "금리",
+          "일반 보금자리론보다 약 2%p 낮게 (잠정)"
+        ],
+        [
+          "공급",
+          "연 3조 원 · 2년 한시 · 2027.1월 출시 예정"
+        ],
+        [
+          "혜택",
+          "이용해도 생애최초 LTV 우대 유지"
+        ]
+      ],
+      "target": "생애최초 비아파트 구입 청년",
+      "date": "2027.1월 출시 예정 (세부 기준 확정 전)",
+      "source": "금융위 2026.8.13 대책 · 8.18 보도설명자료 (2026.12.19 확인)"
+    },
+    {
+      "id": "p-support-rumor-youthfuture-apt",
+      "cat": "support",
+      "status": "rumor",
+      "title": "청년미래보금자리론 아파트 확대 가능성",
+      "summary": "청년미래보금자리론을 2년 정도 운용한 뒤 지원 대상을 아파트까지 넓힐 수 있다는 금융위 언급이 있었어요. 확정된 제도가 아니에요.",
+      "nums": [
+        [
+          "현재 상품안",
+          "4억 이하·85㎡ 이하 비아파트"
+        ],
+        [
+          "거론",
+          "운용 결과를 보고 아파트 확대 검토 (1~2년 후)"
+        ],
+        [
+          "공급 규모",
+          "연 3조 원 · 2년 한시 (수요에 따라 조정)"
+        ]
+      ],
+      "target": "청년 생애최초 구입자",
+      "date": "미확정 (출시 후 검토)",
+      "source": "금융위 2026.8.13·8.18 · 이투데이 2026.8.14 (2026.12.19 확인)"
+    }
+  ],
+  "income": [
+    [
+      "2,000만 원 이하",
+      "디딤돌 3.10% · 신생아 특례 2.05% · 청년 주택드림 · 보금자리론",
+      "버팀목 2.5~2.7% · 청년 버팀목 2.2% · 신생아 특례 버팀목"
+    ],
+    [
+      "2,000~4,000만",
+      "디딤돌 3.45% · 신생아 특례 2.40% · 청년 주택드림 · 보금자리론",
+      "버팀목 2.7~2.9% · 청년 버팀목 2.5%"
+    ],
+    [
+      "4,000~5,000만",
+      "디딤돌 3.80% · 신생아 특례 2.65% · 청년 주택드림 · 보금자리론",
+      "버팀목 3.0~3.2% · 청년 버팀목 2.9% · 주거안정 월세 1.8%"
+    ],
+    [
+      "5,000~6,000만",
+      "디딤돌 3.80% · 신생아 특례 2.65% · 청년 주택드림 · 보금자리론",
+      "일반 버팀목 불가 → 신혼부부 전세(7,500만 이하)·신생아 특례 버팀목"
+    ],
+    [
+      "6,000~7,000만",
+      "생애최초·신혼·2자녀 디딤돌 3.80% · 신생아 특례 2.90% · 보금자리론 · 청년 주택드림(미혼 7,000만까지)",
+      "신혼부부 전세 1.9~3.3% · 신생아 특례 버팀목"
+    ],
+    [
+      "7,000~8,500만",
+      "디딤돌 신혼 4.15% · 보금자리론 신혼 · 신생아 특례 2.90%",
+      "신혼부부 전세 · 신생아 특례 버팀목"
+    ],
+    [
+      "8,500만~1억",
+      "신생아 특례 디딤돌 3.20% · 보금자리론(1자녀 9,000만·다자녀 1억)",
+      "신생아 특례 버팀목 (맞벌이 2억)"
+    ],
+    [
+      "1억~1.3억",
+      "신생아 특례 디딤돌 3.50% (외벌이 상한)",
+      "신생아 특례 버팀목"
+    ],
+    [
+      "1.3억~2억 (맞벌이)",
+      "신생아 특례 디딤돌 3.80~4.50% (부부 각 1.3억 이하)",
+      "신생아 특례 버팀목"
+    ],
+    [
+      "2억 초과",
+      "해당 정책대출 없음 · 은행 일반 주담대",
+      "—"
+    ]
+  ],
+  "incomeNote": "2026.12.19 기준 · 부부합산 연소득(미혼은 본인 소득) · 구입자금 금리는 30년 만기 기본금리(우대 전) · 순자산은 구입 5.11억(신생아 특례 디딤돌은 2027.1.1 접수분부터 5.39억)·전세 3.45억 이하(2026년) · 청년미래보금자리론은 2027.1 출시 예정(잠정) · 신청 전 기금e든든·주택금융공사에서 최신 조건을 확인하세요."
+};
+
 
   /* ---------- utils ---------- */
   function esc(s) {
@@ -16626,6 +17975,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
     regionBar: document.getElementById("regionBar"),
     boardView: document.getElementById("boardView"),
     mapView: document.getElementById("mapView"),
+    policyView: document.getElementById("policyView"),
     calcView: document.getElementById("calcView"),
     tradeCalc: document.getElementById("tradeCalc"),
     calcBanner: document.getElementById("calcBanner"),
@@ -16662,7 +18012,8 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
     realestate: [
       { id: "trade",   icon: "📊", label: "실거래 분석", cat: "trade" },
       { id: "housing", icon: "🏘️", label: "청약 요약",   cat: "housing" },
-      { id: "map",     icon: "🗺️", label: "지도로 찾기" }
+      { id: "map",     icon: "🗺️", label: "지도로 찾기" },
+      { id: "policy",  icon: "⚖️", label: "법·제도" }
     ],
     calc: [
       { id: "trade-calc", icon: "🏠", label: "매매·DSR 계산기" },
@@ -16703,6 +18054,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
   var LEGACY_TAB = {
     home: ["home", ""], all: ["home", ""], board: ["home", ""],
     realestate: ["realestate", "trade"], trade: ["realestate", "trade"], map: ["realestate", "map"],
+    policy: ["realestate", "policy"],
     housing: ["realestate", "housing"], cheongyak: ["realestate", "housing"],
     calc: ["calc", "trade-calc"], life: ["calc", "movein"],
     benefit: ["benefit", "events"], events: ["benefit", "events"], event: ["benefit", "events"],
@@ -16718,6 +18070,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
     if (!to && cat && LEGACY_TAB[cat]) to = LEGACY_TAB[cat].slice();
     if (!to && view === "calc") to = ["calc", "trade-calc"];
     if (String(sp.get("rsub") || "").toLowerCase() === "map") to = ["realestate", "map"];
+    if (String(sp.get("rsub") || "").toLowerCase() === "policy") to = ["realestate", "policy"];
     if (!to && (sp.get("price") || sp.get("name"))) to = ["calc", "trade-calc"];
     if (!to) to = ["home", ""];
     if (calc === "movein") to = ["calc", "movein"];
@@ -16784,7 +18137,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
       els.subTabs.hidden = false;
       els.subTabs.innerHTML = subs.map(function (s) {
         var on = state.sub === s.id;
-        var cnt = s.cat ? '<span class="scnt">' + countOf(s.cat) + '</span>' : "";
+        var cnt = s.cat ? '<span class="scnt">' + countOf(s.cat) + '</span>' : (s.id === "policy" ? '<span class="scnt">' + POLICY.items.length + '</span>' : "");
         return '<button type="button" class="subtab" data-sub="' + esc(s.id) + '" aria-pressed="' + (on ? "true" : "false") + '">' +
           '<span class="sic" aria-hidden="true">' + s.icon + '</span>' + esc(s.label) + cnt + '</button>';
       }).join("");
@@ -16799,12 +18152,14 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
   function showViews() {
     var p = state.pillar, s = state.sub;
     var isMap = (p === "realestate" && s === "map");
-    var isBoard = p !== "calc" && !isMap;
+    var isPolicy = (p === "realestate" && s === "policy");
+    var isBoard = p !== "calc" && !isMap && !isPolicy;
     if (els.boardView) els.boardView.hidden = !isBoard;
     if (els.mapView) els.mapView.hidden = !isMap;
+    if (els.policyView) els.policyView.hidden = !isPolicy;
     if (els.tradeCalc) els.tradeCalc.hidden = !(p === "calc" && s === "trade-calc");
     if (els.calcView) els.calcView.hidden = !(p === "calc" && s === "movein");
-    state.view = isMap ? "map" : (isBoard ? "board" : (s === "movein" ? "calc" : "tradecalc"));
+    state.view = isMap ? "map" : (isPolicy ? "policy" : (isBoard ? "board" : (s === "movein" ? "calc" : "tradecalc")));
     document.body.setAttribute("data-view", state.view);
     syncPackBanner();
   }
@@ -16812,7 +18167,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
   /* 🛒 실전팩 v2 컴팩트 배너: 부동산 탭 목록 하단에서만 표시(검색 중·지도 탭·다른 탭은 숨김) */
   function syncPackBanner() {
     if (!els.packBannerBoard) return;
-    els.packBannerBoard.hidden = !(state.pillar === "realestate" && state.sub !== "map" && !state.q.trim());
+    els.packBannerBoard.hidden = !(state.pillar === "realestate" && state.sub !== "map" && state.sub !== "policy" && !state.q.trim());
   }
 
   /* ---------- 📈 GA4 커스텀 이벤트: 실전팩 v2 배너 클릭 (계산기 결과 아래=calc · 부동산 탭 하단=board) ---------- */
@@ -16839,7 +18194,13 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
       if (state.pillar === "realestate" && state.sub === "map") {
         sp.set("rsub", "map");
         if (MV && MV.d && MV.d.slug && MV.d.slug !== "seoul/gangseo") sp.set("mgu", MV.d.slug); else sp.delete("mgu");
-      } else { sp.delete("rsub"); sp.delete("mgu"); }
+        sp.delete("pcat"); sp.delete("pstat"); sp.delete("pq");
+      } else if (state.pillar === "realestate" && state.sub === "policy") {
+        sp.set("rsub", "policy"); sp.delete("mgu");
+        if (pvState.cat !== "all") sp.set("pcat", pvState.cat); else sp.delete("pcat");
+        if (pvState.status !== "all") sp.set("pstat", pvState.status); else sp.delete("pstat");
+        if (pvState.q.trim()) sp.set("pq", pvState.q.trim()); else sp.delete("pq");
+      } else { sp.delete("rsub"); sp.delete("mgu"); sp.delete("pcat"); sp.delete("pstat"); sp.delete("pq"); }
       var qs = sp.toString();
       history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
     } catch (e) {}
@@ -18251,6 +19612,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
   function render() {
     syncPackBanner();
     if (state.pillar === "realestate" && state.sub === "map") { mapEnter(); return; }
+    if (state.pillar === "realestate" && state.sub === "policy") { policyEnter(); return; }
     var q = state.q.trim();
     if (els.quickServices) els.quickServices.hidden = !(state.pillar === "home" && !q);
     if (q) { renderSearch(q); return; }
@@ -19576,6 +20938,166 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
     var zin = mvEl("mvZoomIn"), zout = mvEl("mvZoomOut");
     if (zin) zin.addEventListener("click", function () { if (MV.map) MV.map.zoomIn({ duration: 300 }); });
     if (zout) zout.addEventListener("click", function () { if (MV.map) MV.map.zoomOut({ duration: 300 }); });
+  }
+
+  /* =====================================================================
+     ⚖️ v7 법·제도 — 유형·확정단계·키워드 필터 + 카드 아코디언 + 소득별 정책대출 표
+     · 딥링크: ?tab=realestate&rsub=policy (&pcat=buy&pstat=confirmed&pq=디딤돌)
+     · GA4: 서브탭 진입 시 hub_tab_view(tab_name "realestate/policy") 기존 로직 그대로
+     ===================================================================== */
+  var PV_CATS = [
+    { id: "all", label: "전체" },
+    { id: "buy", label: "신규·일반" },
+    { id: "first", label: "생애최초" },
+    { id: "owner", label: "주택 보유자" },
+    { id: "rent", label: "전세·월세" },
+    { id: "support", label: "정책지원형" }
+  ];
+  var PV_STATUS = [
+    { id: "all", label: "전체" },
+    { id: "confirmed", label: "✅ 확정·시행" },
+    { id: "scheduled", label: "🗓️ 시행 예정" },
+    { id: "pending", label: "🔍 추진·심사" },
+    { id: "rumor", label: "💬 시장 거론" }
+  ];
+  var PV_ST_META = {
+    confirmed: { cls: "st-confirmed", label: "✅ 확정·시행 중" },
+    scheduled: { cls: "st-scheduled", label: "🗓️ 시행 예정" },
+    pending:   { cls: "st-pending",   label: "🔍 추진·심사 중" },
+    rumor:     { cls: "st-rumor",     label: "💬 시장 거론(미확정)" }
+  };
+  var PV_CAT_LABEL = { buy: "신규·일반", first: "생애최초", owner: "주택 보유자", rent: "전세·월세", support: "정책지원형" };
+  var pvState = { cat: "all", status: "all", q: "", open: "", shown: 8 };
+  var PV_PAGE = 8, PV_MORE = 10;
+  var pvBound = false, pvParamRead = false;
+
+  function pvMatch(it) {
+    if (pvState.cat !== "all" && it.cat !== pvState.cat) return false;
+    if (pvState.status !== "all" && it.status !== pvState.status) return false;
+    var q = pvState.q.trim().toLowerCase();
+    if (!q) return true;
+    var hay = [it.title, it.summary, it.target, it.date, it.source,
+      (it.nums || []).map(function (r) { return r[0] + " " + r[1]; }).join(" "),
+      PV_CAT_LABEL[it.cat] || ""].join(" ").toLowerCase();
+    return hay.indexOf(q) >= 0;
+  }
+  function pvStatusBadge(st) {
+    var m = PV_ST_META[st] || PV_ST_META.rumor;
+    return '<span class="pv-badge ' + m.cls + '">' + esc(m.label) + '</span>';
+  }
+  function pvCardHtml(it) {
+    var open = pvState.open === it.id;
+    var nums = (it.nums || []).map(function (r) {
+      return '<div class="pv-kv"><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>';
+    }).join("");
+    var rel = (it.rel || []).map(function (r) {
+      return '<button type="button" class="pv-rel" data-pillar="' + esc(r[1]) + '" data-sub="' + esc(r[2]) + '">' + esc(r[0]) + '</button>';
+    }).join("");
+    return '<article class="pv-card' + (open ? ' is-open' : '') + '" data-pid="' + esc(it.id) + '">' +
+      '<button type="button" class="pv-card-btn" aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="pvD-' + esc(it.id) + '">' +
+        '<span class="pv-top">' + pvStatusBadge(it.status) + '<span class="pv-tag">' + esc(PV_CAT_LABEL[it.cat] || "") + '</span><span class="pv-chev" aria-hidden="true"></span></span>' +
+        '<span class="pv-t">' + esc(it.title) + '</span>' +
+        '<span class="pv-s">' + esc(it.summary) + '</span>' +
+      '</button>' +
+      '<div class="pv-detail" id="pvD-' + esc(it.id) + '"' + (open ? '' : ' hidden') + '>' +
+        (it.status === "rumor" ? '<p class="pv-warn">💬 언론·업계 보도로 거론되는 사안만 담았어요. 확정된 제도가 아니에요.</p>' : '') +
+        (nums ? '<dl class="pv-kvs">' + nums + '</dl>' : '') +
+        '<dl class="pv-meta">' +
+          '<div><dt>대상</dt><dd>' + esc(it.target) + '</dd></div>' +
+          '<div><dt>시행·기준일</dt><dd>' + esc(it.date) + '</dd></div>' +
+          '<div><dt>출처</dt><dd>' + esc(it.source) + '</dd></div>' +
+        '</dl>' +
+        (rel ? '<div class="pv-rels">' + rel + '</div>' : '') +
+      '</div>' +
+    '</article>';
+  }
+  function pvIncomeHtml() {
+    var rows = POLICY.income.map(function (r) {
+      return '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td></tr>';
+    }).join("");
+    return '<div class="pv-inc-head"><strong>💡 내 소득별 정책대출 한눈 표</strong><span>부부합산 연소득 · 30년 만기 기본금리 · 표는 옆으로 밀어 보세요 →</span></div>' +
+      '<div class="pv-inc-scroll"><table class="pv-inc-table">' +
+        '<thead><tr><th scope="col">연소득</th><th scope="col">집 살 때 (구입자금)</th><th scope="col">빌릴 때 (전세·월세)</th></tr></thead>' +
+        '<tbody>' + rows + '</tbody></table></div>' +
+      '<p class="pv-inc-note">' + esc(POLICY.incomeNote) + '</p>';
+  }
+  function pvRender() {
+    var catCount = {}, stCount = {};
+    POLICY.items.forEach(function (it) {
+      if (it.cat) catCount[it.cat] = (catCount[it.cat] || 0) + 1;
+      stCount[it.status] = (stCount[it.status] || 0) + 1;
+    });
+    var cc = document.getElementById("pvCatChips");
+    if (cc) cc.innerHTML = PV_CATS.map(function (c) {
+      var n = c.id === "all" ? POLICY.items.length : (catCount[c.id] || 0);
+      return '<button type="button" class="pv-chip" data-pcat="' + c.id + '" aria-pressed="' + (pvState.cat === c.id ? "true" : "false") + '">' + esc(c.label) + '<span class="n">' + n + '</span></button>';
+    }).join("");
+    var sc = document.getElementById("pvStatChips");
+    if (sc) sc.innerHTML = PV_STATUS.map(function (s) {
+      var n = s.id === "all" ? POLICY.items.length : (stCount[s.id] || 0);
+      return '<button type="button" class="pv-chip pv-stchip" data-pstat="' + s.id + '" aria-pressed="' + (pvState.status === s.id ? "true" : "false") + '">' + esc(s.label) + '<span class="n">' + n + '</span></button>';
+    }).join("");
+    var inc = document.getElementById("pvIncome");
+    if (inc) {
+      var showInc = pvState.cat === "support";
+      inc.hidden = !showInc;
+      if (showInc && !inc.getAttribute("data-ready")) { inc.innerHTML = pvIncomeHtml(); inc.setAttribute("data-ready", "1"); }
+    }
+    var list = POLICY.items.filter(pvMatch);
+    var lst = document.getElementById("pvList");
+    if (lst) lst.innerHTML = list.slice(0, pvState.shown).map(pvCardHtml).join("");
+    var mw = document.getElementById("pvMoreWrap");
+    if (mw) mw.innerHTML = list.length > pvState.shown
+      ? '<button type="button" class="more-btn" id="pvMore">나머지 ' + (list.length - pvState.shown) + '건 더보기 ▾</button>' : "";
+    var emp = document.getElementById("pvEmpty");
+    if (emp) emp.hidden = list.length !== 0;
+    var cnt = document.getElementById("pvCount");
+    if (cnt) cnt.textContent = (pvState.cat === "all" && pvState.status === "all" && !pvState.q.trim())
+      ? "전체 " + POLICY.items.length + "건 · 기준일 " + POLICY.asOf
+      : "조건에 맞는 제도 " + list.length + "건 / 전체 " + POLICY.items.length + "건";
+    var qclr = document.getElementById("pvQClear");
+    if (qclr) qclr.hidden = !pvState.q;
+  }
+  function pvBind() {
+    var view = document.getElementById("policyView");
+    if (!view) return;
+    view.addEventListener("click", function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest("#pvMore")) { pvState.shown += PV_MORE; pvRender(); return; }
+      var c = t.closest("[data-pcat]");
+      if (c) { pvState.cat = c.getAttribute("data-pcat"); pvState.open = ""; pvState.shown = PV_PAGE; pvRender(); syncUrl(); return; }
+      var s = t.closest("[data-pstat]");
+      if (s) { pvState.status = s.getAttribute("data-pstat"); pvState.open = ""; pvState.shown = PV_PAGE; pvRender(); syncUrl(); return; }
+      var b = t.closest(".pv-card-btn");
+      if (b) {
+        var card = b.closest(".pv-card");
+        var det = card ? card.querySelector(".pv-detail") : null;
+        var id = card ? card.getAttribute("data-pid") : "";
+        var willOpen = pvState.open !== id;
+        pvState.open = willOpen ? id : "";
+        if (det) det.hidden = !willOpen;
+        b.setAttribute("aria-expanded", willOpen ? "true" : "false");
+        if (card) card.classList.toggle("is-open", willOpen);
+      }
+    });
+    var q = document.getElementById("pvQ");
+    if (q) q.addEventListener("input", function () { pvState.q = q.value; pvState.open = ""; pvState.shown = PV_PAGE; pvRender(); syncUrl(); });
+    var qc = document.getElementById("pvQClear");
+    if (qc) qc.addEventListener("click", function () { pvState.q = ""; if (q) { q.value = ""; q.focus(); } pvState.shown = PV_PAGE; pvRender(); syncUrl(); });
+  }
+  function policyEnter() {
+    if (!pvParamRead) {
+      pvParamRead = true;
+      try {
+        var sp = new URLSearchParams(location.search);
+        var pc = sp.get("pcat"); if (pc && PV_CATS.some(function (c) { return c.id === pc; })) pvState.cat = pc;
+        var ps = sp.get("pstat"); if (ps && PV_STATUS.some(function (s) { return s.id === ps; })) pvState.status = ps;
+        var pq = sp.get("pq"); if (pq) { pvState.q = pq; var qi = document.getElementById("pvQ"); if (qi) qi.value = pq; }
+      } catch (e) {}
+    }
+    if (!pvBound) { pvBound = true; pvBind(); }
+    pvRender();
   }
 
   /* ---------- init ---------- */
