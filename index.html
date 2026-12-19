@@ -21348,11 +21348,18 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
     }
   }
   function mapEnter() {
-    if (MV.fallback) { mvFallbackShow(MV.fallback); return; }
+    if (MV.fallback && MV.fallback !== "timeout") { mvFallbackShow(MV.fallback); return; }
     if (navigator.onLine === false) { mvFallbackShow("offline"); return; }
-    mvFallbackHide();
+    if (!/^https?:$/.test(String(location.protocol || ""))) { mvFallbackShow("sandbox"); return; }
+    if (!MV.idx && !MV.fallback) {
+      /* 미니앱 샌드박스처럼 요청이 끝내 응답하지 않는 경우에도 빈 지도로 두지 않는다 */
+      setTimeout(function () { if (!MV.idx && !MV.fallback && isMapState()) mvFallbackShow("timeout"); }, 7000);
+    }
+    if (!MV.fallback) mvFallbackHide();
     ensureAptIndex(function (ok) {
       if (!ok) { mvFallbackShow("apt"); return; }
+      if (MV.fallback === "timeout") { MV.fallback = ""; mvFallbackHide(); }
+      else if (MV.fallback) { mvFallbackShow(MV.fallback); return; }
       if (!MV.paramRead) {
         MV.paramRead = true;
         try {
@@ -21376,14 +21383,23 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
       loadMapLib(function (gotLib) {
         if (!gotLib) { MV.mapLoading = false; mvFallbackShow("lib"); return; }
         if (mapStyleCache) { MV.mapLoading = false; createMapView(mapStyleCache); return; }
+        var styleDone = false;
+        var styleTimer = setTimeout(function () {
+          if (styleDone || !MV.mapLoading) return;
+          styleDone = true; MV.mapLoading = false; mvFallbackShow("style");
+        }, 8000);
         fetch(MAP_STYLE_URL, { mode: "cors", credentials: "omit" }).then(function (r) {
           if (!r.ok) throw new Error("style " + r.status);
           return r.json();
         }).then(function (st) {
+          if (styleDone) return;
+          styleDone = true; clearTimeout(styleTimer);
           mapStyleCache = koreanStyle(st);
           MV.mapLoading = false;
           createMapView(mapStyleCache);
         }).catch(function () {
+          if (styleDone) return;
+          styleDone = true; clearTimeout(styleTimer);
           MV.mapLoading = false;
           mvFallbackShow("style");
         });
