@@ -17205,7 +17205,6 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
         if (p.length > 1 && /[구시]$/.test(p)) keys.push(p.slice(0, -1));        /* 강서구 → 강서 */
       }
     }
-    if (t.regionGroup === "경기·인천") { keys.push("경기"); keys.push("인천"); }
     var seen = {}, out = [];
     for (i = 0; i < keys.length; i++) if (keys[i] && !seen[keys[i]]) { seen[keys[i]] = 1; out.push(keys[i]); }
     return out;
