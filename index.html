@@ -2,6 +2,16 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
+
+  <!-- ===== 📈 Google Analytics 4 (GA4) · 속성 hanip-web · 측정 ID G-PKR0Q57C3H ===== -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PKR0Q57C3H"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PKR0Q57C3H', { anonymize_ip: true });
+  </script>
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" content="light" />
   <meta name="theme-color" content="#0b1f3a" />
@@ -16805,6 +16815,18 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
     els.packBannerBoard.hidden = !(state.pillar === "realestate" && state.sub !== "map" && !state.q.trim());
   }
 
+  /* ---------- 📈 GA4 커스텀 이벤트: 실전팩 v2 배너 클릭 (계산기 결과 아래=calc · 부동산 탭 하단=board) ---------- */
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    var a = t && t.closest ? t.closest("#packBannerCalc a.pa-btn, #packBannerBoard a.pa-btn") : null;
+    if (!a) return;
+    try {
+      if (typeof gtag === "function") {
+        gtag("event", "pack_banner_click", { location: a.closest("#packBannerCalc") ? "calc" : "board", href: a.href });
+      }
+    } catch (err) {}
+  });
+
   /* 주소를 현재 위치와 맞춰 둡니다(공유·뒤로가기 대응) */
   function syncUrl() {
     try {
@@ -16844,6 +16866,14 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
     else { render(); }
     if (!opts.keepUrl) syncUrl();
     if (!opts.keepScroll) { try { window.scrollTo(0, 0); } catch (e) {} }
+    if (!opts.skipTrack) trackHubTab();
+  }
+
+  /* ---------- 📈 GA4 커스텀 이벤트: 탭 전환 (탭 이름은 pillar 또는 pillar/sub) ---------- */
+  function trackHubTab() {
+    try {
+      if (typeof gtag === "function") gtag("event", "hub_tab_view", { tab_name: state.pillar + (state.sub ? "/" + state.sub : "") });
+    } catch (e) {}
   }
 
   /* ---------- 홈: 빠른 서비스 바로가기 ---------- */
@@ -19598,7 +19628,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
 
   renderUrgent();
   renderQuick();
-  setNav(state.pillar, state.sub, { keepScroll: true, keepUrl: !!detailDeepLink });
+  setNav(state.pillar, state.sub, { keepScroll: true, keepUrl: !!detailDeepLink, skipTrack: true });
   /* ?detail=<id> 딥링크로 들어온 경우 상세 화면을 바로 열어 줌 */
   if (detailDeepLink) openDetail(detailDeepLink, { keepParam: true });
 })();
