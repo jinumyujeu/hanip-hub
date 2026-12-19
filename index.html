@@ -18997,8 +18997,8 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
     var scope = MV.d.slug === "all" ? "전국" : (di ? di.g + " " + di.d : "");
     var html = esc(scope) + " · " + numComma(rows.length) + "곳";
     var sub = [];
-    if (geo < rows.length) sub.push("지도 핀 " + numComma(geo) + "곳 · 위치 준비 중 " + numComma(rows.length - geo) + "곳");
-    else if (hidden > 0) sub.push("가까운 " + numComma(hidden) + "곳은 " + numComma(groups || 0) + "개 묶음으로 표시");
+    if (geo < rows.length) sub.push("지도 핀 " + numComma(geo) + " · 위치 준비 중 " + numComma(rows.length - geo));
+    else if (hidden > 0) sub.push("가까운 " + numComma(hidden) + "곳은 " + numComma(groups || 0) + "개 묶음");
     if (sub.length) html += "<small>" + sub.join(" · ") + "</small>";
     el.innerHTML = html;
   }
