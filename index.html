@@ -175,8 +175,8 @@
     .subtab[aria-pressed="true"]{background:#eef2f8;border-color:var(--navy);color:var(--navy);box-shadow:inset 0 -2px 0 var(--emerald)}
     .subtab .scnt{font-size:11.5px;font-weight:700;opacity:.6;font-variant-numeric:tabular-nums}
     .subtab[aria-pressed="true"] .scnt{opacity:.88}
-    @media(max-width:420px){.pillars{padding:5px 6px 0;gap:3px}.pillar{font-size:13px;padding:9px 1px 8px;gap:4px}.subbar{padding:0 4px;gap:3px;margin-top:6px}.subtab{font-size:11.5px;padding:7px 7px;gap:3px;letter-spacing:-.03em}.subtab .sic{font-size:11.5px}.subtab .scnt{font-size:10px}}
-    @media(max-width:380px){.subbar{padding:0 3px;gap:2px}.subtab{font-size:11.1px;padding:7px 6px}}
+    @media(max-width:420px){.pillars{padding:5px 6px 0;gap:3px}.pillar{font-size:13px;padding:9px 1px 8px;gap:4px}.subbar{padding:0 2px;gap:2px;margin-top:6px}.subtab{font-size:11px;padding:6px 4px;gap:2px;letter-spacing:-.04em}.subtab .sic{font-size:11px}.subtab .scnt{font-size:9.8px}}
+    @media(max-width:380px){.subbar{padding:0 2px;gap:2px}.subtab{font-size:11px;padding:6px 4px}}
     @media(min-width:820px){.pillar{font-size:15px;padding:11px 4px 10px}.subtab{font-size:13.5px}}
 
     /* ---------- 홈: 빠른 서비스 바로가기 ---------- */
@@ -1656,6 +1656,88 @@
       .pv-head{padding:14px 16px 13px}
       .pv-title{font-size:20px}
     }
+
+    /* ---------- 📺 v8 유튜버 시각 12 (부동산 > 유튜버) ---------- */
+    body[data-view="youtube"] main > .hero{display:none}
+    .yt-view{margin:6px 2px 16px}
+    .yt-view[hidden]{display:none}
+    .yt-head{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 13px 12px;box-shadow:var(--shadow)}
+    .yt-title-row{display:flex;align-items:baseline;justify-content:space-between;gap:6px 8px;flex-wrap:wrap}
+    .yt-title{margin:0;font-family:var(--serif);font-size:18.5px;font-weight:800;letter-spacing:-.02em;color:var(--navy);line-height:1.3}
+    .yt-asof{font-size:10.8px;font-weight:800;color:#0b6e75;background:#e7f4f4;border:1px solid #c5e3e3;border-radius:999px;padding:2px 8px;white-space:nowrap}
+    .yt-notice{margin:7px 0 0;padding:7px 9px;border-radius:9px;background:#fbf4e3;border:1px solid #f0dfb8;color:#7a5b12;font-size:10.8px;font-weight:700;line-height:1.5}
+    .yt-bar{margin-top:10px;display:flex;height:30px;border-radius:9px;overflow:hidden;border:1px solid rgba(15,23,42,.12);background:#eef2f6}
+    .yt-bar button{flex:0 0 auto;min-width:0;height:100%;border:0;padding:0 2px;display:flex;align-items:center;justify-content:center;gap:3px;color:#fff;font:inherit;font-size:10.4px;font-weight:800;letter-spacing:-.04em;white-space:nowrap;cursor:pointer;overflow:hidden;transition:opacity .15s,filter .15s;text-shadow:0 1px 1px rgba(0,0,0,.18)}
+    .yt-bar button:hover{filter:brightness(1.08)}
+    .yt-bar button b{font-weight:800;font-variant-numeric:tabular-nums}
+    .yt-minis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:8px}
+    .yt-mini{display:flex;flex-direction:column;align-items:center;gap:0;min-width:0;padding:7px 2px 6px;border-radius:11px;border:1.5px solid var(--line);border-top:3px solid var(--smc,#94a3b8);background:#fff;font:inherit;color:var(--ink);cursor:pointer;text-align:center;transition:border-color .15s,box-shadow .15s,background .15s}
+    .yt-mini:hover{border-color:var(--line-strong);border-top-color:var(--smc,#94a3b8)}
+    .yt-mini[aria-pressed="true"]{background:#f3f6fb;border-color:var(--navy);border-top-color:var(--smc,#94a3b8);box-shadow:0 0 0 2px rgba(11,31,58,.14)}
+    .yt-mini-n{font-family:var(--serif);font-size:20px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+    .yt-mini-l{font-size:11.6px;font-weight:800;letter-spacing:-.02em;color:#0f172a;line-height:1.3}
+    .yt-mini-p{font-size:9.8px;font-weight:800;color:#64748b;font-variant-numeric:tabular-nums;line-height:1.3}
+    .yt-kw-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin-top:10px}
+    .yt-kw-head strong{font-size:11.8px;font-weight:800;color:var(--navy);letter-spacing:-.01em}
+    .yt-kw-head span{font-size:10.2px;font-weight:700;color:#64748b}
+    .yt-chips{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:5px 0 2px}
+    .yt-chips::-webkit-scrollbar{display:none}
+    .yt-chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:5px 10px;border-radius:999px;border:1.5px solid var(--line-strong);background:#fff;color:var(--ink-2);font:inherit;font-size:11.6px;font-weight:800;letter-spacing:-.02em;cursor:pointer;white-space:nowrap}
+    .yt-chip:hover{border-color:var(--navy)}
+    .yt-chip .n{font-size:10px;font-weight:800;opacity:.6;font-variant-numeric:tabular-nums}
+    .yt-chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fbf7ec}
+    .yt-chip[aria-pressed="true"] .n{opacity:.9}
+    .yt-sum{margin-top:9px;padding:8px 10px 7px;border-radius:10px;background:#f8fafc;border:1px solid var(--line)}
+    .yt-sum-k{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;color:#0b6e75;letter-spacing:-.01em}
+    .yt-sum p{margin:3px 0 0;font-size:12px;font-weight:600;color:#334155;line-height:1.56;word-break:keep-all;overflow-wrap:anywhere}
+    .yt-sum p.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+    .yt-sum-more{margin-top:3px;border:0;background:none;padding:2px 0;font:inherit;font-size:10.8px;font-weight:800;color:#0b4b8a;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+    .yt-listhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 2px 0;min-height:26px}
+    .yt-count{font-size:11.4px;font-weight:700;color:#64748b}
+    .yt-clear{margin-left:auto;flex:none;min-height:28px;padding:4px 10px;border-radius:999px;border:1.5px solid var(--line-strong);background:#fff;color:var(--navy);font:inherit;font-size:10.8px;font-weight:800;cursor:pointer;white-space:nowrap}
+    .yt-clear:hover{border-color:var(--navy)}
+    .yt-clear[hidden]{display:none}
+    .yt-list{display:grid;grid-template-columns:1fr;gap:8px;margin-top:7px}
+    .yt-card{background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(15,23,42,.04);padding:11px 12px 11px;min-width:0}
+    .yt-chrow{display:flex;align-items:center;gap:4px 6px;flex-wrap:wrap}
+    .yt-ch{font-size:13.2px;font-weight:800;color:#0f172a;letter-spacing:-.015em;line-height:1.35;min-width:0}
+    .yt-badge{margin-left:auto;display:inline-flex;align-items:center;gap:3px;font-size:10.4px;font-weight:800;padding:2px 8px;border-radius:999px;white-space:nowrap;line-height:1.5;letter-spacing:-.01em;border:1px solid transparent}
+    .yt-badge.yt-bull{background:#fdecea;color:#a3271c;border-color:#f3c4bf}
+    .yt-badge.yt-mixed{background:#fdf0e3;color:#8a3d06;border-color:#f5d3ae}
+    .yt-badge.yt-neutral{background:#eef2f6;color:#475569;border-color:#cbd5e1}
+    .yt-badge.yt-bear{background:#eaf0fe;color:#1d3fa8;border-color:#c3d3fb}
+    .yt-meta{display:flex;align-items:center;gap:2px 6px;flex-wrap:wrap;margin-top:3px;font-size:10.6px;font-weight:700;color:#64748b;font-variant-numeric:tabular-nums}
+    .yt-meta .sep{opacity:.45}
+    .yt-reason{margin:6px 0 0;padding:5px 8px;border-radius:8px;background:#f8fafc;border:1px solid var(--line);border-left:3px solid #94a3b8;font-size:10.8px;font-weight:600;color:#475569;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+    .yt-reason b{font-weight:800;color:#334155;margin-right:2px}
+    .yt-vt{margin:8px 0 0;font-size:14.2px;font-weight:800;letter-spacing:-.02em;line-height:1.38;color:#0f172a;word-break:keep-all;overflow-wrap:anywhere}
+    .yt-vt a{color:inherit;text-decoration:none}
+    .yt-vt a:hover{text-decoration:underline}
+    .yt-lines{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:3px}
+    .yt-lines li{position:relative;padding-left:10px;font-size:12px;font-weight:500;color:#334155;line-height:1.52;word-break:keep-all;overflow-wrap:anywhere}
+    .yt-lines li::before{content:"";position:absolute;left:1px;top:7px;width:4px;height:4px;border-radius:50%;background:#94a3b8}
+    .yt-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+    .yt-tag{display:inline-flex;align-items:center;min-height:26px;padding:3px 8px;border-radius:999px;border:1px solid var(--line-strong);background:#fff;color:#475569;font:inherit;font-size:10.3px;font-weight:800;letter-spacing:-.01em;cursor:pointer;white-space:nowrap}
+    .yt-tag:hover{border-color:var(--navy);color:var(--navy)}
+    .yt-tag[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fbf7ec}
+    .yt-open{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:9px;min-height:40px;padding:8px 12px;border-radius:10px;background:var(--navy);color:#fbf7ec;font-size:12.5px;font-weight:800;letter-spacing:-.01em;text-decoration:none}
+    .yt-open:hover{filter:brightness(1.12)}
+    .yt-empty{text-align:center;padding:22px 12px;color:var(--muted);font-size:13px;background:var(--paper);border:1px dashed var(--line-strong);border-radius:14px;margin:8px 0 0}
+    .yt-empty[hidden]{display:none}
+    @media(max-width:380px){
+      .yt-bar{height:28px}
+      .yt-bar button{font-size:9.6px;gap:2px}
+      .yt-mini{padding:6px 1px 5px}
+      .yt-mini-n{font-size:18px}
+      .yt-mini-l{font-size:11px}
+      .yt-mini-p{font-size:9.4px}
+    }
+    @media(min-width:820px){
+      .yt-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+      .yt-head{padding:14px 16px 13px}
+      .yt-title{font-size:20px}
+      .yt-mini-n{font-size:23px}
+    }
   </style>
 </head>
 <body>
@@ -1863,6 +1945,34 @@
     <div class="pv-list" id="pvList"></div>
     <div class="more-wrap" id="pvMoreWrap"></div>
     <p class="pv-empty" id="pvEmpty" hidden>조건에 맞는 제도가 없어요. 필터를 바꾸거나 다른 키워드로 검색해 보세요.</p>
+  </section>
+
+  <!-- =====================================================================
+       📺 v8: 유튜버 시각 12 — 부동산 > 📺 유튜버 (?tab=realestate&rsub=youtube)
+       · 스탠스(상승·혼조·보합·하락) 비율 스택 바 + 4칸 미니 카드(탭=필터)
+       · 공통 키워드 TOP 칩(탭=키워드 필터, ys·yk 딥링크)
+       · 데이터: index.html 인라인 YT_VIEWS (외부 fetch 0 → GitHub Pages·피클 미니앱 모두 동작)
+       ===================================================================== -->
+  <section class="yt-view" id="youtubeView" hidden aria-label="유튜버 시각 12">
+    <div class="yt-head">
+      <div class="yt-title-row">
+        <h2 class="yt-title">📺 유튜버의 시각 종합</h2>
+        <span class="yt-asof" id="ytAsof">기준일 2026.12.19 · 12개 채널 최신 영상</span>
+      </div>
+      <p class="yt-notice">⚠️ 공개된 유튜브 영상 내용을 자체 요약한 참고 자료이며, 해당 영상 시점의 개인 의견입니다. 투자·매매 자문이 아니며 최신 의견은 원본 영상에서 확인하세요.</p>
+      <div class="yt-bar" id="ytBar" role="group" aria-label="스탠스 비율 (탭하면 해당 스탠스만 보기)"></div>
+      <div class="yt-minis" id="ytMinis" role="group" aria-label="스탠스별 채널 수 (탭하면 해당 스탠스만 보기)"></div>
+      <div class="yt-kw-head"><strong>🔑 공통 키워드 TOP</strong><span>탭하면 키워드로 필터</span></div>
+      <div class="yt-chips" id="ytKwChips" role="group" aria-label="공통 키워드 필터"></div>
+      <div class="yt-sum" id="ytSum"></div>
+    </div>
+    <div class="yt-listhead">
+      <span class="yt-count" id="ytCount" aria-live="polite"></span>
+      <button type="button" class="yt-clear" id="ytClear" hidden>필터 초기화 ✕</button>
+    </div>
+    <div class="yt-list" id="ytList"></div>
+    <div class="more-wrap" id="ytMoreWrap"></div>
+    <p class="yt-empty" id="ytEmpty" hidden>조건에 맞는 영상이 없어요. 스탠스나 키워드 필터를 바꿔 보세요.</p>
   </section>
 
   <!-- =====================================================================
@@ -17890,6 +18000,399 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
 };
 
 
+  /* 📺 v8 유튜버 시각 12 데이터 (기준일 2026.12.19 · 인라인 · 외부 fetch 0) */
+  var YT_VIEWS = {
+    "aggregate": {
+      "as_of": "2026-12-19",
+      "disclaimer": "공개된 유튜브 영상 내용을 자체 요약한 참고 자료이며, 해당 영상 시점의 개인 의견입니다. 투자·매매 자문이 아니며 최신 의견은 원본 영상에서 확인하세요.",
+      "total_channels": 12,
+      "stance_counts": {
+        "bull": 3,
+        "neutral": 2,
+        "mixed": 3,
+        "bear": 4
+      },
+      "top_keywords": [
+        {
+          "keyword": "전월세",
+          "count": 8
+        },
+        {
+          "keyword": "2027 전망",
+          "count": 4
+        },
+        {
+          "keyword": "세제개편",
+          "count": 4
+        },
+        {
+          "keyword": "대출규제",
+          "count": 4
+        },
+        {
+          "keyword": "서울 하락",
+          "count": 4
+        },
+        {
+          "keyword": "공급부족",
+          "count": 3
+        },
+        {
+          "keyword": "기준금리",
+          "count": 3
+        },
+        {
+          "keyword": "95주 하락",
+          "count": 2
+        },
+        {
+          "keyword": "재건축",
+          "count": 2
+        }
+      ],
+      "consensus_summary": "2026년 12월 중순 기준 12개 채널의 최근 영상은 대체로 서울 아파트값이 94~95주 만에 하락 전환하고 강남·고가 단지부터 조정이 시작됐으며, 기준금리 인상·대출 규제·세제개편이 매수심리와 거래를 위축시켰다는 진단을 공유한다. 다만 방향은 갈린다 — 상승론(3곳)은 분양가·전세·공급 절벽을 근거로 단기 조정 뒤 2027년 회복·상승을 전망하고, 하락론(4곳)은 고가에서 중저가로 번지는 하락 확산과 금리·경매·연체 지표를 근거로 추가 하락을 경고한다. 혼조·보합론(5곳)은 강남 약세와 외곽·경기 남부 강세가 공존하는 지역 차별화, 전세·월세 상승, 규제·세제 변수에 따라 달라질 것으로 본다 — 즉 의견이 엇갈리는 핵심은 '하락의 깊이와 기간'이며, 전월세 상승은 거의 모든 채널이 공통으로 지적한 변수다."
+    },
+    "videos": [
+      {
+        "id": "yt_01",
+        "channel": "스마트튜브(스튜TV)",
+        "host": "김학렬(빠숑) 진행 · 윤지해 평론가 출연",
+        "subscribers_note": "약 26.9만명 (확인일 2026-12-19)",
+        "video_title": "2027년 집값 안떨어진다! 이유는 내년엔 '이것'때문입니다(윤지해 평론가)",
+        "video_url": "https://www.youtube.com/watch?v=_6TDh_nE7ps",
+        "published_date": "2026-12-17",
+        "views_note": "약 2.4만회 (확인일 2026-12-19)",
+        "stance": "bull",
+        "stance_label": "상승 전망",
+        "stance_reason": "분양가·공급 절벽·전월세 상승 등 선행지표가 모두 상방이라며 2027년 집값 하락 전망을 반박하고 서울 경계지 상승을 전망",
+        "summary_lines": [
+          "2027년 집값이 안 떨어지는 이유로 전월세·공급·분양가라는 선행지표 3가지를 제시했다.",
+          "공공 기본형 건축비가 2021년 이후 누적 33% 올라 분양가 하락 가능성은 사실상 '제로'라고 진단.",
+          "멸실을 빼고 보면 서울 순공급은 3만 호 이하의 공급 절벽이고, 앞으로 2년은 기정사실이라고 분석.",
+          "전세가 잡히지 않은 상태에서 내년 집값 안정을 전망하려면 선행지표를 뛰어넘는 근거가 필요하다며, 전문가·하락론자·소비자 모두 전월세 안정은 보지 않는다고 지적.",
+          "내년 키워드로 '꼴찌의 반란'을 들며 의정부·고양 덕양·김포·인천·부천 등 덜 오른 서울 경계지를 주목하고, 철거 분산과 멸실을 반영한 공급 확대를 정책 대안으로 제시."
+        ],
+        "keywords": [
+          "2027 전망",
+          "분양가",
+          "공급부족",
+          "전월세",
+          "서울 경계지"
+        ],
+        "source_basis": "유튜브 영상 페이지(제목·게시일·조회수·설명)와 한국어 자동생성 자막(스크립트) 확인"
+      },
+      {
+        "id": "yt_02",
+        "channel": "쇼킹부동산",
+        "host": "쇼킹부동산 운영자",
+        "subscribers_note": "약 45.9만명 (확인일 2026-12-19)",
+        "video_title": "2027년 부동산 전망, 변곡점이 온다. 지금부터 준비하라!",
+        "video_url": "https://www.youtube.com/watch?v=13RJTzmkjdc",
+        "published_date": "2026-12-09",
+        "views_note": "약 4.3만회 (확인일 2026-12-19)",
+        "stance": "bull",
+        "stance_label": "상승 전망",
+        "stance_reason": "올 4분기 하락을 일시적 조정으로 보고 2027년 2분기 회복·3분기 강세와 상급지 하반기 반등을 예상",
+        "summary_lines": [
+          "금리 인상과 세제개편으로 초고가 아파트부터 조정이 시작됐지만, 이는 대세 하락이 아니라 일시적 조정이라고 진단.",
+          "채권시장 컨센서스는 내년 2월 한 차례 추가 인상 뒤 3.5% 유지이며, 세제개편에 따른 매도 압력도 시간이 지나면 줄어들 것으로 전망.",
+          "2027년 서울 아파트 입주 물량이 1만8,682가구로 2018년 이후 최저이고 경기도 거의 반토막이라, 전세 물량 부족이 매매가를 밀어올릴 수 있다고 분석.",
+          "1분기 약세 후 2분기 회복·3분기 강세를 예상하며, 25억 초과 상급지는 연초까지, 중·하급지는 1~2월이 내집마련 적기라고 제시.",
+          "경기 남부 반도체 성과급 수요와 2028년부터 본격화되는 재건축 이주 수요도 상급지 재상승 요인으로 꼽음."
+        ],
+        "keywords": [
+          "2027 전망",
+          "기준금리",
+          "세제개편",
+          "입주물량",
+          "전월세"
+        ],
+        "source_basis": "유튜브 영상 페이지(제목·게시일·조회수·설명)와 한국어 자동생성 자막(스크립트) 확인"
+      },
+      {
+        "id": "yt_03",
+        "channel": "모두의부동산",
+        "host": "김정태 모두의부동산 대표",
+        "subscribers_note": "약 44.8만명 (확인일 2026-12-19)",
+        "video_title": "95주만에 집값 하락 시작. 2027년이 걱정되는 이유",
+        "video_url": "https://www.youtube.com/watch?v=9wYcMaU2V3w",
+        "published_date": "2026-12-11",
+        "views_note": "약 5.6만회 (확인일 2026-12-19)",
+        "stance": "bull",
+        "stance_label": "상승 전망",
+        "stance_reason": "단기 조정은 있겠지만 전세 상승·유동성·공급 절벽 등 하방 방어 요인이 커 장기 하락은 어렵고 다시 상승장으로 전환한다고 전망",
+        "summary_lines": [
+          "94주 연속 상승 뒤 95주 만의 하락 전환은 역대 최장 기록이지만, 한 주 하락을 대세 하락으로 받아들일 필요는 없다고 봤다.",
+          "그래프 흐름상 당분간 조정 국면이 이어질 수 있고, 과거에는 하락이 시작되면 10주 이상 이어지는 경우가 많다고 분석.",
+          "다만 전세가가 여전히 주간 0.09%(연 5% 수준) 오르고 전월세 품귀가 '짜증 매수'를 유발하며, 2027년 예산 800조 원 규모와 통화량 증가로 유동성도 늘고 있다고 반박.",
+          "2027년부터 공급 절벽이 본격화되고 재건축 초과이익 환수·비아파트 착공 급감이 겹쳐 장기 하락은 어렵다고 진단.",
+          "서울은 약한 조정 뒤 공급 절벽이 현실화되는 시점부터 재상승할 것이며, 경기도 남부·동부는 매매·전세 모두 상승 중이라고 전했다."
+        ],
+        "keywords": [
+          "95주 하락",
+          "공급부족",
+          "전월세",
+          "유동성",
+          "경기 남부"
+        ],
+        "source_basis": "유튜브 영상 페이지(제목·게시일·조회수·설명)와 한국어 자동생성 자막(스크립트) 확인"
+      },
+      {
+        "id": "yt_04",
+        "channel": "부읽남TV(부동산 읽어주는 남자)",
+        "host": "부읽남(정태익)",
+        "subscribers_note": "약 186만명 (확인일 2026-12-19)",
+        "video_title": "전월세 대책 연내 나온다, 앞으로 부동산 시장에 벌어질 일들",
+        "video_url": "https://www.youtube.com/watch?v=HGdso7_AuxM",
+        "published_date": "2026-12-17",
+        "views_note": "약 29.5만회 (확인일 2026-12-19)",
+        "stance": "mixed",
+        "stance_label": "지역·조건별 혼조",
+        "stance_reason": "강남은 식고 외곽은 오르는 지역별 차별화와 매매 하락·전세 상승이 엇갈리고, 규제·세금 부담으로 투자보다 실거주 중심이라고 강조",
+        "summary_lines": [
+          "내년에는 고위험 주담대 위험가중치 상향 등 대출 규제가 더 강해지고, 수도권은 조이고 지방은 푸는 차등 기조가 이어질 것으로 전망.",
+          "집주인이 잔금을 빌려주는 사금융이 규제 우회로로 확산하고 있다고 지적.",
+          "토지거래허가구역 37곳이 연말 만료되며 재지정 가능성이 커, 전월세 매물 감소와 전세 96주째 상승·월세 동반 상승이 이어지고 있다고 분석.",
+          "강남은 바닥 부근 횡보, 경기 남부·서울 외곽은 상승 중이라며 지역별 온도 차가 크다고 전함.",
+          "양도세 중과·종부세 강화 등 세 부담 때문에 실거주가 아니면 투자 접근이 어렵고, 거래세는 낮추고 보유세·상속세는 조정하는 선진국형 세제 개편이 필요하다고 제언."
+        ],
+        "keywords": [
+          "대출규제",
+          "전월세",
+          "세제개편",
+          "토지거래허가구역",
+          "실거주"
+        ],
+        "source_basis": "유튜브 영상 페이지(제목·게시일·조회수·설명)와 한국어 자동생성 자막(스크립트) 확인"
+      },
+      {
+        "id": "yt_05",
+        "channel": "월급쟁이부자들TV",
+        "host": "김경민 서울대 교수 출연(월급쟁이부자들TV)",
+        "subscribers_note": "약 212만명 (확인일 2026-12-19)",
+        "video_title": "\"2027년, 부동산 판도 확 바뀝니다\" 내년 서울 집값 전망부터 앞으로 주목해야 할 수도권 유망 지역까지 (서울대 김경민 교수 · 풀버전)",
+        "video_url": "https://www.youtube.com/watch?v=r59BBOXyjM0",
+        "published_date": "2026-12-19",
+        "views_note": "약 7.2만회 (확인일 2026-12-19)",
+        "stance": "mixed",
+        "stance_label": "지역·조건별 혼조",
+        "stance_reason": "서울 장기 우상향이지만 강남·강북은 단기 조정, 대서울 역삼각권·GTX 축은 상승하는 지역별 차별화를 전망",
+        "summary_lines": [
+          "서울을 글로벌 슈퍼스타 도시로 보고 장기 우상향 사이클 속 2026년 하반기 강남 조정은 1년 안팎의 단기 조정이라고 분석.",
+          "전세는 연 5% 우상향, 월세는 2020년 이후 80% 급등했으며 내년에도 전세·월세 상승 기조가 이어질 것으로 전망.",
+          "2027년 대서울 역삼각권(2호선·강남축·GTX)이 입지와 가격을 재편하고, 동탄역 2km 내만 오르는 식의 시간거리 차별화가 심해진다고 제시.",
+          "거래량 위축에서 버블 신호를 읽으며, 공급 부족과 재건축·재개발 시공비 급등 리스크를 지적.",
+          "금리 상승이 멈출 때까지 무리한 매수를 자제하고, 국공유지 개발·토지임대부 분양·지분공유·장기 모기지 등 정책 대안을 제시."
+        ],
+        "keywords": [
+          "서울 집값",
+          "역삼각권",
+          "GTX",
+          "전월세",
+          "월세화"
+        ],
+        "source_basis": "유튜브 영상 페이지(제목·게시일·조회수·설명)와 한국어 자동생성 자막(스크립트) 확인"
+      },
+      {
+        "id": "yt_06",
+        "channel": "박병찬의 부자병법",
+        "host": "박병찬 대표((주)리얼피에셋컨설팅)",
+        "subscribers_note": "약 26.3만명 (확인일 2026-12-19)",
+        "video_title": "[LIVE] 2027년 서울 집값이 떨어져도 전셋값은 오른다? 증권사 보고서 집중분석!",
+        "video_url": "https://www.youtube.com/watch?v=gtb5yQkSOdA",
+        "published_date": "2026-12-16",
+        "views_note": "약 2.6만회 (확인일 2026-12-19)",
+        "stance": "mixed",
+        "stance_label": "지역·조건별 혼조",
+        "stance_reason": "전세·수도권·중저가 아파트는 상승을 점치지만 서울 고가와 과열된 강북은 세금·조정 위험을 함께 제시",
+        "summary_lines": [
+          "국내 연구기관·증권사 보고서 11편을 종합해 2027년 매매 전망은 엇갈리지만 전셋값 전망은 한목소리로 상승이라고 정리.",
+          "2026년 서울 집값 8.76%·수도권 5.79% 상승 이후 11월부터 매매 상승폭은 둔화되고 전세 상승폭이 매매를 역전했다고 짚음.",
+          "서울 아파트 착공은 연 5만 호 필요 대비 3만 호 수준이고 정비사업 미착공 6만 세대 중 46%가 공사비 갈등이며, 평당 공사비가 5년 만에 578만→890만 원으로 급등했다고 지적.",
+          "반도체 호황발 구매력과 전세 상승은 상방 요인이지만, 종부세·양도세 부담으로 서울 고가 아파트와 과열된 강북은 조정 위험이 있다고 봄.",
+          "압구정 등 최상급지는 돈이 있으면 지금이 매수 시점이라 보고, 현금 동원력이 없으면 정책 변화를 기다리라고 조언."
+        ],
+        "keywords": [
+          "2027 전망",
+          "전월세",
+          "공급부족",
+          "재건축",
+          "공사비"
+        ],
+        "source_basis": "유튜브 영상 페이지(제목·게시일·조회수·설명)와 한국어 자동생성 자막(스크립트) 확인"
+      },
+      {
+        "id": "yt_07",
+        "channel": "집코노미(한국경제신문)",
+        "host": "집코노미 타임즈 진행(한국경제신문 부동산 채널)",
+        "subscribers_note": "약 67.4만명 (확인일 2026-12-19)",
+        "video_title": "유기농 조정인가 추세 전환인가 | 집코노미 타임즈 | 부동산뉴스 총정리",
+        "video_url": "https://www.youtube.com/watch?v=TxqC7Mov7XQ",
+        "published_date": "2026-12-10",
+        "views_note": "약 6.3만회 (확인일 2026-12-19)",
+        "stance": "neutral",
+        "stance_label": "보합·신중",
+        "stance_reason": "일시적 조정설과 추세 전환설을 양쪽 다 소개하고 확정적 결론 없이 데이터·뉴스를 정리",
+        "summary_lines": [
+          "대도시권 광역교통시행계획과 제5차 국가철도망계획을 정리하며 남양주·경기 남부·의왕·인천 대장신도시 등을 수혜지로 꼽았지만, 10년 계획인 만큼 철도 호재 매수는 보수적으로 보라고 조언.",
+          "강남 꼬마빌딩 가격이 13년 만에 하락(연초 대비 -9%)한 배경으로 월세 부담에 따른 임차인·공실 증가와 1층 상가 수요 감소를 짚음.",
+          "서울 아파트는 강남·강북 디커플링이 뚜렷해 강남3구·고가 아파트는 규제·세 부담으로 위축되고 전세 불안 수요가 중저가로 이동했다고 분석.",
+          "서울 집값은 94주 연속 상승 뒤 95주 만에 하락 전환했고, 강북은 '윗집을 따라가는 키 맞추기 장세'라 상단이 눌리면 중저가도 늦게 하락할 수 있다고 전함.",
+          "일시적 조정이냐 추세 전환이냐에 대해 유동성·PF 조달 등 양측 의견을 병기하며 결론을 유보."
+        ],
+        "keywords": [
+          "국가철도망",
+          "꼬마빌딩",
+          "서울 하락",
+          "지역 차별화",
+          "일시적 조정"
+        ],
+        "source_basis": "유튜브 영상 페이지(제목·게시일·조회수·설명)와 한국어 자동생성 자막(스크립트) 확인"
+      },
+      {
+        "id": "yt_08",
+        "channel": "김인만의 부다방TV",
+        "host": "김인만(김인만 부동산경제연구소 소장)",
+        "subscribers_note": "약 2.2만명 (확인일 2026-12-19)",
+        "video_title": "서울아파트 95주만에 하락, 주목해야 할 3가지와 전망",
+        "video_url": "https://www.youtube.com/watch?v=kRFkYtnJsMo",
+        "published_date": "2026-12-03",
+        "views_note": "약 8,900회 (확인일 2026-12-19)",
+        "stance": "neutral",
+        "stance_label": "보합·신중",
+        "stance_reason": "당분간 등락 혼조로 보고 2027년 서울 보합~소폭 플러스, 강북 강보합·강남 약보합으로 전망",
+        "summary_lines": [
+          "서울 아파트값이 94주 연속 상승 뒤 95주 만에 하락 전환했지만, 누적 상승분에 비하면 '10cm 후진' 수준의 정상적인 쉼이라고 평가.",
+          "원인으로 상승 피로감, 기준금리 인상, 양도세·종부세·다주택 중과 등 세제개편, 대출 총량 규제, 주식 급락을 꼽음.",
+          "당분간은 무섭게 떨어지지도 오르지도 않는 등락 혼조세로 보고, 급등했던 강남 대표 단지가 조정을 주도하나 강북은 하락 가능성이 낮다고 전망.",
+          "2027년 변수로 반포 일반분양 대기 수요의 강남 줍줍, 1월 대출 한도 복원에 따른 상반기 강북 강보합, 주식 회복·2028년 총선 앞 유동성을 제시.",
+          "2027년 서울은 보합~소폭 플러스, 경기도 강보합, 반도체 벨트 강세를 예상하며 규제 완화 시 반등 여지를 언급."
+        ],
+        "keywords": [
+          "95주 하락",
+          "혼조세",
+          "대출규제",
+          "세제개편",
+          "2027 전망"
+        ],
+        "source_basis": "유튜브 영상 페이지(제목·게시일·조회수·설명)와 한국어 자동생성 자막(스크립트) 확인"
+      },
+      {
+        "id": "yt_09",
+        "channel": "채부심 - 채상욱의 부동산 심부름센터",
+        "host": "채상욱",
+        "subscribers_note": "약 29.2만명 (확인일 2026-12-19)",
+        "video_title": "강남 폭락으로 시작된 부동산 안정화, 이제 시작입니다.",
+        "video_url": "https://www.youtube.com/watch?v=ae-oKzEK7Q8",
+        "published_date": "2026-12-18",
+        "views_note": "약 9.6만회 (확인일 2026-12-19)",
+        "stance": "bear",
+        "stance_label": "하락 전망",
+        "stance_reason": "서울 3주 연속 하락·송파 급락이 고가에서 중저가로 번지며 내년 전국 마이너스 가능성을 제기",
+        "summary_lines": [
+          "서울 아파트 매매가가 주간 -0.11%로 3주 연속 하락했고, 송파(-0.76%)가 가장 크게 빠지며 고가 시장부터 무너지고 있다고 진단.",
+          "강남·서초·강동에 이어 동작·용산·성동·마포·광진·중구 등 하락 전환 지역이 매주 늘고, 노도강도 상승폭이 둔화돼 하락이 시차를 두고 전파 중이라고 분석.",
+          "8·3 세제개편 이후 시장 방향이 완전히 바뀌었고, 현 정부의 고가 규제·중저가 무규제 기조가 3년간 이어질 것으로 전망.",
+          "전세는 내년 상반기 대란 가능성이 낮지만, 반도체 벨트(수원·동탄)는 내년에도 강세일 것으로 봄.",
+          "고가에서 중저가로 하락이 확산되며 2027년은 전국적으로 마이너스로 갈 수 있다고 보고, 부동산 쏠림 자산 배분의 위험을 경고."
+        ],
+        "keywords": [
+          "서울 하락",
+          "송파",
+          "세제개편",
+          "하락 확산",
+          "반도체 벨트"
+        ],
+        "source_basis": "유튜브 영상 페이지(제목·게시일·조회수·설명)와 한국어 자동생성 자막(스크립트) 확인"
+      },
+      {
+        "id": "yt_10",
+        "channel": "라이트하우스",
+        "host": "라이트하우스(김주언)",
+        "subscribers_note": "약 44.7만명 (확인일 2026-12-19)",
+        "video_title": "영끌해서 집 샀다가 피눈물 흐릅니다",
+        "video_url": "https://www.youtube.com/watch?v=FJs1PROA-fY",
+        "published_date": "2026-12-18",
+        "views_note": "약 2.8만회 (확인일 2026-12-19)",
+        "stance": "bear",
+        "stance_label": "하락 전망",
+        "stance_reason": "서울 하락 전환이 시작됐고 금리·대출 규제로 '패닉 셀링의 시대'가 왔다고 주장",
+        "summary_lines": [
+          "부동산원 주간 통계에서 서울 아파트 하락 전환이 시작됐다며, 전세가 상승이 계속된다는 주장을 전세·월세 매물 급증 수치로 반박.",
+          "금리를 올려도 집값이 안 떨어진다는 전망이 깨지고 있고, 대출 규제와 금리 인상이 가장 강력한 하락 요인이라고 강조.",
+          "한은 추가 인상과 미국 연준의 빅스텝 가능성으로 유례없는 긴축이 올 수 있다고 경고.",
+          "주담대 신규 취급의 절반가량이 30대·수도권에 집중돼 금리에 2~4배 취약하며, 임의경매·개인회생·파산이 역대 최고 수준이라고 지적.",
+          "패닉 바잉은 끝났고 이제 패닉 셀링의 시대라며 영끌 30대가 가장 위험하다고 전함."
+        ],
+        "keywords": [
+          "기준금리",
+          "대출규제",
+          "전월세",
+          "영끌",
+          "경매"
+        ],
+        "source_basis": "유튜브 영상 페이지(제목·게시일·조회수·설명)와 한국어 자동생성 자막(스크립트) 확인"
+      },
+      {
+        "id": "yt_11",
+        "channel": "한문도TV_부동산채널",
+        "host": "한문도 교수(명지대 실물투자분석학과)",
+        "subscribers_note": "약 17.4만명 (확인일 2026-12-19)",
+        "video_title": "매물 8만5천건 ! 시장 급변 !!?? 하락지역 확산 이어지나 10억이하는 글쎄?? 신용1등급 차주 연체 급증 !",
+        "video_url": "https://www.youtube.com/watch?v=D7MhLRK5z_8",
+        "published_date": "2026-12-14",
+        "views_note": "약 4.8만회 (확인일 2026-12-19)",
+        "stance": "bear",
+        "stance_label": "하락 전망",
+        "stance_reason": "매물 급증·거래 급감을 하방 변곡점으로 보고 하락지역 확산과 추격매수 자제를 주문",
+        "summary_lines": [
+          "아파트 매물이 8만 5천 건을 돌파한 반면 거래는 급감해, 매물 증가·거래 감소가 하방 심리 전환의 변곡점이라고 진단.",
+          "서울 주간 -0.05%에 매매·전세·월세가 5개월째 모두 거래 감소이며, 입주 물량 부족으로 내년 상반기 반등 시도는 가능하다고 봄.",
+          "서울 선호지 중 마포가 꺾이고 동작도 하락 추세이며, 용인·수원·구리 등 수도권 매물 적체와 고양·하남·김포·남양주 등의 하락거래 증가를 지적.",
+          "정책대출 이용자 중 신용 1등급 차주 연체가 3년 새 2.5배로 늘어 5년 뒤 금리 변동 시 영끌 30대가 직격탄을 맞을 수 있다고 경고.",
+          "정부의 대출 규제와 공급 대책의 실효성을 비판하며 30년 등 장기 고정금리 활용을 권고."
+        ],
+        "keywords": [
+          "매물 급증",
+          "거래 급감",
+          "서울 하락",
+          "연체율",
+          "대출규제"
+        ],
+        "source_basis": "유튜브 영상 페이지(제목·게시일·조회수·설명)와 한국어 자동생성 자막(스크립트) 확인"
+      },
+      {
+        "id": "yt_12",
+        "channel": "매부리TV(매일경제)",
+        "host": "이석희 기자(매일경제)",
+        "subscribers_note": "약 26.8만명 (확인일 2026-12-19)",
+        "video_title": "한은 추가 긴축 예고. 재초환 삭발투쟁. 분당집 살까? Q&A | 12월 3주 부리핑",
+        "video_url": "https://www.youtube.com/watch?v=wEAJBwfRuEU",
+        "published_date": "2026-12-17",
+        "views_note": "약 1.1만회 (확인일 2026-12-19)",
+        "stance": "bear",
+        "stance_label": "하락 전망",
+        "stance_reason": "서울 전 지역 상승 둔화·하락 확산과 외곽의 내년 1분기 하락 전환 가능성을 제기",
+        "summary_lines": [
+          "한은 총재가 물가 안정이 확신될 때까지 긴축 기조를 이어가겠다고 밝혀 내년 1월 추가 인상 가능성이 커졌고, 주담대 금리 상승이 매수심리를 위축시키고 있다고 전함.",
+          "재건축부담금 첫 부과(반포현대)를 앞두고 전국 19곳·5조3천억 원 규모 예정 통지에 조합들이 반발하며 정비사업 가격에 부담으로 작용.",
+          "국토부 차관이 '내년 전월세 시장이 어렵다'고 언급했고, 올해 서울 월세 상승률(9.61%)이 매매(9.16%)를 앞질렀다고 전함.",
+          "이번 주 서울은 송파 -0.76%·강남 -0.45% 등 하락폭이 커졌고, 압구정 한양1차 27평이 최고가 대비 17억 원 하락한 거래도 포착.",
+          "천장인 강남이 빠지고 외곽 상승폭이 축소돼 내년 1분기 안에 외곽에서도 하락 전환이 나올 수 있다고 전망."
+        ],
+        "keywords": [
+          "기준금리",
+          "재건축",
+          "전월세",
+          "서울 하락",
+          "압구정"
+        ],
+        "source_basis": "유튜브 영상 페이지(제목·게시일·조회수·설명)와 한국어 자동생성 자막(스크립트) 확인"
+      }
+    ]
+  };
+
+
   /* ---------- utils ---------- */
   function esc(s) {
     return String(s == null ? "" : s)
@@ -17976,6 +18479,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
     boardView: document.getElementById("boardView"),
     mapView: document.getElementById("mapView"),
     policyView: document.getElementById("policyView"),
+    youtubeView: document.getElementById("youtubeView"),
     calcView: document.getElementById("calcView"),
     tradeCalc: document.getElementById("tradeCalc"),
     calcBanner: document.getElementById("calcBanner"),
@@ -18013,7 +18517,8 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
       { id: "trade",   icon: "📊", label: "실거래 분석", cat: "trade" },
       { id: "housing", icon: "🏘️", label: "청약 요약",   cat: "housing" },
       { id: "map",     icon: "🗺️", label: "지도로 찾기" },
-      { id: "policy",  icon: "⚖️", label: "법·제도" }
+      { id: "policy",  icon: "⚖️", label: "법·제도" },
+      { id: "youtube", icon: "📺", label: "유튜버" }
     ],
     calc: [
       { id: "trade-calc", icon: "🏠", label: "매매·DSR 계산기" },
@@ -18071,6 +18576,8 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
     if (!to && view === "calc") to = ["calc", "trade-calc"];
     if (String(sp.get("rsub") || "").toLowerCase() === "map") to = ["realestate", "map"];
     if (String(sp.get("rsub") || "").toLowerCase() === "policy") to = ["realestate", "policy"];
+    if (String(sp.get("rsub") || "").toLowerCase() === "youtube") to = ["realestate", "youtube"];
+    if (String(sp.get("rsub") || "").toLowerCase() === "yt") to = ["realestate", "youtube"];
     if (!to && (sp.get("price") || sp.get("name"))) to = ["calc", "trade-calc"];
     if (!to) to = ["home", ""];
     if (calc === "movein") to = ["calc", "movein"];
@@ -18137,13 +18644,22 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
       els.subTabs.hidden = false;
       els.subTabs.innerHTML = subs.map(function (s) {
         var on = state.sub === s.id;
-        var cnt = s.cat ? '<span class="scnt">' + countOf(s.cat) + '</span>' : (s.id === "policy" ? '<span class="scnt">' + POLICY.items.length + '</span>' : "");
+        var cnt = s.cat ? '<span class="scnt">' + countOf(s.cat) + '</span>' : (s.id === "policy" ? '<span class="scnt">' + POLICY.items.length + '</span>' : (s.id === "youtube" ? '<span class="scnt">' + YT_VIEWS.videos.length + '</span>' : ""));
         return '<button type="button" class="subtab" data-sub="' + esc(s.id) + '" aria-pressed="' + (on ? "true" : "false") + '">' +
           '<span class="sic" aria-hidden="true">' + s.icon + '</span>' + esc(s.label) + cnt + '</button>';
       }).join("");
       Array.prototype.forEach.call(els.subTabs.querySelectorAll(".subtab"), function (btn) {
         btn.addEventListener("click", function () { setNav(state.pillar, btn.getAttribute("data-sub")); });
       });
+      /* 좁은 화면에서 서브탭이 가로 스크롤될 때 선택된 탭이 가려지지 않게 보정 */
+      try {
+        var actSub = els.subTabs.querySelector('.subtab[aria-pressed="true"]');
+        if (actSub) {
+          var ar = actSub.getBoundingClientRect(), sr = els.subTabs.getBoundingClientRect();
+          if (ar.left < sr.left) els.subTabs.scrollLeft -= (sr.left - ar.left) + 6;
+          else if (ar.right > sr.right) els.subTabs.scrollLeft += (ar.right - sr.right) + 6;
+        }
+      } catch (e) {}
     }
     syncNavHeight();
   }
@@ -18153,13 +18669,15 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
     var p = state.pillar, s = state.sub;
     var isMap = (p === "realestate" && s === "map");
     var isPolicy = (p === "realestate" && s === "policy");
-    var isBoard = p !== "calc" && !isMap && !isPolicy;
+    var isYoutube = (p === "realestate" && s === "youtube");
+    var isBoard = p !== "calc" && !isMap && !isPolicy && !isYoutube;
     if (els.boardView) els.boardView.hidden = !isBoard;
     if (els.mapView) els.mapView.hidden = !isMap;
     if (els.policyView) els.policyView.hidden = !isPolicy;
+    if (els.youtubeView) els.youtubeView.hidden = !isYoutube;
     if (els.tradeCalc) els.tradeCalc.hidden = !(p === "calc" && s === "trade-calc");
     if (els.calcView) els.calcView.hidden = !(p === "calc" && s === "movein");
-    state.view = isMap ? "map" : (isPolicy ? "policy" : (isBoard ? "board" : (s === "movein" ? "calc" : "tradecalc")));
+    state.view = isMap ? "map" : (isPolicy ? "policy" : (isYoutube ? "youtube" : (isBoard ? "board" : (s === "movein" ? "calc" : "tradecalc"))));
     document.body.setAttribute("data-view", state.view);
     syncPackBanner();
   }
@@ -18167,7 +18685,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
   /* 🛒 실전팩 v2 컴팩트 배너: 부동산 탭 목록 하단에서만 표시(검색 중·지도 탭·다른 탭은 숨김) */
   function syncPackBanner() {
     if (!els.packBannerBoard) return;
-    els.packBannerBoard.hidden = !(state.pillar === "realestate" && state.sub !== "map" && state.sub !== "policy" && !state.q.trim());
+    els.packBannerBoard.hidden = !(state.pillar === "realestate" && state.sub !== "map" && state.sub !== "policy" && state.sub !== "youtube" && !state.q.trim());
   }
 
   /* ---------- 📈 GA4 커스텀 이벤트: 실전팩 v2 배너 클릭 (계산기 결과 아래=calc · 부동산 탭 하단=board) ---------- */
@@ -18194,13 +18712,18 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
       if (state.pillar === "realestate" && state.sub === "map") {
         sp.set("rsub", "map");
         if (MV && MV.d && MV.d.slug && MV.d.slug !== "seoul/gangseo") sp.set("mgu", MV.d.slug); else sp.delete("mgu");
-        sp.delete("pcat"); sp.delete("pstat"); sp.delete("pq");
+        sp.delete("pcat"); sp.delete("pstat"); sp.delete("pq"); sp.delete("ys"); sp.delete("yk");
       } else if (state.pillar === "realestate" && state.sub === "policy") {
         sp.set("rsub", "policy"); sp.delete("mgu");
         if (pvState.cat !== "all") sp.set("pcat", pvState.cat); else sp.delete("pcat");
         if (pvState.status !== "all") sp.set("pstat", pvState.status); else sp.delete("pstat");
         if (pvState.q.trim()) sp.set("pq", pvState.q.trim()); else sp.delete("pq");
-      } else { sp.delete("rsub"); sp.delete("mgu"); sp.delete("pcat"); sp.delete("pstat"); sp.delete("pq"); }
+        sp.delete("ys"); sp.delete("yk");
+      } else if (state.pillar === "realestate" && state.sub === "youtube") {
+        sp.set("rsub", "youtube"); sp.delete("mgu"); sp.delete("pcat"); sp.delete("pstat"); sp.delete("pq");
+        if (ytState.stance !== "all") sp.set("ys", ytState.stance); else sp.delete("ys");
+        if (ytState.kw) sp.set("yk", ytState.kw); else sp.delete("yk");
+      } else { sp.delete("rsub"); sp.delete("mgu"); sp.delete("pcat"); sp.delete("pstat"); sp.delete("pq"); sp.delete("ys"); sp.delete("yk"); }
       var qs = sp.toString();
       history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
     } catch (e) {}
@@ -19613,6 +20136,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
     syncPackBanner();
     if (state.pillar === "realestate" && state.sub === "map") { mapEnter(); return; }
     if (state.pillar === "realestate" && state.sub === "policy") { policyEnter(); return; }
+    if (state.pillar === "realestate" && state.sub === "youtube") { ytEnter(); return; }
     var q = state.q.trim();
     if (els.quickServices) els.quickServices.hidden = !(state.pillar === "home" && !q);
     if (q) { renderSearch(q); return; }
@@ -21098,6 +21622,182 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
     }
     if (!pvBound) { pvBound = true; pvBind(); }
     pvRender();
+  }
+
+
+  /* =====================================================================
+     📺 v8 유튜버 시각 12 — 스탠스·키워드 필터 + 영상별 요약 카드
+     · 데이터: 인라인 YT_VIEWS (기준일 2026.12.19 · 12개 채널 최신 영상)
+     · 딥링크: ?tab=realestate&rsub=youtube (&ys=bull|mixed|neutral|bear &yk=전월세)
+     · GA4: 서브탭 진입 시 hub_tab_view(tab_name "realestate/youtube") 기존 로직 그대로
+     ===================================================================== */
+  var YT_STANCE_ORDER = ["bull", "mixed", "neutral", "bear"];
+  var YT_STANCE_META = {
+    bull:    { short: "상승", label: "상승 전망",        cls: "yt-bull",    color: "#c0392b" },
+    mixed:   { short: "혼조", label: "지역·조건별 혼조", cls: "yt-mixed",   color: "#b45309" },
+    neutral: { short: "보합", label: "보합·신중",        cls: "yt-neutral", color: "#475569" },
+    bear:    { short: "하락", label: "하락 전망",        cls: "yt-bear",    color: "#1d4ed8" }
+  };
+  var ytState = { stance: "all", kw: "", shown: 4, sumOpen: false };
+  var YT_PAGE = 4, YT_MORE = 4;
+  var ytBound = false, ytParamRead = false;
+
+  function ytCleanNote(txt) { return String(txt == null ? "" : txt).replace(/\s*\(확인일[^)]*\)/g, "").trim(); }
+  function ytDate(d) {
+    var p = String(d || "").split("-");
+    return p.length === 3 ? p[0] + "." + p[1] + "." + p[2] : String(d || "");
+  }
+  function ytStanceCount(id) {
+    var c = (YT_VIEWS.aggregate && YT_VIEWS.aggregate.stance_counts) || {};
+    return c[id] || 0;
+  }
+  function ytKwCount(kw) {
+    return YT_VIEWS.videos.filter(function (v) { return (v.keywords || []).indexOf(kw) >= 0; }).length;
+  }
+  function ytMatch(v) {
+    if (ytState.stance !== "all" && v.stance !== ytState.stance) return false;
+    if (ytState.kw && (v.keywords || []).indexOf(ytState.kw) < 0) return false;
+    return true;
+  }
+  function ytRenderHead() {
+    var agg = YT_VIEWS.aggregate || {};
+    var total = YT_VIEWS.videos.length;
+    var asof = document.getElementById("ytAsof");
+    if (asof) asof.textContent = "기준일 " + ytDate(agg.as_of) + " · " + total + "개 채널 최신 영상";
+    var bar = document.getElementById("ytBar");
+    if (bar) {
+      bar.innerHTML = YT_STANCE_ORDER.map(function (id) {
+        var m = YT_STANCE_META[id];
+        var n = ytStanceCount(id);
+        var pct = total ? Math.round(n / total * 100) : 0;
+        var on = ytState.stance === id;
+        var dim = ytState.stance !== "all" && !on;
+        return '<button type="button" data-ystance="' + id + '" aria-pressed="' + (on ? "true" : "false") + '"' +
+          ' aria-label="' + esc(m.label + " " + n + "곳, " + pct + "% — 이 스탠스만 보기") + '"' +
+          ' title="' + esc(m.label + " " + n + "곳 (" + pct + "%)") + '"' +
+          ' style="width:' + (total ? (n / total * 100) : 0) + '%;background:' + m.color + ';opacity:' + (dim ? ".34" : "1") + '">' +
+          esc(m.short) + ' <b>' + pct + '%</b></button>';
+      }).join("");
+    }
+    var minis = document.getElementById("ytMinis");
+    if (minis) {
+      minis.innerHTML = YT_STANCE_ORDER.map(function (id) {
+        var m = YT_STANCE_META[id];
+        var n = ytStanceCount(id);
+        var pct = total ? Math.round(n / total * 100) : 0;
+        var on = ytState.stance === id;
+        return '<button type="button" class="yt-mini" data-ystance="' + id + '" aria-pressed="' + (on ? "true" : "false") + '"' +
+          ' aria-label="' + esc(m.label + " " + n + "곳, " + pct + "% — 탭해서 이 스탠스만 보기") + '"' +
+          ' title="' + esc(m.label) + '" style="--smc:' + m.color + '">' +
+          '<span class="yt-mini-n" style="color:' + m.color + '">' + n + '</span>' +
+          '<span class="yt-mini-l">' + esc(m.short) + '</span>' +
+          '<span class="yt-mini-p">' + pct + '%</span>' +
+        '</button>';
+      }).join("");
+    }
+    var kwBox = document.getElementById("ytKwChips");
+    if (kwBox) {
+      var kws = ((agg.top_keywords) || []).slice();
+      if (ytState.kw && !kws.some(function (k) { return k.keyword === ytState.kw; })) {
+        kws.unshift({ keyword: ytState.kw, count: ytKwCount(ytState.kw) });
+      }
+      kwBox.innerHTML = kws.map(function (k) {
+        var on = ytState.kw === k.keyword;
+        return '<button type="button" class="yt-chip" data-ykw="' + esc(k.keyword) + '" aria-pressed="' + (on ? "true" : "false") + '">' +
+          esc(k.keyword) + '<span class="n">' + k.count + '</span></button>';
+      }).join("");
+    }
+    var sum = document.getElementById("ytSum");
+    if (sum) {
+      sum.innerHTML = '<span class="yt-sum-k">🧭 종합 요약</span>' +
+        '<p id="ytSumText" class="' + (ytState.sumOpen ? "" : "clamp") + '">' + esc(agg.consensus_summary || "") + '</p>' +
+        '<button type="button" class="yt-sum-more" id="ytSumMore" aria-expanded="' + (ytState.sumOpen ? "true" : "false") + '">' +
+          (ytState.sumOpen ? "요약 접기 ▴" : "전체 요약 보기 ▾") + '</button>';
+    }
+  }
+  function ytCardHtml(v) {
+    var m = YT_STANCE_META[v.stance] || YT_STANCE_META.neutral;
+    var lines = (v.summary_lines || []).map(function (ln) { return '<li>' + esc(ln) + '</li>'; }).join("");
+    var tags = (v.keywords || []).map(function (k) {
+      var on = ytState.kw === k;
+      return '<button type="button" class="yt-tag" data-ykw="' + esc(k) + '" aria-pressed="' + (on ? "true" : "false") + '">#' + esc(k) + '</button>';
+    }).join("");
+    var url = esc(v.video_url || "");
+    return '<article class="yt-card" data-yst="' + esc(v.stance) + '" data-yid="' + esc(v.id) + '">' +
+      '<div class="yt-chrow">' +
+        '<span class="yt-ch">' + esc(v.channel) + '</span>' +
+        '<span class="yt-badge ' + m.cls + '">' + esc(v.stance_label || m.label) + '</span>' +
+      '</div>' +
+      '<div class="yt-meta">' +
+        '<span>' + esc("구독자 " + ytCleanNote(v.subscribers_note)) + '</span>' +
+        '<span class="sep" aria-hidden="true">·</span>' +
+        '<span>' + esc(ytDate(v.published_date)) + '</span>' +
+        '<span class="sep" aria-hidden="true">·</span>' +
+        '<span>' + esc("조회 " + ytCleanNote(v.views_note)) + '</span>' +
+      '</div>' +
+      '<p class="yt-reason" style="border-left-color:' + m.color + '"><b>분류 근거</b>' + esc(v.stance_reason) + '</p>' +
+      '<h3 class="yt-vt"><a href="' + url + '" target="_blank" rel="noopener noreferrer">' + esc(v.video_title) + '</a></h3>' +
+      '<ul class="yt-lines">' + lines + '</ul>' +
+      '<div class="yt-tags">' + tags + '</div>' +
+      '<a class="yt-open" href="' + url + '" target="_blank" rel="noopener noreferrer">▶ 유튜브 원본 보기</a>' +
+    '</article>';
+  }
+  function ytRender() {
+    ytRenderHead();
+    var all = YT_VIEWS.videos;
+    var list = all.filter(ytMatch);
+    var lst = document.getElementById("ytList");
+    if (lst) lst.innerHTML = list.slice(0, ytState.shown).map(ytCardHtml).join("");
+    var mw = document.getElementById("ytMoreWrap");
+    if (mw) mw.innerHTML = list.length > ytState.shown
+      ? '<button type="button" class="more-btn" id="ytMore">나머지 ' + (list.length - ytState.shown) + '개 영상 더보기 ▾</button>' : "";
+    var emp = document.getElementById("ytEmpty");
+    if (emp) emp.hidden = list.length !== 0;
+    var cnt = document.getElementById("ytCount");
+    if (cnt) cnt.textContent = (ytState.stance === "all" && !ytState.kw)
+      ? "전체 " + all.length + "개 영상"
+      : "조건에 맞는 영상 " + list.length + "개 / 전체 " + all.length + "개";
+    var clr = document.getElementById("ytClear");
+    if (clr) clr.hidden = (ytState.stance === "all" && !ytState.kw);
+  }
+  function ytBind() {
+    var view = document.getElementById("youtubeView");
+    if (!view) return;
+    view.addEventListener("click", function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest("#ytMore")) { ytState.shown += YT_MORE; ytRender(); return; }
+      if (t.closest("#ytSumMore")) { ytState.sumOpen = !ytState.sumOpen; ytRenderHead(); return; }
+      if (t.closest("#ytClear")) { ytState.stance = "all"; ytState.kw = ""; ytState.shown = YT_PAGE; ytRender(); syncUrl(); return; }
+      var st = t.closest("[data-ystance]");
+      if (st) {
+        var id = st.getAttribute("data-ystance");
+        ytState.stance = (ytState.stance === id) ? "all" : id;
+        ytState.shown = YT_PAGE;
+        ytRender(); syncUrl(); return;
+      }
+      var kw = t.closest("[data-ykw]");
+      if (kw) {
+        var k = kw.getAttribute("data-ykw");
+        ytState.kw = (ytState.kw === k) ? "" : k;
+        ytState.shown = YT_PAGE;
+        ytRender(); syncUrl(); return;
+      }
+    });
+  }
+  function ytEnter() {
+    if (!ytParamRead) {
+      ytParamRead = true;
+      try {
+        var sp = new URLSearchParams(location.search);
+        var ys = sp.get("ys");
+        if (ys && YT_STANCE_META[ys]) ytState.stance = ys;
+        var yk = sp.get("yk");
+        if (yk) ytState.kw = yk;
+      } catch (e) {}
+    }
+    if (!ytBound) { ytBound = true; ytBind(); }
+    ytRender();
   }
 
   /* ---------- init ---------- */
