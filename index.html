@@ -1040,10 +1040,11 @@
       margin-bottom:9px;}
     #tradeCalc .tc-presets-head strong{font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--ink-2);}
     #tradeCalc .tc-presets-head span{font-size:11px;color:var(--ink-3);font-family:var(--f-num)}
-    #tradeCalc .tc-chips{display:flex;gap:9px;overflow-x:auto;
+    #tradeCalc .tc-chips{display:flex;gap:9px;overflow-x:auto;overflow-y:hidden;
       padding:2px 16px 8px;margin:0 -16px;
       scroll-snap-type:x proximity;
       -webkit-overflow-scrolling:touch;
+      overscroll-behavior-x:contain;
       scrollbar-width:none;}
     #tradeCalc .tc-chips::-webkit-scrollbar{display:none}
     #tradeCalc .tc-chip{scroll-snap-align:start;
@@ -1066,9 +1067,10 @@
       margin-bottom:9px;}
     #tradeCalc .tc-cond-head strong{font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--ink-2)}
     #tradeCalc .tc-cond-head span{font-size:11px;color:var(--ink-3);font-family:var(--f-num)}
-    #tradeCalc .tc-cond-chips{display:flex;gap:8px;overflow-x:auto;
+    #tradeCalc .tc-cond-chips{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;
       padding:2px 16px 8px;margin:0 -16px;
       scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;
+      overscroll-behavior-x:contain;
       scrollbar-width:none;}
     #tradeCalc .tc-cond-chips::-webkit-scrollbar{display:none}
     #tradeCalc .tc-cond-chip{scroll-snap-align:start;flex:0 0 auto;
@@ -1452,7 +1454,7 @@
     }
     /* ---- 허브 안에서의 임베드 보정 (계산기 자체 스타일은 그대로) ---- */
     #tradeCalc{border-radius:14px;padding-bottom:2px;border:1px solid rgba(138,99,20,.16);overflow:visible}
-    #tradeCalc .tc-wrap{padding-left:0;padding-right:0;max-width:1080px}
+    #tradeCalc .tc-wrap{padding-left:16px;padding-right:16px;max-width:1080px;min-width:0}
     #tradeCalc .tc-inp .tc-u{white-space:nowrap}
     #tradeCalc .tc-inp input{min-width:0}
     #tradeCalc .tc-tabs{top:calc(var(--hub-nav-h, 96px) + 6px)}
