@@ -159,9 +159,9 @@
       .search-box input{height:36px;font-size:13px}
     }
 
-    /* ---------- 5대 축 내비게이션 (sticky) ---------- */
+    /* ---------- 4대 축 내비게이션 (sticky) ---------- */
     .tabs-wrap{position:sticky;top:0;z-index:40;margin:8px -18px 0;padding:0 0 6px;background:rgba(245,246,248,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);border-bottom:1px solid var(--line-strong);box-shadow:0 4px 14px rgba(15,23,42,.06)}
-    .pillars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;max-width:1120px;margin:0 auto;padding:6px 10px 0}
+    .pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;max-width:1120px;margin:0 auto;padding:6px 10px 0}
     .pillar{position:relative;display:flex;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:44px;padding:10px 2px 9px;border:0;border-radius:10px 10px 0 0;background:transparent;color:var(--ink-2);font:inherit;font-size:14px;font-weight:800;letter-spacing:-.03em;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
     .pillar .pic{font-size:14px;line-height:1;flex:none}
     .pillar:hover{background:rgba(11,31,58,.06);color:var(--navy)}
@@ -437,12 +437,17 @@
     .trade-card .card-summary{-webkit-line-clamp:3}
 
     /* ---------- 🧾 v4: 보기 전환 · 개별 거래 전체 · 카드 펼치기 ---------- */
+    /* 🗺️ v10: 실거래 분석 하위 탭(단지별 · 개별 거래 · 지도) — 보드 밖에 있어 지도 화면에서도 유지 */
+    .trade-vtabs{max-width:1120px;margin:8px 2px 8px}
+    .trade-vtabs[hidden]{display:none}
+    .trade-vtabs .tf-view{margin:0}
     .tf-view{display:flex;gap:4px;padding:3px;margin:0 0 8px;background:#e6eef1;border-radius:12px}
     .tview{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:38px;padding:6px 8px;border:0;border-radius:9px;background:transparent;font:inherit;font-size:12.8px;font-weight:800;letter-spacing:-.01em;color:#475569;cursor:pointer;white-space:nowrap}
     .tview span{font-size:11px;font-weight:800;color:#0b6e75;background:#fff;border-radius:999px;padding:1px 7px}
     .tview[aria-selected="true"]{background:#0b6e75;color:#fff;box-shadow:0 4px 12px rgba(11,110,117,.25)}
     .tview[aria-selected="true"] span{color:#0b6e75;background:#e7f4f4}
     .tview[aria-selected="false"]:hover{color:#0b6e75}
+    @media(max-width:380px){.tview{font-size:12px;padding:6px 4px;gap:3px}.tview span{padding:1px 5px;font-size:10.5px}}
     .t-expand-btn{display:inline-flex;align-items:center;gap:4px;margin:8px 0 0;padding:6px 12px;border-radius:999px;border:1px solid #bfe0d0;background:#eef8f3;color:#0b6e75;font:inherit;font-size:12.3px;font-weight:800;cursor:pointer}
     .t-expand-btn:hover{border-color:#0b6e75}
     .t-expand-btn[aria-expanded="true"]{background:#0b6e75;color:#fff;border-color:#0b6e75}
@@ -1511,6 +1516,32 @@
     .mv-attr{position:absolute;right:6px;bottom:4px;z-index:4;font-size:8.6px;font-weight:700;color:#64748b;background:rgba(255,255,255,.86);padding:1px 5px;border-radius:5px;pointer-events:none}
     .mv-msg{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);z-index:7;width:max-content;max-width:86%;text-align:center;padding:11px 14px;border-radius:12px;background:rgba(255,255,255,.97);border:1px solid var(--line-strong);font-size:12.6px;font-weight:700;color:#334155;line-height:1.55;box-shadow:0 8px 24px rgba(11,31,58,.18)}
     .mv-msg small{font-weight:600;color:#64748b;font-size:11px}
+    /* 🗺️ v10: 미니앱·오프라인 등 외부 연결이 막힌 환경의 폴백 카드 + 대표 59곳 요약 */
+    .mv-view.is-fallback .mv-top,.mv-view.is-fallback .mv-stage{display:none}
+    .mv-fb{margin:2px 0 14px}
+    .mv-fb[hidden]{display:none}
+    .mv-fb-card{border:1px solid #e3d9bd;border-radius:16px;padding:16px 15px 14px;background:linear-gradient(145deg,#fffdf7 0%,#f3f8f7 100%);box-shadow:0 1px 2px rgba(15,23,42,.04),0 10px 24px -16px rgba(11,31,58,.35)}
+    .mv-fb-tag{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;background:#0b1f3a;color:#f7e6bd;font-size:10.5px;font-weight:800;letter-spacing:-.01em}
+    .mv-fb-title{margin:9px 0 0;font-family:var(--serif);font-size:17px;font-weight:800;line-height:1.42;letter-spacing:-.02em;color:var(--navy);word-break:keep-all}
+    .mv-fb-desc{margin:7px 0 0;font-size:12.4px;font-weight:600;line-height:1.65;color:#475569;word-break:keep-all}
+    .mv-fb-open{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:46px;margin-top:12px;padding:11px 14px;border-radius:12px;background:linear-gradient(120deg,#0b1f3a,#1d4c7c);color:#f7e6bd;font-size:13.6px;font-weight:800;letter-spacing:-.01em;text-decoration:none;box-shadow:0 6px 16px -8px rgba(11,31,58,.55);cursor:pointer}
+    .mv-fb-open:active{transform:translateY(1px)}
+    .mv-fb-hint{margin:8px 0 0;font-size:10.4px;font-weight:600;line-height:1.5;color:#7a8699;word-break:normal;overflow-wrap:anywhere}
+    .mv-fb-listhead{display:flex;align-items:baseline;justify-content:space-between;gap:4px 8px;flex-wrap:wrap;margin:16px 2px 7px}
+    .mv-fb-listhead strong{font-size:13.4px;font-weight:800;color:var(--navy);letter-spacing:-.01em}
+    .mv-fb-listhead span{font-size:10.6px;font-weight:700;color:#64748b}
+    .mv-fb-list{border:1px solid var(--line);border-radius:14px;background:var(--paper);overflow-y:auto;max-height:min(58vh,480px);-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+    .mv-fb-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center;width:100%;padding:10px 12px;border:0;border-bottom:1px solid #e8eef2;background:none;font:inherit;text-align:left;cursor:pointer;min-width:0}
+    .mv-fb-row:last-child{border-bottom:0}
+    .mv-fb-row:hover{background:#f7fafc}
+    .mv-fb-name{display:flex;align-items:center;gap:5px;min-width:0;overflow:hidden}
+    .mv-fb-name b{font-size:13.2px;font-weight:800;color:var(--navy);letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .mv-fb-name i{flex:none;font-style:normal;font-size:10.6px;font-weight:700;color:#64748b;white-space:nowrap}
+    .mv-fb-meta{grid-column:1;min-width:0;font-size:10.8px;font-weight:600;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .mv-fb-right{grid-column:2;grid-row:1 / span 2;display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right}
+    .mv-fb-price{font-family:var(--serif);font-size:14px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;white-space:nowrap}
+    .mv-fb-right .t-chg{font-size:10.2px;padding:2px 6px}
+    .mv-fb-note{margin:9px 2px 0;font-size:10.8px;font-weight:600;line-height:1.55;color:#64748b;word-break:keep-all}
     /* 가격 핀 */
     .mv-pin{position:relative;display:inline-flex;flex-direction:column;align-items:center;padding:0;border:0;background:none;cursor:pointer;font-family:inherit;line-height:1;-webkit-tap-highlight-color:transparent}
     .mv-pin-t{display:inline-flex;align-items:center;justify-content:center;min-width:44px;padding:4px 8px;border-radius:999px;background:linear-gradient(135deg,#0f2a44,#1d4c7c);color:#f7e6bd;border:1.5px solid #d7b26a;font-size:11.2px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;box-shadow:0 3px 9px rgba(11,31,58,.36);font-variant-numeric:tabular-nums}
@@ -1799,11 +1830,14 @@
     </div>
   </section>
 
-  <!-- 5대 축 내비게이션 (홈 · 지도 · 부동산 · 계산기 · 혜택) — 하단 서브 탭은 JS가 렌더 -->
+  <!-- 4대 축 내비게이션 (홈 · 부동산 · 계산기 · 혜택) — 하단 서브 탭은 JS가 렌더 -->
   <div class="tabs-wrap" id="navWrap">
     <div class="pillars" id="tabs" role="group" aria-label="주요 메뉴"></div>
     <div class="subbar" id="subTabs" role="group" aria-label="하위 메뉴" hidden></div>
   </div>
+
+  <!-- 🗺️ v10: 실거래 분석 하위 탭 (단지별 · 개별 거래 · 🗺️ 지도) — 지도 화면에서도 이 탭 바로 돌아옵니다 -->
+  <div class="trade-vtabs" id="tradeViewTabs" hidden></div>
 
   <div id="boardView">
   <!-- 홈: 빠른 서비스 바로가기 (JS · QUICK_SERVICES 배열 — 항목만 추가하면 확장됩니다) -->
@@ -1878,7 +1912,8 @@
 
   <!-- =====================================================================
        🗺️ v6: 지도로 찾기 — 통합 아파트 검색(1,653곳) + MapLibre 가격 핀
-       · v9: 상단 메인 탭 🗺️ 지도 (?tab=map) · 예전 주소 ?tab=realestate&rsub=map 자동 연결
+       · v10: 부동산 > 실거래 분석 > 🗺️ 지도 하위 탭 (?tab=realestate&rsub=trades&tview=map)
+       · 예전 주소 ?tab=map · ?tab=realestate&rsub=map 자동 연결 · 외부 차단 환경 폴백 카드(#mvFallback)
        · data/apt_index.json 지연 로드(초기 로딩 경량 유지) · 무료 Positron 타일
        · 검색창 자동완성은 전국 1,653곳 대상, 구·시 드롭다운은 핀 표시 범위
        ===================================================================== -->
@@ -1906,6 +1941,8 @@
         </div>
       </div>
     </div>
+    <!-- 🗺️ v10: 미니앱(외부 차단·json 미포함)·오프라인일 때 지도 대신 안내 카드 + 대표 59곳 요약 -->
+    <div class="mv-fb" id="mvFallback" hidden></div>
     <div class="mv-stage" id="mvStage">
       <div class="mv-map" id="mvMap" role="application" aria-label="아파트 가격 지도 · 드래그·확대로 둘러보기"></div>
       <div class="mv-badge" id="mvCount" aria-live="polite"></div>
@@ -18514,13 +18551,13 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
      4대 축 내비게이션 — 홈 · 부동산 · 계산기 · 혜택
      · PILLARS / SUBTABS / QUICK_SERVICES 배열에 항목을 추가하면
        내비게이션·바로가기·서브 탭이 그대로 함께 확장됩니다.
-     · 딥링크: ?tab=home|map|realestate|calc|benefit · ?calc=trade|movein
-       (예전 주소) ?tab=trade|cheongyak|event|deal · ?tab=realestate&rsub=map(→지도) · ?cat= · ?view=calc
+     · 딥링크: ?tab=home|realestate|calc|benefit · ?calc=trade|movein
+     · 지도 하위 탭: ?tab=realestate&rsub=trades&tview=map (예전 ?tab=map · ?tab=realestate&rsub=map 자동 연결)
+       (예전 주소) ?tab=trade|cheongyak|event|deal · ?cat= · ?view=calc
        · 계산기 프리셋: ?price=175000&name=e편한세상염창
      ===================================================================== */
   var PILLARS = [
     { id: "home",       icon: "🏠", label: "홈" },
-    { id: "map",        icon: "🗺️", label: "지도" },
     { id: "realestate", icon: "🏢", label: "부동산" },
     { id: "calc",       icon: "🧮", label: "계산기" },
     { id: "benefit",    icon: "🎁", label: "혜택" }
@@ -18570,7 +18607,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
   /* ---------- 딥링크 → (필러, 서브) ---------- */
   var LEGACY_TAB = {
     home: ["home", ""], all: ["home", ""], board: ["home", ""],
-    realestate: ["realestate", "trade"], trade: ["realestate", "trade"], map: ["map", ""],
+    realestate: ["realestate", "trade"], trade: ["realestate", "trade"], map: ["realestate", "trade"],
     policy: ["realestate", "policy"],
     housing: ["realestate", "housing"], cheongyak: ["realestate", "housing"],
     calc: ["calc", "trade-calc"], life: ["calc", "movein"],
@@ -18586,10 +18623,12 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
     if (LEGACY_TAB[tab]) to = LEGACY_TAB[tab].slice();
     if (!to && cat && LEGACY_TAB[cat]) to = LEGACY_TAB[cat].slice();
     if (!to && view === "calc") to = ["calc", "trade-calc"];
-    if (String(sp.get("rsub") || "").toLowerCase() === "map") to = ["map", ""];
-    if (String(sp.get("rsub") || "").toLowerCase() === "policy") to = ["realestate", "policy"];
-    if (String(sp.get("rsub") || "").toLowerCase() === "youtube") to = ["realestate", "youtube"];
-    if (String(sp.get("rsub") || "").toLowerCase() === "yt") to = ["realestate", "youtube"];
+    var rsub = String(sp.get("rsub") || "").toLowerCase();
+    if (rsub === "map") to = ["realestate", "trade"];
+    if (rsub === "trades" || rsub === "trade") to = ["realestate", "trade"];
+    if (rsub === "policy") to = ["realestate", "policy"];
+    if (rsub === "youtube") to = ["realestate", "youtube"];
+    if (rsub === "yt") to = ["realestate", "youtube"];
     if (!to && (sp.get("price") || sp.get("name"))) to = ["calc", "trade-calc"];
     if (!to) to = ["home", ""];
     if (calc === "movein") to = ["calc", "movein"];
@@ -18607,7 +18646,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
     if (pr && REGION_CHIPS.some(function (c) { return c.id === pr; })) state.region = pr;
     /* 🧾 v4 실거래 보기 상태 딥링크 — 새로고침·폰 절전 후 복귀에도 같은 화면 */
     var ptv = params.get("tview");
-    if (ptv === "deals" || ptv === "complex") state.tView = ptv;
+    if (ptv === "deals" || ptv === "complex" || ptv === "map") state.tView = ptv;
     var ptrg = params.get("tregion");
     if (ptrg === "서울" || ptrg === "경기·인천" || ptrg === "all") state.tRegion = ptrg;
     var ptgu = params.get("tgu");
@@ -18628,6 +18667,10 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
     else if (pdet && tradeMap[pdet]) { route = ["realestate", "trade"]; detailDeepLink = pdet; }
     state.pillar = route[0];
     state.sub = route[1];
+    /* v10: 예전 지도 주소(?tab=map · ?tab=realestate&rsub=map) → 부동산 > 실거래 분석 > 지도 */
+    var rsub0 = String(params.get("rsub") || "").toLowerCase();
+    var tab0 = String(params.get("tab") || "").toLowerCase();
+    if ((tab0 === "map" || rsub0 === "map") && route[0] === "realestate" && route[1] === "trade" && !detailDeepLink) state.tView = "map";
   } catch (e) {}
   state.cat = "all";
 
@@ -18673,13 +18716,19 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
         }
       } catch (e) {}
     }
+    renderTradeViewTabs();
     syncNavHeight();
+  }
+
+  /* ---------- 🗺️ v10: 지도는 부동산 > 실거래 분석 하위 탭 상태 ---------- */
+  function isMapState() {
+    return state.pillar === "realestate" && state.sub === "trade" && state.tView === "map";
   }
 
   /* ---------- 화면 전환 (보드 / 매매·DSR / 살림) ---------- */
   function showViews() {
     var p = state.pillar, s = state.sub;
-    var isMap = (p === "map");
+    var isMap = isMapState();
     var isPolicy = (p === "realestate" && s === "policy");
     var isYoutube = (p === "realestate" && s === "youtube");
     var isBoard = p !== "calc" && !isMap && !isPolicy && !isYoutube;
@@ -18721,24 +18770,31 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
       sp.set("tab", state.pillar);
       if (state.pillar === "calc") sp.set("calc", state.sub === "movein" ? "movein" : "trade");
       else sp.delete("calc");
-      if (state.pillar === "map") {
-        sp.delete("rsub");
+      if (isMapState()) {
+        /* v10 기본 지도 주소: ?tab=realestate&rsub=trades&tview=map */
+        sp.set("rsub", "trades");
+        sp.set("tview", "map");
+        ["tregion", "tgu", "tperiod", "tarea", "tprice", "thouse", "tsort"].forEach(function (k) { sp.delete(k); });
         /* mgu 는 apt_index 를 받은 뒤(MV.paramRead)에 읽으므로, 그 전에는 주소의 mgu 를 건드리지 않는다 */
         if (MV && MV.paramRead) {
           if (MV.d && MV.d.slug && MV.d.slug !== "seoul/gangseo") sp.set("mgu", MV.d.slug); else sp.delete("mgu");
         }
         sp.delete("pcat"); sp.delete("pstat"); sp.delete("pq"); sp.delete("ys"); sp.delete("yk");
+      } else if (state.pillar === "realestate" && state.sub === "trade") {
+        sp.set("rsub", "trades"); sp.delete("mgu");
+        sp.delete("pcat"); sp.delete("pstat"); sp.delete("pq"); sp.delete("ys"); sp.delete("yk");
+        /* tview(개별 거래) 등 실거래 필터는 syncTradeUrl 이 관리 */
       } else if (state.pillar === "realestate" && state.sub === "policy") {
-        sp.set("rsub", "policy"); sp.delete("mgu");
+        sp.set("rsub", "policy"); sp.delete("mgu"); sp.delete("tview");
         if (pvState.cat !== "all") sp.set("pcat", pvState.cat); else sp.delete("pcat");
         if (pvState.status !== "all") sp.set("pstat", pvState.status); else sp.delete("pstat");
         if (pvState.q.trim()) sp.set("pq", pvState.q.trim()); else sp.delete("pq");
         sp.delete("ys"); sp.delete("yk");
       } else if (state.pillar === "realestate" && state.sub === "youtube") {
-        sp.set("rsub", "youtube"); sp.delete("mgu"); sp.delete("pcat"); sp.delete("pstat"); sp.delete("pq");
+        sp.set("rsub", "youtube"); sp.delete("mgu"); sp.delete("pcat"); sp.delete("pstat"); sp.delete("pq"); sp.delete("tview");
         if (ytState.stance !== "all") sp.set("ys", ytState.stance); else sp.delete("ys");
         if (ytState.kw) sp.set("yk", ytState.kw); else sp.delete("yk");
-      } else { sp.delete("rsub"); sp.delete("mgu"); sp.delete("pcat"); sp.delete("pstat"); sp.delete("pq"); sp.delete("ys"); sp.delete("yk"); }
+      } else { sp.delete("rsub"); sp.delete("mgu"); sp.delete("pcat"); sp.delete("pstat"); sp.delete("pq"); sp.delete("ys"); sp.delete("yk"); sp.delete("tview"); }
       var qs = sp.toString();
       history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
     } catch (e) {}
@@ -18754,6 +18810,8 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
     } else {
       sub = "";
     }
+    /* v10: 새로 내비게이션할 때 지도 하위 탭 상태는 단지별 목록으로 초기화 (setTradeView·초기 딥링크는 keepTView) */
+    if (!opts.keepTView && state.tView === "map") state.tView = "complex";
     state.pillar = pillar;
     state.sub = sub;
     var info = subOf(pillar, sub);
@@ -18771,7 +18829,9 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
   /* ---------- 📈 GA4 커스텀 이벤트: 탭 전환 (탭 이름은 pillar 또는 pillar/sub) ---------- */
   function trackHubTab() {
     try {
-      if (typeof gtag === "function") gtag("event", "hub_tab_view", { tab_name: state.pillar + (state.sub ? "/" + state.sub : "") });
+      if (typeof gtag === "function") {
+        gtag("event", "hub_tab_view", { tab_name: isMapState() ? "map" : (state.pillar + (state.sub ? "/" + state.sub : "")) });
+      }
     } catch (e) {}
   }
 
@@ -19855,6 +19915,34 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
       '</div></div>';
   }
 
+  /* 🗺️ v10: 실거래 분석 하위 탭 (단지별 · 개별 거래 · 🗺️ 지도) — 보드 밖(#tradeViewTabs)에 렌더해 지도 화면에서도 유지 */
+  function tradeComplexTabSpan() {
+    var curEntry = state.tGu !== "all" ? districtEntry(state.tRegion, state.tGu) : null;
+    return curEntry ? ("500세대+ " + numComma(curEntry.r500 || 0) + "곳") : (trades.length + "곳");
+  }
+  function renderTradeViewTabs() {
+    var box = document.getElementById("tradeViewTabs");
+    if (!box) return;
+    var on = state.pillar === "realestate" && state.sub === "trade" && !state.q.trim();
+    if (!on) { box.hidden = true; box.innerHTML = ""; return; }
+    box.hidden = false;
+    var cur = (state.tView === "deals" || state.tView === "map") ? state.tView : "complex";
+    box.innerHTML =
+      '<div class="tf-view" role="tablist" aria-label="실거래 분석 하위 탭">' +
+        '<button type="button" class="tview" role="tab" data-tview="complex" aria-selected="' + (cur === "complex" ? "true" : "false") + '">🏢 단지별 <span>' + tradeComplexTabSpan() + '</span></button>' +
+        '<button type="button" class="tview" role="tab" data-tview="deals" aria-selected="' + (cur === "deals" ? "true" : "false") + '">🧾 개별 거래</button>' +
+        '<button type="button" class="tview" role="tab" data-tview="map" aria-selected="' + (cur === "map" ? "true" : "false") + '">🗺️ 지도</button>' +
+      '</div>';
+    Array.prototype.forEach.call(box.querySelectorAll(".tview"), function (btn) {
+      btn.addEventListener("click", function () {
+        var v = btn.getAttribute("data-tview");
+        if (v === state.tView) return;
+        state.tView = v; state.tExpanded = ""; state.tPage = 20;
+        setNav("realestate", "trade", { keepTView: true });
+      });
+    });
+  }
+
   function renderTradeBar() {
     var bar = document.getElementById("tradeBar");
     if (!bar) return;
@@ -19865,15 +19953,9 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
     var dirty = state.tRegion !== "all" || state.tGu !== "all" || state.tHouse !== "all" ||
       state.tPrice !== "all" || state.tArea !== "all" || state.tSort !== "recent" ||
       (state.tPeriod && state.tPeriod !== "ytd");
-    var curEntry = state.tGu !== "all" ? districtEntry(state.tRegion, state.tGu) : null;
-    var complexTabSpan = curEntry ? ("500세대+ " + numComma(curEntry.r500 || 0) + "곳") : (trades.length + "곳");
     bar.innerHTML =
       '<div class="tf-head"><span class="tf-title">🔎 조건으로 찾기</span><span class="tf-src">국토부 실거래가 공개 자료 · 2026.1.1~12.18 계약</span>' +
         (dirty ? '<button type="button" class="tf-reset" id="tradeResetBtn">필터 초기화</button>' : '') + '</div>' +
-      '<div class="tf-view" role="tablist" aria-label="실거래 보기 방식">' +
-        '<button type="button" class="tview" role="tab" data-tview="complex" aria-selected="' + (state.tView !== "deals" ? "true" : "false") + '">🏢 단지별 <span>' + complexTabSpan + '</span></button>' +
-        '<button type="button" class="tview" role="tab" data-tview="deals" aria-selected="' + (state.tView === "deals" ? "true" : "false") + '">🧾 개별 거래 전체</button>' +
-      '</div>' +
       tradeChipRow("지역", "tRegion", TRADE_REGION_CHIPS, state.tRegion) +
       tradeGuRow() +
       tradePeriodRow() +
@@ -19891,14 +19973,6 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
         if (key === "tRegion" && val !== state.tRegion) state.tGu = "all";
         state[key] = val;
         state.tPage = 20; state.tExpanded = "";
-        render();
-      });
-    });
-    Array.prototype.forEach.call(bar.querySelectorAll(".tview"), function (btn) {
-      btn.addEventListener("click", function () {
-        var v = btn.getAttribute("data-tview");
-        if (v === state.tView) return;
-        state.tView = v; state.tExpanded = ""; state.tPage = 20;
         render();
       });
     });
@@ -20149,7 +20223,8 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
 
   function render() {
     syncPackBanner();
-    if (state.pillar === "map") { mapEnter(); return; }
+    renderTradeViewTabs();
+    if (isMapState()) { mapEnter(); return; }
     if (state.pillar === "realestate" && state.sub === "policy") { policyEnter(); return; }
     if (state.pillar === "realestate" && state.sub === "youtube") { ytEnter(); return; }
     var q = state.q.trim();
@@ -20306,6 +20381,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
   var ML_CSS_URL = "https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css";
   var ML_JS_URLS = ["https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js",
                     "https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.0/dist/maplibre-gl.js"];
+  var MV_WEB_MAP_URL = "https://jinumyujeu.github.io/hanip-hub/?tab=realestate&rsub=trades&tview=map";
   var mapLibState = { state: "idle", cbs: [] };
   var mapStyleCache = null;
   var dtMapInst = null;
@@ -20334,7 +20410,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
     if (!geo || typeof geo.lat !== "number" || typeof geo.lng !== "number" ||
         !isFinite(geo.lat) || !isFinite(geo.lng)) return "";
     var lat = geo.lat, lng = geo.lng;
-    var canMap = (location.protocol === "https:" || location.protocol === "http:") && navigator.onLine !== false;
+    var canMap = (location.protocol === "https:" || location.protocol === "http:") && navigator.onLine !== false && !(typeof MV !== "undefined" && MV && MV.fallback);
     var naver = "https://map.naver.com/p/search/" + encodeURIComponent(title);
     var kakao = "https://map.kakao.com/?q=" + encodeURIComponent(title);
     var coord = "위도 " + lat.toFixed(4) + " · 경도 " + lng.toFixed(4);
@@ -20834,6 +20910,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
     markers: [], clusterMode: false, visible: [], hidden: 0,
     controlsBound: false, pendingDetail: -1, paramRead: false,
     sug: [], sugIx: -1, searchTimer: null,
+    fallback: "",
     d: { slug: "seoul/gangseo", house: "all", area: "all", sel: -1 }
   };
   try { window.__hubMapState = MV; } catch (e) {}
@@ -21001,6 +21078,56 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
     var el = mvEl("mvMsg"); if (!el) return;
     if (!text) { el.hidden = true; el.innerHTML = ""; return; }
     el.hidden = false; el.innerHTML = text;
+  }
+
+  /* 🗺️ v10: 미니앱(외부 차단·json 미포함)·오프라인 폴백 — 빈 회색 지도 대신 안내 카드 + 웹 지도 버튼 + 대표 59곳 요약 */
+  function mvFallbackHtml() {
+    var rows = trades.map(function (t) {
+      var chg = (typeof t.changePct === "number")
+        ? '<span class="t-chg ' + tradeCls(t.changePct) + '">' + (t.changePct > 0 ? "▲" : t.changePct < 0 ? "▼" : "•") + ' ' + Math.abs(t.changePct).toFixed(2) + '%</span>'
+        : "";
+      return '<button type="button" class="mv-fb-row" role="listitem" data-fbtrade="' + esc(t.id) + '" aria-label="' + esc(t.name + " " + wonLabel(t.price) + " 상세 보기") + '">' +
+          '<span class="mv-fb-name"><b>' + esc(t.name) + '</b><i>' + esc(t.regionShort || t.region) + '</i></span>' +
+          '<span class="mv-fb-meta">전용 ' + esc(t.area) + '㎡ (' + esc(t.pyeong) + ') · ' + esc(dateDots(t.date)) + ' 계약</span>' +
+          '<span class="mv-fb-right"><span class="mv-fb-price">' + esc(wonLabel(t.price)) + '</span>' + chg + '</span>' +
+        '</button>';
+    }).join("");
+    return '<div class="mv-fb-card">' +
+        '<span class="mv-fb-tag">🗺️ 지도 · 실거래 분석</span>' +
+        '<h2 class="mv-fb-title">이 화면(앱 내 미리보기)에서는 보안상 외부 지도·전체 데이터 연결이 제한됩니다</h2>' +
+        '<p class="mv-fb-desc">앱 안 미리보기나 오프라인 환경에서는 지도 타일과 1,653곳 전체 검색 데이터를 불러오지 못해요. 웹에서 열면 1,466개 가격 핀과 1,653곳 통합 검색을 그대로 쓸 수 있어요.</p>' +
+        '<a class="mv-fb-open" href="' + esc(MV_WEB_MAP_URL) + '" target="_blank" rel="noopener noreferrer">웹에서 전체 지도 열기 →</a>' +
+        '<p class="mv-fb-hint">' + esc(MV_WEB_MAP_URL) + '</p>' +
+      '</div>' +
+      '<div class="mv-fb-listhead"><strong>📊 대표 단지 ' + trades.length + '곳 기본 요약</strong><span>국토부 실거래 · 2026.12.18 기준 · 눌러서 상세</span></div>' +
+      '<div class="mv-fb-list" role="list" aria-label="대표 단지 ' + trades.length + '곳 실거래 요약">' + rows + '</div>' +
+      '<p class="mv-fb-note">※ 인터넷이 열린 웹에서 열면 전국 1,653곳 자동완성 검색과 가격 핀 지도를 이용할 수 있어요. 지금 목록은 이 화면에 들어 있는 대표 ' + trades.length + '곳 실거래예요.</p>';
+  }
+  function mvFallbackShow(reason) {
+    MV.fallback = reason || "network";
+    var view = mvEl("mapView"), fb = mvEl("mvFallback");
+    if (!view || !fb) return;
+    view.classList.add("is-fallback");
+    fb.hidden = false;
+    mvMsg("");
+    if (!fb.getAttribute("data-ready")) {
+      fb.innerHTML = mvFallbackHtml();
+      fb.setAttribute("data-ready", "1");
+      fb.addEventListener("click", function (e) {
+        var t = e.target;
+        if (!t || !t.closest) return;
+        var row = t.closest("[data-fbtrade]");
+        if (!row) return;
+        e.preventDefault();
+        var id = row.getAttribute("data-fbtrade");
+        if (id && tradeMap[id]) openDetail(id);
+      });
+    }
+  }
+  function mvFallbackHide() {
+    var view = mvEl("mapView"), fb = mvEl("mvFallback");
+    if (view) view.classList.remove("is-fallback");
+    if (fb) fb.hidden = true;
   }
 
   function buildGuSelect() {
@@ -21184,7 +21311,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
   }
   function createMapView(style) {
     var el = mvEl("mvMap");
-    if (!el || !(window.maplibregl && window.maplibregl.Map)) { mvMsg("지도를 표시할 수 없어요."); return; }
+    if (!el || !(window.maplibregl && window.maplibregl.Map)) { mvFallbackShow("lib"); return; }
     MV.mapReady = false;
     var map = new maplibregl.Map({
       container: el, style: style, center: [126.88, 37.55], zoom: 10.8,
@@ -21195,7 +21322,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
     var errs = 0;
     map.on("error", function () {
       errs++;
-      if (errs === 6) mvMsg("지도 타일을 불러오지 못했어요.<br><small>인터넷 연결을 확인하고 잠시 후 다시 열어 주세요.</small>");
+      if (errs === 6 && !MV.fallback) { mvFallbackShow("tiles"); }
     });
     map.on("load", function () {
       MV.mapReady = true;
@@ -21221,8 +21348,11 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
     }
   }
   function mapEnter() {
+    if (MV.fallback) { mvFallbackShow(MV.fallback); return; }
+    if (navigator.onLine === false) { mvFallbackShow("offline"); return; }
+    mvFallbackHide();
     ensureAptIndex(function (ok) {
-      if (!ok) { mvMsg("아파트 목록(apt_index.json)을 불러오지 못했어요.<br><small>인터넷 연결을 확인하고 다시 열어 주세요.</small>"); return; }
+      if (!ok) { mvFallbackShow("apt"); return; }
       if (!MV.paramRead) {
         MV.paramRead = true;
         try {
@@ -21244,7 +21374,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
       MV.mapLoading = true;
       mvMsg('지도의 아파트 핀을 준비하는 중…');
       loadMapLib(function (gotLib) {
-        if (!gotLib) { MV.mapLoading = false; mvMsg("지도 라이브러리를 불러오지 못했어요.<br><small>인터넷 연결을 확인하고 다시 열어 주세요.</small>"); return; }
+        if (!gotLib) { MV.mapLoading = false; mvFallbackShow("lib"); return; }
         if (mapStyleCache) { MV.mapLoading = false; createMapView(mapStyleCache); return; }
         fetch(MAP_STYLE_URL, { mode: "cors", credentials: "omit" }).then(function (r) {
           if (!r.ok) throw new Error("style " + r.status);
@@ -21255,7 +21385,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
           createMapView(mapStyleCache);
         }).catch(function () {
           MV.mapLoading = false;
-          mvMsg("지도 스타일을 불러오지 못했어요.<br><small>인터넷 연결을 확인하고 다시 열어 주세요.</small>");
+          mvFallbackShow("style");
         });
       });
     });
@@ -21866,7 +21996,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
 
   renderUrgent();
   renderQuick();
-  setNav(state.pillar, state.sub, { keepScroll: true, keepUrl: !!detailDeepLink, skipTrack: true });
+  setNav(state.pillar, state.sub, { keepScroll: true, keepUrl: !!detailDeepLink, skipTrack: true, keepTView: true });
   /* ?detail=<id> 딥링크로 들어온 경우 상세 화면을 바로 열어 줌 */
   if (detailDeepLink) openDetail(detailDeepLink, { keepParam: true });
 })();
