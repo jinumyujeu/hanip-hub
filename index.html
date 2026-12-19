@@ -425,6 +425,55 @@
     .trade-card .card-meta{-webkit-line-clamp:2}
     .trade-card .card-summary{-webkit-line-clamp:3}
 
+    /* ---------- 🧾 v4: 보기 전환 · 개별 거래 전체 · 카드 펼치기 ---------- */
+    .tf-view{display:flex;gap:4px;padding:3px;margin:0 0 8px;background:#e6eef1;border-radius:12px}
+    .tview{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:38px;padding:6px 8px;border:0;border-radius:9px;background:transparent;font:inherit;font-size:12.8px;font-weight:800;letter-spacing:-.01em;color:#475569;cursor:pointer;white-space:nowrap}
+    .tview span{font-size:11px;font-weight:800;color:#0b6e75;background:#fff;border-radius:999px;padding:1px 7px}
+    .tview[aria-selected="true"]{background:#0b6e75;color:#fff;box-shadow:0 4px 12px rgba(11,110,117,.25)}
+    .tview[aria-selected="true"] span{color:#0b6e75;background:#e7f4f4}
+    .tview[aria-selected="false"]:hover{color:#0b6e75}
+    .t-expand-btn{display:inline-flex;align-items:center;gap:4px;margin:8px 0 0;padding:6px 12px;border-radius:999px;border:1px solid #bfe0d0;background:#eef8f3;color:#0b6e75;font:inherit;font-size:12.3px;font-weight:800;cursor:pointer}
+    .t-expand-btn:hover{border-color:#0b6e75}
+    .t-expand-btn[aria-expanded="true"]{background:#0b6e75;color:#fff;border-color:#0b6e75}
+    .t-deals-exp{margin-top:9px;border:1px solid #dcecec;border-radius:11px;background:#f7fbfb;overflow:hidden}
+    .t-deals-head{display:flex;justify-content:space-between;gap:6px;padding:7px 10px;font-size:11.5px;font-weight:800;color:#0b6e75;background:#e9f4f4;border-bottom:1px solid #dcecec}
+    .t-deals-head span{color:#64748b;font-weight:700;font-size:10.8px}
+    .t-deals-scroll{max-height:252px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+    .t-deal-line{display:grid;grid-template-columns:82px 1fr auto auto;gap:2px 7px;align-items:center;padding:7px 10px;border-bottom:1px solid #e8f0f0;font-size:12px;color:#334155;font-variant-numeric:tabular-nums}
+    .t-deal-line:last-child{border-bottom:0}
+    .t-deal-line.is-latest{background:#eef8f3}
+    .t-deal-line .tdl-date{font-weight:800;color:#0b6e75}
+    .t-deal-line .tdl-area{color:#475569;font-weight:700;font-size:11.5px;white-space:nowrap}
+    .t-deal-line b{font-weight:800;color:var(--navy);white-space:nowrap}
+    .t-deal-line .t-chg{font-size:10.8px;padding:2px 6px}
+    .cards-deals{display:block}
+    .deals-list{display:flex;flex-direction:column;gap:7px}
+    .deal-row{display:grid;grid-template-columns:1fr auto;gap:3px 8px;align-items:center;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:border-color .15s,box-shadow .15s}
+    .deal-row:hover,.deal-row:focus-visible{border-color:#0b6e75;outline:0;box-shadow:0 4px 12px rgba(11,110,117,.1)}
+    .deal-row .dr-top{grid-column:1/-1;display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:11.5px;color:#475569;font-weight:700}
+    .deal-row .dr-date{font-variant-numeric:tabular-nums;color:#0b6e75;font-weight:800}
+    .deal-row .dr-tag{display:inline-block;font-size:10.6px;font-weight:700;color:#0b6e75;background:#e7f4f4;border:1px solid #c5e3e3;border-radius:6px;padding:0 5px;line-height:1.55;white-space:nowrap}
+    .deal-row .dr-dong{font-size:11px;color:#64748b;font-weight:700}
+    .deal-row .dr-name{grid-column:1/-1;font-size:14.5px;font-weight:800;color:var(--navy);letter-spacing:-.01em;line-height:1.3}
+    .deal-row .dr-price{font-family:var(--serif);font-size:18px;font-weight:800;color:var(--navy);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+    .deal-row .dr-badges{display:flex;align-items:center;justify-content:flex-end;gap:4px}
+    .dr-note{margin:0 0 8px;padding:8px 10px;border-radius:9px;background:#fff8e8;border:1px solid #f0dfb0;font-size:11.8px;color:#7a5a12;font-weight:700;line-height:1.45}
+    .deal-msg{display:flex;flex-direction:column;align-items:center;gap:6px;padding:22px 14px;border:1px solid var(--line);border-radius:14px;background:var(--paper);text-align:center;font-size:13px;color:#334155;line-height:1.45}
+    .deal-msg strong{font-size:14px;color:var(--navy)}
+    .deal-msg small{font-size:11.8px;color:#64748b}
+    .deal-msg--err{border-color:#f0c9b8;background:#fdf4ef}
+    .deal-spin{width:22px;height:22px;border-radius:50%;border:3px solid #cfe5e5;border-top-color:#0b6e75;animation:dealSpin .8s linear infinite}
+    @keyframes dealSpin{to{transform:rotate(360deg)}}
+    .deal-retry{margin-top:4px;padding:8px 16px;border-radius:999px;border:1px solid #0b6e75;background:#0b6e75;color:#fff;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+    .deal-pick{padding:13px 12px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+    .deal-pick h3{margin:0 0 4px;font-size:14px;line-height:1.35;color:var(--navy);letter-spacing:-.01em}
+    .deal-pick-sub{margin:0 0 10px;font-size:11.3px;color:#64748b;font-weight:600;line-height:1.4}
+    .deal-pick-g{margin:9px 0 5px;font-size:11.3px;font-weight:800;color:#0b6e75}
+    .deal-pick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px}
+    .deal-pick-btn{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:8px 9px;border:1px solid var(--line-strong);border-radius:10px;background:#fff;font:inherit;font-size:12.5px;font-weight:800;color:var(--ink);cursor:pointer;text-align:left}
+    .deal-pick-btn b{font-size:11px;font-weight:800;color:#0b6e75;font-variant-numeric:tabular-nums}
+    .deal-pick-btn:hover{border-color:#0b6e75}
+
     /* ---------- 위치 지도 (OpenFreeMap positron 클린 지도 · 주변 역 마커 + 좌표 카드 fallback) ---------- */
     .dt-map{margin-top:10px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#f8fafc}
     .dt-map-frame{position:relative;width:100%;height:208px;background:#eef1ee}
@@ -12799,6 +12848,3138 @@ HUB_DATA.trades = [
         "price": 140000
       }
     ]
+  },
+  {
+    "id": "t-epyeon-yeomchang",
+    "name": "e편한세상 염창",
+    "band": "84㎡",
+    "areaGroup": "84",
+    "pyeong": "34평",
+    "regionGroup": "서울",
+    "region": "서울 강서구 염창동",
+    "addr": "서울특별시 강서구 공항대로 583",
+    "jibun": "서울특별시 강서구 염창동 277-24",
+    "lat": 37.5491,
+    "lng": 126.87082,
+    "households": 792,
+    "built": "2019.03.08",
+    "corridor": "혼합식",
+    "dongs": 6,
+    "topFloor": 20,
+    "area": 84,
+    "price": 178000,
+    "date": "2026-09-23",
+    "floor": 4,
+    "prevPrice": 189000,
+    "prevDate": "2026-09-15",
+    "prevFloor": 20,
+    "changePct": -5.82,
+    "changeAmt": -11000,
+    "regionShort": "서울 강서구",
+    "deals": [
+      {
+        "date": "2026-09-23",
+        "area": 84.953,
+        "floor": 4,
+        "price": 178000
+      },
+      {
+        "date": "2026-09-15",
+        "area": 84.953,
+        "floor": 20,
+        "price": 189000
+      },
+      {
+        "date": "2026-03-23",
+        "area": 84.953,
+        "floor": 18,
+        "price": 175000
+      },
+      {
+        "date": "2026-02-12",
+        "area": 84.635,
+        "floor": 6,
+        "price": 172000
+      },
+      {
+        "date": "2026-01-06",
+        "area": 84.635,
+        "floor": 6,
+        "price": 156000
+      }
+    ]
+  },
+  {
+    "id": "t-hanwha-yeomchang1",
+    "name": "염창1차 한화꿈에그린",
+    "band": "59㎡",
+    "areaGroup": "59",
+    "pyeong": "24평",
+    "regionGroup": "서울",
+    "region": "서울 강서구 염창동",
+    "addr": "서울특별시 강서구 공항대로75길 17",
+    "jibun": "서울특별시 강서구 염창동 281-22",
+    "lat": 37.54827,
+    "lng": 126.87313,
+    "households": 500,
+    "built": "2005.04.01",
+    "corridor": "계단식",
+    "dongs": 7,
+    "topFloor": 20,
+    "area": 59,
+    "price": 149000,
+    "date": "2026-10-02",
+    "floor": 14,
+    "prevPrice": 147300,
+    "prevDate": "2026-09-16",
+    "prevFloor": 12,
+    "changePct": 1.15,
+    "changeAmt": 1700,
+    "regionShort": "서울 강서구",
+    "deals": [
+      {
+        "date": "2026-10-02",
+        "area": 59.94,
+        "floor": 14,
+        "price": 149000
+      },
+      {
+        "date": "2026-09-16",
+        "area": 59.94,
+        "floor": 12,
+        "price": 147300
+      },
+      {
+        "date": "2026-07-30",
+        "area": 59.94,
+        "floor": 14,
+        "price": 149000
+      },
+      {
+        "date": "2026-07-30",
+        "area": 59.94,
+        "floor": 9,
+        "price": 143000
+      },
+      {
+        "date": "2026-07-30",
+        "area": 59.94,
+        "floor": 5,
+        "price": 142500
+      },
+      {
+        "date": "2026-06-13",
+        "area": 59.94,
+        "floor": 12,
+        "price": 142000
+      },
+      {
+        "date": "2026-02-02",
+        "area": 59.94,
+        "floor": 9,
+        "price": 137500
+      },
+      {
+        "date": "2026-01-23",
+        "area": 59.94,
+        "floor": 18,
+        "price": 140000
+      }
+    ]
+  },
+  {
+    "id": "t-hansol-yeomchang",
+    "name": "염창 강변한솔솔파크",
+    "band": "84㎡",
+    "areaGroup": "84",
+    "pyeong": "34평",
+    "regionGroup": "서울",
+    "region": "서울 강서구 염창동",
+    "addr": "서울특별시 강서구 양천로63길 38",
+    "jibun": "서울특별시 강서구 염창동 300",
+    "lat": 37.55682,
+    "lng": 126.86668,
+    "households": 910,
+    "built": "2005.09.23",
+    "corridor": "계단식",
+    "dongs": 8,
+    "topFloor": 25,
+    "area": 84,
+    "price": 139000,
+    "date": "2026-10-14",
+    "floor": 7,
+    "prevPrice": 138500,
+    "prevDate": "2026-09-22",
+    "prevFloor": 7,
+    "changePct": 0.36,
+    "changeAmt": 500,
+    "regionShort": "서울 강서구",
+    "deals": [
+      {
+        "date": "2026-10-14",
+        "area": 84.97,
+        "floor": 7,
+        "price": 139000
+      },
+      {
+        "date": "2026-09-22",
+        "area": 84.97,
+        "floor": 7,
+        "price": 138500
+      },
+      {
+        "date": "2026-08-19",
+        "area": 84.97,
+        "floor": 11,
+        "price": 140000
+      },
+      {
+        "date": "2026-08-17",
+        "area": 84.97,
+        "floor": 4,
+        "price": 130000
+      },
+      {
+        "date": "2026-08-07",
+        "area": 84.97,
+        "floor": 6,
+        "price": 74500
+      },
+      {
+        "date": "2026-07-04",
+        "area": 84.97,
+        "floor": 20,
+        "price": 137000
+      },
+      {
+        "date": "2026-06-11",
+        "area": 84.97,
+        "floor": 10,
+        "price": 132500
+      },
+      {
+        "date": "2026-04-25",
+        "area": 84.97,
+        "floor": 10,
+        "price": 112500
+      },
+      {
+        "date": "2026-04-20",
+        "area": 84.73,
+        "floor": 7,
+        "price": 118500
+      },
+      {
+        "date": "2026-03-28",
+        "area": 84.97,
+        "floor": 6,
+        "price": 119000
+      },
+      {
+        "date": "2026-03-27",
+        "area": 84.97,
+        "floor": 3,
+        "price": 122000
+      },
+      {
+        "date": "2026-03-10",
+        "area": 84.73,
+        "floor": 9,
+        "price": 128000
+      },
+      {
+        "date": "2026-03-04",
+        "area": 84.69,
+        "floor": 5,
+        "price": 117500
+      },
+      {
+        "date": "2026-02-23",
+        "area": 84.97,
+        "floor": 10,
+        "price": 125000
+      },
+      {
+        "date": "2026-02-06",
+        "area": 84.97,
+        "floor": 2,
+        "price": 108000
+      }
+    ]
+  },
+  {
+    "id": "t-donga-yeomchang",
+    "name": "염창동아 1차",
+    "band": "59㎡",
+    "areaGroup": "59",
+    "pyeong": "24평",
+    "regionGroup": "서울",
+    "region": "서울 강서구 염창동",
+    "addr": "서울특별시 강서구 양천로69길 58",
+    "jibun": "서울특별시 강서구 염창동 292",
+    "lat": 37.5548491,
+    "lng": 126.8728379,
+    "households": 969,
+    "built": "1998.06.29",
+    "corridor": "혼합식",
+    "dongs": 5,
+    "topFloor": 17,
+    "area": 59,
+    "price": 112000,
+    "date": "2026-11-14",
+    "floor": 1,
+    "prevPrice": 118500,
+    "prevDate": "2026-11-06",
+    "prevFloor": 6,
+    "changePct": -5.49,
+    "changeAmt": -6500,
+    "regionShort": "서울 강서구",
+    "deals": [
+      {
+        "date": "2026-11-14",
+        "area": 59.97,
+        "floor": 1,
+        "price": 112000
+      },
+      {
+        "date": "2026-11-06",
+        "area": 59.97,
+        "floor": 6,
+        "price": 118500
+      },
+      {
+        "date": "2026-10-31",
+        "area": 59.97,
+        "floor": 8,
+        "price": 114500
+      },
+      {
+        "date": "2026-08-08",
+        "area": 59.97,
+        "floor": 7,
+        "price": 114000
+      },
+      {
+        "date": "2026-08-08",
+        "area": 59.97,
+        "floor": 1,
+        "price": 104000
+      },
+      {
+        "date": "2026-07-24",
+        "area": 59.97,
+        "floor": 9,
+        "price": 108500
+      },
+      {
+        "date": "2026-07-22",
+        "area": 59.97,
+        "floor": 15,
+        "price": 112000
+      },
+      {
+        "date": "2026-07-05",
+        "area": 59.97,
+        "floor": 8,
+        "price": 103750
+      },
+      {
+        "date": "2026-06-29",
+        "area": 59.97,
+        "floor": 5,
+        "price": 107500
+      },
+      {
+        "date": "2026-06-29",
+        "area": 59.97,
+        "floor": 16,
+        "price": 102000
+      },
+      {
+        "date": "2026-06-19",
+        "area": 59.97,
+        "floor": 11,
+        "price": 110000
+      },
+      {
+        "date": "2026-06-19",
+        "area": 59.97,
+        "floor": 5,
+        "price": 104000
+      },
+      {
+        "date": "2026-06-13",
+        "area": 59.97,
+        "floor": 12,
+        "price": 107500
+      },
+      {
+        "date": "2026-05-30",
+        "area": 59.97,
+        "floor": 2,
+        "price": 93000
+      },
+      {
+        "date": "2026-05-18",
+        "area": 59.97,
+        "floor": 12,
+        "price": 102000
+      },
+      {
+        "date": "2026-04-21",
+        "area": 59.97,
+        "floor": 6,
+        "price": 98000
+      },
+      {
+        "date": "2026-04-18",
+        "area": 59.97,
+        "floor": 10,
+        "price": 103000
+      },
+      {
+        "date": "2026-03-26",
+        "area": 59.97,
+        "floor": 17,
+        "price": 96500
+      },
+      {
+        "date": "2026-03-23",
+        "area": 59.97,
+        "floor": 2,
+        "price": 102000
+      },
+      {
+        "date": "2026-02-11",
+        "area": 59.97,
+        "floor": 4,
+        "price": 96000
+      },
+      {
+        "date": "2026-01-19",
+        "area": 59.97,
+        "floor": 16,
+        "price": 93000
+      },
+      {
+        "date": "2026-01-06",
+        "area": 59.97,
+        "floor": 11,
+        "price": 88500
+      }
+    ]
+  },
+  {
+    "id": "t-raemian-estium",
+    "name": "래미안에스티움",
+    "band": "84㎡",
+    "areaGroup": "84",
+    "pyeong": "34평",
+    "regionGroup": "서울",
+    "region": "서울 영등포구 신길동",
+    "addr": "서울특별시 영등포구 신풍로 77",
+    "jibun": "서울특별시 영등포구 신길동 4950",
+    "lat": 37.50142,
+    "lng": 126.91313,
+    "households": 1930,
+    "built": "2017.04.12",
+    "corridor": "혼합식",
+    "dongs": 19,
+    "topFloor": 27,
+    "area": 84,
+    "price": 196500,
+    "date": "2026-11-04",
+    "floor": 20,
+    "prevPrice": 200000,
+    "prevDate": "2026-09-05",
+    "prevFloor": 11,
+    "changePct": -1.75,
+    "changeAmt": -3500,
+    "regionShort": "서울 영등포구",
+    "deals": [
+      {
+        "date": "2026-11-04",
+        "area": 84.95,
+        "floor": 20,
+        "price": 196500
+      },
+      {
+        "date": "2026-09-05",
+        "area": 84.93,
+        "floor": 11,
+        "price": 200000
+      },
+      {
+        "date": "2026-08-26",
+        "area": 84.97,
+        "floor": 23,
+        "price": 192000
+      },
+      {
+        "date": "2026-07-27",
+        "area": 84.97,
+        "floor": 9,
+        "price": 196000
+      },
+      {
+        "date": "2026-07-16",
+        "area": 84.93,
+        "floor": 12,
+        "price": 200000
+      },
+      {
+        "date": "2026-07-06",
+        "area": 84.92,
+        "floor": 9,
+        "price": 196000
+      },
+      {
+        "date": "2026-07-03",
+        "area": 84.97,
+        "floor": 18,
+        "price": 201000
+      },
+      {
+        "date": "2026-06-21",
+        "area": 84.93,
+        "floor": 9,
+        "price": 193000
+      },
+      {
+        "date": "2026-05-26",
+        "area": 84.97,
+        "floor": 2,
+        "price": 188000
+      },
+      {
+        "date": "2026-04-24",
+        "area": 84.97,
+        "floor": 4,
+        "price": 110000
+      },
+      {
+        "date": "2026-04-10",
+        "area": 84.92,
+        "floor": 6,
+        "price": 194500
+      },
+      {
+        "date": "2026-03-28",
+        "area": 84.93,
+        "floor": 19,
+        "price": 190000
+      },
+      {
+        "date": "2026-03-16",
+        "area": 84.92,
+        "floor": 6,
+        "price": 197000
+      },
+      {
+        "date": "2026-03-07",
+        "area": 84.97,
+        "floor": 18,
+        "price": 202000
+      },
+      {
+        "date": "2026-03-07",
+        "area": 84.97,
+        "floor": 15,
+        "price": 199000
+      },
+      {
+        "date": "2026-03-02",
+        "area": 84.97,
+        "floor": 20,
+        "price": 195000
+      },
+      {
+        "date": "2026-02-25",
+        "area": 84.97,
+        "floor": 10,
+        "price": 193000
+      },
+      {
+        "date": "2026-02-13",
+        "area": 84.92,
+        "floor": 19,
+        "price": 193000
+      },
+      {
+        "date": "2026-02-07",
+        "area": 84.92,
+        "floor": 1,
+        "price": 180000
+      },
+      {
+        "date": "2026-02-03",
+        "area": 84.92,
+        "floor": 11,
+        "price": 191000
+      },
+      {
+        "date": "2026-01-31",
+        "area": 84.93,
+        "floor": 14,
+        "price": 191000
+      },
+      {
+        "date": "2026-01-10",
+        "area": 84.92,
+        "floor": 13,
+        "price": 189000
+      }
+    ]
+  },
+  {
+    "id": "t-hillstate-classian",
+    "name": "힐스테이트클래시안",
+    "band": "59㎡",
+    "areaGroup": "59",
+    "pyeong": "24평",
+    "regionGroup": "서울",
+    "region": "서울 영등포구 신길동",
+    "addr": "서울특별시 영등포구 신길로28길 9",
+    "jibun": "서울특별시 영등포구 신길동 240-16",
+    "lat": 37.50393,
+    "lng": 126.91212,
+    "households": 1506,
+    "built": "2020.12.28",
+    "corridor": "혼합식",
+    "dongs": 14,
+    "topFloor": 29,
+    "area": 59,
+    "price": 170000,
+    "date": "2026-12-04",
+    "floor": 7,
+    "prevPrice": 135000,
+    "prevDate": "2026-11-06",
+    "prevFloor": 2,
+    "changePct": 25.93,
+    "changeAmt": 35000,
+    "regionShort": "서울 영등포구",
+    "deals": [
+      {
+        "date": "2026-12-04",
+        "area": 59.91,
+        "floor": 7,
+        "price": 170000
+      },
+      {
+        "date": "2026-11-06",
+        "area": 59.91,
+        "floor": 2,
+        "price": 135000
+      },
+      {
+        "date": "2026-11-05",
+        "area": 59.91,
+        "floor": 10,
+        "price": 173000
+      },
+      {
+        "date": "2026-10-15",
+        "area": 59.91,
+        "floor": 7,
+        "price": 178000
+      },
+      {
+        "date": "2026-09-18",
+        "area": 59.91,
+        "floor": 13,
+        "price": 178000
+      },
+      {
+        "date": "2026-08-08",
+        "area": 59.91,
+        "floor": 11,
+        "price": 180000
+      },
+      {
+        "date": "2026-07-12",
+        "area": 59.91,
+        "floor": 6,
+        "price": 174500
+      },
+      {
+        "date": "2026-06-26",
+        "area": 59.87,
+        "floor": 17,
+        "price": 175000
+      },
+      {
+        "date": "2026-06-20",
+        "area": 59.91,
+        "floor": 14,
+        "price": 173000
+      },
+      {
+        "date": "2026-06-08",
+        "area": 59.91,
+        "floor": 24,
+        "price": 168500
+      },
+      {
+        "date": "2026-06-06",
+        "area": 59.91,
+        "floor": 11,
+        "price": 173000
+      },
+      {
+        "date": "2026-06-06",
+        "area": 59.91,
+        "floor": 25,
+        "price": 169250
+      },
+      {
+        "date": "2026-05-28",
+        "area": 59.87,
+        "floor": 11,
+        "price": 169500
+      },
+      {
+        "date": "2026-05-23",
+        "area": 59.87,
+        "floor": 20,
+        "price": 167500
+      },
+      {
+        "date": "2026-05-14",
+        "area": 59.91,
+        "floor": 8,
+        "price": 167000
+      },
+      {
+        "date": "2026-05-12",
+        "area": 59.91,
+        "floor": 9,
+        "price": 145000
+      },
+      {
+        "date": "2026-05-06",
+        "area": 59.91,
+        "floor": 6,
+        "price": 163000
+      },
+      {
+        "date": "2026-05-04",
+        "area": 59.91,
+        "floor": 16,
+        "price": 169000
+      },
+      {
+        "date": "2026-04-30",
+        "area": 59.91,
+        "floor": 5,
+        "price": 165000
+      },
+      {
+        "date": "2026-04-24",
+        "area": 59.91,
+        "floor": 5,
+        "price": 163000
+      },
+      {
+        "date": "2026-04-17",
+        "area": 59.91,
+        "floor": 3,
+        "price": 160800
+      },
+      {
+        "date": "2026-04-16",
+        "area": 59.87,
+        "floor": 4,
+        "price": 162500
+      },
+      {
+        "date": "2026-04-14",
+        "area": 59.91,
+        "floor": 11,
+        "price": 168500
+      },
+      {
+        "date": "2026-04-01",
+        "area": 59.91,
+        "floor": 17,
+        "price": 170000
+      },
+      {
+        "date": "2026-01-03",
+        "area": 59.91,
+        "floor": 4,
+        "price": 161000
+      }
+    ]
+  },
+  {
+    "id": "t-samsung-raemian-singil",
+    "name": "신길삼성래미안",
+    "band": "84㎡",
+    "areaGroup": "84",
+    "pyeong": "34평",
+    "regionGroup": "서울",
+    "region": "서울 영등포구 신길동",
+    "addr": "서울특별시 영등포구 가마산로79길 7",
+    "jibun": "서울특별시 영등포구 신길동 4934",
+    "lat": 37.50718,
+    "lng": 126.91427,
+    "households": 1056,
+    "built": "2001.06.15",
+    "corridor": "혼합식",
+    "dongs": 12,
+    "topFloor": 22,
+    "area": 84,
+    "price": 131000,
+    "date": "2026-11-19",
+    "floor": 18,
+    "prevPrice": 130000,
+    "prevDate": "2026-11-03",
+    "prevFloor": 11,
+    "changePct": 0.77,
+    "changeAmt": 1000,
+    "regionShort": "서울 영등포구",
+    "deals": [
+      {
+        "date": "2026-11-19",
+        "area": 84.91,
+        "floor": 18,
+        "price": 131000
+      },
+      {
+        "date": "2026-11-03",
+        "area": 84.91,
+        "floor": 11,
+        "price": 130000
+      },
+      {
+        "date": "2026-06-06",
+        "area": 84.91,
+        "floor": 3,
+        "price": 125000
+      },
+      {
+        "date": "2026-06-03",
+        "area": 84.91,
+        "floor": 9,
+        "price": 130000
+      },
+      {
+        "date": "2026-05-08",
+        "area": 84.91,
+        "floor": 13,
+        "price": 128000
+      },
+      {
+        "date": "2026-05-06",
+        "area": 84.39,
+        "floor": 6,
+        "price": 110000
+      },
+      {
+        "date": "2026-05-05",
+        "area": 84.91,
+        "floor": 2,
+        "price": 120000
+      },
+      {
+        "date": "2026-04-18",
+        "area": 84.91,
+        "floor": 17,
+        "price": 130000
+      },
+      {
+        "date": "2026-04-04",
+        "area": 84.91,
+        "floor": 9,
+        "price": 122000
+      },
+      {
+        "date": "2026-02-13",
+        "area": 84.91,
+        "floor": 5,
+        "price": 125500
+      },
+      {
+        "date": "2026-02-04",
+        "area": 84.91,
+        "floor": 13,
+        "price": 120000
+      },
+      {
+        "date": "2026-01-15",
+        "area": 84.91,
+        "floor": 2,
+        "price": 89900
+      },
+      {
+        "date": "2026-01-03",
+        "area": 84.91,
+        "floor": 13,
+        "price": 111000
+      }
+    ]
+  },
+  {
+    "id": "t-thesharp-park-prestige",
+    "name": "더샵파크프레스티지",
+    "band": "59㎡",
+    "areaGroup": "59",
+    "pyeong": "24평",
+    "regionGroup": "서울",
+    "region": "서울 영등포구 신길동",
+    "addr": "서울특별시 영등포구 가마산로79길 37",
+    "jibun": "서울특별시 영등포구 신길동 145-40",
+    "lat": 37.5074968,
+    "lng": 126.9173492,
+    "households": 827,
+    "built": "2022.11.25",
+    "corridor": "혼합식",
+    "dongs": 9,
+    "topFloor": 32,
+    "area": 59,
+    "price": 150000,
+    "date": "2026-11-07",
+    "floor": 20,
+    "prevPrice": 151500,
+    "prevDate": "2026-10-27",
+    "prevFloor": 6,
+    "changePct": -0.99,
+    "changeAmt": -1500,
+    "regionShort": "서울 영등포구",
+    "deals": [
+      {
+        "date": "2026-11-07",
+        "area": 59.688,
+        "floor": 20,
+        "price": 150000
+      },
+      {
+        "date": "2026-10-27",
+        "area": 59.864,
+        "floor": 6,
+        "price": 151500
+      },
+      {
+        "date": "2026-10-17",
+        "area": 59.864,
+        "floor": 3,
+        "price": 149000
+      },
+      {
+        "date": "2026-09-23",
+        "area": 59.9,
+        "floor": 10,
+        "price": 154000
+      },
+      {
+        "date": "2026-09-12",
+        "area": 59.864,
+        "floor": 6,
+        "price": 150000
+      },
+      {
+        "date": "2026-07-25",
+        "area": 59.864,
+        "floor": 1,
+        "price": 148000
+      },
+      {
+        "date": "2026-07-10",
+        "area": 59.9,
+        "floor": 11,
+        "price": 150000
+      },
+      {
+        "date": "2026-06-29",
+        "area": 59.864,
+        "floor": 9,
+        "price": 148000
+      },
+      {
+        "date": "2026-06-21",
+        "area": 59.9,
+        "floor": 3,
+        "price": 149500
+      },
+      {
+        "date": "2026-06-15",
+        "area": 59.864,
+        "floor": 2,
+        "price": 147500
+      },
+      {
+        "date": "2026-05-30",
+        "area": 59.864,
+        "floor": 11,
+        "price": 149000
+      },
+      {
+        "date": "2026-05-30",
+        "area": 59.864,
+        "floor": 7,
+        "price": 146500
+      },
+      {
+        "date": "2026-05-25",
+        "area": 59.9,
+        "floor": 3,
+        "price": 145000
+      },
+      {
+        "date": "2026-05-24",
+        "area": 59.864,
+        "floor": 11,
+        "price": 148500
+      },
+      {
+        "date": "2026-05-23",
+        "area": 59.894,
+        "floor": 3,
+        "price": 141000
+      },
+      {
+        "date": "2026-05-16",
+        "area": 59.864,
+        "floor": 24,
+        "price": 149500
+      },
+      {
+        "date": "2026-05-06",
+        "area": 59.894,
+        "floor": 6,
+        "price": 148000
+      },
+      {
+        "date": "2026-04-30",
+        "area": 59.864,
+        "floor": 13,
+        "price": 149500
+      },
+      {
+        "date": "2026-04-27",
+        "area": 59.864,
+        "floor": 13,
+        "price": 148500
+      },
+      {
+        "date": "2026-04-27",
+        "area": 59.864,
+        "floor": 11,
+        "price": 148000
+      },
+      {
+        "date": "2026-04-11",
+        "area": 59.864,
+        "floor": 9,
+        "price": 128000
+      },
+      {
+        "date": "2026-04-10",
+        "area": 59.894,
+        "floor": 4,
+        "price": 150000
+      },
+      {
+        "date": "2026-03-25",
+        "area": 59.9,
+        "floor": 17,
+        "price": 150000
+      },
+      {
+        "date": "2026-01-03",
+        "area": 59.864,
+        "floor": 10,
+        "price": 137500
+      }
+    ]
+  },
+  {
+    "id": "t-yeongdeungpo-prugio",
+    "name": "영등포푸르지오",
+    "band": "59㎡",
+    "areaGroup": "59",
+    "pyeong": "24평",
+    "regionGroup": "서울",
+    "region": "서울 영등포구 영등포동",
+    "addr": "서울특별시 영등포구 도신로29길 28",
+    "jibun": "서울특별시 영등포구 영등포동 647",
+    "lat": 37.5119,
+    "lng": 126.9028,
+    "households": 4924,
+    "built": "2002.05.31",
+    "corridor": "계단식",
+    "dongs": 31,
+    "topFloor": 23,
+    "area": 59,
+    "price": 146500,
+    "date": "2026-10-09",
+    "floor": 3,
+    "prevPrice": 151000,
+    "prevDate": "2026-09-28",
+    "prevFloor": 17,
+    "changePct": -2.98,
+    "changeAmt": -4500,
+    "regionShort": "서울 영등포구",
+    "deals": [
+      {
+        "date": "2026-10-09",
+        "area": 59.912,
+        "floor": 3,
+        "price": 146500
+      },
+      {
+        "date": "2026-09-28",
+        "area": 59.912,
+        "floor": 17,
+        "price": 151000
+      },
+      {
+        "date": "2026-09-09",
+        "area": 59.912,
+        "floor": 6,
+        "price": 159000
+      },
+      {
+        "date": "2026-08-24",
+        "area": 59.912,
+        "floor": 2,
+        "price": 142500
+      },
+      {
+        "date": "2026-08-12",
+        "area": 59.912,
+        "floor": 19,
+        "price": 154000
+      },
+      {
+        "date": "2026-07-11",
+        "area": 59.912,
+        "floor": 12,
+        "price": 154000
+      },
+      {
+        "date": "2026-06-23",
+        "area": 59.912,
+        "floor": 8,
+        "price": 152000
+      },
+      {
+        "date": "2026-06-16",
+        "area": 59.912,
+        "floor": 19,
+        "price": 150800
+      },
+      {
+        "date": "2026-04-30",
+        "area": 59.912,
+        "floor": 8,
+        "price": 147300
+      },
+      {
+        "date": "2026-04-18",
+        "area": 59.912,
+        "floor": 2,
+        "price": 142000
+      },
+      {
+        "date": "2026-04-03",
+        "area": 59.912,
+        "floor": 17,
+        "price": 85100
+      },
+      {
+        "date": "2026-03-28",
+        "area": 59.912,
+        "floor": 21,
+        "price": 150000
+      },
+      {
+        "date": "2026-03-21",
+        "area": 59.912,
+        "floor": 5,
+        "price": 149500
+      },
+      {
+        "date": "2026-03-16",
+        "area": 59.912,
+        "floor": 12,
+        "price": 92000
+      },
+      {
+        "date": "2026-03-14",
+        "area": 59.912,
+        "floor": 6,
+        "price": 152000
+      },
+      {
+        "date": "2026-02-23",
+        "area": 59.912,
+        "floor": 21,
+        "price": 153000
+      },
+      {
+        "date": "2026-02-13",
+        "area": 59.912,
+        "floor": 9,
+        "price": 145500
+      },
+      {
+        "date": "2026-02-07",
+        "area": 59.912,
+        "floor": 16,
+        "price": 150000
+      },
+      {
+        "date": "2026-02-02",
+        "area": 59.912,
+        "floor": 1,
+        "price": 140000
+      },
+      {
+        "date": "2026-01-22",
+        "area": 59.912,
+        "floor": 5,
+        "price": 143000
+      },
+      {
+        "date": "2026-01-07",
+        "area": 59.912,
+        "floor": 17,
+        "price": 137000
+      }
+    ]
+  },
+  {
+    "id": "t-acro-riverheim",
+    "name": "아크로리버하임",
+    "band": "59㎡",
+    "areaGroup": "59",
+    "pyeong": "24평",
+    "regionGroup": "서울",
+    "region": "서울 동작구 흑석동",
+    "addr": "서울특별시 동작구 현충로 52",
+    "jibun": "서울특별시 동작구 흑석동 158-1",
+    "lat": 37.51039,
+    "lng": 126.96056,
+    "households": 1073,
+    "built": "2019.12.24",
+    "corridor": "계단식",
+    "dongs": 20,
+    "topFloor": 28,
+    "area": 59,
+    "price": 264500,
+    "date": "2026-11-11",
+    "floor": 11,
+    "prevPrice": 270000,
+    "prevDate": "2026-09-23",
+    "prevFloor": 8,
+    "changePct": -2.04,
+    "changeAmt": -5500,
+    "regionShort": "서울 동작구",
+    "deals": [
+      {
+        "date": "2026-11-11",
+        "area": 59.915,
+        "floor": 11,
+        "price": 264500
+      },
+      {
+        "date": "2026-09-23",
+        "area": 59.915,
+        "floor": 8,
+        "price": 270000
+      },
+      {
+        "date": "2026-07-25",
+        "area": 59.915,
+        "floor": 4,
+        "price": 265000
+      },
+      {
+        "date": "2026-07-07",
+        "area": 59.578,
+        "floor": 21,
+        "price": 258000
+      },
+      {
+        "date": "2026-05-23",
+        "area": 59.915,
+        "floor": 15,
+        "price": 225000
+      },
+      {
+        "date": "2026-04-10",
+        "area": 59.578,
+        "floor": 13,
+        "price": 248000
+      },
+      {
+        "date": "2026-01-28",
+        "area": 59.915,
+        "floor": 11,
+        "price": 266000
+      }
+    ]
+  },
+  {
+    "id": "t-heukseok-riverpark-xi",
+    "name": "흑석리버파크자이",
+    "band": "59㎡",
+    "areaGroup": "59",
+    "pyeong": "24평",
+    "regionGroup": "서울",
+    "region": "서울 동작구 흑석동",
+    "addr": "서울특별시 동작구 서달로 90",
+    "jibun": "서울특별시 동작구 흑석동 253-89",
+    "lat": 37.5014,
+    "lng": 126.96223,
+    "households": 1772,
+    "built": "2023.02.27",
+    "corridor": "혼합식",
+    "dongs": 26,
+    "topFloor": 20,
+    "area": 59,
+    "price": 227000,
+    "date": "2026-11-10",
+    "floor": 7,
+    "prevPrice": 224000,
+    "prevDate": "2026-08-10",
+    "prevFloor": 19,
+    "changePct": 1.34,
+    "changeAmt": 3000,
+    "regionShort": "서울 동작구",
+    "deals": [
+      {
+        "date": "2026-11-10",
+        "area": 59.93,
+        "floor": 7,
+        "price": 227000
+      },
+      {
+        "date": "2026-08-10",
+        "area": 59.93,
+        "floor": 19,
+        "price": 224000
+      },
+      {
+        "date": "2026-06-04",
+        "area": 59.93,
+        "floor": 10,
+        "price": 215000
+      },
+      {
+        "date": "2026-05-21",
+        "area": 59.98,
+        "floor": 13,
+        "price": 208500
+      },
+      {
+        "date": "2026-05-09",
+        "area": 59.93,
+        "floor": 16,
+        "price": 212000
+      },
+      {
+        "date": "2026-05-04",
+        "area": 59.98,
+        "floor": 8,
+        "price": 206000
+      },
+      {
+        "date": "2026-05-03",
+        "area": 59.93,
+        "floor": 5,
+        "price": 202000
+      },
+      {
+        "date": "2026-04-30",
+        "area": 59.76,
+        "floor": 4,
+        "price": 210000
+      },
+      {
+        "date": "2026-04-27",
+        "area": 59.93,
+        "floor": 20,
+        "price": 202500
+      },
+      {
+        "date": "2026-04-26",
+        "area": 59.98,
+        "floor": 11,
+        "price": 199500
+      },
+      {
+        "date": "2026-04-25",
+        "area": 59.76,
+        "floor": 5,
+        "price": 203000
+      },
+      {
+        "date": "2026-04-25",
+        "area": 59.98,
+        "floor": 9,
+        "price": 201000
+      },
+      {
+        "date": "2026-04-25",
+        "area": 59.76,
+        "floor": 12,
+        "price": 197000
+      },
+      {
+        "date": "2026-04-25",
+        "area": 59.98,
+        "floor": 5,
+        "price": 193000
+      },
+      {
+        "date": "2026-04-22",
+        "area": 59.98,
+        "floor": 8,
+        "price": 205000
+      },
+      {
+        "date": "2026-04-11",
+        "area": 59.76,
+        "floor": 16,
+        "price": 205000
+      },
+      {
+        "date": "2026-04-10",
+        "area": 59.93,
+        "floor": 11,
+        "price": 212000
+      },
+      {
+        "date": "2026-04-10",
+        "area": 59.93,
+        "floor": 9,
+        "price": 205000
+      },
+      {
+        "date": "2026-04-06",
+        "area": 59.98,
+        "floor": 11,
+        "price": 214000
+      },
+      {
+        "date": "2026-04-03",
+        "area": 59.98,
+        "floor": 11,
+        "price": 220000
+      },
+      {
+        "date": "2026-02-07",
+        "area": 59.98,
+        "floor": 11,
+        "price": 228800
+      },
+      {
+        "date": "2026-01-16",
+        "area": 59.93,
+        "floor": 4,
+        "price": 220000
+      }
+    ]
+  },
+  {
+    "id": "t-lotte-edupore",
+    "name": "롯데캐슬에듀포레",
+    "band": "59㎡",
+    "areaGroup": "59",
+    "pyeong": "24평",
+    "regionGroup": "서울",
+    "region": "서울 동작구 흑석동",
+    "addr": "서울특별시 동작구 서달로 123",
+    "jibun": "서울특별시 동작구 흑석동 340",
+    "lat": 37.50443,
+    "lng": 126.95973,
+    "households": 575,
+    "built": "2018.11.29",
+    "corridor": "기타",
+    "dongs": 7,
+    "topFloor": 23,
+    "area": 59,
+    "price": 213000,
+    "date": "2026-09-18",
+    "floor": 12,
+    "prevPrice": 213500,
+    "prevDate": "2026-08-09",
+    "prevFloor": 3,
+    "changePct": -0.23,
+    "changeAmt": -500,
+    "regionShort": "서울 동작구",
+    "deals": [
+      {
+        "date": "2026-09-18",
+        "area": 59.872,
+        "floor": 12,
+        "price": 213000
+      },
+      {
+        "date": "2026-08-09",
+        "area": 59.872,
+        "floor": 3,
+        "price": 213500
+      },
+      {
+        "date": "2026-05-26",
+        "area": 59.872,
+        "floor": 14,
+        "price": 209000
+      },
+      {
+        "date": "2026-05-08",
+        "area": 59.872,
+        "floor": 5,
+        "price": 203500
+      },
+      {
+        "date": "2026-01-31",
+        "area": 59.872,
+        "floor": 12,
+        "price": 213000
+      }
+    ]
+  },
+  {
+    "id": "t-heukseok-hangang-prugio",
+    "name": "흑석한강푸르지오",
+    "band": "84㎡",
+    "areaGroup": "84",
+    "pyeong": "34평",
+    "regionGroup": "서울",
+    "region": "서울 동작구 흑석동",
+    "addr": "서울특별시 동작구 흑석한강로 27",
+    "jibun": "서울특별시 동작구 흑석동 336",
+    "lat": 37.5035423,
+    "lng": 126.9658614,
+    "households": 863,
+    "built": "2012.08.02",
+    "corridor": "혼합식",
+    "dongs": 14,
+    "topFloor": 19,
+    "area": 84,
+    "price": 237000,
+    "date": "2026-06-20",
+    "floor": 5,
+    "prevPrice": 220000,
+    "prevDate": "2026-06-11",
+    "prevFloor": 12,
+    "changePct": 7.73,
+    "changeAmt": 17000,
+    "regionShort": "서울 동작구",
+    "deals": [
+      {
+        "date": "2026-06-20",
+        "area": 84.98,
+        "floor": 5,
+        "price": 237000
+      },
+      {
+        "date": "2026-06-11",
+        "area": 84.98,
+        "floor": 12,
+        "price": 220000
+      },
+      {
+        "date": "2026-06-09",
+        "area": 84.98,
+        "floor": 4,
+        "price": 224000
+      },
+      {
+        "date": "2026-05-30",
+        "area": 84.98,
+        "floor": 4,
+        "price": 220500
+      },
+      {
+        "date": "2026-05-22",
+        "area": 84.98,
+        "floor": 10,
+        "price": 219000
+      },
+      {
+        "date": "2026-05-07",
+        "area": 84.98,
+        "floor": 7,
+        "price": 215000
+      },
+      {
+        "date": "2026-05-06",
+        "area": 84.98,
+        "floor": 15,
+        "price": 235000
+      },
+      {
+        "date": "2026-01-19",
+        "area": 84.98,
+        "floor": 12,
+        "price": 240000
+      }
+    ]
+  },
+  {
+    "id": "t-woosung-noryangjin",
+    "name": "노량진우성",
+    "band": "59㎡",
+    "areaGroup": "59",
+    "pyeong": "24평",
+    "regionGroup": "서울",
+    "region": "서울 동작구 노량진동",
+    "addr": "서울특별시 동작구 만양로8길 50",
+    "jibun": "서울특별시 동작구 노량진동 323",
+    "lat": 37.5095061,
+    "lng": 126.9475535,
+    "households": 1189,
+    "built": "1997.12.16",
+    "corridor": "혼합식",
+    "dongs": 7,
+    "topFloor": 18,
+    "area": 59,
+    "price": 151000,
+    "date": "2026-10-16",
+    "floor": 7,
+    "prevPrice": 144000,
+    "prevDate": "2026-09-19",
+    "prevFloor": 6,
+    "changePct": 4.86,
+    "changeAmt": 7000,
+    "regionShort": "서울 동작구",
+    "deals": [
+      {
+        "date": "2026-10-16",
+        "area": 59.82,
+        "floor": 7,
+        "price": 151000
+      },
+      {
+        "date": "2026-09-19",
+        "area": 59.82,
+        "floor": 6,
+        "price": 144000
+      },
+      {
+        "date": "2026-08-07",
+        "area": 59.82,
+        "floor": 8,
+        "price": 151000
+      },
+      {
+        "date": "2026-07-18",
+        "area": 59.82,
+        "floor": 10,
+        "price": 147700
+      },
+      {
+        "date": "2026-06-15",
+        "area": 59.82,
+        "floor": 3,
+        "price": 144500
+      },
+      {
+        "date": "2026-06-06",
+        "area": 59.82,
+        "floor": 13,
+        "price": 140000
+      },
+      {
+        "date": "2026-05-01",
+        "area": 59.82,
+        "floor": 11,
+        "price": 90000
+      },
+      {
+        "date": "2026-04-22",
+        "area": 59.82,
+        "floor": 9,
+        "price": 136800
+      },
+      {
+        "date": "2026-04-17",
+        "area": 59.82,
+        "floor": 17,
+        "price": 141300
+      },
+      {
+        "date": "2026-04-03",
+        "area": 59.82,
+        "floor": 7,
+        "price": 135000
+      },
+      {
+        "date": "2026-04-02",
+        "area": 59.82,
+        "floor": 6,
+        "price": 135000
+      },
+      {
+        "date": "2026-03-28",
+        "area": 59.82,
+        "floor": 7,
+        "price": 134500
+      },
+      {
+        "date": "2026-03-13",
+        "area": 59.82,
+        "floor": 6,
+        "price": 143000
+      },
+      {
+        "date": "2026-03-11",
+        "area": 59.82,
+        "floor": 15,
+        "price": 144000
+      },
+      {
+        "date": "2026-02-04",
+        "area": 59.82,
+        "floor": 13,
+        "price": 133000
+      },
+      {
+        "date": "2026-01-31",
+        "area": 59.82,
+        "floor": 10,
+        "price": 131500
+      }
+    ]
+  },
+  {
+    "id": "t-godeok-central-prugio",
+    "name": "고덕센트럴푸르지오",
+    "band": "59㎡",
+    "areaGroup": "59",
+    "pyeong": "24평",
+    "regionGroup": "서울",
+    "region": "서울 강동구 고덕동",
+    "addr": "서울특별시 강동구 고덕로 399",
+    "jibun": "서울특별시 강동구 고덕동 210-1",
+    "lat": 37.55767,
+    "lng": 127.17016,
+    "households": 661,
+    "built": "2020.08.20",
+    "corridor": "혼합식",
+    "dongs": 4,
+    "topFloor": 36,
+    "area": 59,
+    "price": 165000,
+    "date": "2026-11-15",
+    "floor": 27,
+    "prevPrice": 159500,
+    "prevDate": "2026-11-01",
+    "prevFloor": 30,
+    "changePct": 3.45,
+    "changeAmt": 5500,
+    "regionShort": "서울 강동구",
+    "deals": [
+      {
+        "date": "2026-11-15",
+        "area": 59.06,
+        "floor": 27,
+        "price": 165000
+      },
+      {
+        "date": "2026-11-01",
+        "area": 59.06,
+        "floor": 30,
+        "price": 159500
+      },
+      {
+        "date": "2026-10-24",
+        "area": 59.14,
+        "floor": 15,
+        "price": 163000
+      },
+      {
+        "date": "2026-09-19",
+        "area": 59.14,
+        "floor": 11,
+        "price": 162000
+      },
+      {
+        "date": "2026-08-10",
+        "area": 59.14,
+        "floor": 8,
+        "price": 162000
+      },
+      {
+        "date": "2026-07-07",
+        "area": 59.14,
+        "floor": 25,
+        "price": 165000
+      },
+      {
+        "date": "2026-07-04",
+        "area": 59.14,
+        "floor": 12,
+        "price": 162000
+      },
+      {
+        "date": "2026-07-03",
+        "area": 59.14,
+        "floor": 9,
+        "price": 162000
+      },
+      {
+        "date": "2026-05-27",
+        "area": 59.06,
+        "floor": 7,
+        "price": 146500
+      },
+      {
+        "date": "2026-05-09",
+        "area": 59.14,
+        "floor": 24,
+        "price": 152000
+      },
+      {
+        "date": "2026-05-07",
+        "area": 59.14,
+        "floor": 19,
+        "price": 155000
+      },
+      {
+        "date": "2026-04-18",
+        "area": 59.14,
+        "floor": 7,
+        "price": 153000
+      },
+      {
+        "date": "2026-04-10",
+        "area": 59.06,
+        "floor": 12,
+        "price": 143000
+      },
+      {
+        "date": "2026-04-04",
+        "area": 59.14,
+        "floor": 22,
+        "price": 160000
+      },
+      {
+        "date": "2026-03-28",
+        "area": 59.14,
+        "floor": 27,
+        "price": 154500
+      },
+      {
+        "date": "2026-03-02",
+        "area": 59.14,
+        "floor": 31,
+        "price": 155000
+      },
+      {
+        "date": "2026-02-28",
+        "area": 59.09,
+        "floor": 10,
+        "price": 153000
+      },
+      {
+        "date": "2026-02-13",
+        "area": 59.14,
+        "floor": 23,
+        "price": 159000
+      },
+      {
+        "date": "2026-02-13",
+        "area": 59.14,
+        "floor": 31,
+        "price": 154000
+      },
+      {
+        "date": "2026-02-11",
+        "area": 59.14,
+        "floor": 23,
+        "price": 155000
+      },
+      {
+        "date": "2026-02-11",
+        "area": 59.09,
+        "floor": 33,
+        "price": 150000
+      },
+      {
+        "date": "2026-02-07",
+        "area": 59.06,
+        "floor": 13,
+        "price": 150000
+      },
+      {
+        "date": "2026-01-24",
+        "area": 59.14,
+        "floor": 34,
+        "price": 155000
+      },
+      {
+        "date": "2026-01-17",
+        "area": 59.14,
+        "floor": 28,
+        "price": 154000
+      },
+      {
+        "date": "2026-01-17",
+        "area": 59.14,
+        "floor": 28,
+        "price": 149700
+      }
+    ]
+  },
+  {
+    "id": "t-mapo-raemian-prugio",
+    "name": "마포래미안푸르지오",
+    "band": "59㎡",
+    "areaGroup": "59",
+    "pyeong": "24평",
+    "regionGroup": "서울",
+    "region": "서울 마포구 아현동",
+    "addr": "서울특별시 마포구 마포대로 195",
+    "jibun": "서울특별시 마포구 아현동 767",
+    "lat": 37.5544415,
+    "lng": 126.9537511,
+    "households": 3885,
+    "built": "2014.09.26",
+    "corridor": "혼합식",
+    "dongs": 51,
+    "topFloor": 30,
+    "area": 59,
+    "price": 205000,
+    "date": "2026-11-28",
+    "floor": 9,
+    "prevPrice": 219000,
+    "prevDate": "2026-11-20",
+    "prevFloor": 9,
+    "changePct": -6.39,
+    "changeAmt": -14000,
+    "regionShort": "서울 마포구",
+    "deals": [
+      {
+        "date": "2026-11-28",
+        "area": 59.945,
+        "floor": 9,
+        "price": 205000
+      },
+      {
+        "date": "2026-11-20",
+        "area": 59.966,
+        "floor": 9,
+        "price": 219000
+      },
+      {
+        "date": "2026-11-18",
+        "area": 59.966,
+        "floor": 13,
+        "price": 208000
+      },
+      {
+        "date": "2026-10-15",
+        "area": 59.945,
+        "floor": 16,
+        "price": 205000
+      },
+      {
+        "date": "2026-09-19",
+        "area": 59.966,
+        "floor": 1,
+        "price": 198000
+      },
+      {
+        "date": "2026-09-14",
+        "area": 59.966,
+        "floor": 7,
+        "price": 222000
+      },
+      {
+        "date": "2026-09-10",
+        "area": 59.966,
+        "floor": 6,
+        "price": 218000
+      },
+      {
+        "date": "2026-08-28",
+        "area": 59.966,
+        "floor": 2,
+        "price": 202000
+      },
+      {
+        "date": "2026-08-25",
+        "area": 59.924,
+        "floor": 4,
+        "price": 185000
+      },
+      {
+        "date": "2026-08-22",
+        "area": 59.966,
+        "floor": 2,
+        "price": 195000
+      },
+      {
+        "date": "2026-07-31",
+        "area": 59.924,
+        "floor": 9,
+        "price": 218000
+      },
+      {
+        "date": "2026-07-10",
+        "area": 59.945,
+        "floor": 4,
+        "price": 213000
+      },
+      {
+        "date": "2026-07-09",
+        "area": 59.98,
+        "floor": 8,
+        "price": 217000
+      },
+      {
+        "date": "2026-06-27",
+        "area": 59.924,
+        "floor": 21,
+        "price": 212000
+      },
+      {
+        "date": "2026-06-05",
+        "area": 59.924,
+        "floor": 20,
+        "price": 213000
+      },
+      {
+        "date": "2026-05-27",
+        "area": 59.966,
+        "floor": 9,
+        "price": 218000
+      },
+      {
+        "date": "2026-05-26",
+        "area": 59.966,
+        "floor": 14,
+        "price": 218000
+      },
+      {
+        "date": "2026-05-08",
+        "area": 59.945,
+        "floor": 2,
+        "price": 203000
+      },
+      {
+        "date": "2026-04-28",
+        "area": 59.966,
+        "floor": 13,
+        "price": 217000
+      },
+      {
+        "date": "2026-04-25",
+        "area": 59.924,
+        "floor": 3,
+        "price": 206000
+      },
+      {
+        "date": "2026-04-25",
+        "area": 59.98,
+        "floor": 7,
+        "price": 203000
+      },
+      {
+        "date": "2026-04-22",
+        "area": 59.98,
+        "floor": 15,
+        "price": 207000
+      },
+      {
+        "date": "2026-04-21",
+        "area": 59.966,
+        "floor": 29,
+        "price": 219000
+      },
+      {
+        "date": "2026-04-16",
+        "area": 59.924,
+        "floor": 17,
+        "price": 209000
+      },
+      {
+        "date": "2026-04-09",
+        "area": 59.966,
+        "floor": 7,
+        "price": 217000
+      },
+      {
+        "date": "2026-04-04",
+        "area": 59.924,
+        "floor": 2,
+        "price": 210000
+      },
+      {
+        "date": "2026-04-02",
+        "area": 59.966,
+        "floor": 8,
+        "price": 213500
+      },
+      {
+        "date": "2026-03-30",
+        "area": 59.924,
+        "floor": 6,
+        "price": 210000
+      },
+      {
+        "date": "2026-03-25",
+        "area": 59.966,
+        "floor": 10,
+        "price": 210000
+      },
+      {
+        "date": "2026-01-29",
+        "area": 59.924,
+        "floor": 5,
+        "price": 235000
+      }
+    ]
+  },
+  {
+    "id": "t-sangam-worldcup3",
+    "name": "상암월드컵파크3단지",
+    "band": "84㎡",
+    "areaGroup": "84",
+    "pyeong": "34평",
+    "regionGroup": "서울",
+    "region": "서울 마포구 상암동",
+    "addr": "서울특별시 마포구 월드컵로 338",
+    "jibun": "서울특별시 마포구 상암동 1643",
+    "lat": 37.5728658,
+    "lng": 126.8896446,
+    "households": 1080,
+    "built": "2003.09.30",
+    "corridor": "계단식",
+    "dongs": 9,
+    "topFloor": 20,
+    "area": 84,
+    "price": 142000,
+    "date": "2026-11-27",
+    "floor": 13,
+    "prevPrice": 150000,
+    "prevDate": "2026-11-23",
+    "prevFloor": 10,
+    "changePct": -5.33,
+    "changeAmt": -8000,
+    "regionShort": "서울 마포구",
+    "deals": [
+      {
+        "date": "2026-11-27",
+        "area": 84.84,
+        "floor": 13,
+        "price": 142000
+      },
+      {
+        "date": "2026-11-23",
+        "area": 84.94,
+        "floor": 10,
+        "price": 150000
+      },
+      {
+        "date": "2026-10-29",
+        "area": 84.84,
+        "floor": 9,
+        "price": 140000
+      },
+      {
+        "date": "2026-10-27",
+        "area": 84.84,
+        "floor": 9,
+        "price": 142000
+      },
+      {
+        "date": "2026-10-26",
+        "area": 84.94,
+        "floor": 7,
+        "price": 110000
+      },
+      {
+        "date": "2026-10-20",
+        "area": 84.84,
+        "floor": 15,
+        "price": 138000
+      },
+      {
+        "date": "2026-10-15",
+        "area": 84.94,
+        "floor": 7,
+        "price": 142000
+      },
+      {
+        "date": "2026-10-07",
+        "area": 84.94,
+        "floor": 8,
+        "price": 145000
+      },
+      {
+        "date": "2026-09-30",
+        "area": 84.84,
+        "floor": 7,
+        "price": 143000
+      },
+      {
+        "date": "2026-09-23",
+        "area": 84.94,
+        "floor": 1,
+        "price": 128000
+      },
+      {
+        "date": "2026-09-08",
+        "area": 84.84,
+        "floor": 2,
+        "price": 127000
+      },
+      {
+        "date": "2026-07-04",
+        "area": 84.94,
+        "floor": 8,
+        "price": 137000
+      },
+      {
+        "date": "2026-06-27",
+        "area": 84.94,
+        "floor": 8,
+        "price": 144000
+      },
+      {
+        "date": "2026-06-16",
+        "area": 84.94,
+        "floor": 4,
+        "price": 133000
+      },
+      {
+        "date": "2026-05-11",
+        "area": 84.94,
+        "floor": 18,
+        "price": 127000
+      },
+      {
+        "date": "2026-05-09",
+        "area": 84.84,
+        "floor": 11,
+        "price": 125000
+      },
+      {
+        "date": "2026-04-25",
+        "area": 84.94,
+        "floor": 3,
+        "price": 123000
+      },
+      {
+        "date": "2026-04-07",
+        "area": 84.84,
+        "floor": 10,
+        "price": 129500
+      },
+      {
+        "date": "2026-03-26",
+        "area": 84.84,
+        "floor": 2,
+        "price": 125000
+      },
+      {
+        "date": "2026-03-11",
+        "area": 84.84,
+        "floor": 6,
+        "price": 132000
+      },
+      {
+        "date": "2026-01-22",
+        "area": 84.84,
+        "floor": 11,
+        "price": 119000
+      },
+      {
+        "date": "2026-01-20",
+        "area": 84.84,
+        "floor": 10,
+        "price": 125000
+      }
+    ]
+  },
+  {
+    "id": "t-mapo-theclash",
+    "name": "마포더클래시",
+    "band": "59㎡",
+    "areaGroup": "59",
+    "pyeong": "24평",
+    "regionGroup": "서울",
+    "region": "서울 마포구 아현동",
+    "addr": "서울특별시 마포구 신촌로28길 50",
+    "jibun": "서울특별시 마포구 아현동 804",
+    "lat": 37.5551841,
+    "lng": 126.9504759,
+    "households": 1811,
+    "built": "2022.11.29",
+    "corridor": "혼합식",
+    "dongs": 17,
+    "topFloor": 25,
+    "area": 59,
+    "price": 207500,
+    "date": "2026-11-03",
+    "floor": 6,
+    "prevPrice": 203000,
+    "prevDate": "2026-11-02",
+    "prevFloor": 3,
+    "changePct": 2.22,
+    "changeAmt": 4500,
+    "regionShort": "서울 마포구",
+    "deals": [
+      {
+        "date": "2026-11-03",
+        "area": 59.97,
+        "floor": 6,
+        "price": 207500
+      },
+      {
+        "date": "2026-11-02",
+        "area": 59.97,
+        "floor": 3,
+        "price": 203000
+      },
+      {
+        "date": "2026-10-14",
+        "area": 59.97,
+        "floor": 11,
+        "price": 215000
+      },
+      {
+        "date": "2026-07-21",
+        "area": 59.97,
+        "floor": 5,
+        "price": 219000
+      },
+      {
+        "date": "2026-06-29",
+        "area": 59.97,
+        "floor": 9,
+        "price": 215000
+      },
+      {
+        "date": "2026-05-28",
+        "area": 59.97,
+        "floor": 6,
+        "price": 204500
+      },
+      {
+        "date": "2026-05-26",
+        "area": 59.97,
+        "floor": 2,
+        "price": 205500
+      },
+      {
+        "date": "2026-05-25",
+        "area": 59.97,
+        "floor": 13,
+        "price": 205000
+      },
+      {
+        "date": "2026-05-22",
+        "area": 59.97,
+        "floor": 5,
+        "price": 203500
+      },
+      {
+        "date": "2026-05-19",
+        "area": 59.97,
+        "floor": 18,
+        "price": 210000
+      },
+      {
+        "date": "2026-05-13",
+        "area": 59.97,
+        "floor": 13,
+        "price": 211000
+      },
+      {
+        "date": "2026-05-12",
+        "area": 59.97,
+        "floor": 11,
+        "price": 210000
+      },
+      {
+        "date": "2026-05-09",
+        "area": 59.97,
+        "floor": 12,
+        "price": 225000
+      },
+      {
+        "date": "2026-05-09",
+        "area": 59.97,
+        "floor": 6,
+        "price": 210000
+      },
+      {
+        "date": "2026-04-30",
+        "area": 59.97,
+        "floor": 9,
+        "price": 209000
+      },
+      {
+        "date": "2026-04-30",
+        "area": 59.5,
+        "floor": 14,
+        "price": 208000
+      },
+      {
+        "date": "2026-04-27",
+        "area": 59.97,
+        "floor": 8,
+        "price": 209800
+      },
+      {
+        "date": "2026-04-23",
+        "area": 59.97,
+        "floor": 17,
+        "price": 218000
+      },
+      {
+        "date": "2026-04-18",
+        "area": 59.97,
+        "floor": 13,
+        "price": 210000
+      },
+      {
+        "date": "2026-04-17",
+        "area": 59.97,
+        "floor": 8,
+        "price": 212000
+      },
+      {
+        "date": "2026-03-27",
+        "area": 59.5,
+        "floor": 11,
+        "price": 212500
+      },
+      {
+        "date": "2026-03-02",
+        "area": 59.97,
+        "floor": 10,
+        "price": 226000
+      }
+    ]
+  },
+  {
+    "id": "t-mapo-prestige-xi",
+    "name": "마포프레스티지자이",
+    "band": "59㎡",
+    "areaGroup": "59",
+    "pyeong": "24평",
+    "regionGroup": "서울",
+    "region": "서울 마포구 염리동",
+    "addr": "서울특별시 마포구 대흥로24길 24",
+    "jibun": "서울특별시 마포구 염리동 507",
+    "lat": 37.553624,
+    "lng": 126.9473546,
+    "households": 1795,
+    "built": "2021.12.30",
+    "corridor": "계단식",
+    "dongs": 18,
+    "topFloor": 27,
+    "area": 59,
+    "price": 222000,
+    "date": "2026-11-10",
+    "floor": 13,
+    "prevPrice": 227000,
+    "prevDate": "2026-09-11",
+    "prevFloor": 13,
+    "changePct": -2.2,
+    "changeAmt": -5000,
+    "regionShort": "서울 마포구",
+    "deals": [
+      {
+        "date": "2026-11-10",
+        "area": 59.785,
+        "floor": 13,
+        "price": 222000
+      },
+      {
+        "date": "2026-09-11",
+        "area": 59.929,
+        "floor": 13,
+        "price": 227000
+      },
+      {
+        "date": "2026-08-22",
+        "area": 59.877,
+        "floor": 12,
+        "price": 235000
+      },
+      {
+        "date": "2026-05-27",
+        "area": 59.929,
+        "floor": 16,
+        "price": 230000
+      },
+      {
+        "date": "2026-04-25",
+        "area": 59.785,
+        "floor": 15,
+        "price": 225000
+      },
+      {
+        "date": "2026-04-16",
+        "area": 59.941,
+        "floor": 22,
+        "price": 236000
+      },
+      {
+        "date": "2026-04-10",
+        "area": 59.877,
+        "floor": 10,
+        "price": 229500
+      },
+      {
+        "date": "2026-04-06",
+        "area": 59.877,
+        "floor": 1,
+        "price": 215000
+      },
+      {
+        "date": "2026-03-22",
+        "area": 59.877,
+        "floor": 12,
+        "price": 240000
+      },
+      {
+        "date": "2026-02-01",
+        "area": 59.785,
+        "floor": 13,
+        "price": 240000
+      },
+      {
+        "date": "2026-01-20",
+        "area": 59.877,
+        "floor": 11,
+        "price": 240000
+      }
+    ]
+  },
+  {
+    "id": "t-sindorim-daelim12",
+    "name": "신도림대림1,2차",
+    "band": "59㎡",
+    "areaGroup": "59",
+    "pyeong": "24평",
+    "regionGroup": "서울",
+    "region": "서울 구로구 신도림동",
+    "addr": "서울특별시 구로구 신도림로 16",
+    "jibun": "서울특별시 구로구 신도림동 642",
+    "lat": 37.505825,
+    "lng": 126.880348,
+    "households": 2298,
+    "built": "1999.11.27",
+    "corridor": "혼합식",
+    "dongs": 27,
+    "topFloor": 27,
+    "area": 59,
+    "price": 135000,
+    "date": "2026-11-16",
+    "floor": 6,
+    "prevPrice": 138000,
+    "prevDate": "2026-10-21",
+    "prevFloor": 11,
+    "changePct": -2.17,
+    "changeAmt": -3000,
+    "regionShort": "서울 구로구",
+    "deals": [
+      {
+        "date": "2026-11-16",
+        "area": 59.9,
+        "floor": 6,
+        "price": 135000
+      },
+      {
+        "date": "2026-10-21",
+        "area": 59.88,
+        "floor": 11,
+        "price": 138000
+      },
+      {
+        "date": "2026-10-21",
+        "area": 59.88,
+        "floor": 14,
+        "price": 132000
+      },
+      {
+        "date": "2026-10-15",
+        "area": 59.82,
+        "floor": 16,
+        "price": 128500
+      },
+      {
+        "date": "2026-10-10",
+        "area": 59.9,
+        "floor": 26,
+        "price": 142000
+      },
+      {
+        "date": "2026-09-23",
+        "area": 59.88,
+        "floor": 11,
+        "price": 97000
+      },
+      {
+        "date": "2026-09-21",
+        "area": 59.88,
+        "floor": 4,
+        "price": 135000
+      },
+      {
+        "date": "2026-09-12",
+        "area": 59.88,
+        "floor": 24,
+        "price": 137800
+      },
+      {
+        "date": "2026-08-06",
+        "area": 59.88,
+        "floor": 15,
+        "price": 134800
+      },
+      {
+        "date": "2026-07-29",
+        "area": 59.9,
+        "floor": 8,
+        "price": 138000
+      },
+      {
+        "date": "2026-07-25",
+        "area": 59.9,
+        "floor": 20,
+        "price": 135500
+      },
+      {
+        "date": "2026-07-22",
+        "area": 59.88,
+        "floor": 3,
+        "price": 130000
+      },
+      {
+        "date": "2026-07-20",
+        "area": 59.88,
+        "floor": 6,
+        "price": 124600
+      },
+      {
+        "date": "2026-07-20",
+        "area": 59.88,
+        "floor": 2,
+        "price": 119500
+      },
+      {
+        "date": "2026-07-15",
+        "area": 59.9,
+        "floor": 9,
+        "price": 139000
+      },
+      {
+        "date": "2026-07-12",
+        "area": 59.88,
+        "floor": 26,
+        "price": 126500
+      },
+      {
+        "date": "2026-07-11",
+        "area": 59.88,
+        "floor": 15,
+        "price": 128500
+      },
+      {
+        "date": "2026-07-11",
+        "area": 59.93,
+        "floor": 12,
+        "price": 126300
+      },
+      {
+        "date": "2026-07-07",
+        "area": 59.9,
+        "floor": 1,
+        "price": 85000
+      },
+      {
+        "date": "2026-07-06",
+        "area": 59.9,
+        "floor": 16,
+        "price": 132000
+      },
+      {
+        "date": "2026-07-06",
+        "area": 59.93,
+        "floor": 15,
+        "price": 126500
+      },
+      {
+        "date": "2026-07-04",
+        "area": 59.88,
+        "floor": 8,
+        "price": 132000
+      },
+      {
+        "date": "2026-07-03",
+        "area": 59.88,
+        "floor": 3,
+        "price": 126000
+      },
+      {
+        "date": "2026-07-02",
+        "area": 59.9,
+        "floor": 6,
+        "price": 130000
+      },
+      {
+        "date": "2026-06-30",
+        "area": 59.93,
+        "floor": 7,
+        "price": 125300
+      },
+      {
+        "date": "2026-06-27",
+        "area": 59.9,
+        "floor": 15,
+        "price": 134000
+      },
+      {
+        "date": "2026-06-17",
+        "area": 59.9,
+        "floor": 6,
+        "price": 131500
+      },
+      {
+        "date": "2026-06-15",
+        "area": 59.9,
+        "floor": 15,
+        "price": 133700
+      },
+      {
+        "date": "2026-06-13",
+        "area": 59.88,
+        "floor": 16,
+        "price": 125000
+      },
+      {
+        "date": "2026-06-13",
+        "area": 59.88,
+        "floor": 9,
+        "price": 124000
+      },
+      {
+        "date": "2026-06-12",
+        "area": 59.9,
+        "floor": 14,
+        "price": 131000
+      },
+      {
+        "date": "2026-06-12",
+        "area": 59.88,
+        "floor": 21,
+        "price": 129500
+      },
+      {
+        "date": "2026-05-30",
+        "area": 59.9,
+        "floor": 24,
+        "price": 131500
+      },
+      {
+        "date": "2026-05-23",
+        "area": 59.9,
+        "floor": 2,
+        "price": 122500
+      },
+      {
+        "date": "2026-05-22",
+        "area": 59.9,
+        "floor": 14,
+        "price": 131800
+      },
+      {
+        "date": "2026-05-21",
+        "area": 59.9,
+        "floor": 18,
+        "price": 128900
+      },
+      {
+        "date": "2026-05-14",
+        "area": 59.88,
+        "floor": 5,
+        "price": 120800
+      },
+      {
+        "date": "2026-05-12",
+        "area": 59.88,
+        "floor": 25,
+        "price": 120000
+      },
+      {
+        "date": "2026-05-07",
+        "area": 59.88,
+        "floor": 21,
+        "price": 126950
+      },
+      {
+        "date": "2026-05-06",
+        "area": 59.93,
+        "floor": 9,
+        "price": 129000
+      },
+      {
+        "date": "2026-05-01",
+        "area": 59.9,
+        "floor": 5,
+        "price": 118500
+      },
+      {
+        "date": "2026-04-30",
+        "area": 59.9,
+        "floor": 3,
+        "price": 129000
+      },
+      {
+        "date": "2026-04-30",
+        "area": 59.82,
+        "floor": 11,
+        "price": 120000
+      },
+      {
+        "date": "2026-04-03",
+        "area": 59.88,
+        "floor": 3,
+        "price": 126400
+      },
+      {
+        "date": "2026-04-01",
+        "area": 59.82,
+        "floor": 9,
+        "price": 120000
+      },
+      {
+        "date": "2026-03-28",
+        "area": 59.9,
+        "floor": 5,
+        "price": 132000
+      },
+      {
+        "date": "2026-03-27",
+        "area": 59.9,
+        "floor": 1,
+        "price": 115000
+      },
+      {
+        "date": "2026-03-20",
+        "area": 59.9,
+        "floor": 19,
+        "price": 124000
+      },
+      {
+        "date": "2026-03-14",
+        "area": 59.82,
+        "floor": 9,
+        "price": 127850
+      },
+      {
+        "date": "2026-03-13",
+        "area": 59.88,
+        "floor": 10,
+        "price": 124000
+      },
+      {
+        "date": "2026-03-11",
+        "area": 59.88,
+        "floor": 2,
+        "price": 117000
+      },
+      {
+        "date": "2026-02-21",
+        "area": 59.88,
+        "floor": 3,
+        "price": 122500
+      },
+      {
+        "date": "2026-02-19",
+        "area": 59.9,
+        "floor": 27,
+        "price": 125000
+      },
+      {
+        "date": "2026-02-19",
+        "area": 59.88,
+        "floor": 1,
+        "price": 115000
+      },
+      {
+        "date": "2026-02-13",
+        "area": 59.82,
+        "floor": 5,
+        "price": 119900
+      },
+      {
+        "date": "2026-02-11",
+        "area": 59.88,
+        "floor": 5,
+        "price": 120000
+      },
+      {
+        "date": "2026-02-02",
+        "area": 59.88,
+        "floor": 17,
+        "price": 123000
+      },
+      {
+        "date": "2026-02-02",
+        "area": 59.88,
+        "floor": 25,
+        "price": 122000
+      },
+      {
+        "date": "2026-01-31",
+        "area": 59.88,
+        "floor": 9,
+        "price": 120000
+      },
+      {
+        "date": "2026-01-31",
+        "area": 59.88,
+        "floor": 11,
+        "price": 119500
+      },
+      {
+        "date": "2026-01-30",
+        "area": 59.9,
+        "floor": 14,
+        "price": 119500
+      },
+      {
+        "date": "2026-01-28",
+        "area": 59.9,
+        "floor": 13,
+        "price": 125000
+      },
+      {
+        "date": "2026-01-24",
+        "area": 59.9,
+        "floor": 15,
+        "price": 124000
+      },
+      {
+        "date": "2026-01-24",
+        "area": 59.93,
+        "floor": 1,
+        "price": 96000
+      },
+      {
+        "date": "2026-01-09",
+        "area": 59.88,
+        "floor": 18,
+        "price": 118500
+      },
+      {
+        "date": "2026-01-08",
+        "area": 59.88,
+        "floor": 18,
+        "price": 114500
+      }
+    ]
+  },
+  {
+    "id": "t-sindorim-donga1",
+    "name": "신도림동아1차",
+    "band": "59㎡",
+    "areaGroup": "59",
+    "pyeong": "24평",
+    "regionGroup": "서울",
+    "region": "서울 구로구 신도림동",
+    "addr": "서울특별시 구로구 신도림로 87",
+    "jibun": "서울특별시 구로구 신도림동 643",
+    "lat": 37.511167,
+    "lng": 126.882755,
+    "households": 1656,
+    "built": "1999.11.30",
+    "corridor": "계단식",
+    "dongs": 11,
+    "topFloor": 27,
+    "area": 59,
+    "price": 141800,
+    "date": "2026-11-21",
+    "floor": 22,
+    "prevPrice": 143000,
+    "prevDate": "2026-11-18",
+    "prevFloor": 18,
+    "changePct": -0.84,
+    "changeAmt": -1200,
+    "regionShort": "서울 구로구",
+    "deals": [
+      {
+        "date": "2026-11-21",
+        "area": 59.978,
+        "floor": 22,
+        "price": 141800
+      },
+      {
+        "date": "2026-11-18",
+        "area": 59.978,
+        "floor": 18,
+        "price": 143000
+      },
+      {
+        "date": "2026-10-27",
+        "area": 59.978,
+        "floor": 11,
+        "price": 140000
+      },
+      {
+        "date": "2026-09-04",
+        "area": 59.978,
+        "floor": 25,
+        "price": 142000
+      },
+      {
+        "date": "2026-07-16",
+        "area": 59.978,
+        "floor": 25,
+        "price": 140000
+      },
+      {
+        "date": "2026-07-01",
+        "area": 59.978,
+        "floor": 21,
+        "price": 141000
+      },
+      {
+        "date": "2026-05-26",
+        "area": 59.978,
+        "floor": 21,
+        "price": 138000
+      },
+      {
+        "date": "2026-04-25",
+        "area": 59.978,
+        "floor": 4,
+        "price": 130000
+      },
+      {
+        "date": "2026-04-14",
+        "area": 59.978,
+        "floor": 21,
+        "price": 139500
+      },
+      {
+        "date": "2026-04-01",
+        "area": 59.978,
+        "floor": 24,
+        "price": 137500
+      },
+      {
+        "date": "2026-03-28",
+        "area": 59.978,
+        "floor": 26,
+        "price": 134500
+      },
+      {
+        "date": "2026-03-15",
+        "area": 59.978,
+        "floor": 13,
+        "price": 135500
+      },
+      {
+        "date": "2026-03-07",
+        "area": 59.978,
+        "floor": 18,
+        "price": 133000
+      },
+      {
+        "date": "2026-01-26",
+        "area": 59.978,
+        "floor": 5,
+        "price": 122000
+      },
+      {
+        "date": "2026-01-22",
+        "area": 59.978,
+        "floor": 10,
+        "price": 121500
+      }
+    ]
+  },
+  {
+    "id": "t-dcube-city",
+    "name": "디큐브시티",
+    "band": "59㎡",
+    "areaGroup": "59",
+    "pyeong": "24평",
+    "regionGroup": "서울",
+    "region": "서울 구로구 신도림동",
+    "addr": "서울특별시 구로구 경인로 662",
+    "jibun": "서울특별시 구로구 신도림동 692",
+    "lat": 37.508346,
+    "lng": 126.888419,
+    "households": 524,
+    "built": "2011.07.18",
+    "corridor": "혼합식",
+    "dongs": 2,
+    "topFloor": 51,
+    "area": 59,
+    "price": 115000,
+    "date": "2026-10-22",
+    "floor": 4,
+    "prevPrice": 107000,
+    "prevDate": "2026-09-23",
+    "prevFloor": 4,
+    "changePct": 7.48,
+    "changeAmt": 8000,
+    "regionShort": "서울 구로구",
+    "deals": [
+      {
+        "date": "2026-10-22",
+        "area": 59.6,
+        "floor": 4,
+        "price": 115000
+      },
+      {
+        "date": "2026-09-23",
+        "area": 59.16,
+        "floor": 4,
+        "price": 107000
+      },
+      {
+        "date": "2026-08-28",
+        "area": 59.88,
+        "floor": 4,
+        "price": 108500
+      },
+      {
+        "date": "2026-08-08",
+        "area": 59.95,
+        "floor": 8,
+        "price": 118000
+      },
+      {
+        "date": "2026-06-30",
+        "area": 59.6,
+        "floor": 3,
+        "price": 111000
+      },
+      {
+        "date": "2026-06-14",
+        "area": 59.86,
+        "floor": 4,
+        "price": 114000
+      },
+      {
+        "date": "2026-04-17",
+        "area": 59.84,
+        "floor": 4,
+        "price": 111300
+      },
+      {
+        "date": "2026-03-01",
+        "area": 59.6,
+        "floor": 5,
+        "price": 108000
+      }
+    ]
   }
 ];
 
@@ -12850,8 +16031,34 @@ HUB_DATA.nearStations = {
   "t-nokbeon-epyeon": [[37.6009733, 126.9357307, "녹번", "3호선", 375, 0], [37.6060733, 126.9227556, "역촌", "6호선", 1114, 0], [37.6108807, 126.9296307, "불광", "3호선·6호선", 1308, 0]],
   "t-gyeonghuigung-xi2": [[37.5657953, 126.9666351, "서대문", "5호선", 622, 0], [37.5745584, 126.9578361, "독립문", "3호선", 653, 0], [37.5757873, 126.973526, "경복궁", "3호선", 1037, 0]],
   "t-namsan-town": [[37.5482323, 127.0065879, "버티고개", "6호선", 156, 0], [37.5479735, 127.0159247, "금호", "3호선", 668, 0], [37.5547501, 127.010623, "약수", "3호선·6호선", 759, 0]],
-  "t-sagajeong-central-ipark": [[37.5806971, 127.0884106, "사가정", "7호선", 623, 0], [37.5884004, 127.0876041, "면목", "7호선", 851, 0], [37.573993, 127.0865798, "용마산", "7호선", 1027, 0]]
+  "t-sagajeong-central-ipark": [[37.5806971, 127.0884106, "사가정", "7호선", 623, 0], [37.5884004, 127.0876041, "면목", "7호선", 851, 0], [37.573993, 127.0865798, "용마산", "7호선", 1027, 0]],
+  "t-epyeon-yeomchang": [[37.5470335, 126.8753972, "염창", "9호선", 464, 0], [37.5511518, 126.864574, "등촌", "9호선", 596, 0], [37.544211, 126.8831758, "신목동", "9호선", 1217, 0]],
+  "t-hanwha-yeomchang1": [[37.5470335, 126.8753972, "염창", "9호선", 243, 0], [37.5511518, 126.864574, "등촌", "9호선", 820, 0], [37.544211, 126.8831758, "신목동", "9호선", 994, 0]],
+  "t-hansol-yeomchang": [[37.5575102, 126.8618185, "증미", "9호선", 435, 0], [37.5511518, 126.864574, "등촌", "9호선", 657, 0], [37.5611423, 126.8550997, "가양", "9호선", 1128, 0]],
+  "t-donga-yeomchang": [[37.5511518, 126.864574, "등촌", "9호선", 837, 0], [37.5470335, 126.8753972, "염창", "9호선", 898, 0], [37.5575102, 126.8618185, "증미", "9호선", 1015, 0]],
+  "t-raemian-estium": [[37.5001667, 126.9088751, "신풍", "7호선", 400, 0], [37.4999284, 126.9203764, "보라매", "7호선·신림선", 660, 0], [37.4952932, 126.9181903, "보라매공원", "신림선", 815, 0]],
+  "t-hillstate-classian": [[37.5001667, 126.9088751, "신풍", "7호선", 507, 0], [37.5002811, 126.9204736, "보라매", "7호선·신림선", 841, 0], [37.5059628, 126.9227236, "서울지방병무청", "신림선", 962, 0]],
+  "t-samsung-raemian-singil": [[37.5059628, 126.9227236, "서울지방병무청", "신림선", 758, 0], [37.5001667, 126.9088751, "신풍", "7호선", 914, 0], [37.5002811, 126.9204736, "보라매", "7호선·신림선", 942, 0]],
+  "t-thesharp-park-prestige": [[37.5059628, 126.9227236, "서울지방병무청", "신림선", 504, 0], [37.5002811, 126.9204736, "보라매", "7호선·신림선", 848, 0], [37.5125806, 126.9251737, "대방", "1호선·신림선", 892, 0]],
+  "t-yeongdeungpo-prugio": [[37.515363, 126.9069345, "영등포", "1호선", 530, 0], [37.5183839, 126.8948726, "문래", "2호선", 1004, 0], [37.5091331, 126.8916649, "신도림", "2호선·1호선", 1029, 0]],
+  "t-acro-riverheim": [[37.5083823, 126.9639489, "흑석", "9호선", 373, 0], [37.5129744, 126.9535497, "노들", "9호선", 682, 0], [37.503216, 126.9476726, "상도", "7호선", 1389, 0]],
+  "t-heukseok-riverpark-xi": [[37.5083823, 126.9639489, "흑석", "9호선", 791, 0], [37.4956862, 126.9541334, "숭실대입구", "7호선", 956, 0], [37.503216, 126.9476726, "상도", "7호선", 1300, 0]],
+  "t-lotte-edupore": [[37.5083823, 126.9639489, "흑석", "9호선", 576, 0], [37.503216, 126.9476726, "상도", "7호선", 1072, 0], [37.4956862, 126.9541334, "숭실대입구", "7호선", 1090, 0]],
+  "t-heukseok-hangang-prugio": [[37.5083823, 126.9639489, "흑석", "9호선", 564, 0], [37.5029705, 126.978203, "동작", "9호선", 1091, 0], [37.4956862, 126.9541334, "숭실대입구", "7호선", 1354, 0]],
+  "t-woosung-noryangjin": [[37.5129744, 126.9535497, "노들", "9호선", 655, 0], [37.5136137, 126.9415727, "노량진", "9호선·1호선", 698, 0], [37.503216, 126.9476726, "상도", "7호선", 699, 0]],
+  "t-godeok-central-prugio": [[37.5567762, 127.1667789, "상일동", "5호선", 314, 0], [37.5574822, 127.1757633, "강일", "5호선", 494, 0], [37.5553414, 127.1563831, "고덕", "5호선", 1242, 0]],
+  "t-mapo-raemian-prugio": [[37.553428, 126.9566976, "애오개", "5호선", 283, 0], [37.5574309, 126.9561209, "아현", "2호선", 393, 0], [37.5567733, 126.9458346, "이대", "2호선", 744, 0]],
+  "t-sangam-worldcup3": [[37.5773957, 126.8980769, "디지털미디어시티", "공항철도", 898, 0], [37.5701918, 126.8993179, "월드컵경기장", "6호선", 903, 0], [37.5807582, 126.8955531, "수색", "경의중앙선", 1020, 0]],
+  "t-mapo-theclash": [[37.5567733, 126.9458346, "이대", "2호선", 446, 0], [37.5574309, 126.9561209, "아현", "2호선", 557, 0], [37.553428, 126.9566976, "애오개", "5호선", 582, 0]],
+  "t-mapo-prestige-xi": [[37.5567733, 126.9458346, "이대", "2호선", 375, 0], [37.5476992, 126.9423451, "대흥", "6호선·경의중앙선", 793, 0], [37.5597815, 126.9423581, "신촌", "경의중앙선", 814, 0]],
+  "t-sindorim-daelim12": [[37.5034468, 126.8825086, "구로", "1호선", 326, 0], [37.5144539, 126.882684, "도림천", "2호선", 981, 0], [37.5089397, 126.8912262, "신도림", "2호선·1호선", 1020, 0]],
+  "t-sindorim-donga1": [[37.5144539, 126.882684, "도림천", "2호선", 366, 0], [37.5089397, 126.8912262, "신도림", "2호선·1호선", 787, 0], [37.5034468, 126.8825086, "구로", "1호선", 859, 0]],
+  "t-dcube-city": [[37.5089397, 126.8912262, "신도림", "2호선·1호선", 256, 0], [37.5034468, 126.8825086, "구로", "1호선", 754, 0], [37.5144539, 126.882684, "도림천", "2호선", 847, 0]]
 };
+
+/* 🧾 v4: 구별 2026 전체 실거래 지연 로드 매니페스트 · 단지명 별칭(지연 데이터 → 대표 단지 상세 연결) */
+HUB_DATA.tradeData = {"asOf":"2026-12-18","r3From":"2026-09-18","total":{"n":94328,"n3":17031,"bytes":3397288,"gzip":806075,"complexes":7442},"districts":[{"g":"서울","d":"강남구","s":"seoul/gangnam","n":2343,"n3":404,"c":381,"b":98620,"b3":22806},{"g":"서울","d":"강동구","s":"seoul/gangdong","n":3045,"n3":527,"c":378,"b":118937,"b3":27740},{"g":"서울","d":"강북구","s":"seoul/gangbuk","n":1432,"n3":247,"c":94,"b":49025,"b3":11018},{"g":"서울","d":"강서구","s":"seoul/gangseo","n":4184,"n3":715,"c":443,"b":158132,"b3":36309},{"g":"서울","d":"관악구","s":"seoul/gwanak","n":2184,"n3":356,"c":208,"b":79686,"b3":17091},{"g":"서울","d":"광진구","s":"seoul/gwangjin","n":873,"n3":114,"c":167,"b":37476,"b3":7657},{"g":"서울","d":"구로구","s":"seoul/guro","n":3710,"n3":524,"c":304,"b":133084,"b3":26054},{"g":"서울","d":"금천구","s":"seoul/geumcheon","n":1415,"n3":378,"c":100,"b":49273,"b3":15265},{"g":"서울","d":"노원구","s":"seoul/nowon","n":7345,"n3":1149,"c":275,"b":240989,"b3":47621},{"g":"서울","d":"도봉구","s":"seoul/dobong","n":2739,"n3":501,"c":162,"b":92745,"b3":22015},{"g":"서울","d":"동대문구","s":"seoul/dongdaemun","n":2877,"n3":724,"c":247,"b":106300,"b3":32034},{"g":"서울","d":"동작구","s":"seoul/dongjak","n":2019,"n3":235,"c":180,"b":75069,"b3":13451},{"g":"서울","d":"마포구","s":"seoul/mapo","n":1688,"n3":276,"c":240,"b":68177,"b3":15831},{"g":"서울","d":"서대문구","s":"seoul/seodaemun","n":2345,"n3":368,"c":202,"b":84908,"b3":18171},{"g":"서울","d":"서초구","s":"seoul/seocho","n":2107,"n3":477,"c":389,"b":91549,"b3":24480},{"g":"서울","d":"성동구","s":"seoul/seongdong","n":1361,"n3":247,"c":140,"b":51377,"b3":12374},{"g":"서울","d":"성북구","s":"seoul/seongbuk","n":3515,"n3":497,"c":164,"b":120221,"b3":23417},{"g":"서울","d":"송파구","s":"seoul/songpa","n":3694,"n3":730,"c":327,"b":136743,"b3":33327},{"g":"서울","d":"양천구","s":"seoul/yangcheon","n":2215,"n3":349,"c":310,"b":87515,"b3":20435},{"g":"서울","d":"영등포구","s":"seoul/yeongdeungpo","n":2639,"n3":366,"c":236,"b":97800,"b3":20572},{"g":"서울","d":"용산구","s":"seoul/yongsan","n":883,"n3":126,"c":151,"b":37138,"b3":8220},{"g":"서울","d":"은평구","s":"seoul/eunpyeong","n":3071,"n3":543,"c":336,"b":116655,"b3":29448},{"g":"서울","d":"종로구","s":"seoul/jongno","n":500,"n3":61,"c":87,"b":20694,"b3":4077},{"g":"서울","d":"중구","s":"seoul/jung","n":779,"n3":113,"c":87,"b":29647,"b3":6006},{"g":"서울","d":"중랑구","s":"seoul/jungnang","n":2650,"n3":346,"c":198,"b":93531,"b3":16783},{"g":"경기·인천","d":"과천시","s":"gyeonggi/gwacheon","n":263,"n3":51,"c":18,"b":9509,"b3":2623},{"g":"경기·인천","d":"성남시 분당구","s":"gyeonggi/seongnam-bundang","n":3846,"n3":721,"c":191,"b":134669,"b3":33262},{"g":"경기·인천","d":"하남시","s":"gyeonggi/hanam","n":3001,"n3":566,"c":116,"b":102526,"b3":24933},{"g":"경기·인천","d":"안양시 동안구","s":"gyeonggi/anyang-dongan","n":5162,"n3":926,"c":190,"b":170770,"b3":37296},{"g":"경기·인천","d":"부천시 원미구","s":"gyeonggi/bucheon-wonmi","n":4538,"n3":953,"c":294,"b":157868,"b3":39946},{"g":"경기·인천","d":"시흥시","s":"gyeonggi/siheung","n":5724,"n3":1232,"c":294,"b":196974,"b3":53177},{"g":"경기·인천","d":"연수구","s":"incheon/yeonsu","n":5147,"n3":997,"c":193,"b":174178,"b3":42170},{"g":"경기·인천","d":"부평구","s":"incheon/bupyeong","n":5034,"n3":1212,"c":340,"b":175503,"b3":50150}]};
+HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠실동":"t-jamsil-lecents","고덕그라시움|고덕동":"t-godeok-gracium","과천자이|별양동":"t-gwacheon-xi","래미안힐스테이트고덕|고덕동":"t-raemian-hillstate-godeok","신도림태영타운|구로동":"t-sindorim-taeyoung","더샵분당파크리버|정자동":"t-bundang-parkriver","미사강변푸르지오|망월동":"t-misa-prugio","초원마을대림|평촌동":"t-chowon-daerim","힐스테이트중동|중동":"t-hillstate-jungdong","상계주공6(고층)|상계동":"t-sanggye-jugong6","청구아파트|방학동":"t-banghak-cheonggu","한라비발디캠퍼스|배곧동":"t-halla-vivaldi","송도더샵센트럴시티|송도동":"t-songdo-thesharp","래미안부평|부평동":"t-raemian-bupyeong","개포자이프레지던스|개포동":"t-gaepo-xi","벽산라이브파크|미아동":"t-byeoksan-livepark","강서힐스테이트|화곡동":"t-gangseo-hillstate","관악산휴먼시아2단지|신림동":"t-gwanaksan-humensia2","현대파크빌|광장동":"t-hyundai-parkville","금천롯데캐슬골드파크3차|독산동":"t-geumcheon-castle3","래미안크레시티|전농동":"t-raemian-crecity","신동아리버파크|노량진동":"t-sindonga-riverpark","상암월드컵파크7단지|상암동":"t-sangam-worldcup7","DMC래미안e편한세상|북가좌동":"t-dmc-raemian","반포자이|반포동":"t-banpo-xi","행당한진타운|행당동":"t-haengdang-hanjin","정릉풍림아이원|정릉동":"t-jeongneung-pungrim","신트리1|신정동":"t-sintri1","삼환|신길동":"t-shingil-samhwan","한가람|이촌동":"t-hangang-hangaram","녹번역e편한세상캐슬|응암동":"t-nokbeon-epyeon","경희궁자이(2단지)|홍파동":"t-gyeonghuigung-xi2","남산타운|신당동":"t-namsan-town","사가정센트럴아이파크|면목동":"t-sagajeong-central-ipark","e편한세상염창|염창동":"t-epyeon-yeomchang","염창1차한화꿈에그린|염창동":"t-hanwha-yeomchang1","강변한솔솔파크|염창동":"t-hansol-yeomchang","동아|염창동":"t-donga-yeomchang","래미안에스티움|신길동":"t-raemian-estium","힐스테이트클래시안|신길동":"t-hillstate-classian","삼성래미안|신길동":"t-samsung-raemian-singil","더샵파크프레스티지|신길동":"t-thesharp-park-prestige","영등포푸르지오|영등포동":"t-yeongdeungpo-prugio","아크로리버하임|흑석동":"t-acro-riverheim","흑석리버파크자이|흑석동":"t-heukseok-riverpark-xi","롯데캐슬에듀포레|흑석동":"t-lotte-edupore","흑석한강푸르지오|흑석동":"t-heukseok-hangang-prugio","우성|노량진동":"t-woosung-noryangjin","고덕센트럴푸르지오|고덕동":"t-godeok-central-prugio","마포래미안푸르지오1단지|아현동":"t-mapo-raemian-prugio","마포래미안푸르지오2단지|아현동":"t-mapo-raemian-prugio","마포래미안푸르지오3단지|아현동":"t-mapo-raemian-prugio","마포래미안푸르지오4단지|아현동":"t-mapo-raemian-prugio","상암월드컵파크3단지|상암동":"t-sangam-worldcup3","더클래시|아현동":"t-mapo-theclash","마포프레스티지자이|염리동":"t-mapo-prestige-xi","대림1|신도림동":"t-sindorim-daelim12","대림2|신도림동":"t-sindorim-daelim12","동아1|신도림동":"t-sindorim-donga1","디큐브시티|신도림동":"t-dcube-city"};
 
 (function () {
   "use strict";
@@ -12918,7 +16125,8 @@ HUB_DATA.nearStations = {
   /* ---------- render helpers ---------- */
   var PAGE_SIZE = 5;
   var state = { pillar: "home", sub: "", cat: "all", q: "", region: "all", view: "board", showAll: false,
-    tRegion: "all", tGu: "all", tHouse: "all", tPrice: "all", tArea: "all", tSort: "recent", tPeriod: "ytd" };
+    tRegion: "all", tGu: "all", tHouse: "all", tPrice: "all", tArea: "all", tSort: "recent", tPeriod: "ytd",
+    tView: "complex", tPage: 20, tExpanded: "" };
   var els = {
     tabs: document.getElementById("tabs"),
     subTabs: document.getElementById("subTabs"),
@@ -13043,6 +16251,24 @@ HUB_DATA.nearStations = {
     if (pq) { state.q = pq; els.q.value = pq; }
     var pr = params.get("region");
     if (pr && REGION_CHIPS.some(function (c) { return c.id === pr; })) state.region = pr;
+    /* 🧾 v4 실거래 보기 상태 딥링크 — 새로고침·폰 절전 후 복귀에도 같은 화면 */
+    var ptv = params.get("tview");
+    if (ptv === "deals" || ptv === "complex") state.tView = ptv;
+    var ptrg = params.get("tregion");
+    if (ptrg === "서울" || ptrg === "경기·인천" || ptrg === "all") state.tRegion = ptrg;
+    var ptgu = params.get("tgu");
+    if (ptgu) {
+      state.tGu = ptgu;
+      var tdList = (HUB_DATA.tradeData && HUB_DATA.tradeData.districts) || [];
+      for (var tdi = 0; tdi < tdList.length; tdi++) if (tdList[tdi].d === ptgu) state.tRegion = tdList[tdi].g;
+    }
+    var pttp = params.get("tperiod");
+    if (pttp === "ytd" || pttp === "m6" || pttp === "m3" || pttp === "m1" || /^\d{4}-\d{2}$/.test(pttp || "")) state.tPeriod = pttp;
+    var pta = params.get("tarea"); if (pta === "all" || pta === "59" || pta === "84") state.tArea = pta;
+    var ptp = params.get("tprice"); if (ptp === "all" || ptp === "under9" || ptp === "mid" || ptp === "over20") state.tPrice = ptp;
+    var pth = params.get("thouse"); if (pth === "all" || pth === "500" || pth === "1000") state.tHouse = pth;
+    var pts = params.get("tsort");
+    if (["recent", "up", "down", "priceAsc", "priceDesc", "houseDesc"].indexOf(pts) >= 0) state.tSort = pts;
     var pdet = params.get("detail");
     if (pdet && detailMap[pdet]) { route = ["realestate", "housing"]; detailDeepLink = pdet; }
     else if (pdet && tradeMap[pdet]) { route = ["realestate", "trade"]; detailDeepLink = pdet; }
@@ -13605,6 +16831,27 @@ HUB_DATA.nearStations = {
   function resetTradeFilters() {
     state.tRegion = "all"; state.tGu = "all"; state.tHouse = "all";
     state.tPrice = "all"; state.tArea = "all"; state.tSort = "recent"; state.tPeriod = "ytd";
+    state.tPage = 20; state.tExpanded = "";
+  }
+  /* 실거래 탭 보기 상태를 주소에 반영 — 공유·새로고침·폰 절전 후 복귀 때 같은 화면 */
+  var TRADE_URL_KEYS = ["tview", "tregion", "tgu", "tperiod", "tarea", "tprice", "thouse", "tsort"];
+  function syncTradeUrl() {
+    try {
+      var sp = new URLSearchParams(location.search);
+      TRADE_URL_KEYS.forEach(function (k) { sp.delete(k); });
+      if (state.cat === "trade" && !state.q.trim()) {
+        if (state.tView !== "complex") sp.set("tview", state.tView);
+        if (state.tRegion !== "all") sp.set("tregion", state.tRegion);
+        if (state.tGu !== "all") sp.set("tgu", state.tGu);
+        if (state.tPeriod !== "ytd") sp.set("tperiod", state.tPeriod);
+        if (state.tArea !== "all") sp.set("tarea", state.tArea);
+        if (state.tPrice !== "all") sp.set("tprice", state.tPrice);
+        if (state.tHouse !== "all") sp.set("thouse", state.tHouse);
+        if (state.tSort !== "recent") sp.set("tsort", state.tSort);
+      }
+      var qs = sp.toString();
+      history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
+    } catch (e) {}
   }
 
   function numComma(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
@@ -13709,7 +16956,8 @@ HUB_DATA.nearStations = {
       ? '<p class="t-compare">직전 동일 평형 <span>' + esc(dateMD(st.prev.date)) + ' ' + st.prev.floor + '층 ' + esc(wonLabel(st.prev.price)) + '</span> → <b>' + esc(amt) + '</b> <em>(' + pct + ')</em></p>'
       : '<p class="t-compare">' + esc(per.label) + ' 동일 평형 <span>1건</span> · 직전 거래 없음</p>';
     var facts = tradeFactors(t, st, per);
-    return '<article class="card trade-card card-detailable" data-cat="trade" data-id="' + esc(t.id) + '">' +
+    var expanded = state.tExpanded === t.id;
+    return '<article class="card trade-card card-detailable' + (expanded ? " is-expanded" : "") + '" data-cat="trade" data-id="' + esc(t.id) + '">' +
       '<div class="card-main" role="button" tabindex="0" aria-haspopup="dialog" aria-label="' + esc(t.name) + ' 실거래 상세 열기">' +
         '<div class="card-top">' +
           '<span class="card-eyebrow"><span class="cat-tag cat-trade">실거래 · ' + esc(t.regionShort || t.region) + '</span></span>' +
@@ -13720,13 +16968,358 @@ HUB_DATA.nearStations = {
         '<p class="t-when">' + esc(dateDots(st.latest.date)) + ' 계약 · ' + st.latest.floor + '층 · 전용 ' + esc(t.band) + '</p>' +
         compare +
         '<p class="t-count"><span>' + esc(per.label) + ' ' + st.n + '건</span> · <span>중앙값 ' + esc(wonLabel(st.med)) + '</span> · <span>' + esc(wonLabel(st.min)) + '~' + esc(wonLabel(st.max)) + '</span></p>' +
+        '<button type="button" class="t-expand-btn" data-t-expand="' + esc(t.id) + '" aria-expanded="' + (expanded ? "true" : "false") + '">📄 ' + esc(per.label) + ' ' + st.n + '건 · ' + (expanded ? '접기 ▴' : '펼쳐 보기 ▾') + '</button>' +
         '<p class="card-meta">' + esc(t.region) + ' · ' + numComma(t.households) + '세대 · ' + esc(t.corridor) + ' · ' + esc(String(t.built).slice(0, 4)) + '년 준공</p>' +
         '<p class="card-summary">' + esc(facts.length ? facts[0] : "") + '</p>' +
       '</div>' +
+      (expanded ? '<div class="t-deals-exp" role="region" aria-label="' + esc(t.name) + ' ' + esc(per.label) + ' 개별 거래">' +
+        '<div class="t-deals-head"><span>' + esc(per.label) + ' 개별 거래 ' + st.n + '건</span><span>계약일 · 전용 · 층 · 금액</span></div>' +
+        '<div class="t-deals-scroll">' + tradeDealLines(st.list) + '</div></div>' : '') +
       '<div class="card-foot">' +
         '<button type="button" class="cta-detail" data-detail="' + esc(t.id) + '" aria-label="' + esc(t.name) + ' 실거래 상세 보기">📋 실거래 상세 보기</button>' +
       '</div>' +
     '</article>';
+  }
+
+  /* =====================================================================
+     🧾 v4: 개별 거래 전체 보기 · 구별 2026 실거래 지연 로드 (data/trades/…)
+     · 기본(구/시 미선택): 대표 단지 57곳의 개별 거래를 인라인 데이터로 즉시 표시
+     · 구/시 선택: 그 구의 국토부 2026 실거래 JSON을 지연 로드 (최근 3개월 → 2026 전체·월별 확장 시에만 큰 조각)
+     · 20건씩 표시 + 「더 보기 (남은 N건)」 · 행 클릭 → 단지 상세(대표 단지=지도·역, 그 밖=거래 이력)
+     ===================================================================== */
+  var TRADE_DATA = HUB_DATA.tradeData || { districts: [], total: {} };
+  var DISTRICT_INDEX = {};
+  (TRADE_DATA.districts || []).forEach(function (d) { DISTRICT_INDEX[d.g + "|" + d.d] = d; });
+  var lazyDeals = {};          /* entry.s(2026 전체) · entry.s + "-r3"(최근 3개월) → {status, data, prep, err} */
+  var activeDealPrep = null;   /* 현재 개별 거래 화면에 그려진 구 데이터 (행 클릭 → 단지 상세) */
+  var DEAL_PAGE = 20;
+
+  function districtEntry(group, district) {
+    if (!district || district === "all") return null;
+    return DISTRICT_INDEX[(group || "") + "|" + district] || null;
+  }
+  function dealChunkNeedsFull(per) { return !(per.id === "m3" || per.id === "m1"); }
+  function districtComplexHouseholds(name, dong) {
+    var al = HUB_DATA.tradeAliases || {};
+    var tid = al[name + "|" + dong] || al[name];
+    if (tid && tradeMap[tid]) return tradeMap[tid].households || 0;
+    return 0;
+  }
+
+  /* 구 데이터 → 화면용 행 배열 (평형 밴드별 직전 거래 대비 등락률 계산) */
+  function prepareDistrictDeals(data) {
+    var cs = (data.complexes || []).map(function (c) { return { name: c[0], dong: c[1], built: c[2] || 0, road: c[3] || "" }; });
+    var raw = data.deals || [], rows = new Array(raw.length), groups = {}, al = HUB_DATA.tradeAliases || {};
+    for (var i = 0; i < raw.length; i++) {
+      var d = raw[i], ci = d[0], area = d[1], ymd = String(d[4]);
+      var c = cs[ci] || { name: "", dong: "" };
+      var ag = (area >= 55 && area <= 62) ? "59" : (area >= 80 && area <= 88) ? "84" : String(Math.round(area));
+      var tid = al[c.name + "|" + c.dong] || "";
+      var r = { i: i, ci: ci, tid: tid, name: c.name, dong: c.dong, area: area, floor: d[2], price: d[3],
+        ymd: ymd, date: ymd.slice(0, 4) + "-" + ymd.slice(4, 6) + "-" + ymd.slice(6, 8), ag: ag,
+        chgPct: null, chgAmt: 0, households: (tid && tradeMap[tid]) ? (tradeMap[tid].households || 0) : 0 };
+      rows[i] = r;
+      (groups[ci + "|" + ag] = groups[ci + "|" + ag] || []).push(r);
+    }
+    var byC = {};
+    Object.keys(groups).forEach(function (k) {
+      var g = groups[k];
+      g.sort(function (a, b) { return (a.ymd < b.ymd ? -1 : a.ymd > b.ymd ? 1 : 0) || (a.price - b.price); });
+      for (var j = 1; j < g.length; j++) {
+        var pv = g[j - 1], cur = g[j];
+        if (pv.price) { cur.chgAmt = cur.price - pv.price; cur.chgPct = Number((cur.chgAmt / pv.price * 100).toFixed(2)); }
+      }
+    });
+    rows.forEach(function (r) { (byC[r.ci] = byC[r.ci] || []).push(r); });
+    Object.keys(byC).forEach(function (k) {
+      byC[k].sort(function (a, b) { return (a.ymd < b.ymd ? 1 : a.ymd > b.ymd ? -1 : 0) || (b.price - a.price); });
+    });
+    return { meta: data, complexes: cs, rows: rows, byComplex: byC };
+  }
+
+  /* 대표 단지 57곳 인라인 데이터 → 개별 거래 행 (구/시 미선택 · 로드 실패 폴백) */
+  function baseDealRows(per) {
+    var out = [];
+    trades.forEach(function (t) {
+      var ds = t.deals || [];
+      for (var i = 0; i < ds.length; i++) {
+        var d = ds[i], pv = ds[i + 1];
+        if (d.date < per.from || d.date > per.to) continue;
+        out.push({ i: out.length, tid: t.id, ci: -1, name: t.name, dong: String(t.region || "").split(" ").pop(),
+          area: d.area, floor: d.floor, price: d.price, ymd: d.date.replace(/-/g, ""), date: d.date, ag: t.areaGroup,
+          chgPct: (pv && pv.price) ? Number(((d.price - pv.price) / pv.price * 100).toFixed(2)) : null,
+          chgAmt: pv ? d.price - pv.price : 0, households: t.households || 0,
+          district: tradeDistrict(t), regionGroup: t.regionGroup });
+      }
+    });
+    return out;
+  }
+
+  function dealCommonPass(r, per) {
+    if (r.ymd < per.from.replace(/-/g, "") || r.ymd > per.to.replace(/-/g, "")) return false;
+    if (state.tArea === "59" && !(r.area >= 55 && r.area <= 62)) return false;
+    if (state.tArea === "84" && !(r.area >= 80 && r.area <= 88)) return false;
+    if (state.tPrice === "under9" && !(r.price <= 90000)) return false;
+    if (state.tPrice === "mid" && !(r.price > 90000 && r.price <= 200000)) return false;
+    if (state.tPrice === "over20" && !(r.price > 200000)) return false;
+    if (state.tHouse === "500" && !(r.households >= 500)) return false;
+    if (state.tHouse === "1000" && !(r.households >= 1000)) return false;
+    return true;
+  }
+  function dealPassesBase(r, per) {
+    if (state.tRegion !== "all" && r.regionGroup !== state.tRegion) return false;
+    if (state.tGu !== "all" && r.district !== state.tGu) return false;
+    return dealCommonPass(r, per);
+  }
+  function dealPassesRow(r, per) { return dealCommonPass(r, per); }
+
+  function sortDealRows(rows) {
+    var s = state.tSort, arr = rows.slice();
+    function recent(a, b) {
+      if (a.ymd !== b.ymd) return a.ymd < b.ymd ? 1 : -1;
+      if (a.price !== b.price) return b.price - a.price;
+      return a.name < b.name ? -1 : a.name > b.name ? 1 : 0;
+    }
+    if (s === "up") arr.sort(function (a, b) { var av = a.chgPct == null ? -1e9 : a.chgPct, bv = b.chgPct == null ? -1e9 : b.chgPct; return bv - av || recent(a, b); });
+    else if (s === "down") arr.sort(function (a, b) { var av = a.chgPct == null ? 1e9 : a.chgPct, bv = b.chgPct == null ? 1e9 : b.chgPct; return av - bv || recent(a, b); });
+    else if (s === "priceAsc") arr.sort(function (a, b) { return a.price - b.price || recent(a, b); });
+    else if (s === "priceDesc") arr.sort(function (a, b) { return b.price - a.price || recent(a, b); });
+    else if (s === "houseDesc") arr.sort(function (a, b) { return (b.households || 0) - (a.households || 0) || recent(a, b); });
+    else arr.sort(recent);
+    return arr;
+  }
+
+  function dealChunkUrl(entry, needFull) {
+    return "data/trades/" + entry.s + (needFull ? "" : "-r3") + ".json";
+  }
+  function ensureDealChunk(entry, needFull) {
+    var fullKey = entry.s, r3Key = entry.s + "-r3";
+    var f = lazyDeals[fullKey];
+    if (f && (f.status === "ok" || f.status === "loading")) return;
+    var key = needFull ? fullKey : r3Key;
+    if (lazyDeals[key]) return;
+    lazyDeals[key] = { status: "loading" };
+    var url = dealChunkUrl(entry, needFull);
+    if (typeof fetch !== "function") { lazyDeals[key] = { status: "error", err: "no fetch" }; return; }
+    fetch(url, { cache: "force-cache" }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function (data) {
+      lazyDeals[key] = { status: "ok", data: data, prep: prepareDistrictDeals(data) };
+      if (state.cat === "trade" && state.tView === "deals") render();
+    }).catch(function (err) {
+      lazyDeals[key] = { status: "error", err: String(err) };
+      if (state.cat === "trade" && state.tView === "deals") render();
+    });
+  }
+  function retryDealChunk() {
+    var entry = state.tGu !== "all" ? districtEntry(state.tRegion, state.tGu) : null;
+    if (!entry) return;
+    var per = tradePeriodInfo(), needFull = dealChunkNeedsFull(per);
+    delete lazyDeals[needFull ? entry.s : entry.s + "-r3"];
+    render();
+  }
+
+  function dealPickerHtml() {
+    var list = (TRADE_DATA.districts || []).filter(function (d) { return state.tRegion === "all" || d.g === state.tRegion; });
+    var seoul = list.filter(function (d) { return d.g === "서울"; });
+    var other = list.filter(function (d) { return d.g !== "서울"; });
+    function grid(arr) {
+      return '<div class="deal-pick-grid">' + arr.map(function (d) {
+        return '<button type="button" class="deal-pick-btn" data-pick-gu="' + esc(d.d) + '" data-pick-group="' + esc(d.g) + '">' +
+          esc(d.d) + '<b>' + numComma(d.n) + '건</b></button>';
+      }).join("") + '</div>';
+    }
+    var h = '<section class="deal-pick" aria-label="구·시 선택">' +
+      '<h3>🏙️ 구·시를 누르면 그 구의 2026년 실거래 전체를 불러옵니다</h3>' +
+      '<p class="deal-pick-sub">국토부 실거래가 공개 자료 2026.1.1~12.18 계약 · 거래 해제 제외 · 구별 정적 파일 지연 로드</p>';
+    if (seoul.length) h += (other.length ? '<p class="deal-pick-g">서울 25개 구</p>' : '') + grid(seoul);
+    if (other.length) h += '<p class="deal-pick-g">경기·인천</p>' + grid(other);
+    h += '</section>';
+    return h;
+  }
+
+  function renderDealRow(r) {
+    var p = r.chgPct;
+    var badge = (p === null || p === undefined) ? "" :
+      '<span class="t-chg ' + tradeCls(p) + '">' + (p > 0 ? "▲" : p < 0 ? "▼" : "•") + ' ' + pctTxt(p) + '</span>';
+    var attrs = r.tid ? (' data-trade-id="' + esc(r.tid) + '"') : (' data-ci="' + r.ci + '"');
+    return '<article class="deal-row"' + attrs + ' role="button" tabindex="0" aria-label="' +
+        esc(r.name) + ' ' + esc(dateDots(r.date)) + ' ' + esc(wonLabel(r.price)) + ' 거래 · 단지 상세 열기">' +
+      '<div class="dr-top"><span class="dr-date">' + esc(dateDots(r.date)) + '</span>' +
+        '<span class="dr-tag">' + esc(tradeAreaTxt(r)) + '</span><span class="dr-tag">' + r.floor + '층</span>' +
+        (r.dong ? '<span class="dr-dong">' + esc(r.dong) + '</span>' : '') + '</div>' +
+      '<div class="dr-name">' + esc(r.name) + '</div>' +
+      '<div class="dr-price">' + esc(wonLabel(r.price)) + '</div>' +
+      '<div class="dr-badges">' + badge + '</div>' +
+    '</article>';
+  }
+
+  function renderDealList(per, rows, opts) {
+    opts = opts || {};
+    var total = rows.length;
+    var shown = Math.min(total, state.tPage || DEAL_PAGE);
+    var rest = total - shown;
+    var html = "";
+    if (opts.picker) html += dealPickerHtml();
+    if (opts.error) html += '<div class="deal-msg deal-msg--err" role="alert"><strong>⚠️ ' + esc(opts.error.d) + ' 전체 실거래 데이터를 불러오지 못했어요.</strong>' +
+      '<small>인터넷 연결이 끊겼거나 오프라인에서 연 경우입니다. 지금은 대표 단지 거래만 보여드려요.</small>' +
+      '<button type="button" class="deal-retry" id="dealRetryBtn">다시 시도</button></div>';
+    else if (opts.picker) html += '<p class="dr-note">💡 구·시를 고르면 그 구의 국토부 2026 실거래 전체를 불러옵니다. 지금은 대표 단지 ' + trades.length + '곳의 개별 거래를 먼저 보여드려요.</p>';
+    if (state.tHouse !== "all") html += '<p class="dr-note">세대수 필터(500·1,000세대+)는 세대수 정보가 확인된 대표 단지 거래에만 적용됩니다.</p>';
+    if (!total) {
+      html += '<div class="deal-msg" role="status"><strong>' + esc(per.label) + ' 조건에 맞는 개별 거래가 없어요.</strong><small>거래기간을 「2026 전체」로 바꾸거나 필터를 초기화해 보세요.</small></div>';
+    } else {
+      html += '<div class="deals-list">' + rows.slice(0, shown).map(renderDealRow).join("") + '</div>';
+    }
+    els.cards.className = "cards cards-deals";
+    els.cards.innerHTML = html;
+    els.moreWrap.innerHTML = rest > 0
+      ? '<button type="button" class="more-btn" id="dealMoreBtn">더 보기 (남은 ' + rest + '건) ▾</button>'
+      : "";
+    var mb = document.getElementById("dealMoreBtn");
+    if (mb) mb.addEventListener("click", function () { state.tPage = (state.tPage || DEAL_PAGE) + DEAL_PAGE; render(); });
+    var label;
+    if (opts.error) label = opts.error.d + " · 불러오기 실패 (대표 단지 기준 " + total + "건)";
+    else if (opts.entry) label = opts.entry.d + " · " + per.label + " 개별 거래 " + total + "건" + (rest > 0 ? " · " + shown + "건 표시" : "");
+    else label = "대표 단지 " + trades.length + "곳 개별 거래 " + total + "건" + (rest > 0 ? " · " + shown + "건 표시" : "");
+    els.resultCount.textContent = label;
+  }
+
+  function renderDeals() {
+    var per = tradePeriodInfo();
+    var entry = state.tGu !== "all" ? districtEntry(state.tRegion, state.tGu) : null;
+    els.empty.classList.remove("show");
+    els.empty.textContent = "";
+
+    /* 1) 구/시 미선택 — 대표 단지 인라인 거래를 즉시 표시 + 구 선택 피커 */
+    if (!entry) {
+      activeDealPrep = null;
+      var baseRows = sortDealRows(baseDealRows(per).filter(function (r) { return dealPassesBase(r, per); }));
+      els.boardTitle.textContent = "📊 실거래 · " + (state.tRegion === "all" ? "" : state.tRegion + " · ") + per.label + " · " + tradeSortLabel(state.tSort) + " · 개별 거래";
+      renderDealList(per, baseRows, { base: true, picker: true });
+      return;
+    }
+
+    els.boardTitle.textContent = "📊 실거래 · " + state.tRegion + " " + state.tGu + " · " + per.label + " · " + tradeSortLabel(state.tSort) + " · 개별 거래";
+    var needFull = dealChunkNeedsFull(per);
+    var f = lazyDeals[entry.s], r3 = lazyDeals[entry.s + "-r3"];
+    var ready = (f && f.status === "ok") ? f : ((!needFull && r3 && r3.status === "ok") ? r3 : null);
+
+    if (ready) {
+      activeDealPrep = ready.prep;
+      var rows = sortDealRows(ready.prep.rows.filter(function (r) { return dealPassesRow(r, per); }));
+      renderDealList(per, rows, { entry: entry });
+      return;
+    }
+
+    var key = needFull ? entry.s : entry.s + "-r3";
+    var stt = lazyDeals[key];
+    if (stt && stt.status === "error") {
+      activeDealPrep = null;
+      var fb = sortDealRows(baseDealRows(per).filter(function (r) { return r.district === entry.d && dealPassesBase(r, per); }));
+      renderDealList(per, fb, { base: true, error: entry, entry: null });
+      return;
+    }
+    if (!stt) { ensureDealChunk(entry, needFull); }
+    activeDealPrep = null;
+    els.cards.className = "cards cards-deals";
+    els.cards.innerHTML = '<div class="deal-msg deal-msg--load" role="status" aria-live="polite">' +
+      '<span class="deal-spin" aria-hidden="true"></span>' +
+      '<strong>' + esc(entry.d) + ' ' + esc(per.label) + ' 실거래를 불러오는 중…</strong>' +
+      '<small>국토부 실거래가 공개 자료 · 구별 파일 약 ' + Math.max(1, Math.round((needFull ? entry.b : entry.b3) / 1024)) + 'KB</small></div>';
+    els.moreWrap.innerHTML = "";
+    els.resultCount.textContent = entry.d + " 실거래 불러오는 중…";
+  }
+
+  /* 개별 거래 행 클릭 → 대표 단지는 기존 상세(지도·역·이력), 그 밖은 거래 이력 상세 */
+  function activateDealRow(el) {
+    var tid = el.getAttribute("data-trade-id");
+    if (tid && tradeMap[tid]) { openDetail(tid); return; }
+    var ci = parseInt(el.getAttribute("data-ci"), 10);
+    if (!isNaN(ci) && activeDealPrep) openDistrictComplexDetail(activeDealPrep, ci);
+  }
+  function openDistrictComplexDetail(prep, ci) {
+    if (!detailRoot) return;
+    dtLastFocus = document.activeElement;
+    detailRoot.innerHTML = dtDealComplexBodyHtml(prep, ci);
+    detailRoot.classList.add("open");
+    detailRoot.setAttribute("aria-hidden", "false");
+    document.body.classList.add("dt-open");
+    dtOpen = true;
+    var body = detailRoot.querySelector(".dt-body");
+    if (body) body.scrollTop = 0;
+    var sheet = detailRoot.querySelector(".dt-sheet");
+    if (sheet && sheet.focus) { try { sheet.focus({ preventScroll: true }); } catch (e) { sheet.focus(); } }
+  }
+  function dtDealComplexBodyHtml(prep, ci) {
+    var c = prep.complexes[ci] || { name: "", dong: "", built: 0, road: "" };
+    var list = prep.byComplex[ci] || [];
+    var n = list.length;
+    var prices = list.map(function (r) { return r.price; }).sort(function (a, b) { return a - b; });
+    var med = n ? (n % 2 ? prices[(n - 1) / 2] : Math.round((prices[n / 2 - 1] + prices[n / 2]) / 2)) : 0;
+    var latest = list[0] || null;
+    var meta = prep.meta || {};
+    var rows = list.map(function (r, i) {
+      return '<tr' + (i === 0 ? ' class="is-latest"' : '') + '><td class="num">' + esc(dateDots(r.date)) + '</td>' +
+        '<td class="num">' + esc(tradeAreaTxt(r)) + '</td><td class="num">' + r.floor + '층</td>' +
+        '<td class="num">' + esc(wonLabel(r.price)) + '</td></tr>';
+    }).join("");
+    var gname = meta.group || "";
+    return '<div class="dt-bg" data-dt-close="1"></div>' +
+      '<section class="dt-sheet" role="dialog" aria-modal="true" aria-labelledby="dtTitle" tabindex="-1">' +
+        '<header class="dt-head">' +
+          '<div class="dt-eyebrow">' +
+            '<span class="cat-tag cat-trade">실거래 · ' + esc(gname + " " + (meta.district || "")) + '</span>' +
+            '<span style="font-weight:700;color:#475569">· ' + esc(c.name) + ' · ' + esc(meta.asOf || "") + ' 기준</span>' +
+          '</div>' +
+          '<h2 class="dt-title" id="dtTitle">' + esc(c.name) + '</h2>' +
+          '<p class="dt-headline">' + (latest ? esc(dateDots(latest.date)) + ' ' + latest.floor + '층 ' + esc(wonLabel(latest.price)) + ' 계약 · 2026년 ' + n + '건' : '') + '</p>' +
+          '<button type="button" class="dt-close" data-dt-close="1" aria-label="실거래 상세 닫기">✕</button>' +
+        '</header>' +
+        '<div class="dt-body">' +
+          '<section class="dt-sec"><h4><span class="ic">📍</span>단지 개요</h4>' +
+            '<dl class="dt-kv">' +
+              '<div><dt>지역</dt><dd>' + esc(gname + " " + (meta.district || "") + " " + c.dong) + '</dd></div>' +
+              '<div><dt>도로명</dt><dd>' + esc(c.road || "공개 자료에 없음") + '</dd></div>' +
+              '<div><dt>건축년도</dt><dd>' + esc(c.built ? c.built + "년" : "공개 자료에 없음") + '</dd></div>' +
+              '<div><dt>2026년 거래</dt><dd>' + n + '건</dd></div>' +
+            '</dl>' +
+            '<p class="dt-note">이 단지는 위치 지도·주변 역·세대수 정보가 확인된 대표 단지가 아니어서 국토부 실거래 기록과 기본 정보(건축년도·도로명)만 보여드립니다. 대표 단지의 지도·주변 역은 「단지별」 보기에서 확인하세요.</p>' +
+          '</section>' +
+          '<section class="dt-sec"><h4><span class="ic">🏷️</span>2026년 실거래 전체 · ' + n + '건</h4>' +
+            '<div class="dt-stats">' +
+              '<div class="dt-stat"><span>거래</span><strong>' + n + '건</strong></div>' +
+              '<div class="dt-stat"><span>중앙값</span><strong>' + esc(wonLabel(med)) + '</strong></div>' +
+              '<div class="dt-stat"><span>최저가</span><strong>' + esc(wonLabel(prices[0] || 0)) + '</strong></div>' +
+              '<div class="dt-stat"><span>최고가</span><strong>' + esc(wonLabel(prices[n - 1] || 0)) + '</strong></div>' +
+            '</div>' +
+            (n ? '<div class="dt-tablewrap scroll"><table class="dt-table dt-trade-table">' +
+              '<colgroup><col style="width:27%"><col style="width:19%"><col style="width:15%"><col style="width:39%"></colgroup>' +
+              '<thead><tr><th>계약일</th><th>전용</th><th>층</th><th>거래금액</th></tr></thead><tbody>' + rows + '</tbody></table></div>' : '') +
+            '<p class="dt-note">국토부 실거래가 공개 자료(2026-01-01~' + esc(meta.asOf || "") + ' 계약 · 거래 해제 제외) 기준입니다. 신고 정정·해제로 달라질 수 있습니다.</p>' +
+          '</section>' +
+          '<section class="dt-sec"><h4><span class="ic">🔗</span>출처 · 면책</h4>' +
+            '<p class="dt-legal"><strong>국토부 실거래가 등 공개 자료 기준이며 동·향·임대차 승계 등 개별 매물 조건은 포함되지 않습니다. 투자 판단의 최종 책임은 본인에게 있습니다.</strong></p>' +
+            '<p class="dt-src">출처: 국토교통부 실거래가 공개시스템 조건별 자료제공(2026-01-01~2026-12-18 계약 · 2026-12-18 조회 · 거래 해제 제외)<br>기준일 ' + esc(HUB_DATA.updatedLabel) + '</p>' +
+          '</section>' +
+        '</div>' +
+      '</section>';
+  }
+
+  /* 단지별 카드 안에서 펼치는 기간 내 개별 거래 줄 */
+  function tradeDealLines(list) {
+    var out = [];
+    for (var i = 0; i < list.length; i++) {
+      var r = list[i], pv = list[i + 1];
+      var chg = (pv && pv.price) ? (r.price - pv.price) / pv.price * 100 : null;
+      var badge = chg === null ? "" : '<span class="t-chg ' + tradeCls(chg) + '">' + (chg > 0 ? "▲" : chg < 0 ? "▼" : "•") + ' ' + Math.abs(chg).toFixed(2) + '%</span>';
+      out.push('<div class="t-deal-line' + (i === 0 ? " is-latest" : "") + '">' +
+        '<span class="tdl-date">' + esc(dateDots(r.date)) + '</span>' +
+        '<span class="tdl-area">' + esc(tradeAreaTxt(r)) + ' · ' + r.floor + '층</span>' +
+        '<b>' + esc(wonLabel(r.price)) + '</b>' + badge + '</div>');
+    }
+    return out.join("");
   }
 
   function tradeChipRow(label, key, chips, current) {
@@ -13771,6 +17364,10 @@ HUB_DATA.nearStations = {
     bar.innerHTML =
       '<div class="tf-head"><span class="tf-title">🔎 조건으로 찾기</span><span class="tf-src">국토부 실거래가 공개 자료 · 2026.1.1~12.18 계약</span>' +
         (dirty ? '<button type="button" class="tf-reset" id="tradeResetBtn">필터 초기화</button>' : '') + '</div>' +
+      '<div class="tf-view" role="tablist" aria-label="실거래 보기 방식">' +
+        '<button type="button" class="tview" role="tab" data-tview="complex" aria-selected="' + (state.tView !== "deals" ? "true" : "false") + '">🏢 단지별 <span>' + trades.length + '곳</span></button>' +
+        '<button type="button" class="tview" role="tab" data-tview="deals" aria-selected="' + (state.tView === "deals" ? "true" : "false") + '">🧾 개별 거래 전체</button>' +
+      '</div>' +
       tradeChipRow("지역", "tRegion", TRADE_REGION_CHIPS, state.tRegion) +
       tradeGuRow() +
       tradePeriodRow() +
@@ -13787,11 +17384,20 @@ HUB_DATA.nearStations = {
         var key = btn.getAttribute("data-tkey"), val = btn.getAttribute("data-tval");
         if (key === "tRegion" && val !== state.tRegion) state.tGu = "all";
         state[key] = val;
+        state.tPage = 20; state.tExpanded = "";
+        render();
+      });
+    });
+    Array.prototype.forEach.call(bar.querySelectorAll(".tview"), function (btn) {
+      btn.addEventListener("click", function () {
+        var v = btn.getAttribute("data-tview");
+        if (v === state.tView) return;
+        state.tView = v; state.tExpanded = ""; state.tPage = 20;
         render();
       });
     });
     var monSel = document.getElementById("tradeMonth");
-    if (monSel) monSel.addEventListener("change", function () { state.tPeriod = monSel.value || "ytd"; render(); });
+    if (monSel) monSel.addEventListener("change", function () { state.tPeriod = monSel.value || "ytd"; state.tPage = 20; state.tExpanded = ""; render(); });
     var guSel = document.getElementById("tradeGu");
     if (guSel) guSel.addEventListener("change", function () {
       var v = guSel.value;
@@ -13802,16 +17408,18 @@ HUB_DATA.nearStations = {
         state.tRegion = parts[0];
         state.tGu = parts[1];
       }
+      state.tPage = 20; state.tExpanded = "";
       render();
     });
     var sel = document.getElementById("tradeSort");
-    if (sel) sel.addEventListener("change", function () { state.tSort = sel.value; render(); });
+    if (sel) sel.addEventListener("change", function () { state.tSort = sel.value; state.tPage = 20; render(); });
     var rst = document.getElementById("tradeResetBtn");
     if (rst) rst.addEventListener("click", function () { resetTradeFilters(); render(); });
   }
 
   function renderTrades() {
     renderTradeBar();
+    if (state.tView === "deals") { renderDeals(); syncTradeUrl(); return; }
     var per = tradePeriodInfo();
     var pairs = sortTradePairs(tradePairs());
     var zero = tradeZeroCount();
@@ -13835,6 +17443,7 @@ HUB_DATA.nearStations = {
       : "전체 " + trades.length + "곳 중 " + pairs.length + "곳";
     if (zero) cnt += " · 기간 거래 0건 " + zero + "곳 제외";
     els.resultCount.textContent = cnt;
+    syncTradeUrl();
   }
 
   /* ---------- 전체 탭: 주제별 핵심 3건 + 전체 보기 버튼 ---------- */
@@ -13899,6 +17508,7 @@ HUB_DATA.nearStations = {
     els.empty.textContent = "검색 결과가 없어요. 다른 키워드로 검색해 보세요.";
     els.boardTitle.textContent = "🔎 ‘" + q + "’ 검색 결과";
     els.resultCount.textContent = "전체 " + (items.length + trades.length) + "개 중 " + total + "개";
+    syncTradeUrl();
   }
 
   function render() {
@@ -13966,6 +17576,7 @@ HUB_DATA.nearStations = {
         ? "전체 " + (cat === "trade" ? trades.length : items.length) + "개 중 " + list.length + "개"
         : "총 " + items.length + "개 항목";
     }
+    syncTradeUrl();
   }
 
   function renderUrgent() {
@@ -14514,6 +18125,26 @@ HUB_DATA.nearStations = {
     var t = e.target;
     if (!t || !t.closest) return;
     if (t.closest("[data-dt-close]")) { e.preventDefault(); closeDetail(); return; }
+    var texp = t.closest("[data-t-expand]");
+    if (texp) {
+      e.preventDefault();
+      var exid = texp.getAttribute("data-t-expand");
+      state.tExpanded = (state.tExpanded === exid ? "" : exid);
+      render();
+      return;
+    }
+    var dpick = t.closest("[data-pick-gu]");
+    if (dpick) {
+      e.preventDefault();
+      state.tRegion = dpick.getAttribute("data-pick-group") || state.tRegion;
+      state.tGu = dpick.getAttribute("data-pick-gu");
+      state.tPage = 20; state.tExpanded = "";
+      render();
+      return;
+    }
+    if (t.closest("#dealRetryBtn")) { e.preventDefault(); retryDealChunk(); return; }
+    var drow = t.closest(".deal-row");
+    if (drow) { e.preventDefault(); activateDealRow(drow); return; }
     var dbtn = t.closest("[data-detail]");
     if (dbtn) { e.preventDefault(); openDetail(dbtn.getAttribute("data-detail")); return; }
     var cmain = t.closest(".card-detailable .card-main");
@@ -14531,6 +18162,10 @@ HUB_DATA.nearStations = {
         e.preventDefault();
         openDetail(cardEl.getAttribute("data-id"));
       }
+    }
+    if ((e.key === "Enter" || e.key === " ") && e.target && e.target.classList && e.target.classList.contains("deal-row")) {
+      e.preventDefault();
+      activateDealRow(e.target);
     }
   });
 
