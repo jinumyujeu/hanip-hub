@@ -17175,14 +17175,14 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
     els.cards.className = "cards cards-deals";
     els.cards.innerHTML = html;
     els.moreWrap.innerHTML = rest > 0
-      ? '<button type="button" class="more-btn" id="dealMoreBtn">더 보기 (남은 ' + rest + '건) ▾</button>'
+      ? '<button type="button" class="more-btn" id="dealMoreBtn">더 보기 (남은 ' + numComma(rest) + '건) ▾</button>'
       : "";
     var mb = document.getElementById("dealMoreBtn");
     if (mb) mb.addEventListener("click", function () { state.tPage = (state.tPage || DEAL_PAGE) + DEAL_PAGE; render(); });
     var label;
-    if (opts.error) label = opts.error.d + " · 불러오기 실패 (대표 단지 기준 " + total + "건)";
-    else if (opts.entry) label = opts.entry.d + " · " + per.label + " 개별 거래 " + total + "건" + (rest > 0 ? " · " + shown + "건 표시" : "");
-    else label = "대표 단지 " + trades.length + "곳 개별 거래 " + total + "건" + (rest > 0 ? " · " + shown + "건 표시" : "");
+    if (opts.error) label = opts.error.d + " · 불러오기 실패 (대표 단지 기준 " + numComma(total) + "건)";
+    else if (opts.entry) label = opts.entry.d + " · " + per.label + " 개별 거래 " + numComma(total) + "건" + (rest > 0 ? " · " + shown + "건 표시" : "");
+    else label = "대표 단지 " + trades.length + "곳 개별 거래 " + numComma(total) + "건" + (rest > 0 ? " · " + shown + "건 표시" : "");
     els.resultCount.textContent = label;
   }
 
