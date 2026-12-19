@@ -1530,6 +1530,39 @@
     .mv-card-btn:active{transform:translateY(1px)}
     .mv-card-note{margin:6px 0 0;font-size:10.2px;font-weight:600;color:#64748b;line-height:1.45;word-break:keep-all}
     @media(min-width:820px){.mv-map{height:min(68vh,640px)}}
+
+    /* ---------- 🛒 실전팩 v2 배너 (계산기 결과 아래 · 부동산 탭 하단) ---------- */
+    .pack-ad{display:flex;flex-direction:column;gap:10px;margin:18px 0 0;padding:13px 14px 13px 16px;border:1px solid rgba(15,107,74,.2);border-left:4px solid #0f6b4a;border-radius:14px;background:linear-gradient(135deg,#fbf7ec 0%,#f1f7f2 100%);box-shadow:0 1px 2px rgba(15,23,42,.04),0 10px 22px -16px rgba(15,107,74,.5);color:#0b1f3a;min-width:0}
+    .pack-ad[hidden]{display:none!important}
+    .pack-ad .pa-tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+    .pack-ad .pa-k{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;letter-spacing:.08em;color:#0f6b4a;line-height:1.4}
+    .pack-ad .pa-t{margin:0;font-size:15.5px;font-weight:800;letter-spacing:-.02em;line-height:1.35;color:#0b3d2e;word-break:keep-all}
+    .pack-ad .pa-s{margin:0;font-size:12px;font-weight:600;line-height:1.5;color:#475569;word-break:keep-all}
+    .pack-ad .pa-n{margin:1px 0 0;font-size:10.5px;font-weight:600;line-height:1.4;color:#7a8699}
+    .pack-ad .pa-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:42px;padding:10px 15px;border:0;border-radius:10px;background:#0f6b4a;color:#fbf7ec;font-size:13px;font-weight:800;letter-spacing:-.01em;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer;box-shadow:0 6px 14px -8px rgba(15,107,74,.7);transition:background .15s,transform .12s}
+    .pack-ad .pa-btn:hover{background:#0b573c}
+    .pack-ad .pa-btn:active{transform:translateY(1px)}
+    @media(min-width:560px){
+      .pack-ad{flex-direction:row;align-items:center;justify-content:space-between;gap:16px}
+      .pack-ad .pa-btn{flex:none}
+    }
+    /* 부동산 탭 하단용: 컴팩트(모바일 스크롤 부담 최소) — 400px 이상은 왼쪽 문구·오른쪽 버튼 1줄 */
+    .pack-ad.pack-ad--slim{margin:12px 0 0;padding:10px 11px 10px 14px;gap:8px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+    .pack-ad--slim .pa-tx{gap:1px}
+    .pack-ad--slim .pa-k{font-size:10px}
+    .pack-ad--slim .pa-t{font-size:13.5px}
+    .pack-ad--slim .pa-s{font-size:11.2px}
+    .pack-ad--slim .pa-n{font-size:10px}
+    .pack-ad--slim .pa-btn{min-height:38px;padding:8px 12px;font-size:11.8px}
+    @media(min-width:380px){
+      .pack-ad.pack-ad--slim{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;row-gap:0;align-items:center}
+      .pack-ad--slim .pa-tx{grid-column:1;grid-row:1}
+      .pack-ad--slim .pa-btn{grid-column:2;grid-row:1;justify-self:end}
+    }
+    /* #tradeCalc(계산기) 안에서는 링크 기본 스타일(골드·밑줄)을 덮어쓴다 */
+    #tradeCalc .pack-ad a.pa-btn{color:#fbf7ec;border:0;border-bottom:0;text-decoration:none}
+    #tradeCalc .pack-ad a.pa-btn:hover{color:#ffffff}
+    #tradeCalc .pack-ad a.pa-btn:focus-visible{outline:2px solid #0f6b4a;outline-offset:2px}
   </style>
 </head>
 <body>
@@ -1623,6 +1656,17 @@
     <div class="more-wrap" id="moreWrap"></div>
     <p class="empty" id="empty">검색 결과가 없어요. 다른 키워드로 검색하거나 카테고리를 바꿔 보세요.</p>
   </section>
+
+  <!-- 🛒 실전팩 v2 컴팩트 배너 (부동산 탭 목록 하단 전용 · JS가 표시 여부 제어) -->
+  <aside class="pack-ad pack-ad--slim" id="packBannerBoard" aria-label="내 집 마련 계약·자금·특약 실전팩 안내" hidden>
+    <div class="pa-tx">
+      <span class="pa-k">🛒 실전팩 v2</span>
+      <strong class="pa-t">계약금 보내기 전 10분 체크</strong>
+      <p class="pa-s">특약 문구 18종 · 체크리스트 60+ · 자동계산 엑셀 4시트 (2026.12.19 기준)</p>
+      <p class="pa-n">참고용 정보 자료 · 포스타입에서 구매</p>
+    </div>
+    <a class="pa-btn" href="https://www.postype.com/@budongsan-hanip/post/23920599" target="_blank" rel="noopener noreferrer">실전팩 보기 · 4,900원 →</a>
+  </aside>
 
   <!-- SNS band -->
   <section class="sns-band" aria-labelledby="snsTitle">
@@ -2077,6 +2121,17 @@
 
     </div>
   </section>
+
+  <!-- ================= 🛒 실전팩 v2 배너 (매매·DSR 계산기 결과 바로 아래) ================= -->
+  <aside class="pack-ad" id="packBannerCalc" aria-label="내 집 마련 계약·자금·특약 실전팩 안내">
+    <div class="pa-tx">
+      <span class="pa-k">🛒 실전팩 v2</span>
+      <strong class="pa-t">계약금 보내기 전 10분 체크</strong>
+      <p class="pa-s">특약 문구 18종 · 체크리스트 60+ · 자동계산 엑셀 4시트 (2026.12.19 기준)</p>
+      <p class="pa-n">참고용 정보 자료 · 포스타입에서 구매</p>
+    </div>
+    <a class="pa-btn" href="https://www.postype.com/@budongsan-hanip/post/23920599" target="_blank" rel="noopener noreferrer">실전팩 보기 · 4,900원 →</a>
+  </aside>
 
   <!-- ================= 체크리스트 (쿠팡 파트너스 슬롯) ================= -->
   <section class="tc-card tc-check-card" aria-label="내 집 마련 이사 체크리스트">
@@ -16563,7 +16618,8 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
     mapView: document.getElementById("mapView"),
     calcView: document.getElementById("calcView"),
     tradeCalc: document.getElementById("tradeCalc"),
-    calcBanner: document.getElementById("calcBanner")
+    calcBanner: document.getElementById("calcBanner"),
+    packBannerBoard: document.getElementById("packBannerBoard")
   };
 
   var items = HUB_DATA.items.slice().sort(function (a, b) { return a.order - b.order; });
@@ -16740,6 +16796,13 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
     if (els.calcView) els.calcView.hidden = !(p === "calc" && s === "movein");
     state.view = isMap ? "map" : (isBoard ? "board" : (s === "movein" ? "calc" : "tradecalc"));
     document.body.setAttribute("data-view", state.view);
+    syncPackBanner();
+  }
+
+  /* 🛒 실전팩 v2 컴팩트 배너: 부동산 탭 목록 하단에서만 표시(검색 중·지도 탭·다른 탭은 숨김) */
+  function syncPackBanner() {
+    if (!els.packBannerBoard) return;
+    els.packBannerBoard.hidden = !(state.pillar === "realestate" && state.sub !== "map" && !state.q.trim());
   }
 
   /* 주소를 현재 위치와 맞춰 둡니다(공유·뒤로가기 대응) */
@@ -18156,6 +18219,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
   }
 
   function render() {
+    syncPackBanner();
     if (state.pillar === "realestate" && state.sub === "map") { mapEnter(); return; }
     var q = state.q.trim();
     if (els.quickServices) els.quickServices.hidden = !(state.pillar === "home" && !q);
