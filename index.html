@@ -1819,6 +1819,66 @@
       .yt-title{font-size:20px}
       .yt-mini-n{font-size:23px}
     }
+    /* ---------- 🧮 v13: STEP 1 · 내 조건 입력(최상단 필수 3종) + 선택 단지 배지 + 실거래→계산기 직결 ---------- */
+    #tradeCalc .tc-step1{margin-top:14px;background:var(--surface);border:1.5px solid var(--accent);border-radius:var(--r);padding:var(--pad);box-shadow:0 12px 30px -22px rgba(185,138,38,.6)}
+    #tradeCalc .tc-step1-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+    #tradeCalc .tc-step1-tt{display:flex;flex-direction:column;gap:1px;min-width:0}
+    #tradeCalc .tc-step1-k{font-family:var(--f-num);font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--accent)}
+    #tradeCalc .tc-step1-tt h2{font-size:15px;font-weight:800;letter-spacing:-.01em;color:var(--ink);line-height:1.3}
+    #tradeCalc .tc-step1-n{flex:none;font-family:var(--f-num);font-size:10px;font-weight:700;color:var(--accent-ink);background:var(--accent);border-radius:999px;padding:4px 9px;white-space:nowrap;letter-spacing:.02em}
+    #tradeCalc .tc-picked{display:flex;align-items:center;gap:7px;margin:9px 0 2px;padding:7px 7px 7px 11px;border-radius:11px;background:linear-gradient(180deg,rgba(232,184,87,.22),rgba(232,184,87,.08));border:1px solid var(--accent)}
+    #tradeCalc .tc-picked[hidden]{display:none}
+    #tradeCalc .tc-picked-ic{flex:none;font-size:14px;line-height:1}
+    #tradeCalc .tc-picked-tx{flex:1 1 auto;min-width:0;font-size:12.5px;font-weight:800;color:var(--gold-ink);line-height:1.4;word-break:keep-all;font-variant-numeric:tabular-nums}
+    #tradeCalc .tc-picked-tx .tc-pk-pr,#tradeCalc .tc-picked-tx .tc-pk-ar{white-space:nowrap}
+    #tradeCalc .tc-picked-x{flex:none;width:32px;height:32px;border-radius:50%;background:var(--surface);border:1px solid var(--line);color:var(--ink-3);font-size:12px;font-weight:800;line-height:1;display:grid;place-items:center;cursor:pointer}
+    #tradeCalc .tc-req{display:inline-flex;align-items:center;margin-left:5px;padding:1px 6px;border-radius:999px;background:rgba(185,138,38,.14);color:var(--accent);font-family:var(--f-num);font-size:9.5px;font-weight:700;letter-spacing:.02em;vertical-align:1px}
+    #tradeCalc .tc-step1 .tc-field{padding:9px 0}
+    #tradeCalc .tc-step1 .tc-field:first-child{padding-top:6px}
+    #tradeCalc .tc-step1 .tc-field:last-child{padding-bottom:0;border-bottom:0}
+    #tradeCalc .tc-step1-note{margin-top:8px;font-size:11px;color:var(--ink-3);line-height:1.5}
+    #tradeCalc .tc-card-note{margin:-6px 0 10px;font-size:11.5px;color:var(--ink-3);line-height:1.5}
+    #tradeCalc .tc-card-note b{color:var(--gold-ink);font-weight:700}
+    @media (min-width:880px){
+      #tradeCalc .tc-step1-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 20px}
+      #tradeCalc .tc-step1 .tc-field{border-bottom:0;border-top:0;padding:8px 0}
+      #tradeCalc .tc-step1 .tc-field + .tc-field{border-left:1px dashed var(--line);padding-left:20px}
+      #tradeCalc .tc-panel .tc-col-results{order:0}
+    }
+    @media (max-width:879px){
+      #tradeCalc .tc-panel .tc-col-results{order:-1}
+      /* 모바일: 보드 안에서는 상단 .tc-bar 가 제목·기준일을 담고 있어 중복 헤더를 접는다 → 결과가 첫 화면 가까이 */
+      #tradeCalc .tc-top{display:none}
+      #tradeCalc .tc-bar{margin-top:8px}
+      #tradeCalc .tc-step1{margin-top:10px;padding:15px 15px 14px}
+    }
+    /* 🧮 v13 실거래·지도·상세 → 계산기 직결 버튼 */
+    .cta-calc{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:40px;padding:8px 13px;border-radius:9px;font-family:inherit;font-size:13px;font-weight:800;letter-spacing:-.01em;color:#7a5510;background:linear-gradient(180deg,#fbf0d2,#f7e6bd);border:1px solid #d8b257;cursor:pointer;transition:background .15s,border-color .15s}
+    .cta-calc:hover{background:#f5dca0;border-color:#b98a26}
+    .t-deal-line{grid-template-columns:auto minmax(0,1fr) auto auto;gap:2px 4px;padding:7px 8px}
+    .t-deal-line .tdl-date{font-size:11.2px;letter-spacing:-.03em}
+    .t-deal-line .tdl-area{font-size:11px;min-width:0;overflow:hidden;text-overflow:ellipsis}
+    .t-deal-line .t-chg{font-size:10.2px;padding:2px 5px}
+    .t-deal-line .tdl-price-btn{display:inline-flex;align-items:center;gap:2px;padding:2px 3px;margin:-2px -3px;border-radius:6px;border:1px dashed transparent;cursor:pointer;font:inherit;color:var(--navy);white-space:nowrap}
+    .t-deal-line .tdl-price-btn:hover,.t-deal-line .tdl-price-btn:focus-visible{border-color:#d8b257;background:#fff8e6}
+    .t-deal-line .tdl-price-btn b{font-weight:800;font-size:11.6px;color:var(--navy);white-space:nowrap}
+    .t-deal-line .tdl-ic{font-size:10px;line-height:1}
+    @media (max-width:380px){
+      .t-deal-line{gap:2px 3px;padding:7px 6px}
+      .t-deal-line .tdl-date{font-size:10.8px}
+      .t-deal-line .tdl-area{font-size:10.6px}
+      .t-deal-line .tdl-price-btn b{font-size:11px}
+      .t-deal-line .tdl-ic{display:none}
+      .t-deal-line .t-chg{font-size:9.8px;padding:2px 4px}
+    }
+    .deal-row .dr-calc-btn{display:inline-flex;align-items:center;gap:3px;padding:5px 8px;border-radius:8px;border:1px solid #d8b257;background:#fff8e6;color:#7a5510;font:inherit;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
+    .deal-row .dr-calc-btn:hover{background:#f7e6bd}
+    .mv-gm-act{flex-wrap:wrap}
+    .mv-gm-btn--calc{flex:1 1 100%;background:linear-gradient(180deg,#fbf0d2,#f2d998);color:#5c420c;border-color:#c9a24a}
+    .mv-card-btn--calc{margin-top:8px;background:linear-gradient(180deg,#fbf0d2,#f2d998);color:#5c420c;box-shadow:0 4px 12px rgba(185,138,38,.22)}
+    .mv-card-btn--calc + .mv-card-btn{margin-top:6px}
+    button.dt-btn{border:0;cursor:pointer}
+
   </style>
 </head>
 <body>
@@ -1962,6 +2022,7 @@
        · v10: 부동산 > 실거래 분석 > 🗺️ 지도 하위 탭 (?tab=realestate&rsub=trades&tview=map)
        · 예전 주소 ?tab=map · ?tab=realestate&rsub=map 자동 연결 · 외부 차단 환경 폴백 카드(#mvFallback)
        · v12: 미니앱 지도 탭은 피클 네이티브 구글지도 iframe(#mvGoogleMap, embed/googlemap/{lat},{lng},{zoom}) + 백엔드(api/apt-index)
+       · v13: 계산기 STEP 1 최상단(매매가·보유 현금·연봉) + 실거래·지도·상세 → 🧮 이 가격으로 계산기 직결 (?tab=calc&price=&name=&area=)
        · data/apt_index.json 지연 로드(초기 로딩 경량 유지) · 무료 Positron 타일
        · 검색창 자동완성은 전국 1,653곳 대상, 구·시 드롭다운은 핀 표시 범위
        ===================================================================== -->
@@ -2106,58 +2167,57 @@
     <b>광고 자리 A · 320×50</b>카카오 애드핏 상단 배너 (코드 주석 참고)
   </div>
 
-  <!-- ================= 틱톡 단지 프리셋 ================= -->
-  <section class="tc-presets" aria-label="틱톡 영상 단지 프리셋">
-    <div class="tc-presets-head">
-      <strong>틱톡 영상에 나온 단지</strong>
-      <span>탭하면 바로 계산</span>
+  <!-- ================= 🧮 v13: STEP 1 · 내 조건 입력 (최상단 필수 3종) ================= -->
+  <section class="tc-step1" id="tc-step1" aria-labelledby="tc-step1-title">
+    <div class="tc-step1-h">
+      <div class="tc-step1-tt">
+        <span class="tc-step1-k">STEP 1 · 내 조건 입력</span>
+        <h2 id="tc-step1-title">매매가 · 보유 현금 · 연봉</h2>
+      </div>
+      <span class="tc-step1-n">필수 3가지</span>
     </div>
-    <div class="tc-chips" role="group" aria-label="단지 선택">
-      <button class="tc-chip" type="button" data-name="e편한세상염창" data-price="175000" aria-pressed="false">
-        <span class="tc-nm">e편한세상염창</span><span class="tc-pr">17억 5,000</span>
-      </button>
-      <button class="tc-chip" type="button" data-name="래미안에스티움" data-price="193750" aria-pressed="false">
-        <span class="tc-nm">래미안에스티움</span><span class="tc-pr">19억 3,750</span>
-      </button>
-      <button class="tc-chip" type="button" data-name="영등포푸르지오" data-price="157500" aria-pressed="false">
-        <span class="tc-nm">영등포푸르지오</span><span class="tc-pr">15억 7,500</span>
-      </button>
-      <button class="tc-chip" type="button" data-name="아크로타워스퀘어" data-price="218000" aria-pressed="false">
-        <span class="tc-nm">아크로타워스퀘어</span><span class="tc-pr">21억 8,000</span>
-      </button>
-      <button class="tc-chip" type="button" data-name="구로 대림1·2차" data-price="155000" aria-pressed="false">
-        <span class="tc-nm">구로 대림1·2차</span><span class="tc-pr">15억 5,000</span>
-      </button>
-      <button class="tc-chip" type="button" data-name="마포래미안푸르지오" data-price="237000" aria-pressed="false">
-        <span class="tc-nm">마포래미안푸르지오</span><span class="tc-pr">23억 7,000</span>
-      </button>
-      <button class="tc-chip" type="button" data-name="두산위브" data-price="127000" aria-pressed="false">
-        <span class="tc-nm">두산위브</span><span class="tc-pr">12억 7,000</span>
-      </button>
+    <div class="tc-picked" id="tc-picked" hidden>
+      <span class="tc-picked-ic" aria-hidden="true">🧮</span>
+      <span class="tc-picked-tx" id="tc-picked-tx"></span>
+      <button type="button" class="tc-picked-x" id="tc-picked-x" aria-label="선택한 단지명 해제">✕</button>
     </div>
-  </section>
+    <div class="tc-step1-grid">
 
-  <!-- ================= 실수요 조건 필터 (탭 1·2 공통) ================= -->
-  <section class="tc-cond" id="tc-cond" aria-label="실수요자 조건 필터">
-    <div class="tc-cond-head">
-      <strong>실수요 조건</strong>
-      <span>탭 1·2 함께 적용</span>
+      <div class="tc-field">
+        <div class="tc-f-top">
+          <label for="tc-price1">매매가<span class="tc-req">필수</span></label>
+          <span class="tc-inp tc-w-in"><input id="tc-price1" class="tc-js-price" type="text" inputmode="numeric" autocomplete="off" value="157,500"><span class="tc-u">만원</span></span>
+        </div>
+        <p class="tc-hint" id="tc-price1-hint">15억 7,500만원</p>
+      </div>
+
+      <div class="tc-field">
+        <div class="tc-f-top">
+          <label for="tc-cash" id="tc-cash-label">보유 현금<span class="tc-req">필수</span></label>
+          <span class="tc-inp tc-w-in"><input id="tc-cash" type="text" inputmode="numeric" autocomplete="off" value="94,500"><span class="tc-u">만원</span></span>
+        </div>
+        <p class="tc-hint" id="tc-cash-hint">대출 6억 3,000만원 · LTV 40.0%</p>
+      </div>
+
+      <div class="tc-field">
+        <div class="tc-f-top">
+          <label for="tc-income">연봉 (연소득)<span class="tc-req">필수</span></label>
+          <span class="tc-inp tc-w-in"><input id="tc-income" type="text" inputmode="numeric" autocomplete="off" value="10,000"><span class="tc-u">만원</span></span>
+        </div>
+        <div class="tc-spouse-add">
+          <button class="tc-tog" type="button" id="tc-couple-toggle" aria-pressed="false"><span class="tc-pm">+</span>배우자 소득</button>
+        </div>
+        <div class="tc-spouse-row" id="tc-spouse-row" hidden>
+          <div class="tc-f-top">
+            <label for="tc-spouse">배우자 연소득 (연)</label>
+            <span class="tc-inp tc-w-in"><input id="tc-spouse" type="text" inputmode="numeric" autocomplete="off" value="5,000"><span class="tc-u">만원</span></span>
+          </div>
+        </div>
+        <p class="tc-hint" id="tc-income-hint">1억원 · DSR 40%로 빌릴 수 있는 최대 금액을 역산합니다</p>
+      </div>
+
     </div>
-    <div class="tc-cond-chips" role="group" aria-label="조건 선택">
-      <button class="tc-cond-chip" type="button" id="tc-c-first" aria-pressed="false" aria-disabled="false">
-        <span class="tc-em" aria-hidden="true">🌱</span>
-        <span><b>생애최초</b><span class="tc-sub" id="tc-c-first-sub">LTV 70% · 상한 6억</span></span>
-      </button>
-      <button class="tc-cond-chip" type="button" id="tc-c-newborn" aria-pressed="false">
-        <span class="tc-em" aria-hidden="true">👶</span>
-        <span><b>신생아 특례</b><span class="tc-sub" id="tc-c-newborn-sub">9억 이하 · 3.3%</span></span>
-      </button>
-      <button class="tc-cond-chip" type="button" id="tc-c-move" aria-pressed="false">
-        <span class="tc-em" aria-hidden="true">🏡</span>
-        <span><b>갈아타기·다주택</b><span class="tc-sub" id="tc-c-move-sub">1주택 보유 → 2주택</span></span>
-      </button>
-    </div>
-    <div class="tc-cond-panel" id="tc-cond-panel" hidden></div>
+    <p class="tc-step1-note">위 3가지(매매가 · 보유 현금 · 연봉)만 넣으면 바로 계산돼요 · 금리·대출기간·주택 조건은 아래 탭에서 조정</p>
   </section>
 
   <!-- ================= 탭 ================= -->
@@ -2176,23 +2236,8 @@
 
       <div class="tc-col-inputs">
         <div class="tc-card">
-          <div class="tc-card-h"><h2>대출 조건</h2><span class="tc-tag">STEP 1</span></div>
-
-          <div class="tc-field">
-            <div class="tc-f-top">
-              <label for="tc-price1">매매가</label>
-              <span class="tc-inp tc-w-in"><input id="tc-price1" class="tc-js-price" type="text" inputmode="numeric" autocomplete="off" value="157,500"><span class="tc-u">만원</span></span>
-            </div>
-            <p class="tc-hint" id="tc-price1-hint">15억 7,500만원</p>
-          </div>
-
-          <div class="tc-field">
-            <div class="tc-f-top">
-              <label for="tc-cash" id="tc-cash-label">보유 현금</label>
-              <span class="tc-inp tc-w-in"><input id="tc-cash" type="text" inputmode="numeric" autocomplete="off" value="94,500"><span class="tc-u">만원</span></span>
-            </div>
-            <p class="tc-hint" id="tc-cash-hint">대출 6억 3,000만원 · LTV 40.0%</p>
-          </div>
+          <div class="tc-card-h"><h2>대출 조건</h2><span class="tc-tag">STEP 2 · 세부 옵션</span></div>
+          <p class="tc-card-note">매매가·보유 현금·연봉은 위 <b>STEP 1 · 내 조건 입력</b>에서 넣어요.</p>
 
           <div class="tc-field">
             <div class="tc-f-top">
@@ -2234,22 +2279,6 @@
             <p class="tc-hint" id="tc-other-hint">신용대출·자동차 할부 등 1년 상환액. 없으면 0</p>
           </div>
 
-          <div class="tc-field">
-            <div class="tc-f-top">
-              <label for="tc-income">내 연소득 (연)</label>
-              <span class="tc-inp tc-w-in"><input id="tc-income" type="text" inputmode="numeric" autocomplete="off" value="10,000"><span class="tc-u">만원</span></span>
-            </div>
-            <div class="tc-spouse-add">
-              <button class="tc-tog" type="button" id="tc-couple-toggle" aria-pressed="false"><span class="tc-pm">+</span>배우자 소득</button>
-            </div>
-            <div class="tc-spouse-row" id="tc-spouse-row" hidden>
-              <div class="tc-f-top">
-                <label for="tc-spouse">배우자 연소득 (연)</label>
-                <span class="tc-inp tc-w-in"><input id="tc-spouse" type="text" inputmode="numeric" autocomplete="off" value="5,000"><span class="tc-u">만원</span></span>
-              </div>
-            </div>
-            <p class="tc-hint" id="tc-income-hint">1억원 · DSR 40%로 빌릴 수 있는 최대 금액을 역산합니다</p>
-          </div>
         </div>
       </div>
 
@@ -2333,15 +2362,8 @@
 
       <div class="tc-col-inputs">
         <div class="tc-card">
-          <div class="tc-card-h"><h2>취득 조건</h2><span class="tc-tag">STEP 2</span></div>
-
-          <div class="tc-field">
-            <div class="tc-f-top">
-              <label for="tc-price2">매매가</label>
-              <span class="tc-inp tc-w-in"><input id="tc-price2" class="tc-js-price" type="text" inputmode="numeric" autocomplete="off" value="157,500"><span class="tc-u">만원</span></span>
-            </div>
-            <p class="tc-hint" id="tc-price2-hint">15억 7,500만원</p>
-          </div>
+          <div class="tc-card-h"><h2>취득 조건</h2><span class="tc-tag">STEP 2 · 세부 옵션</span></div>
+          <p class="tc-card-note">매매가·보유 현금·연봉은 위 <b>STEP 1 · 내 조건 입력</b>의 값을 그대로 써요.</p>
 
           <div class="tc-field">
             <div class="tc-f-top"><label id="tc-houses-label">취득 후 주택 수</label></div>
@@ -2431,7 +2453,7 @@
               <li class="tc-final"><span class="tc-k">= 최종 잔여 필요 자금</span><span class="tc-v" id="tc-cs-f-remain">–</span></li>
             </ul>
             <p class="tc-fund-note" id="tc-cs-f-note"></p>
-            <button class="tc-micro" type="button" id="tc-to-income" style="padding-top:8px">탭 1에서 내 연소득 수정</button>
+            <button class="tc-micro" type="button" id="tc-to-income" style="padding-top:8px">위 STEP 1에서 연봉 수정</button>
           </div>
 
           <div class="tc-r-note" id="tc-cs-note"></div>
@@ -2452,6 +2474,60 @@
       </div>
 
     </div>
+  </section>
+
+  <!-- ================= 틱톡 단지 프리셋 ================= -->
+  <section class="tc-presets" aria-label="틱톡 영상 단지 프리셋">
+    <div class="tc-presets-head">
+      <strong>틱톡 영상에 나온 단지</strong>
+      <span>탭하면 바로 계산</span>
+    </div>
+    <div class="tc-chips" role="group" aria-label="단지 선택">
+      <button class="tc-chip" type="button" data-name="e편한세상염창" data-price="175000" aria-pressed="false">
+        <span class="tc-nm">e편한세상염창</span><span class="tc-pr">17억 5,000</span>
+      </button>
+      <button class="tc-chip" type="button" data-name="래미안에스티움" data-price="193750" aria-pressed="false">
+        <span class="tc-nm">래미안에스티움</span><span class="tc-pr">19억 3,750</span>
+      </button>
+      <button class="tc-chip" type="button" data-name="영등포푸르지오" data-price="157500" aria-pressed="false">
+        <span class="tc-nm">영등포푸르지오</span><span class="tc-pr">15억 7,500</span>
+      </button>
+      <button class="tc-chip" type="button" data-name="아크로타워스퀘어" data-price="218000" aria-pressed="false">
+        <span class="tc-nm">아크로타워스퀘어</span><span class="tc-pr">21억 8,000</span>
+      </button>
+      <button class="tc-chip" type="button" data-name="구로 대림1·2차" data-price="155000" aria-pressed="false">
+        <span class="tc-nm">구로 대림1·2차</span><span class="tc-pr">15억 5,000</span>
+      </button>
+      <button class="tc-chip" type="button" data-name="마포래미안푸르지오" data-price="237000" aria-pressed="false">
+        <span class="tc-nm">마포래미안푸르지오</span><span class="tc-pr">23억 7,000</span>
+      </button>
+      <button class="tc-chip" type="button" data-name="두산위브" data-price="127000" aria-pressed="false">
+        <span class="tc-nm">두산위브</span><span class="tc-pr">12억 7,000</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= 실수요 조건 필터 (탭 1·2 공통) ================= -->
+  <section class="tc-cond" id="tc-cond" aria-label="실수요자 조건 필터">
+    <div class="tc-cond-head">
+      <strong>실수요 조건</strong>
+      <span>탭 1·2 함께 적용</span>
+    </div>
+    <div class="tc-cond-chips" role="group" aria-label="조건 선택">
+      <button class="tc-cond-chip" type="button" id="tc-c-first" aria-pressed="false" aria-disabled="false">
+        <span class="tc-em" aria-hidden="true">🌱</span>
+        <span><b>생애최초</b><span class="tc-sub" id="tc-c-first-sub">LTV 70% · 상한 6억</span></span>
+      </button>
+      <button class="tc-cond-chip" type="button" id="tc-c-newborn" aria-pressed="false">
+        <span class="tc-em" aria-hidden="true">👶</span>
+        <span><b>신생아 특례</b><span class="tc-sub" id="tc-c-newborn-sub">9억 이하 · 3.3%</span></span>
+      </button>
+      <button class="tc-cond-chip" type="button" id="tc-c-move" aria-pressed="false">
+        <span class="tc-em" aria-hidden="true">🏡</span>
+        <span><b>갈아타기·다주택</b><span class="tc-sub" id="tc-c-move-sub">1주택 보유 → 2주택</span></span>
+      </button>
+    </div>
+    <div class="tc-cond-panel" id="tc-cond-panel" hidden></div>
   </section>
 
   <!-- ================= 🛒 실전팩 v2 배너 (매매·DSR 계산기 결과 바로 아래) ================= -->
@@ -18816,9 +18892,21 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
       sp.delete("cat");
       sp.delete("view");
       if (!isMapState()) sp.delete("mname");
+      if (state.pillar !== "calc") { sp.delete("price"); sp.delete("name"); sp.delete("area"); }
       sp.set("tab", state.pillar);
-      if (state.pillar === "calc") sp.set("calc", state.sub === "movein" ? "movein" : "trade");
-      else sp.delete("calc");
+      if (state.pillar === "calc") {
+        sp.set("calc", state.sub === "movein" ? "movein" : "trade");
+        if (state.sub !== "movein") {
+          if (typeof window.__hubCalcParams === "function") {
+            try {
+              var cp = window.__hubCalcParams() || {};
+              if (cp.price) sp.set("price", String(cp.price)); else sp.delete("price");
+              if (cp.name) sp.set("name", String(cp.name)); else sp.delete("name");
+              if (cp.name && cp.area) sp.set("area", String(cp.area)); else sp.delete("area");
+            } catch (e0) {}
+          }
+        } else { sp.delete("price"); sp.delete("name"); sp.delete("area"); }
+      } else sp.delete("calc");
       if (isMapState()) {
         /* v10 기본 지도 주소: ?tab=realestate&rsub=trades&tview=map */
         sp.set("rsub", "trades");
@@ -18850,6 +18938,10 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
       history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
     } catch (e) {}
   }
+  /* v13: 계산기에서 매매가·단지명이 바뀌면 계산기 탭일 때만 주소를 조용히 맞춘다 */
+  window.__hubCalcUrlSync = function () {
+    try { if (state.pillar === "calc" && state.sub === "trade-calc") syncUrl(); } catch (e) {}
+  };
 
   /* ---------- 필러/서브 이동 ---------- */
   function setNav(pillar, sub, opts) {
@@ -19541,6 +19633,62 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
     return "";
   }
 
+  /* =====================================================================
+     🧮 v13: 실거래·지도·상세 → 보드 내부 계산기 원클릭 직결
+     · [data-calc-go][data-calc-price][data-calc-name][data-calc-area] 버튼이면 어디서든
+       (단지별 카드 · 개별 거래 행/펼침 · 지도 선택 단지 · 아파트 상세 모달) 가로채서
+       계산기 탭으로 바로 전환하고 매매가·단지명 배지만 바꿔 즉시 재계산합니다.
+     · 보유 현금·연봉은 calculator state 에 그대로 두어 유지됩니다.
+     ===================================================================== */
+  function calcGoAttrHtml(price, name, area) {
+    var p = Number(price);
+    var a = (area == null || area === "") ? "" : String(area);
+    if (a !== "" && isFinite(Number(a))) a = String(Math.floor(Number(a) * 100) / 100);
+    return ' data-calc-go="1" data-calc-price="' + esc(String(isFinite(p) && p > 0 ? Math.round(p) : 0)) +
+      '" data-calc-name="' + esc(String(name || "")) +
+      '" data-calc-area="' + esc(a) + '"';
+  }
+  function calcGoBtnHtml(price, name, area, label, cls, aria) {
+    if (!(Number(price) > 0)) return "";
+    return '<button type="button" class="' + (cls || "cta-calc") + '"' + calcGoAttrHtml(price, name, area) +
+      ' aria-label="' + esc(aria || ((name || "") + " " + wonLabel(price) + " 이 가격으로 계산기 열기")) + '">' +
+      esc(label || "🧮 이 가격으로 계산기") + '</button>';
+  }
+  function goToCalc(price, name, area) {
+    try { if (dtOpen) closeDetail(); } catch (e) {}
+    try {
+      if (typeof window.__hubCalcApply === "function") window.__hubCalcApply(price, name, area);
+    } catch (e) {}
+    setNav("calc", "trade-calc", { keepScroll: true });
+    try {
+      ["tc-step1", "tc-lv-hero", "tc-cs-hero"].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove("tc-flash"); void el.offsetWidth; el.classList.add("tc-flash");
+      });
+    } catch (e) {}
+    /* 계산기 상단(STEP 1 카드)으로 부드럽게 스크롤 (sticky 내비 높이만큼 여유) */
+    try {
+      var nav = els.navWrap ? Math.round(els.navWrap.getBoundingClientRect().height) : 0;
+      var anchorEl = document.getElementById("tc-step1") || els.tradeCalc;
+      var top = anchorEl ? Math.max(0, Math.round(anchorEl.getBoundingClientRect().top + (window.pageYOffset || 0) - nav - 6)) : 0;
+      if (window.scrollTo && typeof window.scrollTo === "function") {
+        window.scrollTo({ top: top, behavior: "smooth" });
+      } else { window.scrollTo(0, top); }
+    } catch (e) { try { window.scrollTo(0, 0); } catch (e2) {} }
+  }
+  /* 캡처 단계에서 가로채 카드·행·모달 클릭 핸들러보다 먼저 처리 */
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var el = t.closest("[data-calc-go]");
+    if (!el) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var pr = Number(el.getAttribute("data-calc-price") || 0);
+    goToCalc(pr > 0 ? pr : null, el.getAttribute("data-calc-name") || "", el.getAttribute("data-calc-area") || "");
+  }, true);
+
   function renderTradeCard(t, per) {
     if (!per || !per.from) per = tradePeriodInfo();
     var st = tradeStats(t, per);
@@ -19574,9 +19722,10 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
       '</div>' +
       (expanded ? '<div class="t-deals-exp" role="region" aria-label="' + esc(t.name) + ' ' + esc(per.label) + ' 개별 거래">' +
         '<div class="t-deals-head"><span>' + esc(per.label) + ' 개별 거래 ' + st.n + '건</span><span>계약일 · 전용 · 층 · 금액</span></div>' +
-        '<div class="t-deals-scroll">' + tradeDealLines(st.list) + '</div></div>' : '') +
+        '<div class="t-deals-scroll">' + tradeDealLines(st.list, t) + '</div></div>' : '') +
       '<div class="card-foot">' +
         '<button type="button" class="cta-detail" data-detail="' + esc(t.id) + '" aria-label="' + esc(t.name) + ' 실거래 상세 보기">📋 실거래 상세 보기</button>' +
+        calcGoBtnHtml(st.latest.price, t.name, t.area, "🧮 이 가격으로 계산기", "cta-calc") +
       '</div>' +
     '</article>';
   }
@@ -19810,7 +19959,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
         (r.dong ? '<span class="dr-dong">' + esc(r.dong) + '</span>' : '') + '</div>' +
       '<div class="dr-name">' + esc(dnm) + '</div>' +
       '<div class="dr-price">' + esc(wonLabel(r.price)) + '</div>' +
-      '<div class="dr-badges">' + badge + '</div>' +
+      '<div class="dr-badges">' + badge + calcGoBtnHtml(r.price, dnm, r.area, "🧮 계산기", "dr-calc-btn") + '</div>' +
     '</article>';
   }
 
@@ -19923,6 +20072,9 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
     var disp = complexDisplayName(c) || "";
     var hasK = c.hh > 0;
     var used = (c.used && c.used.length === 8) ? c.used.slice(0, 4) + "." + c.used.slice(4, 6) + "." + c.used.slice(6, 8) : "";
+    var calcHref2 = latest ? ("?tab=calc&calc=trade&price=" + encodeURIComponent(String(latest.price)) +
+      "&name=" + encodeURIComponent(disp) +
+      ((latest.area != null && latest.area !== "") ? "&area=" + encodeURIComponent(String(latest.area)) : "")) : "";
     var rows = list.map(function (r, i) {
       return '<tr' + (i === 0 ? ' class="is-latest"' : '') + '><td class="num">' + esc(dateDots(r.date)) + '</td>' +
         '<td class="num">' + esc(tradeAreaTxt(r)) + '</td><td class="num">' + r.floor + '층</td>' +
@@ -19968,6 +20120,12 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
               '<thead><tr><th>계약일</th><th>전용</th><th>층</th><th>거래금액</th></tr></thead><tbody>' + rows + '</tbody></table></div>' : '') +
             '<p class="dt-note">국토부 실거래가 공개 자료(2026-01-01~' + esc(meta.asOf || "") + ' 계약 · 거래 해제 제외) 기준입니다. 신고 정정·해제로 달라질 수 있습니다.</p>' +
           '</section>' +
+          (latest
+            ? '<section class="dt-sec"><h4><span class="ic">🧮</span>계산기 연동</h4>' +
+                '<a class="dt-btn" href="' + esc(calcHref2) + '"' + calcGoAttrHtml(latest.price, disp, latest.area) + '>🧮 이 가격으로 계산기 열기 →</a>' +
+                '<p class="dt-note">최근 실거래가(' + esc(dateDots(latest.date)) + ' ' + latest.floor + '층 ' + esc(wonLabel(latest.price)) + ')와 단지명이 자동으로 들어가고, 입력해 둔 보유 현금·연봉은 그대로 유지됩니다.</p>' +
+              '</section>'
+            : "") +
           '<section class="dt-sec"><h4><span class="ic">🔗</span>출처 · 면책</h4>' +
             '<p class="dt-legal"><strong>국토부 실거래가 등 공개 자료 기준이며 동·향·임대차 승계 등 개별 매물 조건은 포함되지 않습니다. 투자 판단의 최종 책임은 본인에게 있습니다.</strong></p>' +
             '<p class="dt-src">출처: 국토교통부 실거래가 공개시스템 조건별 자료제공(2026-01-01~2026-12-18 계약 · 2026-12-18 조회 · 거래 해제 제외) · K-apt 공동주택관리정보시스템 단지 기본정보(2026-12-18)<br>기준일 ' + esc(HUB_DATA.updatedLabel) + '</p>' +
@@ -19976,9 +20134,10 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
       '</section>';
   }
 
-  /* 단지별 카드 안에서 펼치는 기간 내 개별 거래 줄 */
-  function tradeDealLines(list) {
+  /* 단지별 카드 안에서 펼치는 기간 내 개별 거래 줄 — v13: 가격을 누르면 그 가격으로 계산기 직결 */
+  function tradeDealLines(list, t) {
     var out = [];
+    var nm = (t && t.name) ? t.name : "";
     for (var i = 0; i < list.length; i++) {
       var r = list[i], pv = list[i + 1];
       var chg = (pv && pv.price) ? (r.price - pv.price) / pv.price * 100 : null;
@@ -19986,7 +20145,9 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
       out.push('<div class="t-deal-line' + (i === 0 ? " is-latest" : "") + '">' +
         '<span class="tdl-date">' + esc(dateDots(r.date)) + '</span>' +
         '<span class="tdl-area">' + esc(tradeAreaTxt(r)) + ' · ' + r.floor + '층</span>' +
-        '<b>' + esc(wonLabel(r.price)) + '</b>' + badge + '</div>');
+        '<button type="button" class="tdl-price-btn"' + calcGoAttrHtml(r.price, nm, r.area) +
+          ' aria-label="' + esc(nm + " " + dateDots(r.date) + " " + wonLabel(r.price) + " 이 가격으로 계산기 열기") + '">' +
+          '<b>' + esc(wonLabel(r.price)) + '</b><span class="tdl-ic" aria-hidden="true">🧮</span></button>' + badge + '</div>');
     }
     return out.join("");
   }
@@ -20474,7 +20635,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
       "&name=" + encodeURIComponent(name);
     return '<dl class="dt-cash">' + blocks + '</dl>' +
       (d.cashNote ? '<p class="dt-note">' + esc(d.cashNote) + '</p>' : "") +
-      '<a class="dt-btn" href="' + esc(href) + '">매매·DSR 계산기로 내 자금 계산하기 →</a>';
+      '<a class="dt-btn" href="' + esc(href) + '"' + calcGoAttrHtml(d.calcPrice, name, "") + '>매매·DSR 계산기로 내 자금 계산하기 →</a>';
   }
 
   /* ---------- 위치 지도: MapLibre GL + OpenFreeMap 'positron' 클린 지도 · 주변 역 마커 ----------
@@ -20789,7 +20950,8 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
       : '<span class="t-chg ' + tradeCls(p) + '">' + arrow + ' ' + pct + '</span>';
 
     var calcHref = "?tab=calc&calc=trade&price=" + encodeURIComponent(String(latest.price)) +
-      "&name=" + encodeURIComponent(t.name);
+      "&name=" + encodeURIComponent(t.name) +
+      ((t.area != null && t.area !== "") ? "&area=" + encodeURIComponent(String(t.area)) : "");
 
     return '<div class="dt-bg" data-dt-close="1"></div>' +
       '<section class="dt-sheet" role="dialog" aria-modal="true" aria-labelledby="dtTitle" tabindex="-1">' +
@@ -20832,8 +20994,8 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
             '<p class="dt-note">' + esc(per.from.replace(/-/g, ".")) + '~' + esc(per.to.replace(/-/g, ".")) + ' 계약분(신고 기준)입니다. 화면 위 거래기간 필터를 바꾸면 이 수치와 목록이 함께 다시 계산됩니다.</p>' +
           '</section>' +
           '<section class="dt-sec"><h4><span class="ic">🧮</span>계산기 연동 · 위치 링크</h4>' +
-            '<a class="dt-btn" href="' + esc(calcHref) + '">매매·DSR 계산기로 내 자금 계산하기 →</a>' +
-            '<p class="dt-note">계산기에 이 실거래가(' + esc(wonLabel(latest.price)) + ')와 단지명이 자동으로 들어갑니다.</p>' +
+            '<a class="dt-btn" href="' + esc(calcHref) + '"' + calcGoAttrHtml(latest.price, t.name, t.area) + '>🧮 이 가격으로 계산기 열기 →</a>' +
+            '<p class="dt-note">계산기에 이 실거래가(' + esc(wonLabel(latest.price)) + ')와 단지명이 자동으로 들어가고, 입력해 둔 보유 현금·연봉은 그대로 유지됩니다.</p>' +
           '</section>' +
           '<section class="dt-sec"><h4><span class="ic">🔗</span>출처 · 면책</h4>' +
             '<p class="dt-legal"><strong>국토부 실거래가 등 공개 자료 기준이며 동·향·임대차 승계 등 개별 매물 조건은 포함되지 않습니다. 투자 판단의 최종 책임은 본인에게 있습니다.</strong></p>' +
@@ -21316,6 +21478,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
         '<span class="mv-gm-band">전용 ' + esc(band) + '㎡' + (py ? ' (' + py + ')' : '') + ' 최근 실거래가</span>' +
       '</div>' +
       '<div class="mv-gm-act">' +
+        '<button type="button" class="mv-gm-btn mv-gm-btn--calc" id="mvGmCalc"' + calcGoAttrHtml(latest, r.name, band) + '>🧮 이 가격으로 계산기 →</button>' +
         '<button type="button" class="mv-gm-btn" id="mvGmDetail" data-gmdetail="1">상세 보기</button>' +
         (geo
           ? '<a class="mv-gm-btn mv-gm-btn--ghost" id="mvGmOpen" href="' + esc(mvGmHrefOf(r)) + '" target="_blank" rel="noopener noreferrer">지도 앱에서 열기 ↗</a>'
@@ -21953,6 +22116,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
         '<div><span>' + esc(areaTag) + ' 최신</span><strong>' + esc(wonLabel(latest)) + '</strong><em>' + (last ? esc(dateDots(last)) + ' 계약' : '2026년 ' + numComma(cnt) + '건') + '</em></div>' +
         '<div><span>중앙값</span><strong>' + esc(wonLabel(med)) + '</strong><em>2026년 ' + numComma(cnt) + '건</em></div>' +
       '</div>' +
+      (latest ? '<button type="button" class="mv-card-btn mv-card-btn--calc" id="mvCalcBtn"' + calcGoAttrHtml(latest, r.name, band) + '>🧮 이 가격으로 계산기 →</button>' : '') +
       '<button type="button" class="mv-card-btn" id="mvDetailBtn">상세 거래 내역 보기 →</button>' +
       '<p class="mv-card-note">' + (noGeo
         ? '📍 이 단지는 지도 좌표가 아직 준비되지 않았어요. 대신 상세 거래 내역을 열었습니다.'
@@ -23371,7 +23535,8 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
     first: false,
     newborn: false,
     region: "metro",
-    name: ""
+    name: "",
+    area: ""
   };
 
   /* ---------- 숫자 포맷 ---------- */
@@ -23440,6 +23605,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
     var nb = load("newborn"); if(nb === "0" || nb === "1") S.newborn = nb === "1";
     var rg = load("region");  if(rg === "metro" || rg === "local") S.region = rg;
     var n = load("name");    if(n !== null) S.name = n;
+    var ar = load("area");   if(ar !== null) S.area = ar;
     // 저장된 값이 서로 어긋나면(2주택 + 생애최초) 생애최초를 내린다. 저장소는 건드리지 않는다.
     if(S.houses !== 1) S.first = false;
   }
@@ -23468,7 +23634,9 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
 
     var pv = digits(q.price);
     if(pv !== null && pv > 0 && pv < 1000000){ S.price = pv; touched.price = true; }
-    if(q.name){ S.name = String(q.name).slice(0, 30); touched.name = true; }
+    if(q.name){ S.name = String(q.name).slice(0, 30); touched.name = true; S.area = "";
+      if(q.area && /^[0-9]{1,3}(\.[0-9]{1,2})?$/.test(String(q.area))){ S.area = String(q.area); touched.area = true; }
+    }
     var cv = digits(q.cash);
     if(cv !== null && cv >= 0){ S.cash = cv; touched.cash = true; }
     if(q.rate !== undefined && q.rate !== "" && !isNaN(+q.rate) && +q.rate >= 0 && +q.rate <= 20){
@@ -23493,16 +23661,28 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
     if(!S.name) return null;
     var box = document.querySelector(".tc-chips");
     if(!box || typeof box.insertBefore !== "function") return null;
+    /* v13: 직결 링크로 들어온 단지는 동적 칩 1개만 유지(이름이 바뀌면 이전 동적 칩 제거) */
+    Array.prototype.slice.call(box.querySelectorAll('.tc-chip[data-dyn="1"]')).forEach(function(o){
+      if(!o.dataset || o.dataset.name !== S.name){ if(o.parentNode) o.parentNode.removeChild(o); }
+    });
     var list = box.querySelectorAll(".tc-chip"), match = null;
     for(var i = 0; i < list.length; i++){
       if(list[i].dataset && list[i].dataset.name === S.name){ match = list[i]; break; }
     }
-    if(match) return match;
+    if(match){
+      if(match.dataset && match.dataset.dyn === "1"){
+        match.dataset.price = String(S.price);
+        var pr0 = match.querySelector ? match.querySelector(".tc-pr") : null;
+        if(pr0) pr0.textContent = chipPriceText(S.price);
+      }
+      return match;
+    }
     var btn = document.createElement("button");
     btn.className = "tc-chip";
     btn.type = "button";
     btn.dataset.name = S.name;
     btn.dataset.price = String(S.price);
+    btn.dataset.dyn = "1";
     btn.setAttribute("aria-pressed", "true");
     var nm = document.createElement("span");
     nm.className = "tc-nm";
@@ -23823,7 +24003,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
   function renderAll(paint){
     if(paint) paintInputs();
     $("price1-hint").textContent = toMan(S.price*MAN);
-    $("price2-hint").textContent = toMan(S.price*MAN);
+    var p2h = $("price2-hint"); if (p2h) p2h.textContent = toMan(S.price*MAN);
     $("years-val").textContent = S.years + "년";
     $("other-hint").textContent = S.other > 0
       ? "월 " + toMan(S.other*MAN/12) + " · 연 " + toMan(S.other*MAN)
@@ -23864,6 +24044,20 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
       el.querySelector("span:last-child").textContent = stampText;
       if(S.name) el.classList.add("tc-on"); else el.classList.remove("tc-on");
     });
+
+    // v13: STEP 1 선택 단지 배지 (직결 링크·?name= 으로 들어온 단지)
+    var pk = $("picked");
+    if (pk) {
+      if (S.name) {
+        var escPk = function(v){ return String(v).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
+        $("picked-tx").innerHTML = '<span class="tc-pk-nm">' + escPk(S.name) + '</span>' +
+          (S.area ? ' · <span class="tc-pk-ar">전용 ' + escPk(S.area) + '㎡</span>' : '') +
+          ' · <span class="tc-pk-pr">' + escPk(toMan(S.price * MAN)) + '</span>';
+        pk.hidden = false;
+      } else {
+        pk.hidden = true;
+      }
+    }
 
     renderLoan();
     renderCost();
@@ -24014,12 +24208,15 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
         fmtCaret(inp);
         S.price = Math.min(intOf(inp), 999999);
         S.name = "";
+        S.area = "";
         save("price", S.price);
         save("name", "");
+        save("area", "");
         document.querySelectorAll(".tc-js-price").forEach(function(o){
           if(o !== inp) o.value = inp.value;
         });
         renderAll(false);
+        syncCalcUrlSoon();
       });
       inp.addEventListener("blur", function(){ inp.value = S.price ? comma(S.price) : ""; });
     });
@@ -24214,9 +24411,12 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
       chip.addEventListener("click", function(){
         S.price = +chip.dataset.price;
         S.name = chip.dataset.name;
+        S.area = "";
         save("price", S.price);
         save("name", S.name);
+        save("area", "");
         renderAll(true);
+        syncCalcUrlSoon(true);
         // 스탬프 다시 찍기
         ["stamp-loan","stamp-cost"].forEach(function(id){
           var el = $(id);
@@ -24275,21 +24475,67 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
     });
   }
 
-  /* ---------- 시작 ---------- */
+  /* ---------- v13: 실거래 → 계산기 직결 · 선택 단지 배지 해제 · URL 동기화 ---------- */
+  function calcApply(price, name, area){
+    var p = Math.round(Number(price));
+    if(!isFinite(p) || p <= 0) p = S.price;
+    if(p > 999999) p = 999999;
+    S.price = p;
+    S.name = name ? String(name).slice(0, 30) : "";
+    S.area = (name && area) ? String(area).slice(0, 8) : "";
+    save("price", S.price);
+    save("name", S.name);
+    save("area", S.area);
+    ensureNameChip();
+    renderAll(true);
+    ["stamp-loan","stamp-cost"].forEach(function(id){
+      var el = $(id); if(!el) return;
+      el.classList.remove("tc-on"); void el.offsetWidth; el.classList.add("tc-on");
+    });
+    [ $("step1"), $("lv-hero"), $("cs-hero") ].forEach(function(el){
+      if(!el) return;
+      el.classList.remove("tc-flash"); void el.offsetWidth; el.classList.add("tc-flash");
+    });
+    try{ window.dispatchEvent(new CustomEvent("hubcalc:applied", { detail: { price: S.price, name: S.name, area: S.area } })); }catch(e){}
+    return { price: S.price, name: S.name, area: S.area };
+  }
+  window.__hubCalcApply = calcApply;
+  window.__hubCalcParams = function(){ return { price: S.price, name: S.name, area: S.area }; };
+  function syncCalcUrlSoon(now){
+    if(now){
+      try{ if(typeof window.__hubCalcUrlSync === "function") window.__hubCalcUrlSync(); }catch(e){}
+      return;
+    }
+    if(syncCalcUrlSoon._t) clearTimeout(syncCalcUrlSoon._t);
+    syncCalcUrlSoon._t = setTimeout(function(){
+      try{ if(typeof window.__hubCalcUrlSync === "function") window.__hubCalcUrlSync(); }catch(e){}
+    }, 280);
+  }
+  var pkx0 = $("picked-x");
+  if(pkx0) pkx0.addEventListener("click", function(){
+    S.name = "";
+    S.area = "";
+    save("name", "");
+    save("area", "");
+    renderAll(true);
+    syncCalcUrlSoon(true);
+    toast("선택 단지 해제 · 매매가는 그대로예요");
+  });
+
+  /* ---------- 시작 (v13: STEP 1 최상단 · 선택 단지 배지 · 실거래 직결) ---------- */
   restore();
   var params = applyParams();
   var nameChip = ensureNameChip();
   bind();
   renderAll(true);
-  if(nameChip && nameChip.scrollIntoView){
+  if(nameChip && nameChip.parentNode){
     try{
-      nameChip.scrollIntoView({inline:"nearest", block:"nearest"});
-      // 가로 스크롤 영역에서 scroll-snap 이 먼저 칸에 붙어 일부만 보이면 가운데로 보정
+      // v13: 프리셋 줄이 아래로 내려가도 페이지가 세로로 튀지 않게 가로 스크롤만 보정
       var chipBox = nameChip.parentNode;
-      if(chipBox && chipBox.getBoundingClientRect){
+      if(chipBox.getBoundingClientRect){
         var cr = nameChip.getBoundingClientRect(), br = chipBox.getBoundingClientRect();
         if(cr.left < br.left - 1 || cr.right > br.right + 1){
-          nameChip.scrollIntoView({inline:"center", block:"nearest"});
+          chipBox.scrollLeft += (cr.left - br.left) - Math.max(0, (br.width - cr.width) / 2);
         }
       }
     }catch(e){}
@@ -24301,6 +24547,9 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
     try{ startTab = sessionStorage.getItem(KEY + "tab"); }catch(e){}
   }
   setTab(startTab === "cost" ? "cost" : "loan", false);
+
+  // v13: 초기 URL을 계산기 상태와 동기화 (?tab=calc&price=&name=&area=)
+  syncCalcUrlSoon(true);
 
   // 파라미터로 들어온 단지면 스탬프 애니메이션
   if(params && params.touched && params.touched.name){
