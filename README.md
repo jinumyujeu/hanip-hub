@@ -28,6 +28,21 @@
 - `data/apt_index.json` — 🗺️ v6 지도로 찾기용 경량 통합 인덱스(1,653곳: K-apt 500세대+ 1,649곳 + 인라인 59곳 중 500 미만 4곳). 한 행에 구·시 슬러그/표시명/CSV명/법정동/도로명/세대수/준공연도/대표 최신·중앙값/대표 평형/59·84㎡ 통계/전체 거래 건수/최신 계약일/좌표/인라인 id/단지 index가 들어 있습니다. **지도로 찾기 탭을 처음 열 때 1회만** `fetch`해 메모리에 캐시하므로 `index.html` 초기 로딩은 그대로입니다(약 350KB raw / 93KB gzip).
 - `data/trades/` — 🧾 v4 구별 2026 실거래 지연 로드용 정적 JSON 66개(33개 구·시 × `2026 전체` + `-r3` 최근 3개월 조각, 합계 약 4.6MB). 🏢 v5에서 K-apt 매칭 단지의 `complexes` 항목에 세대수·500세대+ 플래그·K-apt 이름 등이 추가되었습니다. 서울 25개 구는 `seoul/`, 경기 6개 시·구는 `gyeonggi/`, 인천 2개 구는 `incheon/` 아래 ASCII 슬러그(예: `seoul/gangseo.json`).
 - `og-cover.png` — Open Graph/SNS 공유용 1200×630 커버
+- `app.py` — 🔌 **v11 피클 미니앱 백엔드**(Flask). 피클 미니앱 샌드박스에서는 페이지가 `data/*.json` 을 직접 fetch 할 수 없어(외부 네트워크 차단 · json 미포함) 이 백엔드가 공개 실거래 데이터를 대신 읽어 `api/...` 로 돌려줍니다. 웹(GitHub Pages)은 백엔드 없이 기존처럼 `data/*.json` 을 그대로 씁니다.
+
+## 🔌 피클 미니앱 백엔드 (v11 · `app.py`)
+
+피클 미니앱은 페이지의 외부 네트워크가 막혀 있고 번들에 `.json` 이 포함되지 않습니다. 그래서 미니앱으로 열 때는 `app.py` 백엔드가 공개 데이터를 대신 읽습니다. 페이지는 열 때 앱이 넘겨주는 `window.initialData`(`{"ok":true,"mode":"miniapp"}`)로 미니앱 환경을 감지하고, `data/trades/...` 대신 `api/trades?...` 를 호출합니다(웹: `data/*.json` 경로 그대로 유지, 실패시에만 `api/` 시도).
+
+| 라우트 | 설명 |
+| --- | --- |
+| `GET /api/load` | 고정 최소 JSON `{"ok":true,"mode":"miniapp"}` — 변하는 값 없음(새로고침 유발 방지). 앱이 `window.initialData` 로 넘깁니다. |
+| `GET /api/trades?gu=seoul/gangseo&mode=deals\|complexes&window=full\|r3` | 구·시별 실거래 JSON(`data/trades/<gu>[-r3].json`)을 공개 데이터에서 읽어 반환. `mode=complexes` 는 K-apt 500세대+ 단지만. 필터 파라미터 `period=ytd\|m6\|m3\|m1\|YYYY-MM` · `size=all\|500\|1000` · `area=59\|84` · `price=under9\|mid\|over20` · `sort=recent\|priceAsc\|priceDesc` · `limit` · `offset` 지원. 응답은 `format:"compact1"`(areas 사전 · price=pr×100+예외 · ymd=일수/차분)로 압축해 **전 구 최대 142.9KB(노원구) ≤ 150KB** 안전 목표·192KB 하드리밋 이하. 150KB 를 넘으면 서버가 `deals` 를 잘라 `next`(다음 offset)를 돌려주고 페이지가 이어 붙입니다. `compact=0` 이면 기존 원본 형식. |
+| `GET /api/apt-index?gu=seoul/gangseo` · `?q=잠실엘스&limit=12` | 🗺️ 지도 탭의 구·시 단지 요약·검색용 경량 인덱스(`data/apt_index.json` 을 구/검색어로 필터). 구별 최대 약 25KB. |
+
+- 데이터 출처 우선순위: `/workspace/output/hanip-hub/data/...`(워크스페이스) → `https://jinumyujeu.github.io/hanip-hub/data/...`(공개 GitHub Pages fallback). 공개 부동산 JSON 만 읽고 개인 계정·파일은 접근하지 않습니다.
+- **🗺️ 미니앱 지도 탭(v11)**: 외부 지도 타일이 막히므로 간결한 제한 안내 + `구·시 선택` → 그 구의 단지 요약(최근 계약순, 누르면 단지 상세) + 아파트 검색(`api/apt-index?q=`) + `대표 단지 59곳 기본 요약`을 보여줍니다. 웹의 가격 핀 지도(1,466개)·전국 1,653곳 자동완성 검색은 그대로입니다.
+- **🏢 단지별·🧾 개별 거래(v11)**: 미니앱에서도 모든 구·시 선택과 기간·세대수·가격대·평형·정렬 필터가 그대로 동작합니다(웹과 같은 렌더링 결과).
 
 ## 화면 전환 · URL 파라미터
 
@@ -145,6 +160,6 @@
 
 - **`jinumyujeu/hanip-hub`** → `https://jinumyujeu.github.io/hanip-hub/` (canonical·og:url·og:image 와 일치)
 - 대안: 기존 `jinumyujeu/hanip-calc` 저장소의 `hanip-hub/` 하위 경로 → URL이 `/hanip-calc/hanip-hub/`가 되므로 canonical·og:url·og:image도 함께 수정 필요
-- 올릴 파일: `index.html`, `og-cover.png`, `README.md`, `.nojekyll`, `data/` (v4 구별 지연 로드 JSON 66개 · 계산기 통합으로 `movein/` 폴더는 필수가 아님)
+- 올릴 파일: `index.html`, `app.py`, `og-cover.png`, `README.md`, `.nojekyll`, `data/` (v4 구별 지연 로드 JSON 66개 · 계산기 통합으로 `movein/` 폴더는 필수가 아님) — GitHub Pages는 정적 호스팅이라 `app.py` 는 웹 동작에 영향이 없고, 피클 미니앱 백엔드로만 쓰입니다
 - GitHub Pages 설정: 브랜치 `main` / 루트 `/`
 - 검증 스크립트(`work/test_hub*.py`)는 배포 대상이 아닙니다.
