@@ -17,8 +17,8 @@
   <meta name="theme-color" content="#0b1f3a" />
 
   <!-- ===== SEO ===== -->
-  <title>한입 생활·재테크 보드 — 이번 주 청약 일정·무료 이벤트·계산기 총정리 (2026.12.18)</title>
-  <meta name="description" content="2026년 12월 셋째 주 서울·수도권 청약 일정을 지역별(서울 우선)로 골라 보고, 오늘 마감인 무료 퀴즈·경품 이벤트, 부동산 한입 매매·DSR 계산기와 자취·이사 첫 살림 예산 계산기(19개 항목·쿠팡 최저가)까지 한 페이지에서 확인하세요. 매주 목요일 업데이트." />
+  <title>한입 생활·재테크 보드 — 이번 주 청약 일정·무료 이벤트·계산기 총정리 (2026.12.21)</title>
+  <meta name="description" content="2026년 12월 넷째 주(12.21~12.27) 서울·수도권 청약 일정을 지역별(서울 우선)로 골라 보고, 오늘 마감인 무료 퀴즈·경품 이벤트, 부동산 한입 매매·DSR 계산기와 자취·이사 첫 살림 예산 계산기(19개 항목·쿠팡 최저가)까지 한 페이지에서 확인하세요. 매주 목요일 업데이트." />
   <meta name="keywords" content="청약 일정, 서울 청약, 경기 청약, 인천 청약, 지역별 청약, 수도권 청약, 무료 이벤트, 경품 이벤트, 퀴즈 이벤트, 부동산 계산기, DSR 계산기, 자취 이사 예산, 살림 계산기, 쿠팡 파트너스, 부동산 한입" />
   <meta name="author" content="부동산 한입" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -29,7 +29,7 @@
   <meta property="og:site_name" content="한입 생활·재테크 보드" />
   <meta property="og:locale" content="ko_KR" />
   <meta property="og:title" content="한입 생활·재테크 보드 — 이번 주 청약·무료 이벤트·계산기 총정리" />
-  <meta property="og:description" content="2026.12.18 기준 서울·수도권 청약 9곳(서울 우선·지역별 필터), 마감 임박 무료 이벤트 11건, 부동산·살림 계산기 2종, 이사·생활 특가 링크를 한 페이지에." />
+  <meta property="og:description" content="2026.12.21 기준 수도권 청약 5곳(서울 우선·지역별 필터), 마감 임박 무료 이벤트 10건, 부동산·살림 계산기 2종, 이사·생활 특가 링크를 한 페이지에." />
   <meta property="og:url" content="https://jinumyujeu.github.io/hanip-hub/" />
   <meta property="og:image" content="https://jinumyujeu.github.io/hanip-hub/og-cover.png?v=2" />
   <meta property="og:image:width" content="1200" />
@@ -51,7 +51,7 @@
     "description": "서울·수도권 청약 일정, 마감 임박 무료 이벤트, 부동산·살림 계산기, 이사·생활 특가를 매주 갱신해 정리하는 주간 정보 보드",
     "url": "https://jinumyujeu.github.io/hanip-hub/",
     "inLanguage": "ko-KR",
-    "dateModified": "2026-12-17T07:40:00+09:00",
+    "dateModified": "2026-12-21T01:10:00+09:00",
     "publisher": {
       "@type": "Organization",
       "name": "부동산 한입",
@@ -1879,6 +1879,117 @@
     .mv-card-btn--calc + .mv-card-btn{margin-top:6px}
     button.dt-btn{border:0;cursor:pointer}
 
+    /* =====================================================================
+       🚀 v14: 홈 1탭 런처(통합 검색 + 6칸 큰 버튼) · 🧱 서울 타일맵 · 4탭 실거래 헤더
+       ===================================================================== */
+    /* 홈 런처 */
+    .hlaunch .quick-h{margin-bottom:8px}
+    .hsearch{position:relative;display:flex;align-items:center;gap:6px;margin:0 0 10px}
+    .hsearch .hs-ic{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:14px;pointer-events:none;opacity:.8}
+    .hsearch input{flex:1 1 auto;min-width:0;height:44px;padding:0 12px 0 36px;border-radius:12px;border:1.5px solid #0f6b4a;background:#fff;font:inherit;font-size:14px;font-weight:600;color:var(--ink);outline:none;box-shadow:0 2px 8px rgba(15,107,74,.10)}
+    .hsearch input::placeholder{color:#8b98a9;font-weight:500}
+    .hsearch input:focus{box-shadow:0 0 0 3px rgba(15,107,74,.16)}
+    .hsearch .hs-go{flex:none;height:44px;padding:0 14px;border:0;border-radius:12px;background:#0f6b4a;color:#fff;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
+    .hsearch .hs-go:active{transform:translateY(1px)}
+    .hlaunch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .hl-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:86px;padding:12px 12px 11px;border-radius:16px;border:1px solid var(--line);background:var(--paper);box-shadow:0 1px 2px rgba(15,23,42,.04);font:inherit;text-align:left;cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s}
+    .hl-card:hover{transform:translateY(-1px);border-color:var(--line-strong);box-shadow:0 6px 16px rgba(15,23,42,.08)}
+    .hl-card:active{transform:translateY(1px)}
+    .hl-card .qc-ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:19px;background:#eef2f8}
+    .hl-card .qc-tx{display:flex;flex-direction:column;gap:1px;min-width:0;width:100%}
+    .hl-card .qc-t{font-size:14px;font-weight:800;letter-spacing:-.02em;color:var(--navy);line-height:1.25}
+    .hl-card .qc-s{font-size:11.2px;font-weight:600;color:#64748b;line-height:1.3}
+    .hl-card .qc-n{position:absolute;right:11px;top:12px;font-size:12px;font-weight:800;color:var(--emerald);font-variant-numeric:tabular-nums;background:#eef7f2;border-radius:999px;padding:1px 7px}
+    .hl-card[data-tone="warm"] .qc-ic{background:#fdf3ea}
+    .hl-card[data-tone="gold"] .qc-ic{background:#fbf4e3}
+    .hl-card[data-tone="mint"]{border-color:#bfe0d2;background:linear-gradient(180deg,#f4fbf7,#ffffff)}
+    .hl-card[data-tone="mint"] .qc-ic{background:#dcf2e6}
+    @media(min-width:680px){.hlaunch-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:359px){.hl-card{min-height:80px;padding:10px 9px}.hl-card .qc-t{font-size:13px}.hl-card .qc-s{font-size:10.4px}.hsearch .hs-go{padding:0 10px}}
+
+    /* 4탭 실거래 하위 탭 (390px 한 줄) */
+    .tf-view{gap:3px}
+    .tview{font-size:12.2px;padding:6px 3px;gap:3px;letter-spacing:-.03em}
+    .tview span{font-size:10.4px;padding:1px 6px}
+    @media(max-width:400px){
+      .tview{font-size:11.7px;padding:6px 2px;gap:2px}
+      .tview span{font-size:9.8px;padding:1px 5px}
+    }
+    @media(max-width:350px){.tview{font-size:10.8px}.tview span{display:none}}
+
+    /* 동(법정동) 필터 행 */
+    .tf-dong-hint{margin-left:6px;font-size:11px;font-weight:700;color:#64748b;white-space:nowrap}
+
+    /* 🧱 서울 타일맵 */
+    .tile-view{width:100%;padding:2px 0 8px}
+    .tile-view[hidden]{display:none}
+    .tile-view .tile-inner{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:13px 12px 14px;box-shadow:var(--shadow)}
+    .tile-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+    .tile-crumb{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;font-size:12.5px;font-weight:700;color:#475569;min-width:0}
+    .tile-crumb button{border:0;background:none;padding:2px 0;font:inherit;font-weight:800;color:#0f6b4a;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+    .tile-crumb b{color:var(--navy);font-weight:800}
+    .tile-crumb .sep{color:#94a3b8}
+    .tile-title{margin:2px 0 3px;font-size:18px;font-weight:800;letter-spacing:-.02em;color:var(--navy);font-family:var(--serif)}
+    .tile-sub{margin:0 0 10px;font-size:12px;font-weight:600;color:#64748b;line-height:1.45}
+    .tile-back{flex:none;display:inline-flex;align-items:center;gap:3px;min-height:34px;padding:5px 10px;border-radius:10px;border:1px solid #cbd5e1;background:#f8fafc;font:inherit;font-size:12px;font-weight:800;color:#334155;cursor:pointer;white-space:nowrap}
+    .tile-back:hover{background:#eef2f7}
+    .tile-grid{display:grid;gap:4px;width:100%}
+    .tile-grid--gu{grid-template-columns:repeat(7,minmax(0,1fr))}
+    .tile-grid--dong{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+    .tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-width:0;min-height:46px;padding:4px 2px;border:1px solid rgba(15,23,42,.06);border-radius:9px;font:inherit;cursor:pointer;line-height:1.15;text-align:center;transition:transform .12s, box-shadow .12s}
+    .tile:active{transform:scale(.96)}
+    .tile:hover{box-shadow:0 3px 9px rgba(15,23,42,.14)}
+    .tile .t-name{font-size:11.4px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+    .tile .t-pct{font-size:10.4px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+    .tile-grid--dong .tile{min-height:78px;padding:7px 4px;border-radius:12px;align-items:flex-start;text-align:left;gap:1px}
+    .tile-grid--dong .tile .t-name{font-size:12.6px;letter-spacing:-.02em}
+    .tile-grid--dong .tile .t-pct{font-size:12.4px}
+    .tile-grid--dong .tile .t-meta{font-size:10px;font-weight:700;opacity:.86;line-height:1.3;letter-spacing:-.02em}
+    .tile.tl-up3{background:#C9483A;color:#fff;border-color:#b23a2e}
+    .tile.tl-up2{background:#F9C9C0;color:#8F1D14}
+    .tile.tl-up1{background:#FDE8E4;color:#B42318}
+    .tile.tl-flat{background:#EDEFF2;color:#334155}
+    .tile.tl-dn1{background:#E3ECFB;color:#1D4ED8}
+    .tile.tl-dn2{background:#C3D6F7;color:#173EA5}
+    .tile.tl-dn3{background:#2F5FC4;color:#fff;border-color:#2850a8}
+    .tile.tl-none{background:#F3F4F6;color:#475569;border:1px dashed #cbd5e1}
+    .tile.tl-none .t-pct{color:#64748b}
+    .tile-legend{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}
+    .tl-key{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:800;padding:2px 6px;border-radius:6px;border:1px solid rgba(15,23,42,.06);white-space:nowrap}
+    .tile-cap{margin:8px 0 0;font-size:10.6px;line-height:1.5;color:#64748b;font-weight:600}
+    .tile-cap b{color:#334155}
+    .tile-note{margin:9px 0 0;font-size:10.6px;line-height:1.5;color:#64748b;font-weight:600}
+    .tile-loading{display:flex;align-items:center;gap:8px;padding:18px 4px;font-size:13px;font-weight:700;color:#475569}
+    .tile-err{padding:14px 4px;font-size:13px;font-weight:700;color:#b42318}
+    .tile-err button{margin-top:8px;display:inline-block;padding:7px 12px;border-radius:9px;border:1px solid #cbd5e1;background:#fff;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+    .tile-sum{margin:0 0 9px;padding:8px 10px;border-radius:10px;background:#f4f7fa;font-size:11.4px;font-weight:700;color:#334155;line-height:1.5}
+    .tile-sum b{color:var(--navy)}
+    .tile-sorts{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 9px}
+    .tsort{flex:1 1 auto;min-height:34px;padding:5px 8px;border-radius:9px;border:1px solid #cbd5e1;background:#fff;font:inherit;font-size:11.6px;font-weight:800;color:#475569;cursor:pointer;white-space:nowrap}
+    .tsort[aria-pressed="true"]{background:#0b6e75;border-color:#0b6e75;color:#fff}
+    .tile-apts{display:flex;flex-direction:column;gap:8px}
+    .apt-card{border:1px solid var(--line);border-radius:14px;padding:11px 11px 10px;background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+    .apt-card.is-hi{border-color:#0f6b4a;box-shadow:0 0 0 2px rgba(15,107,74,.22)}
+    .apt-top{display:flex;align-items:flex-start;justify-content:space-between;gap:6px}
+    .apt-name{margin:0;font-size:14.5px;font-weight:800;letter-spacing:-.02em;color:var(--navy);line-height:1.3;min-width:0}
+    .apt-chg{flex:none;font-size:11.4px;font-weight:800;padding:2px 7px;border-radius:999px;font-variant-numeric:tabular-nums;white-space:nowrap}
+    .apt-chg.up{color:#B42318;background:#FDE8E4}
+    .apt-chg.down{color:#1D4ED8;background:#E3ECFB}
+    .apt-chg.flat{color:#475569;background:#EDEFF2}
+    .apt-meta{margin:3px 0 0;font-size:11.4px;font-weight:600;color:#64748b;line-height:1.45}
+    .apt-price{margin:5px 0 0;font-size:12px;font-weight:600;color:#475569;line-height:1.45}
+    .apt-price b{font-size:14.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+    .apt-st{margin:5px 0 0;font-size:11.6px;font-weight:700;color:#0b5a63;line-height:1.45}
+    .apt-st.apt-st--none{color:#64748b;font-weight:600}
+    .apt-btns{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+    .apt-btn{flex:1 1 0;min-height:40px;padding:8px 8px;border-radius:10px;border:1px solid #cbd5e1;background:#f8fafc;font:inherit;font-size:12.4px;font-weight:800;color:#334155;cursor:pointer;white-space:nowrap}
+    .apt-btn:hover{background:#eef2f7}
+    .apt-calc{flex:1.35 1 0;min-height:40px;padding:8px 8px;border-radius:10px;border:1px solid #d8b257;background:#fff8e6;color:#7a5510;font:inherit;font-size:12.4px;font-weight:800;cursor:pointer;white-space:nowrap}
+    .apt-calc:hover{background:#f7e6bd}
+    @media(max-width:359px){.tile-grid--gu{gap:3px}.tile{min-height:42px;padding:3px 1px}.tile .t-name{font-size:10.4px}.tile .t-pct{font-size:9.6px}.tile-grid--dong .tile .t-name{font-size:11.6px}.tile-grid--dong .tile .t-pct{font-size:11.4px}.tile-grid--dong .tile .t-meta{font-size:9.4px}}
+
+    body[data-view="tile"] main > .hero{display:none}
+
   </style>
 </head>
 <body>
@@ -1927,7 +2038,7 @@
     </div>
     <div class="hero-sum">
       <p class="urgent-line" id="urgentLine" aria-live="polite"></p>
-      <span class="total-line" id="totalPill">기준 <strong id="asOfLabel">2026.12.18</strong> · 전체 <strong id="totalCount">0</strong>건</span>
+      <span class="total-line" id="totalPill">기준 <strong id="asOfLabel">2026.12.21</strong> · 전체 <strong id="totalCount">0</strong>건</span>
     </div>
     <div class="search-box">
       <svg class="search-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4" stroke-linecap="round"/></svg>
@@ -1947,10 +2058,16 @@
   <div class="trade-vtabs" id="tradeViewTabs" hidden></div>
 
   <div id="boardView">
-  <!-- 홈: 빠른 서비스 바로가기 (JS · QUICK_SERVICES 배열 — 항목만 추가하면 확장됩니다) -->
-  <section class="quick" id="quickServices" aria-labelledby="quickTitle" hidden>
-    <div class="quick-h"><h2 id="quickTitle">빠른 서비스</h2><span>한 번에 이동</span></div>
-    <div class="quick-grid" id="quickGrid"></div>
+  <!-- 🚀 v14: 홈 1탭 런처 — 통합 검색 + 6칸 큰 버튼 (JS · QUICK_SERVICES 배열) -->
+  <section class="quick hlaunch" id="quickServices" aria-labelledby="quickTitle" hidden>
+    <div class="quick-h"><h2 id="quickTitle">🚀 바로 찾기</h2><span>한 번에 이동</span></div>
+    <form class="hsearch" id="homeSearchForm" role="search" autocomplete="off">
+      <span class="hs-ic" aria-hidden="true">🔍</span>
+      <label class="skip" for="homeSearch">통합 검색 — 아파트·동·정책·제도</label>
+      <input id="homeSearch" type="search" inputmode="search" placeholder="아파트·동·정책 검색 (예: 잠실엘스, 송파구, 디딤돌)" aria-label="통합 검색" />
+      <button type="submit" class="hs-go" id="homeSearchGo">찾기</button>
+    </form>
+    <div class="hlaunch-grid" id="quickGrid"></div>
   </section>
 
   <!-- Weekly real-estate briefing (HUB_DATA.briefing) -->
@@ -1981,7 +2098,7 @@
     <div class="pa-tx">
       <span class="pa-k">🛒 실전팩 v2</span>
       <strong class="pa-t">계약금 보내기 전 10분 체크</strong>
-      <p class="pa-s">특약 문구 18종 · 체크리스트 60+ · 자동계산 엑셀 4시트 (2026.12.19 기준)</p>
+      <p class="pa-s">특약 문구 18종 · 체크리스트 60+ · 자동계산 엑셀 4시트 (2026.12.21 기준)</p>
       <p class="pa-n">참고용 정보 자료 · 포스타입에서 구매</p>
     </div>
     <a class="pa-btn" href="https://www.postype.com/@budongsan-hanip/post/23920599" target="_blank" rel="noopener noreferrer">실전팩 보기 · 4,900원 →</a>
@@ -2067,6 +2184,15 @@
 
 
   <!-- =====================================================================
+       🧱 v14: 서울 네모 타일맵 — 부동산 > 실거래 분석 > 🧱 타일맵 (?tab=realestate&rsub=trades&tview=tile)
+       · 1단계 서울 25개 구 → 2단계 구의 동 타일 → 3단계 동의 아파트·역 거리·🧮 계산기 직결
+       · 데이터: index.html 인라인 HUB_DATA.tilemap (외부 fetch 0 → GitHub Pages·미니앱 동일 동작)
+       ===================================================================== -->
+  <section class="tile-view" id="tileView" hidden aria-label="서울 타일맵 — 구·동·아파트·역거리">
+    <div class="tile-inner" id="tileInner"></div>
+  </section>
+
+  <!-- =====================================================================
        ⚖️ v7: 법·제도 — 부동산 > ⚖️ 법·제도 (?tab=realestate&rsub=policy)
        · v9: 유형 '무주택 매수'(?pcat=buy 유지) + 5개 분류 안내(.pv-legend)
        · 유형(무주택 매수/생애최초/주택 보유자/전세·월세/정책지원형) × 확정 단계(확정/예정/심사/거론)
@@ -2076,7 +2202,7 @@
     <div class="pv-head">
       <div class="pv-title-row">
         <h2 class="pv-title">⚖️ 부동산 법·제도 최신화</h2>
-        <span class="pv-asof">기준일 2026.12.19</span>
+        <span class="pv-asof">기준일 2026.12.21</span>
       </div>
       <p class="pv-sub">유형별로 지금 집을 사고 · 보유하고 · 빌리는 데 관련된 제도를 모았어요. 카드를 누르면 핵심 수치 · 대상 · 시행일 · 출처가 펼쳐져요.</p>
       <div class="pv-legend" id="pvLegend" aria-label="유형 5가지 안내">
@@ -2115,7 +2241,7 @@
     <div class="yt-head">
       <div class="yt-title-row">
         <h2 class="yt-title">📺 유튜버의 시각 종합</h2>
-        <span class="yt-asof" id="ytAsof">기준일 2026.12.19 · 12개 채널 최신 영상</span>
+        <span class="yt-asof" id="ytAsof">기준일 2026.12.21 · 12개 채널 최신 영상</span>
       </div>
       <p class="yt-notice">⚠️ 공개된 유튜브 영상 내용을 자체 요약한 참고 자료이며, 해당 영상 시점의 개인 의견입니다. 투자·매매 자문이 아니며 최신 의견은 원본 영상에서 확인하세요.</p>
       <div class="yt-bar" id="ytBar" role="group" aria-label="스탠스 비율 (탭하면 해당 스탠스만 보기)"></div>
@@ -2535,7 +2661,7 @@
     <div class="pa-tx">
       <span class="pa-k">🛒 실전팩 v2</span>
       <strong class="pa-t">계약금 보내기 전 10분 체크</strong>
-      <p class="pa-s">특약 문구 18종 · 체크리스트 60+ · 자동계산 엑셀 4시트 (2026.12.19 기준)</p>
+      <p class="pa-s">특약 문구 18종 · 체크리스트 60+ · 자동계산 엑셀 4시트 (2026.12.21 기준)</p>
       <p class="pa-n">참고용 정보 자료 · 포스타입에서 구매</p>
     </div>
     <a class="pa-btn" href="https://www.postype.com/@budongsan-hanip/post/23920599" target="_blank" rel="noopener noreferrer">실전팩 보기 · 4,900원 →</a>
@@ -3316,7 +3442,7 @@
     </div>
     <div class="foot-bottom">
       <span>© 2026 부동산 한입 · 한입 생활·재테크 보드</span>
-      <span>기준일 2026.12.18 · 정보는 참고용, 최종 확인은 공식 공고에서</span>
+      <span>기준일 2026.12.21 · 정보는 참고용, 최종 확인은 공식 공고에서</span>
     </div>
   </div>
 </footer>
@@ -3347,9 +3473,9 @@
      형태의 행을 넣기만 하면 같은 카드 템플릿에 그대로 표시됩니다.
    ========================================================================= */
 const HUB_DATA = {
-  asOf: "2026-12-18",
-  updatedLabel: "2026.12.18",
-  updatedISO: "2026-12-17T01:30:00+09:00",
+  asOf: "2026-12-21",
+  updatedLabel: "2026.12.21",
+  updatedISO: "2026-12-21T01:10:00+09:00",
   ftcDisclosure: "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
   categories: [
     { id: "all",     icon: "🗂️", label: "전체" },
@@ -3381,347 +3507,6 @@ const HUB_DATA = {
   items: [
     /* ===================== 🏘️ 청약·부동산 ===================== */
     {
-      id: "h-seocho-lotte",
-      order: 1,
-      category: "housing",
-      region: "서울",
-      regionDetail: "서초구",
-      regionKeywords: ["서울", "서초", "서초구", "강남권"],
-      catLabel: "청약 · 서울 서초",
-      badge: "상한제",
-      isNew: true,
-      dday: { date: "2026-12-17T17:30:00+09:00", type: "deadline" },
-      title: "서초 롯데캐슬 아트팰리스 — 146세대",
-      highlight: "분양가 8억 8,350만~11억 7,340만원 · 상한제",
-      meta: "서울 서초구 서초동 1448 · 민영 146세대 · 접수 12.14~12.17(오늘 마감)",
-      summary: "분양가 8억 8,350만~11억 7,340만원. 1순위 12.15, 2순위 12.17 접수 · 당첨자 발표 12.23 · 입주 2027년 2월.",
-      chips: ["서울 서초", "146세대", "상한제", "입주 2027.02"],
-      /* 상세 요약 — 청약홈 공고(2026-12-17 조회)·사업주체 자료로 확인한 값만 입력. 미확인 항목은 문구로 명시 */
-      detail: {
-        geo: { lat: 37.482184, lng: 127.016224 },
-        headline: "3호선 남부터미널역 도보 1분 초역세권 · 분양가상한제 후분양 — 계약금 10%만 내고 2027년 2월 입주",
-        spec: [
-          ["위치", "서울 서초구 서초동 1448번지"],
-          ["공급 형태", "민영 · 분양가상한제 적용 · 준공 후 분양(후분양)"],
-          ["총 세대수", "835세대 (지하 5층~지상 36층 · 2개동)"],
-          ["이번 공급", "일반분양 146세대 (일반 92 · 특별 54)"],
-          ["입주 예정", "2027년 2월"],
-          ["규제", "투기과열지구 · 청약과열지역"]
-        ],
-        access: "3호선 남부터미널역 도보 1분 거리의 초역세권으로 소개된 단지입니다. 한 정거장 거리 교대역에서 2호선으로 갈아타면 강남역 업무지구·서초동 법조타운과 가깝고, 남부순환로·서초중앙로·경부고속도로 서초IC도 인접합니다(롯데캐슬 사업개요·한국경제 2026-12-04). 도보 거리는 현장에서 확인하세요.",
-        types: [
-          ["35㎡", "전용 35.32㎡ · 공급 61.15㎡", "24세대", "일반 16 · 특별 8", "8억 3,740~8억 8,350"],
-          ["37㎡A", "전용 37.92㎡ · 공급 66.26㎡", "24세대", "일반 16 · 특별 8", "9억 6,830~10억 1,820"],
-          ["37㎡B", "전용 37.83㎡ · 공급 65.71㎡", "31세대", "일반 19 · 특별 12", "9억 7,020~10억 1,970"],
-          ["37㎡C", "전용 37.66㎡ · 공급 65.07㎡", "22세대", "일반 14 · 특별 8", "9억 8,520~10억 480"],
-          ["39㎡B", "전용 39.96㎡ · 공급 68.42㎡", "31세대", "일반 18 · 특별 13", "10억 4,100~10억 9,260"],
-          ["46㎡", "전용 46.72㎡ · 공급 80.21㎡", "14세대", "일반 9 · 특별 5", "11억 7,340"]
-        ],
-        typeNote: "분양가는 공고문 공급금액표의 층별 최저~최고입니다. 발코니 확장·추가 설치 품목·취득세는 포함되지 않습니다.",
-        schedule: [
-          ["모집공고", "2026.12.03"],
-          ["특별공급 접수", "2026.12.14"],
-          ["1순위 (서울)", "2026.12.15"],
-          ["1순위 (기타지역)", "2026.12.16"],
-          ["2순위", "2026.12.17"],
-          ["당첨자 발표", "2026.12.23"],
-          ["서류 접수", "2026.12.24~12.29"],
-          ["계약", "2027.01.04~01.06"],
-          ["입주", "2027.02"]
-        ],
-        cash: [
-          ["계약금 10%", "8억 3,740만원 기준 8,374만원 (계약 시)"],
-          ["중도금 없음", "준공 후 분양이라 계약금·잔금 2회로만 납부"],
-          ["잔금 90%", "7억 5,366만원 (입주 지정일·열쇠 수령 전)"]
-        ],
-        cashNote: "금액은 가장 낮은 분양가(35㎡)를 기준으로 한 단순 환산 예시입니다. 계약(1월 초)에서 잔금(입주 지정일)까지 한 달 남짓이라 대출 한도와 자기자금 계획을 먼저 확인해야 합니다. 발코니 확장과 추가 설치 품목은 필수 별도 계약(합계 1,072만 5,000~1,279만 1,900원), 취득세·등기비도 별도입니다.",
-        calcPrice: 83740,
-        market: "서초동 아파트 매매 3.3㎡당 중앙값 6,860만원(최근 12개월 616건) · 전용 60~85㎡ 매매 중앙값 22억 1,500만원 (house.manuz 2026-12-16 갱신)",
-        checks: [
-          "분양가상한제 적용 단지로, 상한금액 범위 안에서 층별 가격을 정했다고 공고문에 적혀 있습니다.",
-          "전용 35~46㎡ 소형 위주이고, 일반공급 물량의 60%가 추첨제로 공급됩니다.",
-          "준공 후 분양이라 입주(2027년 2월)까지 남은 기간이 짧습니다."
-        ],
-        compet: [
-          "1순위: 수도권(서울·경기·인천) 거주 만 19세 이상 무주택·1주택 세대주 + 청약통장 2년 이상·예치금 기준 충족",
-          "서울 2년 이상 거주자는 해당지역 우선 공급",
-          "전매제한 3년(소유권이전등기 완료 시 등기일까지) · 거주의무 없음 · 재당첨제한 10년",
-          "당첨자 발표(12.23) 직후 서류 접수(12.24~29)가 이어집니다."
-        ],
-        source: "청약홈 입주자모집공고 주요정보(2026-12-17 조회) · 롯데캐슬 사업개요 · 한국경제 2026-12-04" },
-      ctaLabel: "청약홈 공고 보기",
-      ctaUrl: "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000547&pblancNo=2026000547",
-      secondary: [{ label: "청약홈 전체 일정", url: "https://www.applyhome.co.kr/" }]
-    },
-    {
-      id: "h-yongin-raon",
-      order: 2,
-      category: "housing",
-      region: "경기",
-      regionDetail: "용인시 처인구",
-      regionKeywords: ["경기", "용인", "처인구", "원삼면"],
-      catLabel: "청약 · 경기 용인",
-      badge: "상한제",
-      dday: { date: "2026-12-17T17:30:00+09:00", type: "deadline" },
-      title: "용인반도체클러스터 라온프라이빗 파크원 — 564세대",
-      highlight: "분양가 4억 3,000만~5억 6,130만원 · 상한제",
-      meta: "경기 용인시 처인구 원삼면 · 민영 564세대 · 접수 12.14~12.17(오늘 마감)",
-      summary: "분양가 4억 3,000만~5억 6,130만원. 특별공급 12.14, 1순위 12.16, 2순위 12.17 · 발표 12.23 · 입주 2029년 8월.",
-      chips: ["경기 용인", "564세대", "상한제", "입주 2029.08"],
-      detail: {
-        geo: { lat: 37.161467, lng: 127.316129 },
-        headline: "SK하이닉스 공장 바로 앞 산업단지 564세대 — 특별공급이 96%, 비규제지역이라 전국에서 청약할 수 있습니다",
-        spec: [
-          ["위치", "경기 용인시 처인구 원삼면 · 용인반도체클러스터 일반산업단지 D2블록"],
-          ["공급 형태", "민영 · 분양가상한제 · 공공택지 · 비규제지역"],
-          ["총 세대수", "564세대 (지하 2층~지상 20층 · 7개동)"],
-          ["이번 공급", "564세대 전부 (일반 20 · 특별 544)"],
-          ["입주 예정", "2029년 8월"],
-          ["규제", "비규제지역 · 공공택지(분양가상한제 적용)"]
-        ],
-        access: "SK하이닉스 용인반도체클러스터 공장 바로 앞 산업단지 D2블록입니다(스트레이트뉴스 2026-12-16). 역 도보권이 아닌 산업단지 내 입지이므로 차량·출퇴근 동선은 공고문 교통여건과 현장에서 확인하세요.",
-        types: [
-          ["59㎡A", "전용 59.98㎡ · 공급 80.58㎡", "210세대", "일반 9 · 특별 201", "4억 650~4억 3,950"],
-          ["59㎡B", "전용 59.98㎡ · 공급 80.77㎡", "136세대", "일반 3 · 특별 133", "3억 9,500~4억 3,000"],
-          ["84㎡", "전용 84.98㎡ · 공급 112.66㎡", "218세대", "일반 8 · 특별 210", "5억 2,130~5억 6,130"]
-        ],
-        typeNote: "특별공급이 544세대(96%)이고 일반공급 최초 배정은 20세대뿐입니다. 특별공급 미달분은 일반공급으로 넘어갑니다. 59B 최저가는 1층 기준입니다.",
-        schedule: [
-          ["모집공고", "2026.12.04"],
-          ["특별공급 접수", "2026.12.14~12.15"],
-          ["1순위", "2026.12.16"],
-          ["2순위", "2026.12.17"],
-          ["당첨자 발표", "2026.12.23"],
-          ["계약", "2027.01.04~01.06"],
-          ["입주", "2029.08"]
-        ],
-        cash: [
-          ["계약금 5%", "계약 시 500만원 + 30일 이내 잔여 (84㎡ 5억 6,130 기준 총 2,806만 5,000원)"],
-          ["중도금 60%", "6회 각 10% (2027.5.21 · 9.21, 2028.1.21 · 8.21 · 11.20, 2029.2.23) · 이자후불제"],
-          ["잔금 35%", "입주 지정일 (사용검사 후·열쇠 수령 전)"]
-        ],
-        cashNote: "계약금 5%를 완납해야 중도금 대출을 쓸 수 있고, 대출이 줄거나 거절되면 계약자가 납부일에 직접 마련해야 합니다. 대출 불가만으로 계약을 해제할 수는 없습니다. 발코니 확장(355~438만원)·시스템에어컨 등 유상품목은 별도입니다.",
-        calcPrice: 39500,
-        market: "3.3㎡당 평균 분양가 1,701만원(분양가상한제) · 인근 용인 푸르지오 원클러스터파크 84㎡ 분양권 평균 거래 5억 7,470만원(국토교통부, 2026-12-16 보도) · 원삼면 아파트 실거래는 표본이 적어 동 단위 중앙값을 제시하지 않습니다",
-        checks: [
-          "상한제가 적용돼 같은 클러스터 앞 단지(동일하이빌 파크밸리 2단지 3.3㎡당 1,720만원)보다 1%가량 낮게 책정됐다는 보도가 있습니다.",
-          "특별공급에 산업단지 종사자 170세대가 포함돼 있습니다.",
-          "입주까지 2년 8개월 남은 장기 사업입니다 — 공정과 분양 조건 변경 여부를 공고문으로 확인하세요."
-        ],
-        compet: [
-          "비규제지역 산업단지 공급이라 거주지 제한 없이 전국에서 청약할 수 있고, 자격을 갖춘 유주택자도 1순위 신청이 가능합니다.",
-          "특별공급 544세대 중 108세대가 12.14~15 접수에서 소진돼 1순위 물량이 456세대로 늘었습니다(2026-12-16 보도).",
-          "전매제한 3년 · 거주의무 없음 · 재당첨제한 10년",
-          "동·호수는 주택형별 무작위 추첨으로 배정됩니다."
-        ],
-        source: "청약홈 입주자모집공고 주요정보(2026-12-17 조회) · 스트레이트뉴스 2026-12-16 · 부동산인사이트 2026-12-07" },
-      ctaLabel: "청약홈 공고 보기",
-      ctaUrl: "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000595&pblancNo=2026000595",
-      secondary: [{ label: "청약홈 전체 일정", url: "https://www.applyhome.co.kr/" }]
-    },
-    {
-      id: "h-uiwang-hansin",
-      order: 3,
-      category: "housing",
-      region: "경기",
-      regionDetail: "의왕시",
-      regionKeywords: ["경기", "의왕", "삼동"],
-      catLabel: "청약 · 경기 의왕",
-      badge: "조합원 취소분",
-      dday: { date: "2026-12-17T17:30:00+09:00", type: "deadline" },
-      title: "의왕역 한신더휴 (조합원 취소분) — 16세대",
-      highlight: "분양가 5억 5,700만~9억 6,200만원 · 조합원 취소분",
-      meta: "경기 의왕시 삼동 244-1 일원 · 민영 16세대 · 접수 12.14~12.17(오늘 마감)",
-      summary: "분양가 5억 5,700만~9억 6,200만원. 1순위 12.15, 2순위 12.17 · 발표 12.23 · 입주 2029년 6월. 소수 취소분 공고입니다.",
-      chips: ["경기 의왕", "16세대", "조합원 취소분", "입주 2029.06"],
-      detail: {
-        geo: { lat: 37.32088, lng: 126.955831 },
-        headline: "총 297세대 중 조합원이 포기한 16세대만 나온 취소분 — 84㎡A가 9억 2,600만~9억 6,200만원",
-        spec: [
-          ["위치", "경기 의왕시 삼동 244-1번지 일원"],
-          ["공급 형태", "민영 · 분양가상한제 미적용 · 가로주택정비사업(우성4차 및 주변)"],
-          ["총 세대수", "297세대 (조합원 187 · 일반분양 108 · 보류지 2 · 지하 3층~지상 11~29층 4개동)"],
-          ["이번 공급", "조합원 취소분 16세대 (일반 10 · 특별 6)"],
-          ["입주 예정", "2029년 6월"],
-          ["규제", "투기과열지구 · 청약과열지역 · 토지거래허가구역"]
-        ],
-        access: "단지명대로 의왕역 생활권에 있는 가로주택정비사업 단지입니다. 역 출입구까지 도보 거리와 동 배치는 공고문·현장에서 확인하세요. 주차는 지상 5대·지하 446대 예정입니다.",
-        types: [
-          ["49㎡", "전용 49.99㎡ · 공급 70.28㎡", "3세대", "일반 1 · 특별 2", "5억 2,500~5억 5,700"],
-          ["59㎡A", "전용 59.99㎡ · 공급 84.09㎡", "4세대", "일반 2 · 특별 2", "7억 1,800~7억 3,500"],
-          ["74㎡", "전용 74.99㎡ · 공급 104.25㎡", "3세대", "일반 2 · 특별 1", "8억 4,700~8억 6,200"],
-          ["84㎡A", "전용 85.00㎡ · 공급 118.16㎡", "6세대", "일반 5 · 특별 1", "9억 2,600~9억 6,200"]
-        ],
-        typeNote: "16세대 소수 취소분이라 타입별로 1~6세대만 나옵니다. 가격은 층·동·호별로 다르고 발코니 확장·유상옵션·취득세는 별도입니다.",
-        schedule: [
-          ["모집공고", "2026.12.02"],
-          ["특별공급 접수", "2026.12.14"],
-          ["1순위 (의왕시 2년 이상)", "2026.12.15"],
-          ["1순위 (기타지역)", "2026.12.16"],
-          ["2순위", "2026.12.17"],
-          ["당첨자 발표", "2026.12.23"],
-          ["서류 접수", "2026.12.24~12.25"],
-          ["계약", "2027.01.04~01.06"],
-          ["입주", "2029.06"]
-        ],
-        cash: [
-          ["계약금 10%", "계약 시 1,000만원 + 30일 이내 잔여 (49㎡ 5억 5,700 기준 총 5,570만원)"],
-          ["중도금 60%", "6회 각 10% (2027.3.21 · 6.21 · 11.22, 2028.4.21 · 8.21, 2029.1.22)"],
-          ["잔금 30%", "입주 지정일"]
-        ],
-        cashNote: "분양가상한제가 적용되지 않아 가격이 층·동별로 자유롭게 책정됐습니다. 의왕시 전역이 토지거래허가구역이라 최초 공급 이후 매매·전매에는 별도 허가가 필요합니다.",
-        calcPrice: 52500,
-        market: "의왕시 삼동 아파트 매매 3.3㎡당 중앙값 2,509만원(최근 12개월 221건 · 전세가율 69%) · 전용 60~85㎡ 매매 중앙값 6억 4,000만원 (house.manuz 2026-12-16 갱신)",
-        checks: [
-          "상한제 미적용 단지라 주변 시세와 가격을 직접 견줘 볼 수 있습니다. 다만 동 중앙값은 평형·연식이 달라 단순 비교는 어렵습니다.",
-          "84㎡A 6세대 가운데 5세대가 일반공급으로, 가장 물량이 많은 타입입니다.",
-          "가로주택정비사업 단지라 조합원 취소분이 추가로 나올 수 있습니다."
-        ],
-        compet: [
-          "의왕시 2년 이상 계속 거주자(2024.12.02 이전부터)가 1순위에서 우선합니다.",
-          "투기과열지구 민영주택으로 당첨 시 재당첨제한 10년이 적용됩니다.",
-          "전매제한 3년(소유권이전등기 완료 시 등기일까지) · 거주의무 없음",
-          "16세대 소수 공급이라 타입별로 신청이 몰릴 수 있습니다 — 지역·통장 자격을 먼저 확인하세요."
-        ],
-        source: "청약홈 입주자모집공고 주요정보(2026-12-17 조회) · 입주자모집공고문 공급금액표(2026.12.02)" },
-      ctaLabel: "청약홈 공고 보기",
-      ctaUrl: "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000618&pblancNo=2026000618",
-      secondary: [{ label: "청약홈 홈", url: "https://www.applyhome.co.kr/" }]
-    },
-    {
-      id: "h-uijeongbu-s1",
-      order: 6,
-      category: "housing",
-      region: "경기",
-      regionDetail: "의정부시",
-      regionKeywords: ["경기", "의정부", "고산동", "법조타운"],
-      catLabel: "청약 · 경기 의정부",
-      badge: "공공분양",
-      isNew: true,
-      dday: { date: "2026-12-18T17:30:00+09:00", type: "deadline" },
-      title: "의정부법조타운지구 S1블록 공공분양 — 354세대",
-      highlight: "분양가 4억 4,770만~6억 1,581만원 · 공공분양",
-      meta: "경기 의정부시 고산동 698 일원 · 국민 354세대 · 접수 12.15~12.18(D-1)",
-      summary: "분양가 4억 4,770만~6억 1,581만원. 1순위 12.15 · 2순위 12.17 · 발표 2027.1.6 · 입주 2030년 8월.",
-      chips: ["경기 의정부", "354세대", "공공분양", "입주 2030.08"],
-      detail: {
-        geo: { lat: 37.727221, lng: 127.098576 },
-        headline: "LH 공공분양 354세대 — 59㎡가 4억 4,700만원대, 계약금 10%에 중도금은 6회 분납",
-        spec: [
-          ["위치", "경기 의정부시 고산동 698번지 일원 · 의정부법조타운 공공주택지구 S1블록"],
-          ["공급 형태", "공공분양(국민주택) · 분양가상한제 · 공공주택지구 · LH 공급"],
-          ["총 세대수", "354세대 (지상 13~25층 7개동 · 전용 85㎡ 이하)"],
-          ["이번 공급", "354세대 전부 (일반 88 · 특별 266)"],
-          ["입주 예정", "2030년 8월"],
-          ["규제", "분양가상한제 · 공공주택지구"]
-        ],
-        access: "의정부법조타운 공공주택지구 안 S1블록입니다. 교통·교육·편의시설 세부 내용은 공고문에 구체 수치가 없어 팸플릿과 현장에서 확인해야 합니다.",
-        types: [
-          ["59㎡A", "전용 59.97㎡ · 공급 83.37㎡", "193세대", "일반 49 · 특별 144", "4억 4,807 (평균 4억 4,278)"],
-          ["59㎡B", "전용 59.92㎡ · 공급 83.30㎡", "73세대", "일반 20 · 특별 53", "4억 4,770 (평균 4억 4,363)"],
-          ["74㎡A", "전용 74.90㎡ · 공급 104.13㎡", "38세대", "일반 8 · 특별 30", "5억 4,283 (평균 5억 3,703)"],
-          ["84㎡A", "전용 84.97㎡ · 공급 118.13㎡", "50세대", "일반 11 · 특별 39", "6억 1,581 (평균 6억 923)"]
-        ],
-        typeNote: "공급금액은 주택형별 최고가(청약홈)이고 괄호는 LH 평균분양가입니다. 마이너스옵션을 고르면 낮아지고, 발코니 확장비·취득세는 별도입니다.",
-        schedule: [
-          ["모집공고", "2026.12.04 (정정공고)"],
-          ["특별공급 접수", "2026.12.15~12.16"],
-          ["일반공급 접수", "2026.12.17~12.18"],
-          ["당첨자 발표", "2027.01.06"],
-          ["서류 접수", "2027.01.11~01.16"],
-          ["계약", "2027.03.25~03.31"],
-          ["입주", "2030.08"]
-        ],
-        cash: [
-          ["계약금 10%", "계약 시 일시납 (59㎡ 4억 4,807 기준 4,481만원)"],
-          ["중도금 60%", "6회 각 10% (2027.10.19 · 2028.5.19 · 12.19 · 2029.7.19 · 12.19 · 2030.5.19)"],
-          ["잔금 + 융자", "입주 시 잔금 + 주택도시기금 융자 5,500만원(59㎡)·7,500만원(74·84㎡)"]
-        ],
-        cashNote: "LH가 중도금 집단대출 협약을 추진할 예정이며, 정부 정책·금융기관 규제에 따라 알선이 제한될 수 있습니다. 잔금에 포함된 주택도시기금 융자금은 대환(재대출) 조건을 별도로 심사합니다.",
-        calcPrice: 44770,
-        market: "의정부시 고산동 아파트 매매 3.3㎡당 중앙값 1,888만원(최근 12개월 154건 · 전세가율 77.1%) · 전용 60~85㎡ 매매 중앙값 5억 2,400만원 (house.manuz 2026-12-16 갱신)",
-        checks: [
-          "공공분양·분양가상한제 단지라 민영 단지보다 분양가가 낮게 책정됩니다.",
-          "59㎡가 266세대로 전체의 75%를 차지하는 실수요 소형 중심 구성입니다.",
-          "입주까지 3년 8개월 — 공정 지연 가능성과 유의사항을 공고문에서 확인하세요."
-        ],
-        compet: [
-          "공공분양은 신청 시 자격을 검증하지 않고 입력사항만으로 당첨자를 정합니다 — 소득·자산·무주택 요건을 신청 전에 직접 확인해야 합니다.",
-          "인터넷 청약만 가능(현장 접수 불가) · LH청약플러스·청약홈에서 신청",
-          "특별공급 266세대(다자녀·신혼부부·생애최초·노부모부양·신생아·기관추천) · 일반공급 88세대",
-          "전매제한 3년 · 재당첨제한 10년"
-        ],
-        source: "청약홈 입주자모집공고 주요정보(2026-12-17 조회) · LH청약플러스 공급정보(2026.12.04)" },
-      ctaLabel: "청약홈 공고 보기",
-      ctaUrl: "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000621&pblancNo=2026000621"
-    },
-    {
-      id: "h-uijeongbu-s3",
-      order: 7,
-      category: "housing",
-      region: "경기",
-      regionDetail: "의정부시",
-      regionKeywords: ["경기", "의정부", "고산동", "법조타운"],
-      catLabel: "청약 · 경기 의정부",
-      badge: "공공분양",
-      dday: { date: "2026-12-18T17:30:00+09:00", type: "deadline" },
-      title: "의정부법조타운지구 S3블록 공공분양 — 544세대",
-      highlight: "분양가 4억 4,794만~5억 9,374만원 · 공공분양",
-      meta: "경기 의정부시 고산동 536 일원 · 국민 544세대 · 접수 12.15~12.18(D-1)",
-      summary: "분양가 4억 4,794만~5억 9,374만원. 1순위 12.15 · 2순위 12.17 · 발표 2027.1.5 · 입주 2030년 1월.",
-      chips: ["경기 의정부", "544세대", "공공분양", "입주 2030.01"],
-      detail: {
-        geo: { lat: 37.724572, lng: 127.102013 },
-        headline: "LH 공공분양 544세대 — 59㎡ 4억 4,800만원대·81㎡ 5억 9,300만원대, S1블록과 함께 12.18 접수 마감",
-        spec: [
-          ["위치", "경기 의정부시 고산동 536번지 일원 · 의정부법조타운 공공주택지구 S3블록"],
-          ["공급 형태", "공공분양(국민주택) · 분양가상한제 · 공공주택지구 · LH 공급"],
-          ["총 세대수", "544세대 (지상 1~25층 8개동 · 전용 85㎡ 이하)"],
-          ["이번 공급", "544세대 전부 (일반 139 · 특별 405)"],
-          ["입주 예정", "2030년 1월"],
-          ["규제", "분양가상한제 · 공공주택지구"]
-        ],
-        access: "S1블록과 같은 의정부법조타운 공공주택지구 안 S3블록입니다. 교통·교육·편의시설 세부 내용은 공고문에 구체 수치가 없어 팸플릿과 현장에서 확인해야 합니다.",
-        types: [
-          ["59㎡A", "전용 59.97㎡ · 공급 81.47㎡", "269세대", "일반 70 · 특별 199", "4억 4,831 (평균 4억 4,389)"],
-          ["59㎡B", "전용 59.92㎡ · 공급 81.41㎡", "143세대", "일반 38 · 특별 105", "4억 4,794 (평균 4억 4,292)"],
-          ["81㎡A", "전용 81.85㎡ · 공급 111.20㎡", "86세대", "일반 20 · 특별 66", "5억 9,352 (평균 5억 8,614)"],
-          ["81㎡B", "전용 81.88㎡ · 공급 111.24㎡", "46세대", "일반 11 · 특별 35", "5억 9,374 (평균 5억 8,684)"]
-        ],
-        typeNote: "공급금액은 주택형별 최고가(청약홈)이고 괄호는 LH 평균분양가입니다. 마이너스옵션 선택 시 낮아지고, 발코니 확장비·취득세는 별도입니다.",
-        schedule: [
-          ["모집공고", "2026.12.04 (정정공고)"],
-          ["특별공급 접수", "2026.12.15~12.16"],
-          ["일반공급 접수", "2026.12.17~12.18"],
-          ["당첨자 발표", "2027.01.05"],
-          ["서류 접수", "2027.01.11~01.16"],
-          ["계약", "2027.03.25~03.31"],
-          ["입주", "2030.01"]
-        ],
-        cash: [
-          ["계약금 10%", "계약 시 일시납 (59㎡ 4억 4,831 기준 4,483만원)"],
-          ["중도금 60%", "6회 각 10% (2027.8.20 · 2028.1.14 · 6.8 · 11.2 · 2029.3.28 · 8.21)"],
-          ["잔금 + 융자", "입주 시 잔금 + 주택도시기금 융자 5,500만원(59㎡)·7,500만원(81㎡)"]
-        ],
-        cashNote: "LH가 중도금 집단대출 협약을 추진할 예정이며, 대출 알선이 제한될 수 있습니다. 잔금의 주택도시기금 융자금은 정해진 조건 범위 안에서 대환할 수 있습니다.",
-        calcPrice: 44794,
-        market: "의정부시 고산동 아파트 매매 3.3㎡당 중앙값 1,888만원(최근 12개월 154건 · 전세가율 77.1%) · 전용 60~85㎡ 매매 중앙값 5억 2,400만원 (house.manuz 2026-12-16 갱신)",
-        checks: [
-          "81㎡형이 132세대로 4인 가구 실수요까지 노려볼 수 있는 구성입니다.",
-          "분양가상한제 공공분양이라 가격이 상한 범위 안에서 층별로만 달라집니다.",
-          "S1·S3 두 블록이 같은 지구에서 동시에 접수합니다 — 중복 신청 가능 여부는 공고문 규정을 확인하세요."
-        ],
-        compet: [
-          "공공분양은 신청 시 자격을 검증하지 않고 입력사항만으로 당첨자를 정합니다 — 소득·자산·무주택 요건을 신청 전에 직접 확인해야 합니다.",
-          "인터넷 청약만 가능(현장 접수 불가) · LH청약플러스·청약홈에서 신청",
-          "특별공급 405세대 · 일반공급 139세대로 특별공급 비중이 큽니다.",
-          "전매제한 3년 · 재당첨제한 10년"
-        ],
-        source: "청약홈 입주자모집공고 주요정보(2026-12-17 조회) · LH청약플러스 공급정보(2026.12.04)" },
-      ctaLabel: "청약홈 공고 보기",
-      ctaUrl: "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000617&pblancNo=2026000617"
-    },
-    {
       id: "h-siheung-a10",
       order: 13,
       category: "housing",
@@ -3734,7 +3519,7 @@ const HUB_DATA = {
       dday: { date: "2026-12-21T09:00:00+09:00", type: "start" },
       title: "시흥거모지구 A-10블록 공공분양 (본청약) — 301세대",
       highlight: "분양가 4억 534만~4억 7,048만원 · 본청약",
-      meta: "경기 시흥시 거모동·군자동 · 국민 301세대 · 접수 12.21~2027.1.5 · 발표 1.15",
+      meta: "경기 시흥시 거모동·군자동 · 국민 301세대 · 접수 12.21~2027.1.5(오늘 시작) · 발표 1.15",
       summary: "분양가 4억 534만~4억 7,048만원. 1순위 12.21 · 입주 2030년 4월. 접수기간과 일정은 청약홈 공고문에서 한 번 더 확인하세요.",
       chips: ["경기 시흥", "301세대", "공공분양 본청약", "입주 2030.04"],
       detail: {
@@ -3800,7 +3585,7 @@ const HUB_DATA = {
       dday: { date: "2026-12-21T09:00:00+09:00", type: "start", label: "특공" },
       title: "남한산성입구역 한신더휴 아르크엘 — 140세대",
       highlight: "분양가 1억 9,540만~14억 9,330만원 · 규제지역",
-      meta: "경기 성남시 중원구 금광동 4071 일원 · 민영 140세대 · 접수 12.21~12.24",
+      meta: "경기 성남시 중원구 금광동 4071 일원 · 민영 140세대 · 특공 12.21 · 1순위 12.22~23 · 2순위 12.24",
       summary: "분양가 1억 9,540만~14억 9,330만원. 특공 12.21 · 1순위 12.22 · 2순위 12.24 · 발표 12.31 · 입주 2030년 5월.",
       chips: ["경기 성남", "140세대", "규제지역", "입주 2030.05"],
       detail: {
@@ -3924,149 +3709,258 @@ const HUB_DATA = {
       ctaUrl: "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000635&pblancNo=2026000635"
     },
     {
-      id: "h-cheonwang",
-      order: 20,
-      category: "housing",
-      region: "서울",
-      regionDetail: "구로구",
-      regionKeywords: ["서울", "구로", "구로구", "천왕"],
-      catLabel: "청약 · 서울 구로",
-      badge: "무순위",
-      dday: { date: "2026-12-18T00:00:00+09:00", type: "announce" },
-      title: "천왕역 모아엘가 트레뷰 (12차) — 무순위 18세대",
-      highlight: "무순위 18세대 · 12.18 당첨 발표",
-      meta: "서울 구로구 · 무순위 18세대 · 접수 12.15 마감 · 발표 12.18",
-      summary: "이번 주 금요일 당첨자 발표. 청약통장 없이도 신청할 수 있는 무순위 청약이었습니다. 다음 차수 공고는 청약홈에서 확인하세요.",
-      chips: ["서울 구로", "18세대", "무순위", "발표 12.18"],
-      detail: {
-        geo: { lat: 37.487746, lng: 126.837469 },
-        headline: "12차까지 나온 무순위 18세대 — 청약통장 없이 추첨, 접수는 끝났고 12.18 발표만 남았습니다",
-        spec: [
-          ["위치", "서울 구로구 오리로 1165"],
-          ["공급 형태", "민영 · 무순위(사후) · 준공 완료(소유권보존등기 완료)"],
-          ["총 세대수", "440세대 (토지등소유자 129 · 임대 171 포함 · 지하 4층~지상 26층 4개동)"],
-          ["이번 공급", "일반분양 140세대 중 잔여 18세대 (84㎡A 12 · 84㎡B 6)"],
-          ["입주 예정", "2027년 3월 (잔금 납부 후 즉시 입주)"],
-          ["규제", "최초 분양 당시 투기과열지구 — 현재 전매제한 기간은 도과"]
+      "id": "h-dh-banpo124",
+      "order": 1,
+      "category": "housing",
+      "catLabel": "청약 · 공고 연기",
+      "badge": "분상제 역대 최고가",
+      "isNew": true,
+      "dday": {
+        "date": "2026-12-24T09:00:00+09:00",
+        "type": "start",
+        "label": "공고"
+      },
+      "region": "서울 서초구",
+      "regionGroup": "서울",
+      "regionDetail": "반포동",
+      "regionKeywords": [
+        "서초",
+        "반포",
+        "반포주공1단지",
+        "디에이치 반포124"
+      ],
+      "title": "디에이치 반포124 — 모집공고 또 연기, 청약 내년 1월 가능성",
+      "highlight": "분양가 3.3㎡당 9,768만원 · 전용 84㎡ 약 33억 4,000만원",
+      "meta": "서울 서초구 반포동 · 총 5,007세대 중 일반분양 1,801세대 · 공고 12.18 연기(빨라야 12.24) · 청약 1월 전망",
+      "summary": "분상제 역대 최고가(3.3㎡당 9,768만원)로 확정됐지만, 조합 서류 미비로 12.18 예정이던 입주자모집공고가 또 미뤄졌습니다. 당초 12.28 특별공급 일정도 내년 1월로 순연될 가능성이 커졌습니다.",
+      "detail": {
+        "headline": "반포주공1단지 1·2·4주구 재건축 5,007세대 — 공고가 나와야 청약 일정이 확정됩니다",
+        "spec": [
+          [
+            "위치",
+            "서울 서초구 반포동 (반포주공1단지 1·2·4주구 재건축)"
+          ],
+          [
+            "공급 형태",
+            "민영 · 분양가상한제 · 재건축"
+          ],
+          [
+            "총 세대수",
+            "5,007세대 (지하 5층~지상 최고 35층 · 50개 동)"
+          ],
+          [
+            "이번 공급",
+            "일반분양 1,801세대 (일반공급 871 · 특별공급 930)"
+          ],
+          [
+            "입주 예정",
+            "2027년 12월"
+          ],
+          [
+            "규제",
+            "투기과열지구 · 청약과열지역 · 토지거래허가구역"
+          ]
         ],
-        access: "7호선 천왕역 생활권에 있는 준공 단지입니다(분양사무실이 천왕역 2번 출구 인근). 역 출입구까지 도보 거리는 현장에서 확인하세요.",
-        types: [
-          ["84㎡A", "전용 84.54㎡", "12세대", "잔여세대 · 일반", "10억 5,100~10억 7,600"],
-          ["84㎡B", "전용 84.89㎡", "6세대", "잔여세대 · 일반", "10억 6,100~10억 8,600"]
+        "types": [
+          [
+            "59㎡",
+            "전용 59㎡",
+            "279세대",
+            "일반분양",
+            "20억원대 초중반 전망"
+          ],
+          [
+            "80㎡",
+            "전용 80㎡",
+            "23세대",
+            "일반분양",
+            "공고문 확인"
+          ],
+          [
+            "84㎡",
+            "전용 84㎡",
+            "1,358세대",
+            "일반분양의 75.4%",
+            "약 33억 4,000만원"
+          ],
+          [
+            "99㎡",
+            "전용 99㎡",
+            "81세대",
+            "일반분양",
+            "공고문 확인"
+          ],
+          [
+            "114㎡",
+            "전용 114㎡",
+            "43세대",
+            "일반분양",
+            "공고문 확인"
+          ],
+          [
+            "130㎡",
+            "전용 130㎡",
+            "17세대",
+            "일반분양",
+            "공고문 확인"
+          ]
         ],
-        typeNote: "2022년 8월 최초 분양 당시 가격이 기준입니다. 청약홈에는 공급금액이 사업주체 문의로 표시되고, 위 금액은 공고문 공급금액표 기준입니다. 발코니 확장(1,320만원)·유상옵션·취득세는 별도입니다.",
-        schedule: [
-          ["모집공고", "2026.12.10"],
-          ["청약 접수", "2026.12.15 (종료)"],
-          ["당첨자 발표", "2026.12.18"],
-          ["서류 접수", "2026.12.20"],
-          ["계약", "2026.12.21"],
-          ["입주", "2027.03"]
+        "typeNote": "전용면적별 일반분양 물량·예상 분양가는 2026.12.4 분양가 확정 보도 기준입니다. 주택형별 최종 분양가와 자격은 입주자모집공고문에서 확인하세요.",
+        "schedule": [
+          [
+            "분양가 확정",
+            "2026.12.04 (서초구 분양가심사위원회)"
+          ],
+          [
+            "입주자모집공고",
+            "2026.12.18 연기 → 빨라야 12.24 (보도)"
+          ],
+          [
+            "특별공급 (당초)",
+            "2026.12.28 예정 → 공고 10일 뒤로 순연 전망"
+          ],
+          [
+            "당첨자 발표 (예정)",
+            "2027.01.07"
+          ],
+          [
+            "계약 (예정)",
+            "2027.01월 말"
+          ],
+          [
+            "입주 (예정)",
+            "2027.12"
+          ]
         ],
-        cash: [
-          ["계약금 10%", "계약 시 5% + 계약 후 1개월 5% (84㎡B 10억 8,600 기준 총 1억 860만원)"],
-          ["중도금 없음", "준공 완료 단지라 계약금·잔금만 납부"],
-          ["잔금 90%", "계약 후 3개월 이내 · 납부 후 즉시 입주 (84㎡B 9억 7,740만원)"]
+        "checks": [
+          "모집공고는 최초 청약 접수일 10일 전에 나와야 해서, 24일 공고라도 청약은 내년 1월이 됩니다.",
+          "서초구는 토지거래허가구역이라 당첨 후 실거주 의무·전매 제한 등 규제를 함께 확인하세요.",
+          "특별공급 930세대가 전체의 절반 이상이라 신생아·신혼부부·다자녀·생애최초 중 유리한 유형을 먼저 비교하세요."
         ],
-        cashNote: "잔금 90%를 계약 후 3개월 안에 마련해야 합니다. 발코니 확장은 별도 계약(계약금 10%·잔금 90%)입니다.",
-        calcPrice: 105100,
-        market: "구로구 오류동 아파트 매매 3.3㎡당 중앙값 2,608만원(최근 12개월 333건 · 1년 +3.4% · 전세가율 63.5%) · 전용 60~85㎡ 매매 중앙값 6억 4,950만원 (house.manuz 2026-12-16 갱신)",
-        checks: [
-          "2022년 분양가가 그대로 적용돼 지금 오류동 84㎡ 중앙값보다 높은 수준입니다 — 잔금·대출 계획을 보수적으로 잡으세요.",
-          "준공·소유권보존등기가 끝난 단지라 계약 후 3개월 안에 입주합니다.",
-          "이미 접수가 끝난 12차 공고입니다 — 다음 차수는 청약홈 잔여세대 공고에서 확인하세요."
+        "source": "연합뉴스 2026.12.04 · 동아일보 2026.12.07 · 뉴시스/동아일보 2026.12.18 (2026.12.21 확인)"
+      },
+      "ctaLabel": "청약홈에서 공고 확인",
+      "ctaUrl": "https://www.applyhome.co.kr/"
+    },
+    {
+      "id": "h-godeok-elist",
+      "order": 2,
+      "category": "housing",
+      "catLabel": "청약 · 공공분양",
+      "badge": "3개 블록 2,122세대",
+      "isNew": true,
+      "region": "경기 평택시",
+      "regionGroup": "경기·인천",
+      "regionDetail": "고덕동·고덕면",
+      "regionKeywords": [
+        "평택",
+        "고덕",
+        "고덕국제화계획지구",
+        "힐스테이트 고덕엘리스트"
+      ],
+      "dday": {
+        "date": "2026-12-22T09:00:00+09:00",
+        "type": "start",
+        "label": "특공"
+      },
+      "title": "힐스테이트 고덕엘리스트 A31·A34·A35블록 공공분양 — 2,122세대",
+      "highlight": "분양가 4억 4,725만~5억 7,936만원 · 공공분양 3개 블록",
+      "meta": "경기 평택시 고덕동·고덕면 · 국민 2,122세대(A31 690·A34 679·A35 753) · 접수 12.22~12.24",
+      "summary": "A31 5억 6,578~5억 7,146만(690세대) · A34 4억 4,725~4억 5,398만(679세대) · A35 5억 7,261~5억 7,936만(753세대). 특공 12.22 · 1순위 12.23 · 2순위 12.24 · 발표 1.4/1.5/1.6 · 입주 2029년 7월~2030년 6월.",
+      "detail": {
+        "headline": "평택 고덕국제화계획지구 공공분양 3개 블록 2,122세대 — 12.22 특별공급, 12.24 접수 마감",
+        "spec": [
+          [
+            "위치",
+            "경기 평택시 고덕동·고덕면 일원 (평택고덕국제화계획지구 A31·A34·A35블록)"
+          ],
+          [
+            "공급 형태",
+            "공공분양(국민주택) · 분양가상한제 · 공공택지"
+          ],
+          [
+            "총 세대수",
+            "2,122세대 (A31 690 · A34 679 · A35 753)"
+          ],
+          [
+            "이번 공급",
+            "3개 블록 합산 2,122세대 (블록별 세부 공급은 공고문 확인)"
+          ],
+          [
+            "입주 예정",
+            "A31 2029년 7월 · A34·A35 2030년 6월"
+          ],
+          [
+            "규제",
+            "분양가상한제 · 공공택지 (세부 자격·규제는 공고문 확인)"
+          ]
         ],
-        compet: [
-          "무순위(사후) 청약은 청약통장 가입 여부와 무관하게 신청할 수 있습니다.",
-          "수도권(서울·경기·인천) 거주 무주택세대구성원인 성년자가 대상입니다.",
-          "주택형별 무작위 추첨으로 당첨자를 정하고, 예비입주자는 공급세대수의 900%까지 뽑습니다.",
-          "재당첨제한 10년 · 당첨 시 계약은 12.21 하루뿐입니다."
+        "types": [
+          [
+            "A31BL",
+            "발표 2027.1.6 · 입주 2029.7",
+            "690세대",
+            "공공분양",
+            "5억 6,578~5억 7,146만원 (84㎡ 5.7억대)"
+          ],
+          [
+            "A34BL",
+            "발표 2027.1.5 · 입주 2030.6",
+            "679세대",
+            "공공분양",
+            "4억 4,725~4억 5,398만원"
+          ],
+          [
+            "A35BL",
+            "발표 2027.1.4 · 입주 2030.6",
+            "753세대",
+            "공공분양",
+            "5억 7,261~5억 7,936만원 (84㎡ 5.8억대)"
+          ]
         ],
-        source: "청약홈 입주자모집공고 주요정보(2026-12-17 조회) · 무순위(사후) 12차 입주자모집공고문(2026.12.10)" },
-      ctaLabel: "청약홈 공고 보기",
-      ctaUrl: "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910314&pblancNo=2026910314"
+        "typeNote": "블록별 가격 범위는 청약 일정 집계(오늘청약·apt.policyplus.kr 등) 기준입니다. 주택형별 분양가·공급 호수는 청약홈 공고문에서 확인하세요.",
+        "schedule": [
+          [
+            "모집공고",
+            "2026.12.17"
+          ],
+          [
+            "특별공급 접수",
+            "2026.12.22"
+          ],
+          [
+            "1순위",
+            "2026.12.23"
+          ],
+          [
+            "2순위",
+            "2026.12.24"
+          ],
+          [
+            "당첨자 발표",
+            "A35 2027.01.04 · A34 01.05 · A31 01.06"
+          ],
+          [
+            "계약",
+            "2027.02.15~02.18"
+          ],
+          [
+            "입주",
+            "A31 2029.07 · A34·A35 2030.06"
+          ]
+        ],
+        "checks": [
+          "세 블록의 당첨자 발표일이 1.4·1.5·1.6로 달라, 공고상 중복 청약 가능 여부를 먼저 확인하세요.",
+          "시공은 현대건설·금호건설·계룡건설산업·다원앤컴퍼니·에스씨건설 컨소시엄입니다.",
+          "접수 기간이 12.22~12.24로 짧으니 특별공급 자격(신혼·생애최초·다자녀 등)을 미리 따져 보세요."
+        ],
+        "source": "청약홈 분양정보·오늘청약·apttoday·apt.policyplus.kr 12월 넷째 주 일정 집계 (2026.12.21 확인)"
+      },
+      "ctaLabel": "청약홈에서 공고 확인",
+      "ctaUrl": "https://www.applyhome.co.kr/"
     },
 
     /* ===================== 🎁 무료 이벤트 ===================== */
-    {
-      id: "e-tt-vote",
-      order: 4,
-      category: "events",
-      catLabel: "이벤트 · 조세심판원",
-      badge: "1등 50만원 상당",
-      isNew: true,
-      dday: { date: "2026-12-17T23:59:00+09:00", type: "deadline" },
-      title: "조세심판원 2026년 우수심판례 대국민 투표 — 총 111명",
-      meta: "조세심판원 · 2026.12.9 10:00~12.17 23:59(오늘 마감) · 발표 투표 종료 후 1주일 이내",
-      summary: "조세심판례 15건 중 2건을 고르고 선정 이유를 남기면 응모 완료. 100자 이상 쓰면 교보문고 상품권 추첨 대상에 추가되고, 최우수 사유에는 50만원 상당 상품권을 줍니다.",
-      prize: "네이버페이 1만원권 100명 · 교보문고 기프트카드 5만원권 10명 · 50만원 상당 상품권 1명",
-      chips: ["로그인 없음", "2건 선택", "100자 이상 시 업그레이드"],
-      ctaLabel: "투표 참여하기",
-      ctaUrl: "https://form.naver.com/response/Ab8mFY6c0tH",
-      secondary: [{ label: "조세심판원 공지 원문", url: "https://www.tt.go.kr/mUser/community/noticeView.do?board_idx=new&board_num=19125&ref_c=124" }]
-    },
-    {
-      id: "e-seoul-10news",
-      order: 5,
-      category: "events",
-      catLabel: "이벤트 · 서울시",
-      isNew: true,
-      dday: { date: "2026-12-18T23:59:00+09:00", type: "deadline" },
-      title: "2026 서울시 10대 뉴스 시민투표 — 치킨·커피 350명",
-      meta: "서울특별시 · 2026.12.7~12.18 23:59 · 발표 12.24 11:00",
-      summary: "후보 정책 10개 중 가장 행복을 준 정책을 최대 3개 선택. 다음 캠페인 페이지에서는 회원가입·휴대폰 인증 없이 이름·연락처만으로 참여하고, 서울시 엠보팅은 휴대폰 본인확인 후 투표합니다.",
-      prize: "치킨 기프티콘 50명 + 커피 기프티콘 300명 · 총 350명",
-      chips: ["서울시", "회원가입 없음", "약 3분", "당첨 발표 12.24"],
-      ctaLabel: "다음 캠페인에서 투표하기",
-      ctaUrl: "https://campaign.daum-kg.net/2026seoulnews/",
-      secondary: [{ label: "서울시 공식 안내", url: "https://news.seoul.go.kr/gov/archives/582305" }]
-    },
-    {
-      id: "e-arte-library",
-      order: 8,
-      category: "events",
-      catLabel: "이벤트 · arte라이브러리",
-      isNew: true,
-      dday: { date: "2026-12-18T23:30:00+09:00", type: "deadline" },
-      title: "arte라이브러리 디지털도서관 개편 만족도 조사 — 165명",
-      meta: "한국문화예술교육진흥원 · 2026.12.8~12.18 23:30 · 발표 12.22",
-      summary: "디지털도서관 개편 만족도(약 5분)를 답하고 성명·휴대전화번호를 남기면 응모 완료. 로그인·회원가입 없이 네이버폼으로 참여합니다.",
-      prize: "메가커피 아메리카노 100명 + 네이버페이 5,000원 50명 + 네이버페이 1만원 15명",
-      chips: ["로그인 없음", "약 5분", "당첨 발표 12.22"],
-      ctaLabel: "설문 참여하기",
-      ctaUrl: "https://form.naver.com/response/GBYgnFB5Gql",
-      secondary: [{ label: "공식 공지 보기", url: "https://lib.arte.or.kr/boards/artenotice/posts/01M8ZQ1QD0ZBPJ1G26TAEBW0VP" }]
-    },
-    {
-      id: "e-mogef-survey",
-      order: 9,
-      category: "events",
-      catLabel: "이벤트 · 성평등가족부",
-      dday: { date: "2026-12-20T23:59:00+09:00", type: "deadline" },
-      title: "성평등가족부 대표 누리집 이용만족도 조사 — 1만원권 300명",
-      meta: "성평등가족부 · 2026.12.1~12.20 · 당첨 발표 12.24",
-      summary: "누리집 이용 경험을 묻는 간단한 설문(약 3분)에 답하면 끝. 구글폼이라 구글 계정 로그인이 필요합니다.",
-      prize: "커피·제과상품권 1만원권 상당 300명",
-      chips: ["설문 약 3분", "구글 로그인 필요", "당첨 발표 12.24"],
-      ctaLabel: "설문 참여하기",
-      ctaUrl: "https://forms.gle/qBqAYrDdLrEm7ANK9",
-      secondary: [{ label: "성평등가족부 공식 안내", url: "https://www.mogef.go.kr/cp/ocp/cp_ocp_s001d.do" }]
-    },
-    {
-      id: "e-mois-sse",
-      order: 10,
-      category: "events",
-      catLabel: "이벤트 · 행정안전부×다음",
-      badge: "3개 코너",
-      dday: { date: "2026-12-20T23:59:00+09:00", type: "deadline" },
-      title: "행정안전부×다음 「쉽게 배우는 사회연대경제」 — 360명",
-      meta: "행정안전부·다음 · 2026.12.1~12.20 23:59 · 발표 12.24 11:00",
-      summary: "능력고사(5문항)·타입테스트·퍼즐 3개 코너가 따로 열려 있어, 코너마다 이름과 연락처를 넣으면 응모 기회가 3번. 마케팅 수신 동의는 선택입니다.",
-      prize: "치킨·피자 세트 60명 + 커피·카페 금액권 300명 · 총 360명",
-      chips: ["로그인 없음", "3개 코너", "당첨 발표 12.24 11:00"],
-      ctaLabel: "캠페인 참여하기",
-      ctaUrl: "https://campaign.daum-kg.net/2026sse/"
-    },
     {
       id: "e-mediastat-ox",
       order: 11,
@@ -4143,20 +4037,125 @@ const HUB_DATA = {
       ctaLabel: "설문 참여하기",
       ctaUrl: "https://www.ebs.co.kr/customer/service/event/progressionofevent/1354589277556"
     },
+
     {
-      id: "e-hf-survey",
-      order: 19,
-      category: "events",
-      catLabel: "이벤트 · 주택금융공사",
-      dday: { date: "2026-12-17T23:59:00+09:00", type: "deadline" },
-      title: "한국주택금융공사 규제개선 국민 만족도 조사 — 편의점 3,000원 300명",
-      meta: "한국주택금융공사 · 2026.12.10~12.17 23:59(오늘 마감) · 발표 12월 내 개별 연락",
-      summary: "규제개선 대표사례 5가지에 대한 만족도 조사(약 2분). 카카오 비즈폼으로 열려 카카오 계정 로그인이 필요하고, 모든 문항에 답해야 추첨 대상이 됩니다.",
-      prize: "편의점 모바일 상품권 3,000원 · 300명",
-      chips: ["카카오 로그인 필요", "약 2분", "1인 1회"],
-      ctaLabel: "설문 참여하기",
-      ctaUrl: "https://bizformplus.kakao.com?formId=MA-5408",
-      secondary: [{ label: "공식 블로그 안내", url: "https://blog.naver.com/kidarikhfc/224511438081" }]
+      "id": "e-olympic-survey",
+      "order": 12,
+      "category": "events",
+      "catLabel": "이벤트 · 분당올림픽스포츠센터",
+      "isNew": true,
+      "dday": {
+        "date": "2026-12-21T23:59:00+09:00",
+        "type": "deadline"
+      },
+      "title": "분당올림픽스포츠센터 홍보효과성 설문 — 배달의민족 1만원 40명",
+      "meta": "한국체육산업개발 분당올림픽스포츠센터 · ~2026.12.21 23:59 (폼 종료 12.22 0시)",
+      "summary": "홍보를 접한 경로와 만족도를 묻는 약 3분 설문(10페이지 21문항). 센터를 이용한 적 없어도 전 국민 누구나 참여할 수 있고 로그인은 필요 없습니다.",
+      "prize": "배달의민족 모바일 상품권 1만원 · 40명",
+      "chips": [
+        "로그인 없음",
+        "약 3분",
+        "네이버폼",
+        "오늘 밤 마감"
+      ],
+      "ctaLabel": "설문 참여하기",
+      "ctaUrl": "https://form.naver.com/response/JP2bBVAwEOb"
+    },
+    {
+      "id": "e-ggaf-survey",
+      "order": 13,
+      "category": "events",
+      "catLabel": "이벤트 · 경기도농수산진흥원",
+      "isNew": true,
+      "dday": {
+        "date": "2026-12-21T23:59:00+09:00",
+        "type": "deadline"
+      },
+      "title": "경기도농수산진흥원 2026 10대 사업 선정·2027 수요조사 — 메가커피 50명",
+      "meta": "경기도농수산진흥원 · ~2026.12.21 (마감 시각 미공지) · 발표 12.23",
+      "summary": "2026년 10대 사업을 고르고 2027년 사업 수요를 적는 설문입니다. 구글폼으로 응모하며 마감 시각이 공지되지 않았으니 오늘 안에 넣는 게 안전합니다.",
+      "prize": "메가MGC커피 아메리카노 · 50명",
+      "chips": [
+        "로그인 없음",
+        "구글폼",
+        "발표 12.23"
+      ],
+      "ctaLabel": "설문 참여하기",
+      "ctaUrl": "https://docs.google.com/forms/d/e/1FAIpQLSf9y29lrsF2QpPkBiu3j5f0kwpPaRRD6vOjMYAcI4tF80yqEg/viewform",
+      "secondary": [
+        {
+          "label": "공식 블로그 공지",
+          "url": "https://blog.naver.com/ggaf2007/224517021443"
+        }
+      ]
+    },
+    {
+      "id": "e-atsul-survey",
+      "order": 14,
+      "category": "events",
+      "catLabel": "이벤트 · 한국농수산식품유통공사",
+      "isNew": true,
+      "dday": {
+        "date": "2026-12-21T23:59:00+09:00",
+        "type": "deadline"
+      },
+      "title": "aT 더술닷컴 채널 이용자 만족도 조사 — 네이버페이 5,000원 120명",
+      "meta": "한국농수산식품유통공사(aT) 더술닷컴 · ~2026.12.21 · 발표 12.24",
+      "summary": "더술닷컴 채널 이용 경험과 만족도를 묻는 구글폼 설문입니다. 당첨 인원이 120명으로 많고 로그인 없이 응모할 수 있습니다.",
+      "prize": "네이버페이 포인트 5,000원 · 120명",
+      "chips": [
+        "로그인 없음",
+        "구글폼",
+        "당첨 120명",
+        "발표 12.24"
+      ],
+      "ctaLabel": "설문 참여하기",
+      "ctaUrl": "https://docs.google.com/forms/d/e/1FAIpQLSfS-5HoZ1e7IwYzDIHXnVUz_8XmH5_TPGEI_pfabdebPp3nNA/viewform"
+    },
+    {
+      "id": "e-itstat-survey",
+      "order": 15,
+      "category": "events",
+      "catLabel": "이벤트 · 정보통신정책연구원",
+      "isNew": true,
+      "dday": {
+        "date": "2026-12-22T23:59:00+09:00",
+        "type": "deadline"
+      },
+      "title": "ICT 통계포털(ITSTAT) 이용자 만족도 조사 — 커피 120명",
+      "meta": "정보통신정책연구원 ICT 통계포털 · 2026.12.4~12.22 · 3분이면 완료",
+      "summary": "ICT 통계포털(ITSTAT) 이용 경험을 묻는 3분 설문입니다. 응답 내용은 비밀이 보장되고 서비스 개선 목적으로만 쓰입니다.",
+      "prize": "커피 기프티콘 · 120명",
+      "chips": [
+        "약 3분",
+        "당첨 120명",
+        "로그인 없음"
+      ],
+      "ctaLabel": "설문 참여하기",
+      "ctaUrl": "https://www.itstat.go.kr/itstat/kor/svy/SurveyDetail.html"
+    },
+    {
+      "id": "e-kca-innov",
+      "order": 16,
+      "category": "events",
+      "catLabel": "이벤트 · 한국소비자원",
+      "isNew": true,
+      "dday": {
+        "date": "2026-12-23T23:59:00+09:00",
+        "type": "deadline"
+      },
+      "title": "한국소비자원(KCA) 혁신과제 국민 체감도 조사 — 온누리상품권 2만원 60명",
+      "meta": "한국소비자원(KCA) · ~2026.12.23 23:59 (폼 종료 12.24 0시)",
+      "summary": "KCA가 추진하는 혁신과제에 대한 국민 체감도 조사표입니다. 7페이지 41문항·약 10분으로 문항이 많은 편이지만 경품 단가가 2만원으로 이번 목록에서 가장 높습니다.",
+      "prize": "디지털 온누리상품권 2만원 · 60명",
+      "chips": [
+        "로그인 없음",
+        "약 10분",
+        "네이버폼",
+        "개별 연락"
+      ],
+      "ctaLabel": "설문 참여하기",
+      "ctaUrl": "https://form.naver.com/response/78Jo0sCkMwQ"
     },
 
     /* ===================== 🧮 계산기·생활 ===================== */
@@ -16936,11 +16935,13 @@ HUB_DATA.nearStations = {
 HUB_DATA.tradeData = {"asOf":"2026-12-18","r3From":"20260918","total":{"n":94328,"n3":17031,"bytes":3641205,"bytesAll":4625089,"gzip":868734,"complexes":7442,"r500":1649,"r1000":618},"districts":[{"g":"서울","d":"강남구","s":"seoul/gangnam","n":2343,"n3":404,"c":381,"b":110006,"b3":29049,"gz":25333,"r500":79,"r1000":33},{"g":"서울","d":"관악구","s":"seoul/gwanak","n":2184,"n3":356,"c":208,"b":84297,"b3":20512,"gz":19153,"r500":26,"r1000":17},{"g":"서울","d":"강서구","s":"seoul/gangseo","n":4184,"n3":715,"c":443,"b":169079,"b3":44538,"gz":37038,"r500":49,"r1000":22},{"g":"서울","d":"서대문구","s":"seoul/seodaemun","n":2345,"n3":368,"c":202,"b":90276,"b3":22364,"gz":20824,"r500":40,"r1000":18},{"g":"서울","d":"성북구","s":"seoul/seongbuk","n":3515,"n3":497,"c":164,"b":127461,"b3":29666,"gz":27705,"r500":50,"r1000":21},{"g":"서울","d":"노원구","s":"seoul/nowon","n":7345,"n3":1149,"c":275,"b":253265,"b3":58446,"gz":53662,"r500":95,"r1000":44},{"g":"서울","d":"강동구","s":"seoul/gangdong","n":3045,"n3":527,"c":378,"b":126756,"b3":33608,"gz":29025,"r500":53,"r1000":19},{"g":"서울","d":"서초구","s":"seoul/seocho","n":2107,"n3":477,"c":389,"b":101100,"b3":29904,"gz":22706,"r500":49,"r1000":18},{"g":"서울","d":"동대문구","s":"seoul/dongdaemun","n":2877,"n3":724,"c":247,"b":113058,"b3":37450,"gz":24089,"r500":41,"r1000":20},{"g":"서울","d":"양천구","s":"seoul/yangcheon","n":2215,"n3":349,"c":310,"b":96207,"b3":26579,"gz":21985,"r500":47,"r1000":31},{"g":"서울","d":"강북구","s":"seoul/gangbuk","n":1432,"n3":247,"c":94,"b":52050,"b3":13456,"gz":11817,"r500":17,"r1000":12},{"g":"서울","d":"도봉구","s":"seoul/dobong","n":2739,"n3":501,"c":162,"b":98921,"b3":27411,"gz":21527,"r500":35,"r1000":15},{"g":"서울","d":"송파구","s":"seoul/songpa","n":3694,"n3":730,"c":327,"b":146305,"b3":40058,"gz":31914,"r500":63,"r1000":27},{"g":"서울","d":"영등포구","s":"seoul/yeongdeungpo","n":2639,"n3":366,"c":236,"b":107443,"b3":27234,"gz":24283,"r500":42,"r1000":12},{"g":"서울","d":"은평구","s":"seoul/eunpyeong","n":3071,"n3":543,"c":336,"b":125125,"b3":36868,"gz":28077,"r500":37,"r1000":14},{"g":"서울","d":"금천구","s":"seoul/geumcheon","n":1415,"n3":378,"c":100,"b":52273,"b3":17577,"gz":11357,"r500":17,"r1000":7},{"g":"서울","d":"동작구","s":"seoul/dongjak","n":2019,"n3":235,"c":180,"b":82432,"b3":18488,"gz":17975,"r500":47,"r1000":11},{"g":"서울","d":"중구","s":"seoul/jung","n":779,"n3":113,"c":87,"b":32082,"b3":7827,"gz":8048,"r500":11,"r1000":3},{"g":"서울","d":"중랑구","s":"seoul/jungnang","n":2650,"n3":346,"c":198,"b":100283,"b3":21628,"gz":21053,"r500":38,"r1000":14},{"g":"서울","d":"구로구","s":"seoul/guro","n":3710,"n3":524,"c":304,"b":142086,"b3":33123,"gz":30951,"r500":44,"r1000":12},{"g":"서울","d":"성동구","s":"seoul/seongdong","n":1361,"n3":247,"c":140,"b":57475,"b3":16293,"gz":12698,"r500":41,"r1000":16},{"g":"서울","d":"광진구","s":"seoul/gwangjin","n":873,"n3":114,"c":167,"b":42172,"b3":9984,"gz":9809,"r500":17,"r1000":5},{"g":"서울","d":"마포구","s":"seoul/mapo","n":1688,"n3":276,"c":240,"b":75849,"b3":20725,"gz":17559,"r500":46,"r1000":16},{"g":"서울","d":"용산구","s":"seoul/yongsan","n":883,"n3":126,"c":151,"b":41276,"b3":10843,"gz":10410,"r500":20,"r1000":6},{"g":"서울","d":"종로구","s":"seoul/jongno","n":500,"n3":61,"c":87,"b":22372,"b3":5004,"gz":6224,"r500":7,"r1000":1},{"g":"경기·인천","d":"과천시","s":"gyeonggi/gwacheon","n":263,"n3":51,"c":18,"b":10438,"b3":3350,"gz":2657,"r500":12,"r1000":5},{"g":"경기·인천","d":"부천시 원미구","s":"gyeonggi/bucheon-wonmi","n":4538,"n3":953,"c":294,"b":166485,"b3":47552,"gz":36978,"r500":73,"r1000":16},{"g":"경기·인천","d":"부평구","s":"incheon/bupyeong","n":5034,"n3":1212,"c":340,"b":185264,"b3":58982,"gz":41402,"r500":81,"r1000":35},{"g":"경기·인천","d":"성남시 분당구","s":"gyeonggi/seongnam-bundang","n":3846,"n3":721,"c":191,"b":146500,"b3":43062,"gz":31127,"r500":113,"r1000":37},{"g":"경기·인천","d":"시흥시","s":"gyeonggi/siheung","n":5724,"n3":1232,"c":294,"b":210704,"b3":65621,"gz":46072,"r500":112,"r1000":24},{"g":"경기·인천","d":"안양시 동안구","s":"gyeonggi/anyang-dongan","n":5162,"n3":926,"c":190,"b":178333,"b3":43873,"gz":38455,"r500":69,"r1000":26},{"g":"경기·인천","d":"연수구","s":"incheon/yeonsu","n":5147,"n3":997,"c":193,"b":184759,"b3":51718,"gz":40832,"r500":106,"r1000":45},{"g":"경기·인천","d":"하남시","s":"gyeonggi/hanam","n":3001,"n3":566,"c":116,"b":109073,"b3":31091,"gz":23330,"r500":72,"r1000":16}]};
 HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠실동":"t-jamsil-lecents","고덕그라시움|고덕동":"t-godeok-gracium","과천자이|별양동":"t-gwacheon-xi","래미안힐스테이트고덕|고덕동":"t-raemian-hillstate-godeok","신도림태영타운|구로동":"t-sindorim-taeyoung","더샵분당파크리버|정자동":"t-bundang-parkriver","미사강변푸르지오|망월동":"t-misa-prugio","초원마을대림|평촌동":"t-chowon-daerim","힐스테이트중동|중동":"t-hillstate-jungdong","상계주공6(고층)|상계동":"t-sanggye-jugong6","청구아파트|방학동":"t-banghak-cheonggu","한라비발디캠퍼스|배곧동":"t-halla-vivaldi","송도더샵센트럴시티|송도동":"t-songdo-thesharp","래미안부평|부평동":"t-raemian-bupyeong","개포자이프레지던스|개포동":"t-gaepo-xi","벽산라이브파크|미아동":"t-byeoksan-livepark","강서힐스테이트|화곡동":"t-gangseo-hillstate","관악산휴먼시아2단지|신림동":"t-gwanaksan-humensia2","현대파크빌|광장동":"t-hyundai-parkville","금천롯데캐슬골드파크3차|독산동":"t-geumcheon-castle3","래미안크레시티|전농동":"t-raemian-crecity","신동아리버파크|노량진동":"t-sindonga-riverpark","상암월드컵파크7단지|상암동":"t-sangam-worldcup7","DMC래미안e편한세상|북가좌동":"t-dmc-raemian","반포자이|반포동":"t-banpo-xi","행당한진타운|행당동":"t-haengdang-hanjin","정릉풍림아이원|정릉동":"t-jeongneung-pungrim","신트리1|신정동":"t-sintri1","삼환|신길동":"t-shingil-samhwan","한가람|이촌동":"t-hangang-hangaram","녹번역e편한세상캐슬|응암동":"t-nokbeon-epyeon","경희궁자이(2단지)|홍파동":"t-gyeonghuigung-xi2","남산타운|신당동":"t-namsan-town","사가정센트럴아이파크|면목동":"t-sagajeong-central-ipark","e편한세상염창|염창동":"t-epyeon-yeomchang","염창1차한화꿈에그린|염창동":"t-hanwha-yeomchang1","강변한솔솔파크|염창동":"t-hansol-yeomchang","동아|염창동":"t-donga-yeomchang","래미안에스티움|신길동":"t-raemian-estium","힐스테이트클래시안|신길동":"t-hillstate-classian","삼성래미안|신길동":"t-samsung-raemian-singil","더샵파크프레스티지|신길동":"t-thesharp-park-prestige","영등포푸르지오|영등포동":"t-yeongdeungpo-prugio","아크로리버하임|흑석동":"t-acro-riverheim","흑석리버파크자이|흑석동":"t-heukseok-riverpark-xi","롯데캐슬에듀포레|흑석동":"t-lotte-edupore","흑석한강푸르지오|흑석동":"t-heukseok-hangang-prugio","우성|노량진동":"t-woosung-noryangjin","고덕센트럴푸르지오|고덕동":"t-godeok-central-prugio","마포래미안푸르지오1단지|아현동":"t-mapo-raemian-prugio","마포래미안푸르지오2단지|아현동":"t-mapo-raemian-prugio","마포래미안푸르지오3단지|아현동":"t-mapo-raemian-prugio","마포래미안푸르지오4단지|아현동":"t-mapo-raemian-prugio","상암월드컵파크3단지|상암동":"t-sangam-worldcup3","더클래시|아현동":"t-mapo-theclash","마포프레스티지자이|염리동":"t-mapo-prestige-xi","대림1|신도림동":"t-sindorim-daelim12","대림2|신도림동":"t-sindorim-daelim12","동아1|신도림동":"t-sindorim-donga1","디큐브시티|신도림동":"t-dcube-city","동아3|염창동":"t-donga3-yeomchang","현대1|염창동":"t-hyundai1-yeomchang"};
 
+HUB_DATA.tilemap = {"asOf":"2026-12-18","basis":"동일 단지·동일 면적대(전용 5㎡ 구간) 3.3㎡당 실거래가 중앙값 · 최근 3개월(2026.9.19~12.18) vs 직전 3개월(2026.6.19~9.18) 변동률의 중앙값","src":"국토교통부 실거래가 공개시스템 조건별 자료제공(2026-01-01~2026-12-18 계약 · 거래 해제 제외) · 역 좌표 OpenStreetMap(2026-12-21 조회)","stationCoords":"data/apt_index.json 단지 좌표(lat·lng) · OpenStreetMap railway=station 역 좌표 · 하버사인 직선거리(도보 시간은 직선거리÷75m/분 올림 추정)","guOrder":["dobong","nowon","eunpyeong","gangbuk","seodaemun","jongno","seongbuk","jungnang","gangseo","mapo","jung","dongdaemun","gwangjin","yangcheon","yeongdeungpo","yongsan","seongdong","gangdong","guro","dongjak","seocho","gangnam","songpa","geumcheon","gwanak"],"gu":{"dobong":{"g":"seoul/dobong","name":"도봉구","short":"도봉","pct":3.03,"med":2525,"n":2739,"cpx":162,"k":149,"dongs":[["창동",3.02,3497,1201,56],["방학동",3.79,2228,597,33],["쌍문동",2.33,2325,568,46],["도봉동",4.75,2374,373,14]],"r":1,"c":5},"dongdaemun":{"g":"seoul/dongdaemun","name":"동대문구","short":"동대문","pct":2.09,"med":4902,"n":2877,"cpx":247,"k":136,"dongs":[["휘경동",3.38,4902,584,19],["답십리동",1.67,4551,579,30],["장안동",1.81,3258,550,27],["전농동",2.5,5235,400,16],["이문동",5.75,4074,252,16],["용두동",0.89,5436,245,12],["제기동",4.8,3902,118,8],["청량리동",5.51,3851,88,6],["회기동",-8.23,3749,48,1],["신설동",-3.99,5603,13,1]],"r":4,"c":5},"dongjak":{"g":"seoul/dongjak","name":"동작구","short":"동작","pct":1.73,"med":6356,"n":2019,"cpx":180,"k":94,"dongs":[["사당동",1.74,6340,567,34],["상도동",1.61,6185,456,22],["신대방동",1.47,4730,314,14],["노량진동",-0.67,6298,215,7],["대방동",3.64,5943,197,10],["흑석동",1.25,9092,154,4],["본동",5.03,6291,77,3],["동작동",null,6571,34,0],["상도1동",null,2504,5,0]],"r":6,"c":3},"eunpyeong":{"g":"seoul/eunpyeong","name":"은평구","short":"은평","pct":2.09,"med":3830,"n":3071,"cpx":336,"k":171,"dongs":[["응암동",1.82,4151,778,37],["진관동",1.61,3610,456,33],["불광동",2.99,4057,410,19],["수색동",0.0,5244,327,15],["신사동",3.56,2608,273,21],["녹번동",2.14,4582,249,11],["대조동",1.44,3272,142,3],["증산동",4.7,5371,129,4],["구산동",0.86,2396,125,13],["갈현동",3.19,2647,102,8],["역촌동",5.89,2705,80,7]],"r":2,"c":3},"gangbuk":{"g":"seoul/gangbuk","name":"강북구","short":"강북","pct":3.43,"med":3270,"n":1432,"cpx":94,"k":65,"dongs":[["미아동",4.7,3435,912,31],["번동",2.54,2768,292,18],["수유동",0.44,2639,207,15],["우이동",3.03,2097,21,1]],"r":2,"c":5},"gangdong":{"g":"seoul/gangdong","name":"강동구","short":"강동","pct":1.27,"med":6024,"n":3045,"cpx":378,"k":147,"dongs":[["길동",0.49,3456,446,22],["천호동",1.45,4016,410,21],["둔촌동",1.02,7230,383,21],["암사동",1.3,6699,353,17],["성내동",2.63,4181,349,13],["상일동",0.85,7457,305,14],["고덕동",1.26,8359,302,12],["명일동",0.89,7036,290,17],["강일동",1.82,5842,207,10]],"r":5,"c":7},"gangnam":{"g":"seoul/gangnam","name":"강남구","short":"강남","pct":-3.02,"med":12757,"n":2343,"cpx":381,"k":96,"dongs":[["개포동",-1.05,14222,378,16],["대치동",-5.85,13124,324,11],["역삼동",-0.81,6365,282,11],["도곡동",-2.12,9917,256,9],["삼성동",-5.31,11467,200,7],["압구정동",-9.92,17141,191,16],["수서동",-2.93,13333,156,8],["논현동",-2.36,7367,134,5],["청담동",-7.97,9233,129,2],["일원동",1.23,11514,114,4],["자곡동",0.08,7663,100,4],["세곡동",-3.65,7948,47,3],["신사동",null,7369,29,0],["율현동",null,6380,3,0]],"r":6,"c":6},"gangseo":{"g":"seoul/gangseo","name":"강서구","short":"강서","pct":2.55,"med":4737,"n":4184,"cpx":443,"k":198,"dongs":[["방화동",5.25,3674,764,40],["등촌동",1.96,4658,739,27],["화곡동",1.34,3138,731,33],["가양동",0.28,6372,555,19],["염창동",3.69,4659,537,36],["마곡동",2.63,5094,346,18],["내발산동",1.87,4669,337,22],["공항동",6.92,4411,175,3]],"r":4,"c":1},"geumcheon":{"g":"seoul/geumcheon","name":"금천구","short":"금천","pct":2.99,"med":3227,"n":1415,"cpx":100,"k":56,"dongs":[["시흥동",2.79,2611,713,28],["독산동",3.99,3393,581,22],["가산동",-0.06,2837,121,6]],"r":7,"c":2},"guro":{"g":"seoul/guro","name":"구로구","short":"구로","pct":3.56,"med":3459,"n":3710,"cpx":304,"k":180,"dongs":[["구로동",3.79,3312,1296,70],["개봉동",4.88,3750,897,22],["고척동",4.0,3075,448,22],["신도림동",2.92,5571,401,25],["오류동",3.2,2602,334,22],["항동",3.02,3333,182,11],["천왕동",6.76,3080,67,5],["온수동",4.74,3117,66,3],["가리봉동",null,2051,10,0],["궁동",null,1881,9,0]],"r":6,"c":1},"gwanak":{"g":"seoul/gwanak","name":"관악구","short":"관악","pct":2.76,"med":3724,"n":2184,"cpx":208,"k":95,"dongs":[["봉천동",2.98,4512,1211,44],["신림동",2.76,2990,892,49],["남현동",-3.41,3262,81,2]],"r":7,"c":3},"gwangjin":{"g":"seoul/gwangjin","name":"광진구","short":"광진","pct":1.07,"med":6663,"n":873,"cpx":167,"k":34,"dongs":[["구의동",2.22,5999,296,7],["자양동",3.33,6954,258,9],["광장동",-0.98,8417,150,9],["중곡동",7.69,3252,81,3],["화양동",0.0,3564,50,3],["군자동",-2.04,3929,37,3],["능동",null,3104,1,0]],"r":4,"c":6},"jongno":{"g":"seoul/jongno","name":"종로구","short":"종로","pct":3.88,"med":4568,"n":500,"cpx":87,"k":19,"dongs":[["창신동",1.94,3925,129,6],["숭인동",6.51,3519,77,4],["무악동",5.0,5948,60,2],["평창동",7.49,3495,44,2],["명륜2가",-7.53,4645,29,1],["교북동",null,8856,23,0],["홍파동",0.45,10584,23,2],["사직동",null,5615,17,0],["익선동",null,3388,14,0],["평동",null,10114,12,0],["내수동",null,5264,10,0],["효제동",null,3165,8,0],["신문로2가",null,10734,7,0],["인의동",null,3879,6,0],["수송동",null,3494,5,0],["연건동",1.62,3595,5,1],["충신동",null,2411,5,0],["구기동",null,2783,4,0],["청운동",-1.68,4943,4,1],["신영동",null,2036,3,0],["동숭동",null,2220,2,0],["명륜1가",null,2540,2,0],["신교동",null,3706,2,0],["필운동",null,4687,2,0],["행촌동",null,3757,2,0],["견지동",null,3470,1,0],["당주동",null,2934,1,0],["부암동",null,2913,1,0],["연지동",null,2239,1,0],["이화동",null,2521,1,0]],"r":3,"c":4},"jung":{"g":"seoul/jung","name":"중구","short":"중","pct":1.67,"med":5894,"n":779,"cpx":87,"k":31,"dongs":[["신당동",1.05,6532,356,14],["황학동",7.96,4583,182,3],["입정동",0.21,7568,28,3],["만리동2가",null,8894,27,0],["흥인동",-5.12,3035,27,2],["회현동1가",null,5381,26,0],["인현동2가",0.65,4548,24,2],["중림동",6.29,7353,20,1],["묵정동",-0.85,5844,17,1],["순화동",null,5111,16,0],["충무로4가",1.29,4905,15,2],["충무로5가",2.33,3295,11,1],["만리동1가",null,6603,10,0],["오장동",null,4718,6,0],["정동",5.5,5546,6,2],["남대문로5가",null,5987,3,0],["회현동2가",null,5075,3,0],["남창동",null,2607,1,0],["필동3가",null,2268,1,0]],"r":4,"c":4},"jungnang":{"g":"seoul/jungnang","name":"중랑구","short":"중랑","pct":5.0,"med":3745,"n":2650,"cpx":198,"k":113,"dongs":[["신내동",6.21,3028,728,33],["면목동",4.08,3304,667,34],["묵동",4.12,4042,634,20],["상봉동",6.23,3391,305,11],["망우동",4.46,2768,167,10],["중화동",4.91,3790,149,5]],"r":3,"c":6},"mapo":{"g":"seoul/mapo","name":"마포구","short":"마포","pct":0.27,"med":6203,"n":1688,"cpx":240,"k":89,"dongs":[["도화동",1.12,5506,203,9],["상암동",2.03,5233,184,10],["망원동",1.27,3915,174,7],["아현동",-0.99,9725,164,11],["성산동",2.29,4957,109,9],["공덕동",-0.13,8470,105,6],["신수동",-4.17,7013,91,6],["염리동",-0.71,8317,89,5],["창전동",-1.85,6204,86,4],["중동",2.29,4488,78,4],["대흥동",0.4,9021,76,4],["신공덕동",-1.02,7677,65,1],["서교동",2.08,3666,50,2],["연남동",4.36,4390,37,4],["합정동",-3.86,4892,33,2],["현석동",null,8785,31,0],["용강동",0.53,10123,25,1],["노고산동",-2.01,2715,23,1],["상수동",null,7602,22,0],["마포동",-0.55,5635,12,1],["신정동",-0.57,7648,10,1],["토정동",3.22,9495,10,1],["하중동",null,6458,9,0],["구수동",null,4704,1,0],["동교동",null,3078,1,0]],"r":4,"c":2},"nowon":{"g":"seoul/nowon","name":"노원구","short":"노원","pct":4.4,"med":3745,"n":7345,"cpx":275,"k":313,"dongs":[["상계동",4.26,3465,3111,124],["중계동",4.76,3672,1408,68],["월계동",4.25,3612,1126,47],["공릉동",4.88,3293,1027,45],["하계동",4.03,3764,673,29]],"r":1,"c":6},"seocho":{"g":"seoul/seocho","name":"서초구","short":"서초","pct":-0.53,"med":6515,"n":2107,"cpx":389,"k":76,"dongs":[["서초동",0.81,6826,619,20],["방배동",-0.19,6788,378,10],["반포동",-1.63,16370,336,18],["우면동",-1.37,5412,316,9],["잠원동",-4.26,14773,303,13],["양재동",3.41,6300,96,2],["내곡동",10.29,6674,34,3],["신원동",-4.13,7741,25,1]],"r":6,"c":5},"seodaemun":{"g":"seoul/seodaemun","name":"서대문구","short":"서대문","pct":2.14,"med":4904,"n":2345,"cpx":202,"k":112,"dongs":[["홍제동",2.11,4078,630,28],["홍은동",3.29,3387,486,28],["남가좌동",2.76,5630,406,19],["북가좌동",4.16,4085,275,12],["연희동",0.52,3783,148,6],["북아현동",-0.5,7801,134,7],["천연동",2.32,6650,58,2],["현저동",0.09,4837,56,2],["대현동",-2.75,5679,51,3],["영천동",0.73,4948,34,1],["냉천동",0.73,5472,24,2],["충정로3가",-5.56,3870,22,1],["창천동",null,2890,10,0],["합동",2.0,5873,8,1],["충정로2가",null,3654,3,0]],"r":3,"c":3},"seongbuk":{"g":"seoul/seongbuk","name":"성북구","short":"성북","pct":3.92,"med":4387,"n":3515,"cpx":164,"k":154,"dongs":[["정릉동",2.77,3068,708,34],["길음동",3.05,5185,615,32],["돈암동",5.12,3967,554,24],["하월곡동",6.24,4062,403,11],["종암동",6.17,4388,309,11],["장위동",-0.25,4953,265,9],["석관동",7.43,3887,229,12],["상월곡동",13.33,3578,75,3],["삼선동2가",0.09,4006,70,2],["보문동6가",2.15,6015,59,2],["동소문동7가",0.0,4462,36,1],["안암동3가",10.52,2044,35,2],["보문동3가",8.55,4292,29,1],["안암동1가",2.73,4063,26,1],["삼선동3가",1.51,4609,19,1],["보문동1가",4.28,7064,17,1],["삼선동4가",14.39,4006,16,2],["동소문동5가",3.09,3384,15,1],["동소문동4가",12.94,3717,13,1],["동소문동6가",23.03,3531,7,1],["보문동4가",9.69,3772,5,1],["동선동4가",2.34,3153,3,1],["동선동1가",null,3151,2,0],["안암동4가",null,1582,2,0],["보문동2가",null,2814,1,0],["성북동",null,3778,1,0],["성북동1가",null,4207,1,0]],"r":3,"c":5},"seongdong":{"g":"seoul/seongdong","name":"성동구","short":"성동","pct":0.18,"med":7721,"n":1361,"cpx":140,"k":65,"dongs":[["행당동",0.18,7928,223,11],["하왕십리동",0.41,7383,204,12],["옥수동",1.92,9689,197,11],["금호동1가",-1.66,8752,109,6],["마장동",-1.14,5940,95,4],["성수동1가",2.91,8583,86,3],["응봉동",-2.62,7319,75,4],["금호동4가",1.07,8549,73,4],["성수동2가",-2.74,6633,71,3],["홍익동",4.72,5649,68,1],["금호동3가",-6.07,8746,37,1],["송정동",-0.4,5050,35,1],["금호동2가",1.88,10232,34,3],["상왕십리동",null,8121,19,0],["사근동",13.79,3969,15,1],["도선동",null,4663,11,0],["용답동",null,4333,9,0]],"r":5,"c":5},"songpa":{"g":"seoul/songpa","name":"송파구","short":"송파","pct":-0.35,"med":8259,"n":3694,"cpx":327,"k":149,"dongs":[["잠실동",-4.26,13024,687,23],["가락동",-1.37,9175,531,24],["문정동",-2.24,7773,421,15],["장지동",0.36,7622,417,17],["거여동",1.23,7182,338,15],["신천동",1.43,11481,298,6],["풍납동",3.15,6072,257,8],["방이동",-0.78,6992,227,13],["오금동",1.76,6715,195,9],["송파동",-0.41,7712,163,11],["마천동",4.0,4107,101,4],["석촌동",4.48,5211,37,3],["삼전동",14.14,5545,22,1]],"r":6,"c":7},"yangcheon":{"g":"seoul/yangcheon","name":"양천구","short":"양천","pct":1.82,"med":4913,"n":2215,"cpx":310,"k":108,"dongs":[["신정동",2.12,4800,897,50],["신월동",2.48,3079,696,37],["목동",1.25,6726,622,21]],"r":5,"c":1},"yeongdeungpo":{"g":"seoul/yeongdeungpo","name":"영등포구","short":"영등포","pct":1.38,"med":6049,"n":2639,"cpx":236,"k":127,"dongs":[["신길동",1.15,6249,616,25],["대림동",1.39,3480,458,23],["여의도동",0.16,9453,205,8],["양평동3가",1.85,5334,127,7],["당산동4가",-0.77,6500,121,6],["당산동5가",3.46,7139,94,6],["영등포동",0.57,6496,92,5],["문래동3가",3.7,5833,89,4],["문래동6가",5.92,5183,79,3],["당산동2가",1.36,4267,77,4],["영등포동7가",-1.05,7009,76,4],["당산동3가",5.04,5951,72,5],["문래동5가",2.27,4843,62,2],["양평동2가",0.27,4874,62,3],["당산동",0.0,4010,53,4],["양평동5가",-1.43,7234,50,2],["도림동",2.34,4581,46,3],["영등포동8가",0.52,7065,36,2],["영등포동1가",-12.5,4114,35,1],["양평동1가",-5.26,5875,32,1],["당산동1가",0.19,5778,30,1],["문래동2가",5.38,6043,26,2],["양평동4가",3.64,5088,26,3],["양평동6가",null,4189,20,0],["영등포동2가",null,4850,19,0],["영등포동5가",5.67,3440,17,1],["문래동4가",7.07,4931,13,1],["당산동6가",null,3691,2,0],["영등포동3가",-4.08,2341,2,1],["영등포동4가",null,3314,2,0]],"r":5,"c":2},"yongsan":{"g":"seoul/yongsan","name":"용산구","short":"용산","pct":-0.44,"med":7988,"n":883,"cpx":151,"k":41,"dongs":[["이촌동",-0.47,10276,221,9],["한남동",-0.33,6406,119,8],["한강로3가",-4.03,10082,77,3],["문배동",0.21,5318,54,3],["효창동",-1.39,8358,50,3],["도원동",1.36,7248,47,3],["산천동",-4.81,7090,40,2],["이태원동",-0.37,7999,40,2],["서빙고동",-0.44,9664,32,1],["원효로4가",null,8163,29,0],["원효로1가",-11.63,5635,27,1],["한강로2가",-0.43,7163,22,1],["후암동",-8.42,5264,20,1],["용산동5가",null,9611,19,0],["보광동",-7.22,15814,18,1],["한강로1가",null,6861,16,0],["신계동",0.83,9330,15,1],["동자동",null,4608,9,0],["청암동",15.75,4985,7,1],["용문동",null,7426,6,0],["원효로2가",null,4258,4,0],["동빙고동",null,5782,3,0],["용산동2가",null,4807,3,0],["원효로3가",8.54,7548,2,1],["청파동1가",null,4038,2,0],["신창동",null,5894,1,0]],"r":5,"c":4}},"st":[["쌍문","4호선"],["녹천","1호선"],["방학","1호선"],["창동","1호선·4호선"],["솔밭공원","우이신설선"],["도봉산","1호선·7호선"],["도봉","1호선"],["신이문","1호선"],["중곡","7호선"],["청량리","1호선·경의중앙선·경춘선·수인분당선"],["답십리","5호선"],["외대앞","1호선"],["회기","1호선·경의중앙선·경춘선"],["안암","6호선"],["신답","2호선"],["용두","2호선"],["용마산","7호선"],["제기동","1호선"],["신설동","1호선·2호선·우이신설선"],["장한평","5호선"],["사당","2호선·4호선"],["장승배기","7호선"],["대방","1호선·신림선"],["상도","7호선"],["신대방","2호선"],["노량진","1호선·9호선"],["신대방삼거리","7호선"],["총신대입구","4호선"],["남성","7호선"],["숭실대입구","7호선"],["흑석","9호선"],["구로디지털단지","2호선"],["보라매공원","신림선"],["노들","9호선"],["서울지방병무청","신림선"],["수색","경의중앙선"],["불광","3호선·6호선"],["구파발","3호선"],["새절","6호선"],["녹번","3호선"],["독바위","6호선"],["응암","6호선"],["디지털미디어시티","6호선·경의중앙선"],["솔샘","우이신설선"],["가오리","우이신설선"],["삼양사거리","우이신설선"],["미아사거리","4호선"],["미아","4호선"],["4.19민주묘지","우이신설선"],["삼양","우이신설선"],["상일동","5호선"],["명일","5호선"],["강일","5호선"],["중앙보훈병원","9호선"],["둔촌오륜","9호선"],["길동","5호선"],["고덕","5호선"],["천호","5호선·8호선"],["강동","5호선"],["암사","8호선"],["암사역사공원","8호선"],["굽은다리","5호선"],["신사","3호선·신분당선"],["압구정로데오","수인분당선"],["대모산입구","수인분당선"],["대치","3호선"],["일원","3호선"],["몽촌토성","8호선"],["압구정","3호선"],["한티","수인분당선"],["대청","3호선"],["선릉","2호선·수인분당선"],["청담","7호선"],["강남구청","7호선·수인분당선"],["학여울","3호선"],["도곡","3호선·수인분당선"],["수서","3호선·GTX-A·수인분당선"],["구룡","수인분당선"],["개포동","수인분당선"],["매봉","3호선"],["삼성중앙","9호선"],["복정","8호선·수인분당선"],["장지","8호선"],["발산","5호선"],["우장산","5호선"],["개화산","5호선"],["가양","9호선"],["방화","5호선"],["신방화","9호선"],["마곡","5호선"],["증미","9호선"],["화곡","5호선"],["송정","5호선"],["등촌","9호선"],["양천향교","9호선"],["염창","9호선"],["마곡나루","9호선·공항철도"],["금천구청","1호선"],["석수","1호선"],["독산","1호선"],["역곡","1호선"],["개봉","1호선"],["남구로","7호선"],["온수","1호선·7호선"],["오류동","1호선"],["천왕","7호선"],["광명사거리","7호선"],["신도림","1호선·2호선"],["구일","1호선"],["구로","1호선"],["도림천","2호선"],["양천구청","2호선"],["관악산","신림선"],["서원","신림선"],["서울대입구","2호선"],["서울대벤처타운","신림선"],["봉천","2호선"],["보라매병원","신림선"],["강변","2호선"],["건대입구","2호선·7호선"],["자양","7호선"],["광나루","5호선"],["어린이대공원","7호선"],["아차산","5호선"],["서대문","5호선"],["독립문","3호선"],["동묘앞","1호선·6호선"],["창신","6호선"],["버티고개","6호선"],["을지로4가","2호선·5호선"],["청구","5호선·6호선"],["약수","3호선·6호선"],["신금호","5호선"],["신당","2호선·6호선"],["충정로","2호선·5호선"],["을지로3가","2호선·3호선"],["애오개","5호선"],["중랑","경의중앙선·경춘선"],["망우","경의중앙선·경춘선"],["화랑대","6호선"],["신내","6호선·경춘선"],["봉화산","6호선"],["사가정","7호선"],["면목","7호선"],["상봉","7호선·경의중앙선·경춘선"],["중화","7호선"],["양원","경의중앙선"],["먹골","7호선"],["이대","2호선"],["아현","2호선"],["광흥창","6호선"],["공덕","5호선·6호선·경의중앙선·공항철도"],["월드컵경기장","6호선"],["마포","5호선"],["대흥","6호선"],["합정","2호선·6호선"],["가좌","경의중앙선"],["서강대","경의중앙선"],["상수","6호선"],["마들","7호선"],["노원","4호선·7호선"],["중계","7호선"],["하계","7호선"],["수락산","7호선"],["상계","4호선"],["공릉","7호선"],["월계","1호선"],["석계","1호선·6호선"],["광운대","1호선·경춘선"],["불암산","4호선"],["돌곶이","6호선"],["양재시민의숲","신분당선"],["방배","2호선"],["청계산입구","신분당선"],["교대","2호선·3호선"],["남부터미널","3호선"],["신반포","9호선"],["고속터미널","3호선·7호선·9호선"],["이수","7호선"],["사평","9호선"],["강남","2호선·신분당선"],["반포","7호선"],["잠원","3호선"],["신논현","9호선·신분당선"],["선바위","4호선"],["양재","3호선·신분당선"],["내방","7호선"],["증산","6호선"],["무악재","3호선"],["홍제","3호선"],["정릉","우이신설선"],["월곡","6호선"],["북한산보국문","우이신설선"],["성신여대입구","4호선·우이신설선"],["길음","4호선"],["서울숲","수인분당선"],["응봉","경의중앙선"],["금호","3호선"],["행당","5호선"],["마장","5호선"],["성수","2호선"],["옥수","3호선·경의중앙선"],["한양대","2호선"],["상왕십리","2호선"],["뚝섬","2호선"],["경찰병원","3호선"],["잠실나루","2호선"],["올림픽공원","5호선·9호선"],["오금","3호선·5호선"],["방이","5호선"],["거여","5호선"],["강동구청","8호선"],["송파","8호선"],["잠실새내","2호선"],["개롱","5호선"],["잠실","2호선·8호선"],["가락시장","3호선·8호선"],["마천","5호선"],["종합운동장","2호선·9호선"],["석촌고분","9호선"],["신정네거리","2호선"],["신목동","9호선"],["오목교","5호선"],["까치울","7호선"],["선유도","9호선"],["목동","5호선"],["양평","5호선"],["신풍","7호선"],["영등포","1호선"],["국회의사당","9호선"],["당산","2호선·9호선"],["문래","2호선"],["여의나루","5호선"],["영등포시장","5호선"],["영등포구청","2호선·5호선"],["보라매","7호선·신림선"],["샛강","9호선·신림선"],["여의도","5호선·9호선"],["효창공원앞","6호선·경의중앙선"],["이촌","4호선·경의중앙선"],["이태원","6호선"],["한강진","6호선"],["서빙고","경의중앙선"],["남영","1호선"],["용산","1호선·경의중앙선"],["삼각지","4호선·6호선"]],"apt":{"쌍문동|삼익세라믹":[0,611],"쌍문동|쌍문삼익":[0,611],"창동|태영데시앙":[0,630],"창동|창동태영데시앙":[0,630],"창동|창동주공18":[1,271],"도봉동|서원":[2,480],"창동|북한산아이파크5차":[3,654],"창동|창동북한산아이파크":[3,654],"쌍문동|한양2":[0,941],"쌍문동|쌍문한양2,3,4차":[0,941],"방학동|우성1":[4,960],"방학동|방학우성1차":[4,960],"방학동|신동아1":[4,1401],"방학동|방학신동아1":[4,1401],"방학동|청구":[4,1155],"방학동|방학청구":[4,1155],"창동|대우":[0,663],"창동|창동대우":[0,663],"방학동|방학동삼성래미안1":[2,288],"방학동|방학삼성래미안1":[2,288],"창동|창동주공3(해등마을)":[3,538],"창동|창동주공3":[3,538],"창동|주공19(창동리버타운)":[3,473],"창동|창동주공19":[3,473],"쌍문동|현대1":[0,1174],"쌍문동|쌍문현대1차":[0,1174],"도봉동|한신":[5,478],"도봉동|도봉한신":[5,478],"창동|주공17":[1,200],"창동|상계17":[1,200],"창동|동아청솔":[3,467],"창동|창동동아청솔":[3,467],"창동|상아1차":[3,508],"창동|창동상아1차":[3,508],"쌍문동|한양6":[0,902],"쌍문동|쌍문한양6차":[0,902],"창동|창동주공4":[1,288],"창동|쌍용":[3,766],"창동|창동쌍용":[3,766],"도봉동|럭키":[6,119],"도봉동|도봉럭키":[6,119],"쌍문동|한양1":[0,460],"쌍문동|쌍문한양1차":[0,460],"창동|창동주공2":[3,445],"방학동|대상타운현대":[2,455],"창동|창동주공1":[0,667],"방학동|신동아2":[4,947],"방학동|방학신동아2":[4,947],"창동|동아":[3,270],"창동|창동동아":[3,270],"이문동|현대":[7,298],"이문동|이문현대":[7,298],"장안동|장안현대홈타운(336)":[8,974],"장안동|장안현대홈타운":[8,974],"청량리동|한신":[9,773],"청량리동|청량리한신":[9,773],"전농동|전농sk":[10,1290],"휘경동|휘경자이디센시아":[11,371],"답십리동|답십리청솔우성":[10,1052],"전농동|전농우성":[12,1522],"제기동|안암골벽산":[13,390],"제기동|제기안암골벽산":[13,390],"답십리동|래미안위브":[14,581],"답십리동|힐스테이트청계":[14,196],"휘경동|휘경sk뷰":[11,344],"휘경동|휘경리오포레(2)":[12,1226],"휘경동|휘경리오포레1":[12,1226],"답십리동|두산":[10,731],"답십리동|답십리두산":[10,731],"전농동|래미안크레시티":[9,738],"답십리동|두산위브":[15,180],"답십리동|답십리두산위브":[15,180],"이문동|래미안이문2차":[11,453],"휘경동|휘경리오포레(1)":[12,1226],"이문동|대림e-편한세상":[7,377],"이문동|이문e-편한세상":[7,377],"답십리동|청계한신휴플러스":[14,290],"장안동|래미안장안2차":[16,1012],"전농동|래미안아름숲":[12,1031],"이문동|래미안라그란데":[7,629],"이문동|쌍용":[7,225],"이문동|이문쌍용":[7,225],"용두동|래미안엘리니티":[17,507],"청량리동|미주":[9,286],"청량리동|청량리미주":[9,286],"장안동|장안힐스테이트":[16,1034],"장안동|장안현대힐스테이트":[16,1034],"전농동|동대문롯데캐슬노블레스":[9,469],"전농동|롯데캐슬노블레스":[9,469],"답십리동|답십리파크자이":[10,600],"전농동|청량리역롯데캐슬sky-l65":[9,193],"회기동|신현대":[12,538],"회기동|청량리신현대":[12,538],"용두동|이편한세상청계센트럴포레":[18,588],"용두동|e편한세상청계센트럴포레":[18,588],"용두동|청량리역한양수자인그라시엘":[9,455],"장안동|래미안장안":[19,866],"이문동|이문아이파크자이2":[11,234],"이문동|이문아이파크자이":[11,234],"용두동|용두":[15,10],"용두동|용두신동아":[15,10],"사당동|삼성":[20,357],"사당동|사당삼성":[20,357],"상도동|두산위브트레지움2차":[21,327],"상도동|상도2차두산위브트레지움":[21,327],"대방동|주공2":[22,487],"대방동|대방주공1":[22,487],"상도동|e편한세상상도노빌리티":[23,228],"상도동|이편한세상상도노빌리티":[23,228],"신대방동|우성1차":[24,581],"신대방동|신대방우성1차":[24,581],"노량진동|신동아리버파크":[25,481],"신대방동|보라매자이더포레스트":[26,238],"사당동|이수푸르지오더프레티움":[27,726],"상도동|건영":[23,485],"상도동|상도건영제2관리사무소":[23,485],"사당동|사당우성2":[27,367],"사당동|신동아4":[27,492],"사당동|사당신동아4":[27,492],"사당동|삼성래미안":[28,538],"사당동|사당동작삼성래미안":[20,357],"사당동|사당우성3":[27,664],"사당동|사당우성(4-3)":[27,664],"사당동|사당롯데캐슬골든포레":[29,870],"사당동|래미안로이파크":[28,468],"흑석동|흑석리버파크자이":[30,791],"흑석동|흑석자이":[30,791],"상도동|포스코더샵":[21,443],"상도동|상도더샵":[21,443],"사당동|대림(169-8)":[28,228],"사당동|사당대림":[28,228],"신대방동|동작상떼빌":[31,533],"신대방동|동작상떼빌주상복합":[31,533],"상도동|래미안상도3차":[29,417],"상도동|상도동삼호":[29,368],"상도동|상도삼호":[29,368],"대방동|대방1차e-편한세상":[22,296],"대방동|대방1차e편한세상":[22,296],"사당동|사당자이":[28,982],"동작동|이수힐스테이트":[27,912],"흑석동|아크로리버하임":[30,373],"상도동|중앙하이츠빌":[23,515],"상도동|상도동중앙하이츠빌":[23,515],"사당동|극동(105)":[28,743],"사당동|사당극동":[28,743],"신대방동|현대":[32,595],"신대방동|신대방현대":[32,595],"대방동|대방동현대":[22,425],"대방동|대방현대1차":[22,425],"노량진동|우성":[33,655],"노량진동|노량진우성":[33,655],"대방동|대림":[34,267],"대방동|대방대림":[34,267],"노량진동|건영(103동-106동)":[23,492],"노량진동|상도건영":[23,492],"상도동|상도동래미안1차":[21,448],"상도동|상도래미안1차":[21,448],"상도동|상도푸르지오클라베뉴":[21,840],"상도동|힐스테이트상도센트럴파크":[29,267],"흑석동|한강현대":[30,684],"흑석동|흑석한강현대":[30,684],"상도동|상도역롯데캐슬파크엘":[23,299],"신대방동|롯데낙천대":[32,418],"신대방동|보라매롯데낙천대":[32,418],"본동|신동아":[33,369],"본동|본동신동아":[33,369],"상도동|힐스테이트상도프레스티지":[29,462],"흑석동|롯데캐슬에듀포레":[30,576],"흑석동|흑석롯데캐슬에듀포레":[30,576],"본동|래미안트윈파크":[33,252],"흑석동|흑석한강푸르지오":[30,564],"흑석동|명수대":[30,277],"흑석동|명수대현대":[30,277],"흑석동|흑석한강센트레빌ⅱ":[29,784],"흑석동|흑석한강센트레빌2차":[29,784],"흑석동|흑석한강센트레빌":[30,298],"수색동|e편한세상수색에코포레":[35,709],"수색동|이편한세상수색에코포레":[35,709],"불광동|북한산힐스테이트1차":[36,675],"진관동|박석고개1힐스테이트(101~111동)bl2-12":[37,569],"진관동|은평뉴타운박석고개제12":[37,569],"진관동|마고정3센트레빌(310~322동)bl2-3":[37,847],"진관동|은평뉴타운마고정3":[37,847],"진관동|상림마을8롯데캐슬(821~830동)bl1-12":[37,590],"진관동|은평뉴타운상림마을12":[37,590],"응암동|백련산힐스테이트2차":[38,881],"응암동|녹번역e편한세상캐슬":[39,375],"불광동|라이프미성":[40,266],"불광동|미성(불광동)":[40,266],"불광동|북한산힐스테이트7차":[40,583],"녹번동|래미안베라힐즈":[39,366],"진관동|박석고개1힐스테이트(116~131동)bl2-1":[37,537],"진관동|은평뉴타운박석고개1":[37,537],"수색동|dmcsk뷰아이파크포레":[35,647],"수색동|dmcskview아이파크포레":[35,647],"응암동|힐스테이트녹번역":[39,204],"응암동|백련산에스케이뷰아이파크":[41,605],"응암동|백련산힐스테이트4차":[38,693],"응암동|힐스테이트백련산4차":[38,693],"녹번동|힐스테이트녹번":[39,110],"역촌동|센트레빌아스테리움시그니처":[41,886],"응암동|백련산파크자이":[38,711],"녹번동|북한산푸르지오":[39,403],"불광동|북한산래미안(1)":[36,803],"불광동|북한산래미안":[36,659],"불광동|북한산현대홈타운":[36,405],"신사동|미성":[38,721],"신사동|미성(신사동)":[38,721],"진관동|폭포동4힐스테이트(408~422동)bl3-9":[40,1285],"진관동|은평뉴타운폭포동4제2":[40,1285],"수색동|dmc롯데캐슬더퍼스트":[35,599],"수색동|dmc아트포레자이":[35,577],"수색동|dmc파인시티자이":[35,322],"응암동|백련산힐스테이트1차":[38,975],"증산동|dmc센트럴자이(3)":[42,446],"증산동|dmc센트럴자이":[42,446],"응암동|백련산해모로":[41,598],"응암동|백련산힐스테이트3차":[38,989],"불광동|북한산현대힐스테이트3차":[40,176],"불광동|북한산힐스테이트3차":[40,176],"수색동|dmcskview":[35,396],"진관동|상림마을8롯데캐슬(810~820동)bl1-1":[37,891],"진관동|은평뉴타운상림마을1":[37,891],"불광동|북한산래미안(2)":[36,659],"증산동|dmc센트럴자이(2)":[42,446],"증산동|dmc센트럴자이(1)":[42,446],"증산동|dmc센트럴자이(4)":[42,446],"미아동|삼각산아이원":[43,517],"수유동|극동":[44,389],"수유동|수유극동":[44,389],"미아동|에스케이북한산시티":[43,218],"미아동|sk북한산시티":[43,218],"미아동|삼성래미안트리베라2":[45,296],"미아동|래미안트리베라2차":[45,296],"미아동|벽산라이브파크":[43,207],"수유동|수유벽산1차":[0,880],"수유동|수유벽산":[48,718],"미아동|경남아너스빌(1356-0)":[46,521],"미아동|미아경남아너스빌":[46,521],"번동|주공4":[47,1230],"번동|번동주공4":[47,1230],"수유동|수유벽산2차":[48,718],"미아동|북서울자이폴라리스":[49,55],"미아동|두산위브트레지움":[43,344],"미아동|미아뉴타운두산위브트레지움":[43,344],"미아동|래미안트리베라1":[45,614],"미아동|래미안트리베라1차":[45,614],"미아동|꿈의숲롯데캐슬":[46,716],"미아동|북서울자이폴라리스(2)":[49,55],"고덕동|고덕그라시움":[50,214],"암사동|프라이어팰리스":[51,399],"길동|우성":[51,406],"길동|길동우성2차":[55,355],"강일동|고덕리엔파크2":[52,365],"상일동|고덕아르테온":[50,165],"둔촌동|둔촌푸르지오":[53,678],"둔촌동|올림픽파크포레온":[54,421],"길동|길동우성":[55,355],"명일동|명일우성":[51,406],"명일동|명일동우성":[51,406],"고덕동|래미안힐스테이트고덕":[56,765],"강일동|강일리버파크7":[52,859],"상일동|강동리엔파크14":[52,886],"명일동|고덕주공9":[51,772],"천호동|더샵강동센트럴시티":[57,461],"천호동|래미안강동팰리스":[58,173],"강일동|강동리버스트4":[52,1771],"명일동|삼익그린2차":[51,349],"명일동|명일삼익그린2차":[51,349],"명일동|신동아":[56,443],"명일동|명일신동아":[56,443],"암사동|선사현대":[59,339],"암사동|암사선사현대":[59,339],"상일동|고덕롯데캐슬베네루체":[50,871],"명일동|현대(고덕)":[56,577],"명일동|고덕현대":[56,577],"명일동|한양":[56,548],"명일동|명일한양":[56,548],"천호동|강동밀레니얼중흥s-클래스":[57,527],"천호동|강동중흥s-클래스":[57,527],"고덕동|아남1":[51,689],"고덕동|고덕아남":[51,689],"고덕동|고덕아이파크":[56,413],"고덕동|고덕센트럴푸르지오":[50,314],"상일동|고덕자이":[50,594],"암사동|롯데캐슬퍼스트":[60,391],"암사동|강동롯데캐슬퍼스트":[60,391],"상일동|고덕리엔파크3":[52,606],"강일동|고덕리엔파크1":[52,553],"암사동|현대홈타운":[60,247],"암사동|강동현대홈타운":[60,247],"길동|강동헤리티지자이":[55,807],"길동|삼익파크맨션":[61,541],"길동|길동삼익파크":[61,541],"상일동|고덕센트럴ipark":[50,583],"상일동|고덕센트럴아이파크":[50,583],"천호동|동아하이빌":[61,762],"천호동|천호동아하이빌":[61,762],"강일동|강동리버스트8":[52,1605],"강일동|힐스테이트리슈빌강일":[52,1814],"강일동|힐스테이트엘리프강동어반플로":[52,1814],"상일동|고덕숲아이파크":[50,659],"명일동|삼익가든":[61,441],"명일동|명일삼익가든1,2차":[61,441],"강일동|강일리버파크4":[52,1110],"강일동|강일리버파크10":[52,514],"둔촌동|더샵둔촌포레":[53,429],"고덕동|고덕풍경채어바니티":[50,775],"강일동|강일리버파크3":[52,1030],"강일동|강일리버파크6":[52,689],"강일동|강일리버파크5":[52,1125],"강일동|강일리버파크9":[52,392],"압구정동|미성2차":[62,874],"압구정동|압구정미성2차":[62,874],"압구정동|현대8차(성수현대:91~95동)":[63,591],"압구정동|압구정현대8차":[63,591],"개포동|성원대치2":[64,385],"개포동|개포대치2":[64,385],"대치동|한보미도맨션1":[65,341],"대치동|대치미도맨션":[74,273],"개포동|개포자이프레지던스":[64,602],"자곡동|래미안강남힐즈":[66,1358],"논현동|신동아(22)":[67,280],"논현동|논현신동아":[67,280],"압구정동|신현대9차":[68,401],"압구정동|압구정신현대":[68,401],"대치동|은마":[65,387],"압구정동|현대13차(208~211동)":[68,318],"압구정동|압구정현대(10,13,14차)":[68,318],"자곡동|강남자곡힐스테이트":[66,1433],"도곡동|도곡렉슬":[69,411],"개포동|삼익대청":[70,239],"개포동|대청":[70,239],"역삼동|역삼i'park":[71,616],"역삼동|역삼아이파크":[71,616],"삼성동|삼성동힐스테이트1":[72,442],"삼성동|삼성힐스테이트1":[72,442],"삼성동|롯데캐슬프레미어":[73,342],"삼성동|삼성롯데캐슬프레미어":[73,342],"일원동|푸른마을101동~111동":[66,293],"일원동|푸른마을":[66,293],"청담동|청담자이":[72,733],"일원동|한솔마을":[66,646],"세곡동|세곡푸르지오":[66,2014],"대치동|한보미도맨션2":[74,273],"도곡동|타워팰리스1":[75,301],"도곡동|타워팰리스1차":[75,301],"자곡동|강남자곡아이파크":[76,1456],"개포동|디에이치퍼스티어아이파크":[77,802],"수서동|까치마을":[66,320],"수서동|수서까치마을":[66,320],"개포동|디에이치아너힐즈":[78,545],"개포동|현대2":[79,668],"개포동|개포2차현대":[70,381],"역삼동|e-편한세상":[69,396],"역삼동|역삼e-편한세상":[69,396],"수서동|삼익":[76,212],"수서동|수서삼익":[76,212],"삼성동|현대힐스테이트2":[80,181],"삼성동|삼성동힐스테이트2":[80,181],"개포동|래미안블레스티지":[77,740],"대치동|선경1차(1동-7동)":[65,239],"대치동|대치선경":[78,307],"수서동|삼성":[66,584],"수서동|수서삼성":[66,584],"압구정동|신현대12차":[68,401],"대치동|래미안대치팰리스":[65,353],"일원동|수서":[70,975],"일원동|일원동수서":[70,975],"대치동|개포우성1":[75,382],"대치동|개포1차2차우성":[75,219],"도곡동|럭키(963)":[79,746],"도곡동|역삼럭키":[79,746],"논현동|동현1~6":[73,492],"논현동|논현동현":[73,492],"세곡동|강남엘에이치1":[81,2210],"개포동|개포주공7":[64,262],"수서동|신동아":[76,306],"수서동|수서신동아":[76,306],"일원동|샘터마을":[66,193],"일원동|일원샘터마을":[66,193],"도곡동|삼성래미안":[65,435],"도곡동|도곡삼성래미안":[65,435],"대치동|개포우성2":[75,219],"자곡동|강남한양수자인(4)":[82,1227],"자곡동|강남한양수자인":[82,1227],"도곡동|타워팰리스2":[75,167],"도곡동|타워팰리스2차":[75,167],"자곡동|래미안포레":[76,1432],"일원동|우성7":[70,216],"일원동|개포7차우성":[70,216],"개포동|개포래미안포레스트":[77,1077],"압구정동|신현대11차":[68,401],"일원동|상록수":[66,337],"대치동|대치현대":[65,741],"수서동|강남데시앙포레":[66,689],"대치동|동부센트레빌":[75,207],"대치동|대치동부센트레빌":[75,207],"압구정동|현대3차(61~64동)":[72,874],"압구정동|압구정현대":[72,874],"개포동|개포주공6":[64,377],"대치동|대치삼성":[79,195],"일원동|래미안개포루체하임":[70,501],"개포동|개포주공5":[78,318],"압구정동|한양2":[63,329],"압구정동|압구정한양제1":[63,329],"대치동|쌍용대치1동,2동,3동,5동,6동":[74,215],"대치동|쌍용대치1차":[74,215],"도곡동|한신(개포)":[78,301],"도곡동|도곡개포한신":[78,301],"역삼동|역삼래미안":[69,261],"일원동|목련타운":[66,136],"일원동|일원목련타운":[66,136],"역삼동|역삼푸르지오":[69,552],"세곡동|강남데시앙파크":[81,2534],"삼성동|래미안라클래시":[72,227],"대치동|선경2차(8동-12동)":[78,307],"일원동|디에이치자이개포":[64,227],"대치동|대치아이파크":[69,200],"개포동|경남2차":[77,478],"개포동|개포경남":[79,614],"청담동|진흥":[72,115],"청담동|청담삼성진흥":[72,115],"개포동|개포2차현대(220)":[70,381],"개포동|우성8":[77,290],"개포동|개포우성8차":[77,290],"개포동|경남1":[79,614],"압구정동|한양7":[63,270],"압구정동|압구정한양3":[63,270],"등촌동|주공5":[83,678],"등촌동|등촌주공5":[83,678],"화곡동|화곡푸르지오":[84,619],"방화동|마곡중앙하이츠":[85,279],"등촌동|주공10":[86,602],"등촌동|등촌주공10":[86,602],"화곡동|우장산아이파크,이편한세상":[84,324],"화곡동|우장산아이파크이편한세상":[84,324],"가양동|강변":[86,433],"가양동|가양3(강변)":[86,433],"방화동|방화4":[87,81],"방화동|방화4(삼익삼환)":[87,81],"방화동|동성":[87,246],"방화동|방화동성":[84,623],"마곡동|마곡엠밸리6":[88,435],"내발산동|마곡수명산파크4":[89,976],"내발산동|우장산힐스테이트":[83,372],"가양동|가양강나루현대":[86,149],"방화동|방화그린":[87,624],"방화동|방화2-2그린":[87,624],"가양동|가양도시개발9-2":[90,207],"가양동|가양9-2":[90,207],"화곡동|강서힐스테이트":[84,358],"화곡동|우장산숲아이파크":[91,385],"마곡동|마곡엠벨리(14)":[88,347],"마곡동|마곡엠밸리14":[88,226],"마곡동|마곡13힐스테이트마스터":[92,644],"방화동|방화5":[87,218],"등촌동|등촌동아이파크":[93,885],"등촌동|등촌ipark":[93,885],"내발산동|마곡수명산파크1":[83,791],"화곡동|초록":[84,429],"화곡동|화곡초록":[84,429],"가양동|가양6":[86,412],"가양동|강서한강자이":[94,732],"가양동|한강타운":[94,483],"염창동|동아3":[95,338],"염창동|염창동아3차":[95,338],"등촌동|주공3":[83,485],"등촌동|등촌3주공":[83,485],"등촌동|등촌1,2주공":[94,385],"등촌동|등촌주공1":[94,385],"가양동|가양2(성지)":[94,570],"가양동|가양2":[94,570],"염창동|동아":[93,836],"염창동|염창동아1차":[93,836],"화곡동|우장산롯데캐슬":[86,867],"염창동|현대1":[95,655],"염창동|염창현대1차":[95,655],"등촌동|부영":[94,553],"등촌동|등촌부영":[94,553],"내발산동|마곡수명산파크7":[84,1216],"마곡동|마곡엠밸리9":[89,558],"가양동|대림경동":[86,628],"가양동|가양대림경동":[86,628],"내발산동|마곡수명산파크2":[89,711],"내발산동|마곡수명산파크5":[84,893],"가양동|동신대아":[94,438],"가양동|가양동신대아":[94,438],"내발산동|마곡수명산파크3":[89,814],"염창동|강변한솔솔파크":[90,435],"염창동|염창강변한솔솔파크":[90,435],"염창동|염창1차한화꿈에그린":[95,243],"염창동|염창한화꿈에그린":[95,243],"염창동|e편한세상염창":[95,464],"마곡동|마곡힐스테이트":[88,423],"마곡동|마곡엠벨리(15)":[89,484],"마곡동|마곡엠밸리15":[89,484],"등촌동|대림":[86,772],"등촌동|등촌대림":[86,772],"방화동|길성그랑프리텔":[84,623],"마곡동|마곡엠밸리7":[96,403],"마곡동|마곡엠밸리8":[88,528],"마곡동|마곡엠밸리1":[88,226],"화곡동|금호":[91,641],"화곡동|강서금호어울림퍼스티어":[91,641],"독산동|금천롯데캐슬골드파크3차":[97,585],"시흥동|벽산":[97,2307],"시흥동|관악벽산2":[97,2307],"독산동|금천현대":[97,624],"시흥동|무지개":[97,386],"시흥동|남서울무지개":[97,386],"시흥동|관악산벽산타운5":[98,2107],"시흥동|관악벽산타운5":[98,2107],"시흥동|럭키남서울":[97,897],"시흥동|남서울럭키":[97,897],"시흥동|삼익":[97,1608],"시흥동|시흥삼익":[97,1608],"독산동|금천롯데캐슬골드파크1차":[97,432],"시흥동|우방":[98,1863],"시흥동|관악우방":[98,1863],"시흥동|남서울건영2":[97,1642],"시흥동|남서울건영2차":[97,1642],"시흥동|남서울힐스테이트":[97,1185],"가산동|두산":[99,978],"가산동|가산두산위브":[99,978],"독산동|독산동중앙하이츠빌":[99,183],"독산동|한신":[97,422],"독산동|독산한신":[97,422],"독산동|독산주공14":[99,736],"항동|하버라인2":[100,991],"항동|항동하버라인2":[100,991],"고척동|대우":[101,973],"고척동|고척대우":[101,973],"구로동|구로두산":[102,473],"구로동|구로두산위브":[102,341],"개봉동|삼환":[101,360],"온수동|온수힐스테이트":[103,548],"고척동|서울가든":[104,353],"고척동|고척서울가든":[104,353],"구로동|구로현대":[31,579],"오류동|동부골든":[104,702],"오류동|오류동부골든":[104,702],"오류동|금강(343)":[105,630],"오류동|오류금강수목원":[105,630],"개봉동|한진":[106,769],"개봉동|개봉한진":[106,769],"신도림동|동아2":[107,497],"신도림동|신도림동아2차":[107,497],"항동|하버라인3":[100,1288],"항동|항동하버라인3":[100,1288],"구로동|주공2":[108,599],"구로동|구로주공":[108,599],"구로동|삼성래미안":[107,790],"구로동|구로삼성래미안":[107,790],"개봉동|한마을":[101,414],"개봉동|개봉한마을":[101,414],"구로동|중앙하이츠":[108,551],"구로동|중앙구로하이츠":[108,551],"구로동|신도림롯데":[109,123],"개봉동|현대":[101,321],"개봉동|개봉동현대":[101,321],"신도림동|동아1":[110,366],"신도림동|신도림동아1차":[110,366],"개봉동|개봉푸르지오":[104,734],"구로동|구일우성":[108,896],"구로동|현대연예인":[108,761],"구로동|구로현대연예인":[108,761],"천왕동|천왕이펜하우스5":[105,722],"신도림동|대림1":[109,326],"신도림동|신도림대림1,2차":[109,295],"고척동|고척파크푸르지오":[111,859],"천왕동|천왕이펜하우스6":[105,917],"신도림동|미성":[109,602],"신도림동|신도림미성":[109,602],"신도림동|대림2":[109,295],"개봉동|개봉동현대아이파크":[101,514],"개봉동|개봉동아이파크":[101,514],"오류동|영풍마드레빌":[105,579],"오류동|오류동영풍마드레빌":[105,579],"구로동|신도림태영타운":[107,412],"신도림동|동아3":[110,543],"신도림동|신도림동아3차":[110,543],"개봉동|현대홈타운":[101,416],"개봉동|개봉현대홈타운2":[101,416],"신도림동|디큐브시티":[107,278],"신도림동|신도림디큐브시티":[107,278],"천왕동|천왕이펜하우스2":[105,152],"항동|한양수자인에듀힐즈":[100,1472],"항동|항동한양수자인에듀힐즈":[100,1472],"고척동|삼환로즈빌":[101,374],"고척동|고척삼환로즈빌":[101,374],"구로동|중앙하이츠(1269)":[109,538],"구로동|구로중앙하이츠":[109,538],"천왕동|천왕연지타운1":[105,128],"천왕동|천왕연지타운2":[105,597],"신림동|lig대학마을(건영3차)":[112,273],"신림동|건영3차":[112,273],"신림동|동부":[113,433],"신림동|신림동부":[113,433],"신림동|힐스테이트뉴포레":[31,378],"봉천동|현대(관악)":[29,597],"봉천동|관악현대":[29,597],"봉천동|봉천우성":[114,724],"봉천동|관악우성":[114,724],"봉천동|관악드림(동아)":[114,813],"봉천동|관악드림타운":[114,813],"봉천동|관악푸르지오":[114,989],"신림동|신림현대":[115,339],"신림동|관악산휴먼시아1":[115,1599],"신림동|관악산휴먼시아":[115,1853],"신림동|관악산휴먼시아2":[115,1853],"봉천동|벽산블루밍":[116,804],"봉천동|관악벽산블루밍":[116,804],"신림동|신림푸르지오":[24,993],"봉천동|두산":[116,507],"봉천동|봉천두산1,2":[116,507],"봉천동|보라매삼성":[117,309],"봉천동|e편한세상서울대입구2":[116,650],"봉천동|e편한세상서울대입구":[116,607],"봉천동|봉천동아":[29,750],"봉천동|성현동아":[29,750],"신림동|삼성산주공(주공3)":[115,1235],"신림동|삼성산주공3":[115,1235],"신림동|국제산장":[115,1359],"신림동|관악국제산장":[112,531],"봉천동|관악드림(삼성)":[114,813],"봉천동|e편한세상서울대입구2차":[116,495],"봉천동|이편한세상서울대입구2차(5)":[116,495],"신림동|서울대벤처타운역푸르지오":[115,1247],"봉천동|e편한세상서울대입구1":[116,607],"신림동|주공1":[115,819],"신림동|신림주공1":[115,819],"신림동|관악":[112,531],"구의동|구의현대2":[118,437],"자양동|자양우성7":[119,588],"자양동|자양우성7차":[119,588],"자양동|우성1":[120,761],"자양동|자양우성1차":[120,761],"광장동|현대파크빌":[121,240],"광장동|광장현대파크빌":[121,240],"광장동|극동2":[121,280],"광장동|극동2차":[121,280],"광장동|청구":[121,707],"광장동|광장청구":[121,707],"광장동|현대3":[121,620],"광장동|광장현대3":[121,620],"구의동|현대프라임":[118,360],"구의동|구의현대프라임":[118,360],"구의동|e편한세상광진그랜드파크":[122,625],"구의동|광진그랜드파크":[122,625],"구의동|래미안파크스위트":[123,652],"구의동|래미안구의파크스위트":[123,652],"자양동|더샵스타시티":[119,338],"자양동|자양더샵스타시티":[119,338],"광장동|현대5":[118,690],"광장동|광장현대5":[118,690],"광장동|워커힐":[121,650],"광장동|현대8(801동,802동)":[121,185],"광장동|광장현대8":[121,185],"평동|경희궁자이(3)":[124,351],"평동|경희궁자이3":[124,351],"무악동|인왕산아이파크":[125,256],"창신동|두산":[126,271],"창신동|창신두산":[126,271],"창신동|창신쌍용2":[127,358],"창신동|창신쌍용1":[127,96],"홍파동|경희궁자이(2)":[124,622],"홍파동|경희궁자이2":[124,622],"무악동|현대":[125,235],"무악동|무악현대":[125,235],"신당동|남산타운":[128,156],"신당동|신당남산타운(분양)":[128,156],"인현동2가|세운푸르지오헤리시티":[129,267],"신당동|삼성":[130,441],"신당동|신당삼성(분양)":[130,441],"신당동|약수하이츠":[131,155],"신당동|약수하이츠(임대)":[131,155],"신당동|현대":[132,628],"신당동|신당현대":[132,628],"신당동|래미안하이베르":[133,605],"신당동|래미안신당하이베르":[133,605],"신당동|청구e편한세상":[130,298],"신당동|청구e편한세상(분양)":[130,298],"중림동|삼성사이버빌리지":[134,249],"중림동|중림삼성사이버빌리지":[134,249],"입정동|힐스테이트세운센트럴2":[135,154],"신당동|약수(372-2796)":[131,23],"신당동|신당약수하이츠":[131,23],"만리동2가|서울역센트럴자이":[136,598],"면목동|면목한신":[137,859],"신내동|성원":[138,704],"신내동|신내성원":[138,704],"묵동|신내":[139,398],"묵동|신내4":[139,398],"신내동|신내우디안1":[140,562],"신내동|신내9진흥":[141,686],"신내동|신내9":[141,686],"상봉동|엘지,쌍용":[138,441],"상봉동|신내엘지쌍용":[138,441],"면목동|현대":[16,405],"면목동|면목현대":[16,405],"면목동|사가정센트럴아이파크":[142,623],"신내동|신내6대주":[141,246],"신내동|신내6":[141,246],"면목동|용마한신":[142,590],"묵동|이편한세상화랑대":[139,427],"묵동|e편한세상화랑대":[139,427],"신내동|신내11대명":[138,924],"신내동|신내대명11":[138,924],"상봉동|한일써너스빌":[138,295],"신내동|동성1":[140,621],"신내동|신내동성1,2차":[140,621],"신내동|진로":[143,1243],"신내동|신내진로":[143,1243],"신내동|동성3":[140,791],"신내동|신내동성3차":[140,791],"중화동|한신상가동유치원동(103~109)":[144,429],"중화동|중화한신":[144,429],"신내동|화성.두산":[141,548],"신내동|신내8두산화성":[141,548],"신내동|신내데시앙포레":[140,739],"상봉동|건영2차":[138,225],"상봉동|신내건영2차":[138,225],"신내동|중앙하이츠":[145,369],"면목동|늘푸른동아":[16,529],"면목동|면목늘푸른동아":[16,529],"면목동|두산5":[16,658],"면목동|면목두산4,5":[142,568],"면목동|두산4":[142,568],"신내동|새한":[146,597],"신내동|신내새한":[146,597],"묵동|브라운스톤태릉":[139,179],"신내동|데시앙":[140,381],"신내동|신내데시앙":[140,381],"묵동|현대아이파크":[147,378],"묵동|묵동아이파크":[147,378],"상봉동|태영데시앙1":[138,475],"상봉동|상봉태영데시앙":[138,475],"면목동|면목루브루":[143,3],"면목동|면목":[143,3],"상봉동|태영데시앙2(1411동)":[138,475],"대흥동|마포그랑자이":[148,232],"공덕동|래미안공덕5차":[136,483],"공덕동|공덕래미안5차":[136,483],"아현동|마포래미안푸르지오3":[149,302],"아현동|마포래미안푸르지오":[136,283],"상암동|상암월드컵파크7":[35,1249],"신정동|서강gs":[150,383],"도화동|삼성":[151,344],"도화동|마포삼성":[151,344],"상암동|상암월드컵파크3":[152,903],"도화동|우성":[153,353],"도화동|마포도화우성":[153,353],"도화동|한화오벨리스크":[153,63],"도화동|마포한화오벨리스크":[153,63],"염리동|마포자이":[154,401],"아현동|더클래시":[148,446],"아현동|마포더클래시":[148,446],"아현동|마포래미안푸르지오4":[149,302],"상암동|상암월드컵파크2":[35,805],"아현동|마포래미안푸르지오2":[149,302],"대흥동|대흥동태영":[154,292],"대흥동|마포태영":[154,292],"도화동|도화동현대":[151,411],"도화동|도화현대1차":[151,411],"공덕동|공덕2삼성래미안":[136,354],"공덕동|삼성래미안공덕2차":[136,354],"염리동|상록":[154,609],"염리동|염리상록":[154,609],"서교동|메세나폴리스":[155,217],"염리동|마포프레스티지자이":[148,375],"상암동|상암월드컵파크4":[35,710],"성산동|성산시영(선경)":[152,193],"성산동|성산시영":[152,193],"신공덕동|신공덕1차삼성래미안1":[151,350],"신공덕동|신공덕1차삼성래미안":[151,350],"성산동|성산시영(대우)":[152,354],"공덕동|공덕1삼성래미안":[151,450],"공덕동|공덕삼성":[151,450],"성산동|성산시영(유원)":[152,193],"현석동|래미안웰스트림":[150,517],"성산동|성산월드타운대림":[156,642],"아현동|공덕자이":[136,144],"염리동|마포자이더센트리지(102동~112동)":[154,633],"염리동|마포자이더센트리지":[154,633],"상암동|상암월드컵파크10":[35,1298],"창전동|창전래미안":[150,416],"창전동|창전삼성":[150,416],"창전동|신촌태영데시앙":[157,385],"상암동|상암월드컵파크9":[35,1554],"신수동|마포아이파크포레":[157,177],"아현동|마포래미안푸르지오1":[136,283],"대흥동|마포자이2차":[154,178],"용강동|래미안마포리버웰":[153,454],"상수동|래미안밤섬리베뉴ⅱ":[158,409],"상수동|래미안밤섬리베뉴2":[158,409],"현석동|강변힐스테이트":[150,452],"현석동|마포강변힐스테이트":[150,452],"용강동|이편한세상마포리버파크":[153,289],"용강동|e편한세상마포리버파크":[153,289],"대흥동|마포그랑자이(2)":[148,232],"공덕동|래미안공덕4차":[136,580],"공덕동|삼성래미안공덕4차":[136,580],"상계동|상계주공10(고층)":[159,302],"상계동|상계주공10":[159,302],"상계동|상계주공2(고층)":[160,618],"상계동|상계주공2":[160,618],"중계동|중계그린1":[161,374],"중계동|중계그린":[161,374],"하계동|한신1":[162,239],"하계동|하계청구":[162,239],"하계동|건영":[162,334],"하계동|하계극동건영벽산":[162,334],"하계동|극동":[162,334],"상계동|두산":[163,183],"중계동|중계무지개":[161,243],"상계동|포레나노원":[159,422],"상계동|상계주공14(고층)":[159,540],"상계동|상계주공14":[159,540],"중계동|주공5":[164,941],"중계동|중계주공5":[164,941],"하계동|청솔(시영7)":[162,442],"하계동|하계청솔":[162,442],"상계동|상계주공7(고층)":[160,492],"상계동|상계주공7":[160,492],"상계동|상계주공6(고층)":[160,466],"상계동|상계주공6":[160,466],"공릉동|삼익4":[165,459],"공릉동|공릉삼익4":[165,459],"월계동|월계센트럴아이파크":[166,295],"월계동|한진한화그랑빌":[167,446],"월계동|그랑빌":[167,446],"월계동|삼호4":[168,363],"월계동|월계삼호4차":[168,363],"상계동|청암2":[164,526],"월계동|주공2":[166,747],"월계동|월계주공2":[166,747],"상계동|노원롯데캐슬시그니처":[169,570],"상계동|노원롯데캐슬시그니처1":[169,570],"공릉동|태강(아이파크)":[139,422],"공릉동|공릉태강":[139,422],"상계동|상계주공3(고층)":[160,485],"상계동|상계주공3":[160,485],"공릉동|비선":[139,761],"공릉동|공릉비선":[139,761],"중계동|주공2":[164,633],"중계동|중계주공2":[164,633],"상계동|상계주공11(고층)":[159,351],"상계동|상계주공11":[159,351],"상계동|수락리버시티4":[5,720],"하계동|미성":[162,131],"하계동|하계미성":[162,131],"상계동|상계주공4(고층)":[160,560],"상계동|상계주공4":[160,560],"월계동|롯데캐슬루나":[166,1079],"상계동|상계주공16(고층)":[159,624],"상계동|상계주공16":[159,624],"상계동|상계주공13(고층)":[159,498],"상계동|상계주공13":[159,498],"월계동|미성":[168,606],"월계동|월계시영고층":[168,606],"상계동|상계주공9(고층)":[159,289],"상계동|상계주공9":[159,289],"상계동|상계주공5(저층)":[160,350],"상계동|상계주공5":[160,350],"중계동|양지마을(대림)1":[161,858],"중계동|중계양지대림1차":[161,858],"상계동|상계2차중앙하이츠":[160,566],"상계동|상계중앙하이츠2차":[160,566],"공릉동|삼익포레스트":[165,808],"공릉동|태릉해링턴플레이스":[139,667],"월계동|현대":[166,1492],"월계동|월계동현대":[166,1492],"월계동|성원(사슴4)":[166,518],"하계동|하계2현대":[161,773],"하계동|하계2차현대":[161,773],"중계동|청구3":[161,1018],"중계동|중계청구3차":[161,1018],"중계동|롯데(505)":[160,370],"중계동|중계경남롯데상아":[162,549],"상계동|상계불암대림":[164,454],"하계동|학여울청구":[166,394],"하계동|하계학여울청구":[166,394],"월계동|꿈의숲skview":[168,730],"월계동|꿈의숲sk뷰":[168,730],"월계동|동신":[170,679],"월계동|월계동신":[170,679],"중계동|라이프":[164,1072],"중계동|중계라이프신동아청구":[159,865],"하계동|장미(시영6)":[162,222],"하계동|하계6장미":[162,222],"상계동|은빛1":[163,399],"상계동|상계은빛1":[163,399],"상계동|벽산":[164,86],"상계동|상계벽산":[164,86],"상계동|상계대림":[159,624],"상계동|상계조합대림":[159,624],"중계동|주공7":[161,1399],"중계동|중계주공7":[161,1399],"중계동|양지마을(대림)2":[164,795],"중계동|중계양지대림2차":[164,795],"공릉동|공릉동한보에센시티":[165,720],"공릉동|공릉한보":[165,720],"월계동|사슴3":[166,144],"월계동|월계사슴3":[166,144],"상계동|상계주공12(고층)":[159,233],"상계동|상계주공12":[159,233],"상계동|불암현대":[169,318],"상계동|상계불암현대":[169,318],"상계동|상계주공10(저층)":[159,302],"상계동|미도":[161,277],"상계동|상계미도":[161,277],"중계동|롯데우성":[161,832],"월계동|초안2":[166,1393],"월계동|월계6-2초안":[166,1393],"상계동|수락리버시티3":[5,675],"상계동|상계주공14(저층)":[159,540],"하계동|벽산":[162,334],"중계동|상아":[162,549],"공릉동|풍림b":[165,605],"공릉동|공릉풍림아이원":[165,605],"상계동|동아불암":[169,379],"상계동|상계동아불암":[169,379],"월계동|청백4":[166,646],"월계동|월계청백4":[166,646],"상계동|은빛2":[163,314],"상계동|상계은빛2":[163,314],"공릉동|시영3차(라이프)":[165,439],"공릉동|공릉3라이프":[165,439],"중계동|신동아(366)":[159,865],"중계동|건영3":[161,942],"중계동|중계건영3차":[161,942],"하계동|청구":[162,239],"중계동|주공6":[161,1318],"중계동|중계주공6":[161,1318],"중계동|주공4":[164,642],"중계동|중계주공4":[164,642],"상계동|상계주공1(저층)":[161,448],"상계동|상계주공1":[161,448],"하계동|한신2":[162,239],"상계동|노원센트럴푸르지오":[164,496],"하계동|현대":[162,175],"하계동|하계현대우성":[162,175],"하계동|우성":[162,175],"공릉동|두산힐스빌":[139,456],"공릉동|공릉두산힐스빌":[139,456],"중계동|경남":[162,549],"중계동|주공8":[161,999],"중계동|중계주공8":[161,999],"하계동|하계1청구":[162,464],"하계동|하계1차청구":[162,464],"상계동|대림":[159,564],"상계동|상계마들대림":[159,564],"상계동|상계주공2(저층)":[160,618],"중계동|건영2":[161,274],"중계동|중계건영2차":[161,274],"공릉동|공릉해링턴플레이스":[139,945],"공릉동|공릉해링턴플레이스(구.효성화운트빌)":[139,945],"상계동|상계주공3(저층)":[160,485],"우면동|서초네이처힐5":[171,1460],"방배동|방배그랑자이":[172,577],"양재동|우성":[74,524],"양재동|양재우성":[74,524],"내곡동|서초더샵포레":[173,921],"서초동|유원서초":[174,498],"서초동|현대슈퍼빌":[175,234],"반포동|래미안원베일리":[176,412],"잠원동|신반포4":[177,372],"잠원동|신반포4차":[177,372],"방배동|롯데캐슬아르떼":[178,310],"방배동|방배롯데캐슬아르떼":[178,310],"반포동|반포리체":[179,164],"반포동|반포써밋":[179,384],"반포동|래미안퍼스티지":[176,147],"잠원동|반포센트럴자이":[177,407],"서초동|래미안리더스원":[180,782],"반포동|반포래미안아이파크":[179,333],"잠원동|동아":[181,161],"잠원동|잠원동아":[181,161],"서초동|아크로비스타":[174,559],"서초동|서초아크로비스타":[174,559],"우면동|서초네이처힐3":[171,1191],"잠원동|메이플자이":[182,306],"반포동|디에이치반포라클라스":[179,401],"서초동|롯데캐슬클래식":[183,452],"반포동|반포자이":[181,301],"잠원동|신반포2":[177,624],"잠원동|신반포한신2차":[177,624],"반포동|아크로리버파크":[176,350],"우면동|서초힐스":[184,1585],"서초동|서초그랑자이":[185,926],"반포동|반포미도":[177,464],"서초동|삼풍":[179,613],"서초동|서초삼풍":[179,613],"내곡동|서초포레스타2":[173,940],"잠원동|신반포자이":[181,353],"서초동|서초푸르지오써밋":[183,312],"신원동|서초포레스타6":[173,231],"잠원동|래미안신반포팰리스":[182,240],"잠원동|한신":[182,371],"잠원동|잠원한신":[182,371],"서초동|서초래미안":[179,683],"우면동|서초호반써밋":[184,1147],"신원동|서초포레스타5":[173,457],"잠원동|반포르엘":[177,335],"서초동|래미안서초에스티지s":[180,504],"서초동|래미안서초에스티지에스":[180,504],"서초동|진흥":[180,472],"서초동|서초진흥":[180,472],"방배동|래미안방배아트힐(1008-2)":[172,772],"방배동|래미안방배아트힐":[172,772],"반포동|래미안원펜타스":[176,274],"방배동|래미안원페를라":[186,557],"남가좌동|dmc센트럴아이파크":[187,1094],"홍제동|홍제한양":[188,284],"천연동|천연뜨란채":[124,727],"천연동|서대문천연뜨란채":[124,727],"냉천동|돈의문센트레빌":[124,423],"냉천동|경희궁센트레빌":[124,423],"북가좌동|dmc래미안e편한세상":[42,831],"현저동|독립문극동(200-0)":[125,297],"현저동|독립문극동":[125,297],"홍제동|유원하나":[189,1015],"홍제동|홍제유원하나":[189,1015],"연희동|성원":[188,1271],"연희동|연희성원":[188,1271],"홍제동|홍제원현대(459-0)":[189,498],"홍제동|홍제원현대":[189,498],"북아현동|두산":[148,448],"북아현동|북아현두산":[148,448],"북아현동|e편한세상신촌1":[148,380],"북아현동|e편한세상신촌":[149,91],"홍은동|힐스테이트홍은포레스트":[38,1148],"홍은동|힐스테이트서대문포레스트":[38,1148],"홍제동|청구1차":[188,171],"홍제동|홍제무악청구1차":[188,171],"북가좌동|북가좌삼호":[187,884],"북아현동|신촌푸르지오":[149,402],"남가좌동|래미안루센티아":[156,858],"홍제동|홍제센트럴ipark":[188,439],"홍제동|홍제센트럴아이파크":[188,439],"홍은동|홍은동벽산":[189,735],"홍은동|홍은벽산":[189,735],"홍제동|홍제역해링턴플레이스":[189,356],"남가좌동|래미안남가좌2차":[156,423],"홍제동|문화촌현대":[189,600],"북아현동|e편한세상신촌4":[149,91],"홍은동|북한산더샵":[189,575],"영천동|독립문삼호":[125,485],"남가좌동|dmc파크뷰자이1":[156,568],"남가좌동|dmc파크뷰자이":[156,439],"남가좌동|dmc파크뷰자이3":[156,772],"남가좌동|dmc파크뷰자이2":[156,611],"남가좌동|dmc에코자이":[156,1042],"홍제동|서대문푸르지오센트럴파크":[188,222],"북아현동|힐스테이트신촌":[149,695],"홍제동|홍제현대":[189,255],"남가좌동|dmc파크뷰자이4":[156,352],"남가좌동|dmc파크뷰자이5":[156,439],"길음동|래미안길음센터피스":[46,319],"정릉동|정릉푸른마을동아":[190,460],"하월곡동|월곡두산위브":[191,591],"장위동|래미안장위퍼스트하이":[168,999],"장위동|래미안퍼스트하이":[168,999],"정릉동|중앙하이츠빌2":[190,302],"정릉동|정릉중앙하이츠빌2":[190,302],"삼선동2가|삼선푸르지오":[127,395],"정릉동|정릉풍림아이원":[192,396],"정릉동|정릉우성101~105동":[190,299],"정릉동|정릉우성":[190,299],"종암동|종암에스케이":[191,405],"종암동|종암sk":[191,405],"돈암동|이수브라운스톤돈암":[193,599],"돈암동|브라운스톤돈암":[193,599],"길음동|길음동동부센트레빌(1278-0)":[194,164],"길음동|길음동부센트레빌":[194,164],"하월곡동|월곡래미안루나밸리":[191,301],"돈암동|한신":[193,388],"돈암동|돈암한신한진":[193,388],"길음동|롯데캐슬클라시아":[194,552],"장위동|꿈의숲대명루첸":[168,1390],"돈암동|한진(609-1)":[193,388],"종암동|래미안세레니티":[194,805],"돈암동|동부센트레빌":[194,96],"돈암동|돈암동부센트레빌":[194,96],"길음동|길음뉴타운5(래미안)":[194,766],"길음동|래미안길음2차":[194,766],"석관동|래미안아트리치":[7,625],"석관동|두산":[167,424],"석관동|석관두산":[167,424],"길음동|길음뉴타운8(래미안)":[190,553],"길음동|길음뉴타운8":[190,553],"하월곡동|동신":[191,635],"하월곡동|하월곡동신":[191,635],"길음동|삼부컨비니언":[194,48],"길음동|길음삼부":[194,48],"장위동|꿈의숲코오롱하늘채":[170,1387],"정릉동|대우":[192,799],"정릉동|정릉대우":[192,799],"종암동|래미안라센트":[191,323],"돈암동|일신건영휴먼빌":[190,255],"돈암동|돈암일신건영휴먼빌":[190,255],"장위동|꿈의숲아이파크":[170,1115],"보문동6가|보문파크뷰자이":[127,281],"정릉동|정릉2차e-편한세상":[190,607],"정릉동|정릉2차e편한세상":[190,607],"돈암동|돈암현대":[194,287],"돈암동|돈암코오롱하늘채":[190,410],"안암동1가|안암동삼성래미안":[13,579],"안암동1가|안암래미안":[13,579],"장위동|래미안포레카운티":[170,835],"장위동|래미안장위포레카운티":[170,835],"종암동|아이파크종암동1차":[194,439],"종암동|종암아이파크1차":[194,439],"석관동|석관래미안":[170,305],"석관동|래미안석관":[170,305],"장위동|장위자이레디언트(4)":[170,461],"장위동|장위자이레디언트":[170,461],"장위동|장위자이레디언트(1)":[170,461],"하월곡동|래미안월곡":[46,677],"성수동1가|트리마제":[195,482],"응봉동|대림(1차)":[196,209],"응봉동|응봉대림1차":[196,209],"옥수동|옥수파크힐스101동~116동":[197,279],"옥수동|옥수파크힐스":[197,279],"행당동|서울숲행당푸르지오":[198,389],"금호동1가|벽산":[132,593],"금호동1가|금호벽산":[132,593],"행당동|대림e-편한세상":[198,224],"행당동|행당대림":[198,224],"옥수동|래미안옥수리버젠":[197,279],"마장동|세림":[199,244],"마장동|마장세림":[199,244],"금호동4가|대우":[197,401],"금호동4가|금호대우":[197,401],"성수동2가|현대i-park":[200,263],"성수동2가|성수아이파크":[200,263],"행당동|신동아":[196,453],"금호동4가|서울숲푸르지오":[201,593],"행당동|서울숲리버뷰자이":[202,482],"금호동4가|서울숲2차푸르지오":[197,728],"금호동1가|금호삼성래미안":[196,724],"금호동1가|이편한세상금호파크힐스":[132,246],"금호동1가|e편한세상금호파크힐스":[132,246],"하왕십리동|왕십리자이":[198,561],"하왕십리동|센트라스":[203,487],"성수동1가|서울숲아이파크리버포레1차":[204,543],"성수동1가|서울숲아이파크리버포레":[204,543],"행당동|서울숲한신더휴":[196,542],"하왕십리동|벽산":[203,542],"하왕십리동|청계벽산":[203,542],"금호동2가|래미안하이리버":[132,533],"행당동|행당한진타운":[198,204],"금호동4가|힐스테이트서울숲리버":[196,796],"성수동1가|쌍용":[204,260],"성수동1가|성수쌍용":[204,260],"옥수동|극동그린":[201,703],"옥수동|옥수극동그린":[201,703],"옥수동|옥수파크힐스117동~125동":[197,279],"금호동2가|신금호파크자이":[132,181],"옥수동|한남하이츠":[201,360],"금호동3가|두산":[197,249],"금호동3가|금호두산":[197,249],"성수동2가|롯데캐슬파크":[200,170],"성수동2가|성수롯데캐슬":[200,170],"응봉동|대림강변타운":[196,349],"응봉동|응봉대림강변":[196,349],"옥수동|옥수":[201,22],"옥수동|옥수극동":[201,22],"성수동1가|강변건영":[195,353],"문정동|문정래미안":[205,811],"신천동|파크리오":[206,414],"신천동|잠실파크리오":[206,414],"방이동|올림픽선수기자촌2":[207,400],"방이동|올림픽선수기자촌":[207,470],"송파동|래미안송파파인탑":[208,735],"송파동|송파삼성래미안":[209,710],"거여동|거여5":[210,511],"풍납동|현대1":[211,193],"풍납동|풍납현대":[211,193],"가락동|헬리오시티":[212,418],"잠실동|잠실엘스":[213,505],"거여동|거여4":[210,443],"장지동|송파파인타운3":[82,815],"장지동|송파더센트레":[82,1233],"문정동|문정시영":[210,758],"가락동|삼환":[214,353],"가락동|삼환가락":[214,353],"잠실동|갤러리아팰리스":[215,613],"잠실동|리센츠":[213,193],"잠실동|잠실리센츠":[213,193],"문정동|올림픽훼밀리타운":[216,641],"거여동|송파시그니처롯데캐슬":[217,445],"장지동|송파파인타운7":[82,420],"잠실동|주공5":[215,435],"잠실동|잠실5":[215,435],"문정동|파크하비오":[82,303],"문정동|파크하비오푸르지오":[82,303],"풍납동|동아한가람1":[57,712],"풍납동|풍납동아한가람":[57,712],"장지동|위례24(꿈에그린)":[81,1332],"장지동|송파꿈에그린":[81,1332],"가락동|래미안파크팰리스":[214,264],"가락동|가락래미안파크팰리스":[214,264],"잠실동|우성":[218,484],"잠실동|잠실우성1,2,3차":[218,484],"가락동|극동":[214,319],"가락동|가락극동":[214,319],"풍납동|현대리버빌1지구":[211,452],"풍납동|풍납현대리버빌1차":[211,452],"문정동|힐스테이트e편한세상문정":[210,990],"문정동|문정가락현대1차":[205,552],"문정동|가락1차현대":[205,552],"방이동|올림픽선수기자촌3":[207,313],"가락동|가락(1차)쌍용":[205,421],"가락동|가락쌍용1차":[205,421],"잠실동|트리지움":[213,396],"잠실동|잠실동트리지움":[213,396],"거여동|포레나송파":[210,992],"방이동|올림픽선수기자촌1":[207,470],"송파동|2차한양":[212,671],"송파동|송파한양2차":[212,671],"오금동|상아2차":[214,174],"장지동|송파파인타운8":[82,183],"거여동|거여1":[210,289],"오금동|송파레미니스2":[214,968],"잠실동|레이크팰리스":[219,717],"잠실동|잠실레이크팰리스":[219,717],"가락동|가락금호":[216,488],"장지동|송파파인타운6":[82,563],"마천동|송파파크데일1":[217,739],"문정동|건영1":[82,434],"문정동|문정건영":[82,434],"풍납동|한강극동":[211,717],"풍납동|풍납한강극동":[211,717],"방이동|코오롱":[209,242],"방이동|방이코오롱":[209,242],"오금동|대림":[209,310],"오금동|오금대림":[209,310],"가락동|우성":[216,451],"가락동|가락우성1차":[216,451],"신천동|장미2":[206,167],"신천동|신천장미1차2차":[206,478],"풍납동|잠실올림픽공원아이파크":[211,797],"장지동|송파파인타운10":[82,417],"잠실동|아시아선수촌":[218,333],"잠실동|잠실아시아선수촌":[218,333],"송파동|가락삼익맨숀":[209,581],"거여동|송파레이크파크호반써밋ⅱ":[210,1059],"거여동|송파레이크파크호반써밋2":[210,1059],"거여동|송파레이크파크호반써밋ⅰ":[210,1116],"거여동|송파레이크파크호반써밋1차":[210,1116],"신천동|장미1":[206,478],"장지동|위례신도시송파푸르지오":[82,1291],"장지동|위례송파푸르지오":[82,1291],"장지동|송파파인타운9":[82,266],"오금동|현대(2-4차)":[209,111],"오금동|오금현대":[209,111],"신천동|잠실래미안아이파크":[67,196],"오금동|송파레미니스":[209,864],"신천동|잠실르엘":[206,469],"목동|롯데캐슬위너":[93,535],"목동|목동롯데캐슬위너":[93,535],"신정동|신정6현대":[104,1571],"신정동|신정6차현대":[104,1571],"신정동|학마을1":[220,1505],"신정동|신정학마을1":[220,1505],"신정동|신트리1":[220,661],"신정동|목동신시가지8":[111,704],"신정동|목동8":[111,704],"신월동|신월시영":[220,1699],"신정동|래미안목동아델리체(101동~118동)":[220,144],"신정동|래미안목동아델리체":[220,144],"목동|목동청구한신":[221,377],"목동|목동한신청구":[221,377],"신정동|아이파크":[222,435],"신정동|신정동아이파크":[222,435],"신정동|목동신시가지11":[111,679],"신정동|목동11":[111,679],"신월동|목동센트럴아이파크위브2":[220,1138],"신월동|목동센트럴아이파크위브":[220,765],"신정동|목동신시가지12":[111,480],"신정동|목동12":[111,480],"신정동|동일하이빌2":[220,1520],"신정동|신정동일하이빌":[220,1520],"신정동|목동현대3차":[222,548],"신정동|목동현대":[222,548],"신정동|목동신시가지9":[111,751],"신정동|목동9":[111,751],"신월동|롯데캐슬":[220,485],"신월동|신정뉴타운롯데캐슬":[220,485],"신정동|목동신시가지14":[111,683],"신정동|목동14":[111,683],"목동|목동신시가지3":[222,1104],"목동|목동3":[222,1104],"신월동|목동센트럴아이파크위브1":[220,1073],"신정동|동일하이빌1":[220,1520],"목동|목동신시가지2":[221,1030],"목동|목동2":[95,1045],"신정동|신트리4":[220,992],"신정동|이펜하우스4":[223,1705],"신정동|신정이펜하우스4":[223,1705],"목동|트라팰리스이스턴에비뉴":[222,417],"목동|목동트라팰리스":[222,417],"목동|목동신시가지6":[224,906],"목동|목동신시가지7":[225,315],"목동|목동7":[225,315],"신정동|이펜하우스3":[223,1897],"신정동|신정이펜하우스3":[223,1897],"신정동|신트리3":[220,894],"신정동|목동우성2":[111,487],"신정동|목동2차우성":[111,487],"신월동|목동센트럴아이파크위브4":[220,765],"목동|목동신시가지5":[226,1023],"목동|목동5":[226,1023],"목동|하이페리온2":[222,392],"목동|목동현대하이페리온2차":[222,392],"신정동|목동신시가지13":[111,215],"신정동|목동13":[111,215],"목동|목동신시가지1":[221,608],"목동|목동1":[221,934],"신정동|래미안목동아델리체(119동~123동)":[220,144],"신정동|목동신시가지10":[220,255],"신정동|목동10":[220,255],"목동|트라팰리스웨스턴에비뉴":[222,417],"신정동|목동힐스테이트":[220,269],"목동|목동신시가지4":[222,873],"목동|목동4":[222,873],"목동|부영그린타운1":[221,934],"목동|동구햇살2차":[95,1105],"목동|월드메르디앙2":[95,1045],"대림동|신동아":[227,835],"대림동|대림신동아":[227,835],"양평동5가|양평한신":[224,299],"양평동3가|거성파스텔":[224,739],"양평동3가|양평거성파스텔":[224,739],"도림동|영등포아트자이":[228,792],"신길동|힐스테이트클래시안":[227,507],"영등포동7가|경남아너스빌":[229,665],"영등포동7가|영등포경남아너스빌":[229,665],"당산동5가|당산센트럴아이파크":[230,487],"양평동3가|양평현대6차":[224,700],"양평동3가|양평동6차현대":[224,700],"신길동|삼환":[34,386],"신길동|신길삼환":[34,386],"당산동2가|당산대우":[231,345],"당산동2가|당산동대우":[231,345],"영등포동|영등포푸르지오":[228,530],"대림동|현대3차":[110,292],"대림동|대림현대3차":[110,292],"신길동|래미안에스티움":[227,400],"신길동|래미안영등포프레비뉴":[227,537],"신길동|래미안프레비뉴":[227,537],"신길동|삼성래미안":[34,758],"신길동|신길삼성래미안":[34,758],"영등포동8가|당산푸르지오":[230,521],"당산동5가|당산삼성래미안4차":[230,197],"당산동5가|당산삼성래미안":[230,197],"신길동|더샵파크프레스티지":[34,504],"여의도동|시범":[232,803],"여의도동|여의도시범":[232,803],"여의도동|대교":[232,504],"여의도동|여의도대교":[232,504],"영등포동8가|삼환":[34,281],"영등포동8가|영등포삼환":[34,281],"신길동|우성2":[227,312],"신길동|신길우성2차":[227,312],"영등포동7가|아크로타워스퀘어":[233,208],"당산동4가|당산현대3차":[230,607],"당산동2가|당산2가현대홈타운":[234,142],"당산동2가|당산2가현대":[234,142],"신길동|보라매경남아너스빌":[227,594],"여의도동|한양":[229,543],"여의도동|여의도한양":[229,543],"당산동|강변래미안":[230,735],"당산동|당산강변래미안3차":[230,735],"신길동|보라매에스케이뷰":[235,389],"신길동|보라매sk뷰":[235,389],"대림동|e편한세상영등포아델포레":[227,652],"신길동|우성1":[107,819],"신길동|신길1차우성":[107,819],"여의도동|삼부":[232,270],"여의도동|여의도삼부":[232,270],"문래동3가|문래힐스테이트":[231,339],"신길동|신길센트럴아이파크":[227,574],"문래동3가|문래자이":[231,335],"신길동|신길센트럴자이":[227,326],"여의도동|여의도자이":[236,257],"여의도동|광장":[237,306],"여의도동|여의도광장":[237,306],"당산동4가|당산현대5차":[230,516],"신길동|신길파크자이":[227,485],"여의도동|미성":[237,183],"여의도동|여의도미성":[237,183],"도원동|삼성래미안":[151,567],"도원동|도원삼성래미안":[151,567],"용산동5가|용산파크타워(24-0)":[238,575],"용산동5가|파크타워":[245,377],"이촌동|강촌":[239,581],"이촌동|이촌강촌":[239,581],"신계동|용산e편한세상":[238,550],"이태원동|청화1":[240,524],"이태원동|청화":[240,524],"한남동|한남더힐":[241,777],"이촌동|한가람":[239,293],"서빙고동|신동아":[242,152],"서빙고동|서빙고신동아":[242,152],"원효로1가|용산더프라임":[243,108],"산천동|리버힐삼성":[153,648],"이촌동|대림":[244,1016],"이촌동|이촌대림":[244,1016],"이촌동|lg한강자이":[239,422],"이촌동|한강(대우)":[239,326],"이촌동|한강대우":[239,326],"이촌동|현대한강":[244,939],"용산동5가|용산파크타워(24-1)":[245,377],"이촌동|한강맨숀":[239,421],"이촌동|이촌한강맨션":[239,421],"이촌동|이촌시범":[244,950],"이촌동|이촌":[244,950]},"stats":{"gu":25,"guWithPct":25,"dongs":316,"dongsWithPct":249,"aptEntries":1420,"stationsUsed":246,"match":{"apt_idx_matched_lat":925,"no_match":4790,"apt_idx_no_lat":91}}};
+
 (function () {
   "use strict";
-  /* ⚖️ v7 법·제도 데이터 (기준일 2026.12.19 · 인라인) */
+  /* ⚖️ v7 법·제도 데이터 (기준일 2026.12.21 · 인라인) */
   var POLICY = {
-  "asOf": "2026.12.19",
+  "asOf": "2026.12.21",
   "items": [
     {
       "id": "p-buy-acqtax",
@@ -17159,8 +17160,8 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
       "id": "p-buy-landpermit",
       "cat": "buy",
       "status": "confirmed",
-      "title": "토지거래허가구역 재지정 — 서울 25구·경기 12곳",
-      "summary": "서울 25개 자치구와 경기 12곳이 2027.1.1~6.30 재지정됐어요. 경기 3곳(화성 동탄·용인 기흥·구리)은 2027.12.31까지 유지돼요.",
+      "title": "토지거래허가구역 재지정 — 서울 25구·경기 12곳 (2027.1.1~6.30)",
+      "summary": "서울 25개 자치구와 경기 12곳이 2027.1.1~6.30 재지정됐어요. 투기과열지구·조정대상지역도 유지되고, 경기 3곳(화성 동탄·용인 기흥·구리)은 2027.12.31까지 남아요. 용산정비창 일대는 1년 연장, 호남 반도체 국가산단 구역은 364→21㎢로 축소 조정됐어요.",
       "nums": [
         [
           "서울",
@@ -17181,11 +17182,23 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
         [
           "위반",
           "2년 이하 징역 또는 토지가격 30% 이하 벌금"
+        ],
+        [
+          "규제지역",
+          "투기과열지구·조정대상지역 유지 (반기마다 재검토)"
+        ],
+        [
+          "용산정비창",
+          "1년 연장 · 2027.12.31까지"
+        ],
+        [
+          "호남 반도체 산단",
+          "364→21㎢ 축소 · 2년 지정"
         ]
       ],
       "target": "허가구역 안 아파트·아파트가 있는 연립·다세대 매수자 (무주택 매수 포함)",
       "date": "2027.1.1~6.30 (2026.12.18 발표)",
-      "source": "국토부 2026.12.17 의결·12.18 발표 · 부동산거래신고법 §11 (2026.12.19 확인)"
+      "source": "국토부 2026.12.17 의결·12.18 발표 · 연합뉴스·머니투데이 2026.12.18 (2026.12.21 확인)"
     },
     {
       "id": "p-first-acqtax",
@@ -17372,7 +17385,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
         ]
       ],
       "target": "무주택 세대주 생애최초 주택구입자",
-      "date": "현행 (2026.12.19 기준)",
+      "date": "현행 (2026.12.21 기준)",
       "source": "주택도시기금 내집마련 디딤돌대출 안내 (2026.12.19 확인)",
       "rel": [
         [
@@ -17702,7 +17715,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
         ]
       ],
       "target": "무주택 세대주 전세 세입자",
-      "date": "현행 (2026.12.19 기준)",
+      "date": "현행 (2026.12.21 기준)",
       "source": "주택도시기금 버팀목 전세자금 안내 (2026.12.19 확인)"
     },
     {
@@ -17734,7 +17747,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
         ]
       ],
       "target": "청년 무주택 세입자",
-      "date": "현행 (2026.12.19 기준)",
+      "date": "현행 (2026.12.21 기준)",
       "source": "주택도시기금 청년전용 버팀목 전세대출 안내 (2026.12.19 확인)"
     },
     {
@@ -17766,7 +17779,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
         ]
       ],
       "target": "대출 접수일 기준 2년 내 출산·입양한 무주택 세대주",
-      "date": "현행 (2026.12.19 기준)",
+      "date": "현행 (2026.12.21 기준)",
       "source": "주택도시기금 신생아 특례 버팀목대출 안내 (2026.12.19 확인)"
     },
     {
@@ -17798,7 +17811,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
         ]
       ],
       "target": "무주택 세대주 월세 세입자 (취업준비생·사회초년생 우대형)",
-      "date": "현행 (2026.12.19 기준)",
+      "date": "현행 (2026.12.21 기준)",
       "source": "주택도시기금 주거안정 월세대출 안내 (2026.12.19 확인)"
     },
     {
@@ -17886,7 +17899,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
         ]
       ],
       "target": "무주택 세대주",
-      "date": "현행 (2026.12.19 기준)",
+      "date": "현행 (2026.12.21 기준)",
       "source": "주택도시기금 내집마련 디딤돌대출 (2026.12.19 확인)",
       "rel": [
         [
@@ -18007,7 +18020,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
         ]
       ],
       "target": "청년 주택드림 통장 청약 당첨자",
-      "date": "현행 (2026.12.19 기준)",
+      "date": "현행 (2026.12.21 기준)",
       "source": "주택도시기금 · KB국민은행 상품안내 (2026.12.19 확인)",
       "rel": [
         [
@@ -18115,6 +18128,98 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
       "target": "청년 생애최초 구입자",
       "date": "미확정 (출시 후 검토)",
       "source": "금융위 2026.8.13·8.18 · 이투데이 2026.8.14 (2026.12.19 확인)"
+    },
+    {
+      "id": "p-rent-livedelay-extend",
+      "cat": "rent",
+      "status": "scheduled",
+      "title": "토허구역 임대 중 주택 실거주 유예 — 신청기한 2027년 말까지 연장 (입법예고)",
+      "summary": "토허구역에서 세입자가 살고 있는 집을 살 때 실거주 의무를 미뤄주는 유예 신청기한이 2027년 말까지 1년 늘어나요. 기존 임대차계약의 갱신 기간도 유예 기간으로 인정해요. 12.18 입법예고된 「부동산 거래신고 등에 관한 법률 시행령」 개정안이에요.",
+      "nums": [
+        [
+          "유예 신청기한",
+          "2027년 말까지 (1년 연장)"
+        ],
+        [
+          "갱신 계약",
+          "기존 임대차계약 갱신 기간도 유예 인정"
+        ],
+        [
+          "대상",
+          "토허구역 안 임대 중인 주택을 매수하는 경우"
+        ],
+        [
+          "절차",
+          "시행령 입법예고 2026.12.18 · 의견수렴 후 시행"
+        ]
+      ],
+      "target": "토허구역에서 전세·월세가 있는 집을 사려는 매수자",
+      "date": "입법예고 2026.12.18 · 시행일은 시행령 확정 후",
+      "source": "국토부 2026.12.17 발표·12.18 입법예고 · 머니투데이 2026.12.19 (2026.12.21 확인)"
+    },
+    {
+      "id": "p-support-publicrent-relax",
+      "cat": "support",
+      "status": "pending",
+      "title": "공공임대 소득기준·우선공급 완화 — 행복주택·통합공공임대 (입법예고)",
+      "summary": "맞벌이 신혼부부 소득기준을 완화하고 청년·신혼·한부모 우선공급 비율을 늘리는 「공공주택 특별법 시행규칙」 개정안이 12.17 입법예고됐어요. 출생 가구가 더 넓은 공공임대로 이주할 수 있게 자녀 연령도 19세 미만으로 넓혀요.",
+      "nums": [
+        [
+          "행복주택 맞벌이 신혼",
+          "소득기준 120→150% (2인 130→160%)"
+        ],
+        [
+          "통합공공임대 우선공급",
+          "60→70% · 청년 5→10% · 신혼·한부모 8→13%"
+        ],
+        [
+          "통합공공임대 소득기준",
+          "신혼 중위 100→140% (맞벌이 150%) · 일반 맞벌이 190→210%"
+        ],
+        [
+          "이주지원",
+          "출생 가구 자녀 연령 2세→19세 미만"
+        ],
+        [
+          "일정",
+          "입법예고 2026.12.17 · 의견 ~2027.1.27"
+        ]
+      ],
+      "target": "행복주택·통합공공임대를 노리는 청년·신혼부부·한부모가구",
+      "date": "입법예고 2026.12.17 · 규칙 확정 후 시행",
+      "source": "국토부 「공공주택 특별법 시행규칙」 개정안 입법예고 2026.12.17 · 법제처 입법예고 (2026.12.21 확인)"
+    },
+    {
+      "id": "p-rent-privatelease-sublaw",
+      "cat": "rent",
+      "status": "pending",
+      "title": "민간임대주택법 시행령·시행규칙 입법예고 — 임대사업자 상속·변경신고 정비",
+      "summary": "임대사업자가 사망하면 상속인이 지위승계를 신고하도록 하는 「민간임대주택법」(2027.3.9 시행)의 하위법령 정비안이 12.17 입법예고됐어요. 100세대 이상 임대사업자의 임대차계약 변경신고 기한 보완, 허용되지 않은 임차인 모집에 대한 과태료 기준도 담겼어요.",
+      "nums": [
+        [
+          "시행 예정",
+          "법률 2027.3.9 시행 · 하위법령은 확정 후"
+        ],
+        [
+          "상속 승계",
+          "임대사업자 사망 시 상속인이 시장·군수·구청장에게 신고"
+        ],
+        [
+          "변경신고",
+          "100세대 이상 공동주택 · 변경 후 15일 내 신고 허용"
+        ],
+        [
+          "과태료",
+          "허용되지 않은 방법의 임차인 모집 시 부과기준 마련"
+        ],
+        [
+          "일정",
+          "입법예고 2026.12.17 · 의견 ~2027.1.26/27"
+        ]
+      ],
+      "target": "민간임대사업자·지위를 승계하는 상속인·민간임대 임차인",
+      "date": "입법예고 2026.12.17 · 법률 시행 2027.3.9",
+      "source": "국토부 「민간임대주택에 관한 특별법 시행령·시행규칙」 개정안 입법예고 2026.12.17 (2026.12.21 확인)"
     }
   ],
   "income": [
@@ -18169,401 +18274,401 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
       "—"
     ]
   ],
-  "incomeNote": "2026.12.19 기준 · 부부합산 연소득(미혼은 본인 소득) · 구입자금 금리는 30년 만기 기본금리(우대 전) · 순자산은 구입 5.11억(신생아 특례 디딤돌은 2027.1.1 접수분부터 5.39억)·전세 3.45억 이하(2026년) · 청년미래보금자리론은 2027.1 출시 예정(잠정) · 신청 전 기금e든든·주택금융공사에서 최신 조건을 확인하세요."
+  "incomeNote": "2026.12.21 기준 · 부부합산 연소득(미혼은 본인 소득) · 구입자금 금리는 30년 만기 기본금리(우대 전) · 순자산은 구입 5.11억(신생아 특례 디딤돌은 2027.1.1 접수분부터 5.39억)·전세 3.45억 이하(2026년) · 청년미래보금자리론은 2027.1 출시 예정(잠정) · 신청 전 기금e든든·주택금융공사에서 최신 조건을 확인하세요."
 };
 
 
-  /* 📺 v8 유튜버 시각 12 데이터 (기준일 2026.12.19 · 인라인 · 외부 fetch 0) */
+  /* 📺 v8 유튜버 시각 12 데이터 (기준일 2026.12.21 · 인라인 · 외부 fetch 0) */
   var YT_VIEWS = {
-    "aggregate": {
-      "as_of": "2026-12-19",
-      "disclaimer": "공개된 유튜브 영상 내용을 자체 요약한 참고 자료이며, 해당 영상 시점의 개인 의견입니다. 투자·매매 자문이 아니며 최신 의견은 원본 영상에서 확인하세요.",
-      "total_channels": 12,
-      "stance_counts": {
-        "bull": 3,
-        "neutral": 2,
-        "mixed": 3,
-        "bear": 4
-      },
-      "top_keywords": [
-        {
-          "keyword": "전월세",
-          "count": 8
-        },
-        {
-          "keyword": "2027 전망",
-          "count": 4
-        },
-        {
-          "keyword": "세제개편",
-          "count": 4
-        },
-        {
-          "keyword": "대출규제",
-          "count": 4
-        },
-        {
-          "keyword": "서울 하락",
-          "count": 4
-        },
-        {
-          "keyword": "공급부족",
-          "count": 3
-        },
-        {
-          "keyword": "기준금리",
-          "count": 3
-        },
-        {
-          "keyword": "95주 하락",
-          "count": 2
-        },
-        {
-          "keyword": "재건축",
-          "count": 2
-        }
-      ],
-      "consensus_summary": "2026년 12월 중순 기준 12개 채널의 최근 영상은 대체로 서울 아파트값이 94~95주 만에 하락 전환하고 강남·고가 단지부터 조정이 시작됐으며, 기준금리 인상·대출 규제·세제개편이 매수심리와 거래를 위축시켰다는 진단을 공유한다. 다만 방향은 갈린다 — 상승론(3곳)은 분양가·전세·공급 절벽을 근거로 단기 조정 뒤 2027년 회복·상승을 전망하고, 하락론(4곳)은 고가에서 중저가로 번지는 하락 확산과 금리·경매·연체 지표를 근거로 추가 하락을 경고한다. 혼조·보합론(5곳)은 강남 약세와 외곽·경기 남부 강세가 공존하는 지역 차별화, 전세·월세 상승, 규제·세제 변수에 따라 달라질 것으로 본다 — 즉 의견이 엇갈리는 핵심은 '하락의 깊이와 기간'이며, 전월세 상승은 거의 모든 채널이 공통으로 지적한 변수다."
+  "aggregate": {
+    "as_of": "2026-12-21",
+    "disclaimer": "공개된 유튜브 영상 내용을 자체 요약한 참고 자료이며, 해당 영상 시점의 개인 의견입니다. 투자·매매 자문이 아니며 최신 의견은 원본 영상에서 확인하세요.",
+    "total_channels": 12,
+    "stance_counts": {
+      "mixed": 4,
+      "bull": 2,
+      "neutral": 2,
+      "bear": 4
     },
-    "videos": [
+    "top_keywords": [
       {
-        "id": "yt_01",
-        "channel": "스마트튜브(스튜TV)",
-        "host": "김학렬(빠숑) 진행 · 윤지해 평론가 출연",
-        "subscribers_note": "약 26.9만명 (확인일 2026-12-19)",
-        "video_title": "2027년 집값 안떨어진다! 이유는 내년엔 '이것'때문입니다(윤지해 평론가)",
-        "video_url": "https://www.youtube.com/watch?v=_6TDh_nE7ps",
-        "published_date": "2026-12-17",
-        "views_note": "약 2.4만회 (확인일 2026-12-19)",
-        "stance": "bull",
-        "stance_label": "상승 전망",
-        "stance_reason": "분양가·공급 절벽·전월세 상승 등 선행지표가 모두 상방이라며 2027년 집값 하락 전망을 반박하고 서울 경계지 상승을 전망",
-        "summary_lines": [
-          "2027년 집값이 안 떨어지는 이유로 전월세·공급·분양가라는 선행지표 3가지를 제시했다.",
-          "공공 기본형 건축비가 2021년 이후 누적 33% 올라 분양가 하락 가능성은 사실상 '제로'라고 진단.",
-          "멸실을 빼고 보면 서울 순공급은 3만 호 이하의 공급 절벽이고, 앞으로 2년은 기정사실이라고 분석.",
-          "전세가 잡히지 않은 상태에서 내년 집값 안정을 전망하려면 선행지표를 뛰어넘는 근거가 필요하다며, 전문가·하락론자·소비자 모두 전월세 안정은 보지 않는다고 지적.",
-          "내년 키워드로 '꼴찌의 반란'을 들며 의정부·고양 덕양·김포·인천·부천 등 덜 오른 서울 경계지를 주목하고, 철거 분산과 멸실을 반영한 공급 확대를 정책 대안으로 제시."
-        ],
-        "keywords": [
-          "2027 전망",
-          "분양가",
-          "공급부족",
-          "전월세",
-          "서울 경계지"
-        ],
-        "source_basis": "유튜브 영상 페이지(제목·게시일·조회수·설명)와 한국어 자동생성 자막(스크립트) 확인"
+        "keyword": "전월세",
+        "count": 8
       },
       {
-        "id": "yt_02",
-        "channel": "쇼킹부동산",
-        "host": "쇼킹부동산 운영자",
-        "subscribers_note": "약 45.9만명 (확인일 2026-12-19)",
-        "video_title": "2027년 부동산 전망, 변곡점이 온다. 지금부터 준비하라!",
-        "video_url": "https://www.youtube.com/watch?v=13RJTzmkjdc",
-        "published_date": "2026-12-09",
-        "views_note": "약 4.3만회 (확인일 2026-12-19)",
-        "stance": "bull",
-        "stance_label": "상승 전망",
-        "stance_reason": "올 4분기 하락을 일시적 조정으로 보고 2027년 2분기 회복·3분기 강세와 상급지 하반기 반등을 예상",
-        "summary_lines": [
-          "금리 인상과 세제개편으로 초고가 아파트부터 조정이 시작됐지만, 이는 대세 하락이 아니라 일시적 조정이라고 진단.",
-          "채권시장 컨센서스는 내년 2월 한 차례 추가 인상 뒤 3.5% 유지이며, 세제개편에 따른 매도 압력도 시간이 지나면 줄어들 것으로 전망.",
-          "2027년 서울 아파트 입주 물량이 1만8,682가구로 2018년 이후 최저이고 경기도 거의 반토막이라, 전세 물량 부족이 매매가를 밀어올릴 수 있다고 분석.",
-          "1분기 약세 후 2분기 회복·3분기 강세를 예상하며, 25억 초과 상급지는 연초까지, 중·하급지는 1~2월이 내집마련 적기라고 제시.",
-          "경기 남부 반도체 성과급 수요와 2028년부터 본격화되는 재건축 이주 수요도 상급지 재상승 요인으로 꼽음."
-        ],
-        "keywords": [
-          "2027 전망",
-          "기준금리",
-          "세제개편",
-          "입주물량",
-          "전월세"
-        ],
-        "source_basis": "유튜브 영상 페이지(제목·게시일·조회수·설명)와 한국어 자동생성 자막(스크립트) 확인"
+        "keyword": "세제개편",
+        "count": 4
       },
       {
-        "id": "yt_03",
-        "channel": "모두의부동산",
-        "host": "김정태 모두의부동산 대표",
-        "subscribers_note": "약 44.8만명 (확인일 2026-12-19)",
-        "video_title": "95주만에 집값 하락 시작. 2027년이 걱정되는 이유",
-        "video_url": "https://www.youtube.com/watch?v=9wYcMaU2V3w",
-        "published_date": "2026-12-11",
-        "views_note": "약 5.6만회 (확인일 2026-12-19)",
-        "stance": "bull",
-        "stance_label": "상승 전망",
-        "stance_reason": "단기 조정은 있겠지만 전세 상승·유동성·공급 절벽 등 하방 방어 요인이 커 장기 하락은 어렵고 다시 상승장으로 전환한다고 전망",
-        "summary_lines": [
-          "94주 연속 상승 뒤 95주 만의 하락 전환은 역대 최장 기록이지만, 한 주 하락을 대세 하락으로 받아들일 필요는 없다고 봤다.",
-          "그래프 흐름상 당분간 조정 국면이 이어질 수 있고, 과거에는 하락이 시작되면 10주 이상 이어지는 경우가 많다고 분석.",
-          "다만 전세가가 여전히 주간 0.09%(연 5% 수준) 오르고 전월세 품귀가 '짜증 매수'를 유발하며, 2027년 예산 800조 원 규모와 통화량 증가로 유동성도 늘고 있다고 반박.",
-          "2027년부터 공급 절벽이 본격화되고 재건축 초과이익 환수·비아파트 착공 급감이 겹쳐 장기 하락은 어렵다고 진단.",
-          "서울은 약한 조정 뒤 공급 절벽이 현실화되는 시점부터 재상승할 것이며, 경기도 남부·동부는 매매·전세 모두 상승 중이라고 전했다."
-        ],
-        "keywords": [
-          "95주 하락",
-          "공급부족",
-          "전월세",
-          "유동성",
-          "경기 남부"
-        ],
-        "source_basis": "유튜브 영상 페이지(제목·게시일·조회수·설명)와 한국어 자동생성 자막(스크립트) 확인"
+        "keyword": "대출규제",
+        "count": 4
       },
       {
-        "id": "yt_04",
-        "channel": "부읽남TV(부동산 읽어주는 남자)",
-        "host": "부읽남(정태익)",
-        "subscribers_note": "약 186만명 (확인일 2026-12-19)",
-        "video_title": "전월세 대책 연내 나온다, 앞으로 부동산 시장에 벌어질 일들",
-        "video_url": "https://www.youtube.com/watch?v=HGdso7_AuxM",
-        "published_date": "2026-12-17",
-        "views_note": "약 29.5만회 (확인일 2026-12-19)",
-        "stance": "mixed",
-        "stance_label": "지역·조건별 혼조",
-        "stance_reason": "강남은 식고 외곽은 오르는 지역별 차별화와 매매 하락·전세 상승이 엇갈리고, 규제·세금 부담으로 투자보다 실거주 중심이라고 강조",
-        "summary_lines": [
-          "내년에는 고위험 주담대 위험가중치 상향 등 대출 규제가 더 강해지고, 수도권은 조이고 지방은 푸는 차등 기조가 이어질 것으로 전망.",
-          "집주인이 잔금을 빌려주는 사금융이 규제 우회로로 확산하고 있다고 지적.",
-          "토지거래허가구역 37곳이 연말 만료되며 재지정 가능성이 커, 전월세 매물 감소와 전세 96주째 상승·월세 동반 상승이 이어지고 있다고 분석.",
-          "강남은 바닥 부근 횡보, 경기 남부·서울 외곽은 상승 중이라며 지역별 온도 차가 크다고 전함.",
-          "양도세 중과·종부세 강화 등 세 부담 때문에 실거주가 아니면 투자 접근이 어렵고, 거래세는 낮추고 보유세·상속세는 조정하는 선진국형 세제 개편이 필요하다고 제언."
-        ],
-        "keywords": [
-          "대출규제",
-          "전월세",
-          "세제개편",
-          "토지거래허가구역",
-          "실거주"
-        ],
-        "source_basis": "유튜브 영상 페이지(제목·게시일·조회수·설명)와 한국어 자동생성 자막(스크립트) 확인"
+        "keyword": "서울 하락",
+        "count": 4
       },
       {
-        "id": "yt_05",
-        "channel": "월급쟁이부자들TV",
-        "host": "김경민 서울대 교수 출연(월급쟁이부자들TV)",
-        "subscribers_note": "약 212만명 (확인일 2026-12-19)",
-        "video_title": "\"2027년, 부동산 판도 확 바뀝니다\" 내년 서울 집값 전망부터 앞으로 주목해야 할 수도권 유망 지역까지 (서울대 김경민 교수 · 풀버전)",
-        "video_url": "https://www.youtube.com/watch?v=r59BBOXyjM0",
-        "published_date": "2026-12-19",
-        "views_note": "약 7.2만회 (확인일 2026-12-19)",
-        "stance": "mixed",
-        "stance_label": "지역·조건별 혼조",
-        "stance_reason": "서울 장기 우상향이지만 강남·강북은 단기 조정, 대서울 역삼각권·GTX 축은 상승하는 지역별 차별화를 전망",
-        "summary_lines": [
-          "서울을 글로벌 슈퍼스타 도시로 보고 장기 우상향 사이클 속 2026년 하반기 강남 조정은 1년 안팎의 단기 조정이라고 분석.",
-          "전세는 연 5% 우상향, 월세는 2020년 이후 80% 급등했으며 내년에도 전세·월세 상승 기조가 이어질 것으로 전망.",
-          "2027년 대서울 역삼각권(2호선·강남축·GTX)이 입지와 가격을 재편하고, 동탄역 2km 내만 오르는 식의 시간거리 차별화가 심해진다고 제시.",
-          "거래량 위축에서 버블 신호를 읽으며, 공급 부족과 재건축·재개발 시공비 급등 리스크를 지적.",
-          "금리 상승이 멈출 때까지 무리한 매수를 자제하고, 국공유지 개발·토지임대부 분양·지분공유·장기 모기지 등 정책 대안을 제시."
-        ],
-        "keywords": [
-          "서울 집값",
-          "역삼각권",
-          "GTX",
-          "전월세",
-          "월세화"
-        ],
-        "source_basis": "유튜브 영상 페이지(제목·게시일·조회수·설명)와 한국어 자동생성 자막(스크립트) 확인"
+        "keyword": "2027 전망",
+        "count": 3
       },
       {
-        "id": "yt_06",
-        "channel": "박병찬의 부자병법",
-        "host": "박병찬 대표((주)리얼피에셋컨설팅)",
-        "subscribers_note": "약 26.3만명 (확인일 2026-12-19)",
-        "video_title": "[LIVE] 2027년 서울 집값이 떨어져도 전셋값은 오른다? 증권사 보고서 집중분석!",
-        "video_url": "https://www.youtube.com/watch?v=gtb5yQkSOdA",
-        "published_date": "2026-12-16",
-        "views_note": "약 2.6만회 (확인일 2026-12-19)",
-        "stance": "mixed",
-        "stance_label": "지역·조건별 혼조",
-        "stance_reason": "전세·수도권·중저가 아파트는 상승을 점치지만 서울 고가와 과열된 강북은 세금·조정 위험을 함께 제시",
-        "summary_lines": [
-          "국내 연구기관·증권사 보고서 11편을 종합해 2027년 매매 전망은 엇갈리지만 전셋값 전망은 한목소리로 상승이라고 정리.",
-          "2026년 서울 집값 8.76%·수도권 5.79% 상승 이후 11월부터 매매 상승폭은 둔화되고 전세 상승폭이 매매를 역전했다고 짚음.",
-          "서울 아파트 착공은 연 5만 호 필요 대비 3만 호 수준이고 정비사업 미착공 6만 세대 중 46%가 공사비 갈등이며, 평당 공사비가 5년 만에 578만→890만 원으로 급등했다고 지적.",
-          "반도체 호황발 구매력과 전세 상승은 상방 요인이지만, 종부세·양도세 부담으로 서울 고가 아파트와 과열된 강북은 조정 위험이 있다고 봄.",
-          "압구정 등 최상급지는 돈이 있으면 지금이 매수 시점이라 보고, 현금 동원력이 없으면 정책 변화를 기다리라고 조언."
-        ],
-        "keywords": [
-          "2027 전망",
-          "전월세",
-          "공급부족",
-          "재건축",
-          "공사비"
-        ],
-        "source_basis": "유튜브 영상 페이지(제목·게시일·조회수·설명)와 한국어 자동생성 자막(스크립트) 확인"
+        "keyword": "기준금리",
+        "count": 3
       },
       {
-        "id": "yt_07",
-        "channel": "집코노미(한국경제신문)",
-        "host": "집코노미 타임즈 진행(한국경제신문 부동산 채널)",
-        "subscribers_note": "약 67.4만명 (확인일 2026-12-19)",
-        "video_title": "유기농 조정인가 추세 전환인가 | 집코노미 타임즈 | 부동산뉴스 총정리",
-        "video_url": "https://www.youtube.com/watch?v=TxqC7Mov7XQ",
-        "published_date": "2026-12-10",
-        "views_note": "약 6.3만회 (확인일 2026-12-19)",
-        "stance": "neutral",
-        "stance_label": "보합·신중",
-        "stance_reason": "일시적 조정설과 추세 전환설을 양쪽 다 소개하고 확정적 결론 없이 데이터·뉴스를 정리",
-        "summary_lines": [
-          "대도시권 광역교통시행계획과 제5차 국가철도망계획을 정리하며 남양주·경기 남부·의왕·인천 대장신도시 등을 수혜지로 꼽았지만, 10년 계획인 만큼 철도 호재 매수는 보수적으로 보라고 조언.",
-          "강남 꼬마빌딩 가격이 13년 만에 하락(연초 대비 -9%)한 배경으로 월세 부담에 따른 임차인·공실 증가와 1층 상가 수요 감소를 짚음.",
-          "서울 아파트는 강남·강북 디커플링이 뚜렷해 강남3구·고가 아파트는 규제·세 부담으로 위축되고 전세 불안 수요가 중저가로 이동했다고 분석.",
-          "서울 집값은 94주 연속 상승 뒤 95주 만에 하락 전환했고, 강북은 '윗집을 따라가는 키 맞추기 장세'라 상단이 눌리면 중저가도 늦게 하락할 수 있다고 전함.",
-          "일시적 조정이냐 추세 전환이냐에 대해 유동성·PF 조달 등 양측 의견을 병기하며 결론을 유보."
-        ],
-        "keywords": [
-          "국가철도망",
-          "꼬마빌딩",
-          "서울 하락",
-          "지역 차별화",
-          "일시적 조정"
-        ],
-        "source_basis": "유튜브 영상 페이지(제목·게시일·조회수·설명)와 한국어 자동생성 자막(스크립트) 확인"
+        "keyword": "매물 급증",
+        "count": 2
       },
       {
-        "id": "yt_08",
-        "channel": "김인만의 부다방TV",
-        "host": "김인만(김인만 부동산경제연구소 소장)",
-        "subscribers_note": "약 2.2만명 (확인일 2026-12-19)",
-        "video_title": "서울아파트 95주만에 하락, 주목해야 할 3가지와 전망",
-        "video_url": "https://www.youtube.com/watch?v=kRFkYtnJsMo",
-        "published_date": "2026-12-03",
-        "views_note": "약 8,900회 (확인일 2026-12-19)",
-        "stance": "neutral",
-        "stance_label": "보합·신중",
-        "stance_reason": "당분간 등락 혼조로 보고 2027년 서울 보합~소폭 플러스, 강북 강보합·강남 약보합으로 전망",
-        "summary_lines": [
-          "서울 아파트값이 94주 연속 상승 뒤 95주 만에 하락 전환했지만, 누적 상승분에 비하면 '10cm 후진' 수준의 정상적인 쉼이라고 평가.",
-          "원인으로 상승 피로감, 기준금리 인상, 양도세·종부세·다주택 중과 등 세제개편, 대출 총량 규제, 주식 급락을 꼽음.",
-          "당분간은 무섭게 떨어지지도 오르지도 않는 등락 혼조세로 보고, 급등했던 강남 대표 단지가 조정을 주도하나 강북은 하락 가능성이 낮다고 전망.",
-          "2027년 변수로 반포 일반분양 대기 수요의 강남 줍줍, 1월 대출 한도 복원에 따른 상반기 강북 강보합, 주식 회복·2028년 총선 앞 유동성을 제시.",
-          "2027년 서울은 보합~소폭 플러스, 경기도 강보합, 반도체 벨트 강세를 예상하며 규제 완화 시 반등 여지를 언급."
-        ],
-        "keywords": [
-          "95주 하락",
-          "혼조세",
-          "대출규제",
-          "세제개편",
-          "2027 전망"
-        ],
-        "source_basis": "유튜브 영상 페이지(제목·게시일·조회수·설명)와 한국어 자동생성 자막(스크립트) 확인"
+        "keyword": "95주 하락",
+        "count": 2
       },
       {
-        "id": "yt_09",
-        "channel": "채부심 - 채상욱의 부동산 심부름센터",
-        "host": "채상욱",
-        "subscribers_note": "약 29.2만명 (확인일 2026-12-19)",
-        "video_title": "강남 폭락으로 시작된 부동산 안정화, 이제 시작입니다.",
-        "video_url": "https://www.youtube.com/watch?v=ae-oKzEK7Q8",
-        "published_date": "2026-12-18",
-        "views_note": "약 9.6만회 (확인일 2026-12-19)",
-        "stance": "bear",
-        "stance_label": "하락 전망",
-        "stance_reason": "서울 3주 연속 하락·송파 급락이 고가에서 중저가로 번지며 내년 전국 마이너스 가능성을 제기",
-        "summary_lines": [
-          "서울 아파트 매매가가 주간 -0.11%로 3주 연속 하락했고, 송파(-0.76%)가 가장 크게 빠지며 고가 시장부터 무너지고 있다고 진단.",
-          "강남·서초·강동에 이어 동작·용산·성동·마포·광진·중구 등 하락 전환 지역이 매주 늘고, 노도강도 상승폭이 둔화돼 하락이 시차를 두고 전파 중이라고 분석.",
-          "8·3 세제개편 이후 시장 방향이 완전히 바뀌었고, 현 정부의 고가 규제·중저가 무규제 기조가 3년간 이어질 것으로 전망.",
-          "전세는 내년 상반기 대란 가능성이 낮지만, 반도체 벨트(수원·동탄)는 내년에도 강세일 것으로 봄.",
-          "고가에서 중저가로 하락이 확산되며 2027년은 전국적으로 마이너스로 갈 수 있다고 보고, 부동산 쏠림 자산 배분의 위험을 경고."
-        ],
-        "keywords": [
-          "서울 하락",
-          "송파",
-          "세제개편",
-          "하락 확산",
-          "반도체 벨트"
-        ],
-        "source_basis": "유튜브 영상 페이지(제목·게시일·조회수·설명)와 한국어 자동생성 자막(스크립트) 확인"
-      },
-      {
-        "id": "yt_10",
-        "channel": "라이트하우스",
-        "host": "라이트하우스(김주언)",
-        "subscribers_note": "약 44.7만명 (확인일 2026-12-19)",
-        "video_title": "영끌해서 집 샀다가 피눈물 흐릅니다",
-        "video_url": "https://www.youtube.com/watch?v=FJs1PROA-fY",
-        "published_date": "2026-12-18",
-        "views_note": "약 2.8만회 (확인일 2026-12-19)",
-        "stance": "bear",
-        "stance_label": "하락 전망",
-        "stance_reason": "서울 하락 전환이 시작됐고 금리·대출 규제로 '패닉 셀링의 시대'가 왔다고 주장",
-        "summary_lines": [
-          "부동산원 주간 통계에서 서울 아파트 하락 전환이 시작됐다며, 전세가 상승이 계속된다는 주장을 전세·월세 매물 급증 수치로 반박.",
-          "금리를 올려도 집값이 안 떨어진다는 전망이 깨지고 있고, 대출 규제와 금리 인상이 가장 강력한 하락 요인이라고 강조.",
-          "한은 추가 인상과 미국 연준의 빅스텝 가능성으로 유례없는 긴축이 올 수 있다고 경고.",
-          "주담대 신규 취급의 절반가량이 30대·수도권에 집중돼 금리에 2~4배 취약하며, 임의경매·개인회생·파산이 역대 최고 수준이라고 지적.",
-          "패닉 바잉은 끝났고 이제 패닉 셀링의 시대라며 영끌 30대가 가장 위험하다고 전함."
-        ],
-        "keywords": [
-          "기준금리",
-          "대출규제",
-          "전월세",
-          "영끌",
-          "경매"
-        ],
-        "source_basis": "유튜브 영상 페이지(제목·게시일·조회수·설명)와 한국어 자동생성 자막(스크립트) 확인"
-      },
-      {
-        "id": "yt_11",
-        "channel": "한문도TV_부동산채널",
-        "host": "한문도 교수(명지대 실물투자분석학과)",
-        "subscribers_note": "약 17.4만명 (확인일 2026-12-19)",
-        "video_title": "매물 8만5천건 ! 시장 급변 !!?? 하락지역 확산 이어지나 10억이하는 글쎄?? 신용1등급 차주 연체 급증 !",
-        "video_url": "https://www.youtube.com/watch?v=D7MhLRK5z_8",
-        "published_date": "2026-12-14",
-        "views_note": "약 4.8만회 (확인일 2026-12-19)",
-        "stance": "bear",
-        "stance_label": "하락 전망",
-        "stance_reason": "매물 급증·거래 급감을 하방 변곡점으로 보고 하락지역 확산과 추격매수 자제를 주문",
-        "summary_lines": [
-          "아파트 매물이 8만 5천 건을 돌파한 반면 거래는 급감해, 매물 증가·거래 감소가 하방 심리 전환의 변곡점이라고 진단.",
-          "서울 주간 -0.05%에 매매·전세·월세가 5개월째 모두 거래 감소이며, 입주 물량 부족으로 내년 상반기 반등 시도는 가능하다고 봄.",
-          "서울 선호지 중 마포가 꺾이고 동작도 하락 추세이며, 용인·수원·구리 등 수도권 매물 적체와 고양·하남·김포·남양주 등의 하락거래 증가를 지적.",
-          "정책대출 이용자 중 신용 1등급 차주 연체가 3년 새 2.5배로 늘어 5년 뒤 금리 변동 시 영끌 30대가 직격탄을 맞을 수 있다고 경고.",
-          "정부의 대출 규제와 공급 대책의 실효성을 비판하며 30년 등 장기 고정금리 활용을 권고."
-        ],
-        "keywords": [
-          "매물 급증",
-          "거래 급감",
-          "서울 하락",
-          "연체율",
-          "대출규제"
-        ],
-        "source_basis": "유튜브 영상 페이지(제목·게시일·조회수·설명)와 한국어 자동생성 자막(스크립트) 확인"
-      },
-      {
-        "id": "yt_12",
-        "channel": "매부리TV(매일경제)",
-        "host": "이석희 기자(매일경제)",
-        "subscribers_note": "약 26.8만명 (확인일 2026-12-19)",
-        "video_title": "한은 추가 긴축 예고. 재초환 삭발투쟁. 분당집 살까? Q&A | 12월 3주 부리핑",
-        "video_url": "https://www.youtube.com/watch?v=wEAJBwfRuEU",
-        "published_date": "2026-12-17",
-        "views_note": "약 1.1만회 (확인일 2026-12-19)",
-        "stance": "bear",
-        "stance_label": "하락 전망",
-        "stance_reason": "서울 전 지역 상승 둔화·하락 확산과 외곽의 내년 1분기 하락 전환 가능성을 제기",
-        "summary_lines": [
-          "한은 총재가 물가 안정이 확신될 때까지 긴축 기조를 이어가겠다고 밝혀 내년 1월 추가 인상 가능성이 커졌고, 주담대 금리 상승이 매수심리를 위축시키고 있다고 전함.",
-          "재건축부담금 첫 부과(반포현대)를 앞두고 전국 19곳·5조3천억 원 규모 예정 통지에 조합들이 반발하며 정비사업 가격에 부담으로 작용.",
-          "국토부 차관이 '내년 전월세 시장이 어렵다'고 언급했고, 올해 서울 월세 상승률(9.61%)이 매매(9.16%)를 앞질렀다고 전함.",
-          "이번 주 서울은 송파 -0.76%·강남 -0.45% 등 하락폭이 커졌고, 압구정 한양1차 27평이 최고가 대비 17억 원 하락한 거래도 포착.",
-          "천장인 강남이 빠지고 외곽 상승폭이 축소돼 내년 1분기 안에 외곽에서도 하락 전환이 나올 수 있다고 전망."
-        ],
-        "keywords": [
-          "기준금리",
-          "재건축",
-          "전월세",
-          "서울 하락",
-          "압구정"
-        ],
-        "source_basis": "유튜브 영상 페이지(제목·게시일·조회수·설명)와 한국어 자동생성 자막(스크립트) 확인"
+        "keyword": "공급부족",
+        "count": 2
       }
-    ]
-  };
+    ],
+    "consensus_summary": "2026년 12월 21일 기준 12개 채널의 최근 영상은 서울 아파트값이 3주 연속 하락 전환하고 강남·고가 단지부터 조정이 시작됐으며, 기준금리 인상·대출 규제·세제개편과 12.18 토허구역 6개월 연장이 매수심리와 거래를 위축시켰다는 진단을 공유한다. 다만 방향은 갈린다 — 상승론(2곳)은 분양가·전세·공급 절벽을 근거로 단기 조정 뒤 회복·상승을 전망하고, 하락론(4곳)은 고가에서 중저가로 번지는 하락 확산과 금리·경매 지표를 근거로 추가 하락을 경고한다. 혼조·보합론(6곳)은 강남 약세와 외곽·경기 남부 강세가 공존하는 지역 차별화, 토허구역 6개월 연장의 해석, 전세·월세 상승, 규제·세제 변수에 따라 달라질 것으로 본다 — 의견이 엇갈리는 핵심은 '하락의 깊이와 기간'이며, 전월세 상승은 거의 모든 채널이 공통으로 지적한 변수다."
+  },
+  "videos": [
+    {
+      "id": "yt_01",
+      "channel": "스마트튜브(스튜TV)",
+      "host": "김학렬(빠숑) 진행 · 윤지해 평론가 출연",
+      "subscribers_note": "약 26.9만명 (확인일 2026-12-21)",
+      "video_title": "토허제 왜 6개월만 연장했을까? 2027년 집값 전망과 실전 매수 전략 대공개!",
+      "video_url": "https://www.youtube.com/watch?v=0jpoqPyLHK0",
+      "published_date": "2026-12-20",
+      "views_note": "약 4.5만회 (확인일 2026-12-21)",
+      "stance": "mixed",
+      "stance_label": "지역·조건별 혼조",
+      "stance_reason": "6개월 연장은 규제 해제·유지 모두 부담스러워 정부가 유연성을 확보한 선택이라며, 하락 지속 여부와 보유세 과세기준일(6.1)·토허제 만료(6.30)를 확인하며 2027년 상반기 매물을 점검할 시기로 진단",
+      "summary_lines": [
+        "서울 25개 구와 경기 12곳 토허구역을 6개월만 연장한 건 규제 해제(집값 급등 우려)와 유지(거래 절벽·전월세난) 모두 부담스러워 정부가 유연성을 확보하기 위한 선택이라고 해석했다.",
+        "연장의 전제로 서울 아파트값이 3주 연속(-0.01%→-0.05%→-0.10%) 하락 폭을 키우는지, 수요가 사라진 것인지 규제로 억눌린 것인지 확인하려는 것으로 봤다.",
+        "토허제 만료일(6.30)과 함께 보유세 과세기준일(6.1)이 핵심이라고 강조하며, 다주택자 중과 완화와 겹쳐 상반기 매물 증가와 매수자 우위 장세가 만들어질 수 있다고 전망했다.",
+        "서울 아파트 매물이 8월 초 6만 건에서 12월 11일 8만 5,211건으로 약 41% 늘었고, 매매는 -0.10%·전세는 +0.06%로 엇갈리며 전세·월세 상승 압력이 이어질 것이라고 지적했다.",
+        "강남·송파는 하락(-0.76%)하지만 강북·중랑·도봉·노원은 상승(+0.03~0.09%)하는 지역 차별화를 근거로, 2027년 상반기는 단순 관망보다 좋은 매물을 점검하는 시기라고 제안했다."
+      ],
+      "keywords": [
+        "토허구역 6개월 연장",
+        "2027 상반기",
+        "보유세 과세기준일",
+        "매물 급증",
+        "전월세"
+      ],
+      "source_basis": "유튜브 영상 페이지(제목·게시일·설명)와 한국어 자동생성 자막(스크립트) 확인 (2026-12-21)"
+    },
+    {
+      "id": "yt_02",
+      "channel": "쇼킹부동산",
+      "host": "쇼킹부동산 운영자",
+      "subscribers_note": "약 45.9만명 (확인일 2026-12-19)",
+      "video_title": "2027년 부동산 전망, 변곡점이 온다. 지금부터 준비하라!",
+      "video_url": "https://www.youtube.com/watch?v=13RJTzmkjdc",
+      "published_date": "2026-12-09",
+      "views_note": "약 4.3만회 (확인일 2026-12-19)",
+      "stance": "bull",
+      "stance_label": "상승 전망",
+      "stance_reason": "올 4분기 하락을 일시적 조정으로 보고 2027년 2분기 회복·3분기 강세와 상급지 하반기 반등을 예상",
+      "summary_lines": [
+        "금리 인상과 세제개편으로 초고가 아파트부터 조정이 시작됐지만, 이는 대세 하락이 아니라 일시적 조정이라고 진단.",
+        "채권시장 컨센서스는 내년 2월 한 차례 추가 인상 뒤 3.5% 유지이며, 세제개편에 따른 매도 압력도 시간이 지나면 줄어들 것으로 전망.",
+        "2027년 서울 아파트 입주 물량이 1만8,682가구로 2018년 이후 최저이고 경기도 거의 반토막이라, 전세 물량 부족이 매매가를 밀어올릴 수 있다고 분석.",
+        "1분기 약세 후 2분기 회복·3분기 강세를 예상하며, 25억 초과 상급지는 연초까지, 중·하급지는 1~2월이 내집마련 적기라고 제시.",
+        "경기 남부 반도체 성과급 수요와 2028년부터 본격화되는 재건축 이주 수요도 상급지 재상승 요인으로 꼽음."
+      ],
+      "keywords": [
+        "2027 전망",
+        "기준금리",
+        "세제개편",
+        "입주물량",
+        "전월세"
+      ],
+      "source_basis": "유튜브 영상 페이지(제목·게시일·조회수·설명)와 한국어 자동생성 자막(스크립트) 확인"
+    },
+    {
+      "id": "yt_03",
+      "channel": "모두의부동산",
+      "host": "김정태 모두의부동산 대표",
+      "subscribers_note": "약 44.8만명 (확인일 2026-12-19)",
+      "video_title": "95주만에 집값 하락 시작. 2027년이 걱정되는 이유",
+      "video_url": "https://www.youtube.com/watch?v=9wYcMaU2V3w",
+      "published_date": "2026-12-11",
+      "views_note": "약 5.6만회 (확인일 2026-12-19)",
+      "stance": "bull",
+      "stance_label": "상승 전망",
+      "stance_reason": "단기 조정은 있겠지만 전세 상승·유동성·공급 절벽 등 하방 방어 요인이 커 장기 하락은 어렵고 다시 상승장으로 전환한다고 전망",
+      "summary_lines": [
+        "94주 연속 상승 뒤 95주 만의 하락 전환은 역대 최장 기록이지만, 한 주 하락을 대세 하락으로 받아들일 필요는 없다고 봤다.",
+        "그래프 흐름상 당분간 조정 국면이 이어질 수 있고, 과거에는 하락이 시작되면 10주 이상 이어지는 경우가 많다고 분석.",
+        "다만 전세가가 여전히 주간 0.09%(연 5% 수준) 오르고 전월세 품귀가 '짜증 매수'를 유발하며, 2027년 예산 800조 원 규모와 통화량 증가로 유동성도 늘고 있다고 반박.",
+        "2027년부터 공급 절벽이 본격화되고 재건축 초과이익 환수·비아파트 착공 급감이 겹쳐 장기 하락은 어렵다고 진단.",
+        "서울은 약한 조정 뒤 공급 절벽이 현실화되는 시점부터 재상승할 것이며, 경기도 남부·동부는 매매·전세 모두 상승 중이라고 전했다."
+      ],
+      "keywords": [
+        "95주 하락",
+        "공급부족",
+        "전월세",
+        "유동성",
+        "경기 남부"
+      ],
+      "source_basis": "유튜브 영상 페이지(제목·게시일·조회수·설명)와 한국어 자동생성 자막(스크립트) 확인"
+    },
+    {
+      "id": "yt_04",
+      "channel": "부읽남TV(부동산 읽어주는 남자)",
+      "host": "부읽남(정태익)",
+      "subscribers_note": "약 186만명 (확인일 2026-12-19)",
+      "video_title": "전월세 대책 연내 나온다, 앞으로 부동산 시장에 벌어질 일들",
+      "video_url": "https://www.youtube.com/watch?v=HGdso7_AuxM",
+      "published_date": "2026-12-17",
+      "views_note": "약 29.5만회 (확인일 2026-12-19)",
+      "stance": "mixed",
+      "stance_label": "지역·조건별 혼조",
+      "stance_reason": "강남은 식고 외곽은 오르는 지역별 차별화와 매매 하락·전세 상승이 엇갈리고, 규제·세금 부담으로 투자보다 실거주 중심이라고 강조",
+      "summary_lines": [
+        "내년에는 고위험 주담대 위험가중치 상향 등 대출 규제가 더 강해지고, 수도권은 조이고 지방은 푸는 차등 기조가 이어질 것으로 전망.",
+        "집주인이 잔금을 빌려주는 사금융이 규제 우회로로 확산하고 있다고 지적.",
+        "토지거래허가구역 37곳이 연말 만료되며 재지정 가능성이 커, 전월세 매물 감소와 전세 96주째 상승·월세 동반 상승이 이어지고 있다고 분석.",
+        "강남은 바닥 부근 횡보, 경기 남부·서울 외곽은 상승 중이라며 지역별 온도 차가 크다고 전함.",
+        "양도세 중과·종부세 강화 등 세 부담 때문에 실거주가 아니면 투자 접근이 어렵고, 거래세는 낮추고 보유세·상속세는 조정하는 선진국형 세제 개편이 필요하다고 제언."
+      ],
+      "keywords": [
+        "대출규제",
+        "전월세",
+        "세제개편",
+        "토지거래허가구역",
+        "실거주"
+      ],
+      "source_basis": "유튜브 영상 페이지(제목·게시일·조회수·설명)와 한국어 자동생성 자막(스크립트) 확인"
+    },
+    {
+      "id": "yt_05",
+      "channel": "월급쟁이부자들TV",
+      "host": "김경민 서울대 교수 출연(월급쟁이부자들TV)",
+      "subscribers_note": "약 212만명 (확인일 2026-12-19)",
+      "video_title": "\"2027년, 부동산 판도 확 바뀝니다\" 내년 서울 집값 전망부터 앞으로 주목해야 할 수도권 유망 지역까지 (서울대 김경민 교수 · 풀버전)",
+      "video_url": "https://www.youtube.com/watch?v=r59BBOXyjM0",
+      "published_date": "2026-12-19",
+      "views_note": "약 7.2만회 (확인일 2026-12-19)",
+      "stance": "mixed",
+      "stance_label": "지역·조건별 혼조",
+      "stance_reason": "서울 장기 우상향이지만 강남·강북은 단기 조정, 대서울 역삼각권·GTX 축은 상승하는 지역별 차별화를 전망",
+      "summary_lines": [
+        "서울을 글로벌 슈퍼스타 도시로 보고 장기 우상향 사이클 속 2026년 하반기 강남 조정은 1년 안팎의 단기 조정이라고 분석.",
+        "전세는 연 5% 우상향, 월세는 2020년 이후 80% 급등했으며 내년에도 전세·월세 상승 기조가 이어질 것으로 전망.",
+        "2027년 대서울 역삼각권(2호선·강남축·GTX)이 입지와 가격을 재편하고, 동탄역 2km 내만 오르는 식의 시간거리 차별화가 심해진다고 제시.",
+        "거래량 위축에서 버블 신호를 읽으며, 공급 부족과 재건축·재개발 시공비 급등 리스크를 지적.",
+        "금리 상승이 멈출 때까지 무리한 매수를 자제하고, 국공유지 개발·토지임대부 분양·지분공유·장기 모기지 등 정책 대안을 제시."
+      ],
+      "keywords": [
+        "서울 집값",
+        "역삼각권",
+        "GTX",
+        "전월세",
+        "월세화"
+      ],
+      "source_basis": "유튜브 영상 페이지(제목·게시일·조회수·설명)와 한국어 자동생성 자막(스크립트) 확인"
+    },
+    {
+      "id": "yt_06",
+      "channel": "박병찬의 부자병법",
+      "host": "박병찬 대표((주)리얼피에셋컨설팅)",
+      "subscribers_note": "약 26.3만명 (확인일 2026-12-19)",
+      "video_title": "[LIVE] 2027년 서울 집값이 떨어져도 전셋값은 오른다? 증권사 보고서 집중분석!",
+      "video_url": "https://www.youtube.com/watch?v=gtb5yQkSOdA",
+      "published_date": "2026-12-16",
+      "views_note": "약 2.6만회 (확인일 2026-12-19)",
+      "stance": "mixed",
+      "stance_label": "지역·조건별 혼조",
+      "stance_reason": "전세·수도권·중저가 아파트는 상승을 점치지만 서울 고가와 과열된 강북은 세금·조정 위험을 함께 제시",
+      "summary_lines": [
+        "국내 연구기관·증권사 보고서 11편을 종합해 2027년 매매 전망은 엇갈리지만 전셋값 전망은 한목소리로 상승이라고 정리.",
+        "2026년 서울 집값 8.76%·수도권 5.79% 상승 이후 11월부터 매매 상승폭은 둔화되고 전세 상승폭이 매매를 역전했다고 짚음.",
+        "서울 아파트 착공은 연 5만 호 필요 대비 3만 호 수준이고 정비사업 미착공 6만 세대 중 46%가 공사비 갈등이며, 평당 공사비가 5년 만에 578만→890만 원으로 급등했다고 지적.",
+        "반도체 호황발 구매력과 전세 상승은 상방 요인이지만, 종부세·양도세 부담으로 서울 고가 아파트와 과열된 강북은 조정 위험이 있다고 봄.",
+        "압구정 등 최상급지는 돈이 있으면 지금이 매수 시점이라 보고, 현금 동원력이 없으면 정책 변화를 기다리라고 조언."
+      ],
+      "keywords": [
+        "2027 전망",
+        "전월세",
+        "공급부족",
+        "재건축",
+        "공사비"
+      ],
+      "source_basis": "유튜브 영상 페이지(제목·게시일·조회수·설명)와 한국어 자동생성 자막(스크립트) 확인"
+    },
+    {
+      "id": "yt_07",
+      "channel": "집코노미(한국경제신문)",
+      "host": "집코노미 타임즈 진행(한국경제신문 부동산 채널)",
+      "subscribers_note": "약 67.4만명 (확인일 2026-12-19)",
+      "video_title": "유기농 조정인가 추세 전환인가 | 집코노미 타임즈 | 부동산뉴스 총정리",
+      "video_url": "https://www.youtube.com/watch?v=TxqC7Mov7XQ",
+      "published_date": "2026-12-10",
+      "views_note": "약 6.3만회 (확인일 2026-12-19)",
+      "stance": "neutral",
+      "stance_label": "보합·신중",
+      "stance_reason": "일시적 조정설과 추세 전환설을 양쪽 다 소개하고 확정적 결론 없이 데이터·뉴스를 정리",
+      "summary_lines": [
+        "대도시권 광역교통시행계획과 제5차 국가철도망계획을 정리하며 남양주·경기 남부·의왕·인천 대장신도시 등을 수혜지로 꼽았지만, 10년 계획인 만큼 철도 호재 매수는 보수적으로 보라고 조언.",
+        "강남 꼬마빌딩 가격이 13년 만에 하락(연초 대비 -9%)한 배경으로 월세 부담에 따른 임차인·공실 증가와 1층 상가 수요 감소를 짚음.",
+        "서울 아파트는 강남·강북 디커플링이 뚜렷해 강남3구·고가 아파트는 규제·세 부담으로 위축되고 전세 불안 수요가 중저가로 이동했다고 분석.",
+        "서울 집값은 94주 연속 상승 뒤 95주 만에 하락 전환했고, 강북은 '윗집을 따라가는 키 맞추기 장세'라 상단이 눌리면 중저가도 늦게 하락할 수 있다고 전함.",
+        "일시적 조정이냐 추세 전환이냐에 대해 유동성·PF 조달 등 양측 의견을 병기하며 결론을 유보."
+      ],
+      "keywords": [
+        "국가철도망",
+        "꼬마빌딩",
+        "서울 하락",
+        "지역 차별화",
+        "일시적 조정"
+      ],
+      "source_basis": "유튜브 영상 페이지(제목·게시일·조회수·설명)와 한국어 자동생성 자막(스크립트) 확인"
+    },
+    {
+      "id": "yt_08",
+      "channel": "김인만의 부다방TV",
+      "host": "김인만(김인만 부동산경제연구소 소장)",
+      "subscribers_note": "약 2.2만명 (확인일 2026-12-19)",
+      "video_title": "서울아파트 95주만에 하락, 주목해야 할 3가지와 전망",
+      "video_url": "https://www.youtube.com/watch?v=kRFkYtnJsMo",
+      "published_date": "2026-12-03",
+      "views_note": "약 8,900회 (확인일 2026-12-19)",
+      "stance": "neutral",
+      "stance_label": "보합·신중",
+      "stance_reason": "당분간 등락 혼조로 보고 2027년 서울 보합~소폭 플러스, 강북 강보합·강남 약보합으로 전망",
+      "summary_lines": [
+        "서울 아파트값이 94주 연속 상승 뒤 95주 만에 하락 전환했지만, 누적 상승분에 비하면 '10cm 후진' 수준의 정상적인 쉼이라고 평가.",
+        "원인으로 상승 피로감, 기준금리 인상, 양도세·종부세·다주택 중과 등 세제개편, 대출 총량 규제, 주식 급락을 꼽음.",
+        "당분간은 무섭게 떨어지지도 오르지도 않는 등락 혼조세로 보고, 급등했던 강남 대표 단지가 조정을 주도하나 강북은 하락 가능성이 낮다고 전망.",
+        "2027년 변수로 반포 일반분양 대기 수요의 강남 줍줍, 1월 대출 한도 복원에 따른 상반기 강북 강보합, 주식 회복·2028년 총선 앞 유동성을 제시.",
+        "2027년 서울은 보합~소폭 플러스, 경기도 강보합, 반도체 벨트 강세를 예상하며 규제 완화 시 반등 여지를 언급."
+      ],
+      "keywords": [
+        "95주 하락",
+        "혼조세",
+        "대출규제",
+        "세제개편",
+        "2027 전망"
+      ],
+      "source_basis": "유튜브 영상 페이지(제목·게시일·조회수·설명)와 한국어 자동생성 자막(스크립트) 확인"
+    },
+    {
+      "id": "yt_09",
+      "channel": "채부심 - 채상욱의 부동산 심부름센터",
+      "host": "채상욱",
+      "subscribers_note": "약 29.2만명 (확인일 2026-12-19)",
+      "video_title": "강남 폭락으로 시작된 부동산 안정화, 이제 시작입니다.",
+      "video_url": "https://www.youtube.com/watch?v=ae-oKzEK7Q8",
+      "published_date": "2026-12-18",
+      "views_note": "약 9.6만회 (확인일 2026-12-19)",
+      "stance": "bear",
+      "stance_label": "하락 전망",
+      "stance_reason": "서울 3주 연속 하락·송파 급락이 고가에서 중저가로 번지며 내년 전국 마이너스 가능성을 제기",
+      "summary_lines": [
+        "서울 아파트 매매가가 주간 -0.11%로 3주 연속 하락했고, 송파(-0.76%)가 가장 크게 빠지며 고가 시장부터 무너지고 있다고 진단.",
+        "강남·서초·강동에 이어 동작·용산·성동·마포·광진·중구 등 하락 전환 지역이 매주 늘고, 노도강도 상승폭이 둔화돼 하락이 시차를 두고 전파 중이라고 분석.",
+        "8·3 세제개편 이후 시장 방향이 완전히 바뀌었고, 현 정부의 고가 규제·중저가 무규제 기조가 3년간 이어질 것으로 전망.",
+        "전세는 내년 상반기 대란 가능성이 낮지만, 반도체 벨트(수원·동탄)는 내년에도 강세일 것으로 봄.",
+        "고가에서 중저가로 하락이 확산되며 2027년은 전국적으로 마이너스로 갈 수 있다고 보고, 부동산 쏠림 자산 배분의 위험을 경고."
+      ],
+      "keywords": [
+        "서울 하락",
+        "송파",
+        "세제개편",
+        "하락 확산",
+        "반도체 벨트"
+      ],
+      "source_basis": "유튜브 영상 페이지(제목·게시일·조회수·설명)와 한국어 자동생성 자막(스크립트) 확인"
+    },
+    {
+      "id": "yt_10",
+      "channel": "라이트하우스",
+      "host": "라이트하우스(김주언)",
+      "subscribers_note": "약 44.7만명 (확인일 2026-12-19)",
+      "video_title": "영끌해서 집 샀다가 피눈물 흐릅니다",
+      "video_url": "https://www.youtube.com/watch?v=FJs1PROA-fY",
+      "published_date": "2026-12-18",
+      "views_note": "약 2.8만회 (확인일 2026-12-19)",
+      "stance": "bear",
+      "stance_label": "하락 전망",
+      "stance_reason": "서울 하락 전환이 시작됐고 금리·대출 규제로 '패닉 셀링의 시대'가 왔다고 주장",
+      "summary_lines": [
+        "부동산원 주간 통계에서 서울 아파트 하락 전환이 시작됐다며, 전세가 상승이 계속된다는 주장을 전세·월세 매물 급증 수치로 반박.",
+        "금리를 올려도 집값이 안 떨어진다는 전망이 깨지고 있고, 대출 규제와 금리 인상이 가장 강력한 하락 요인이라고 강조.",
+        "한은 추가 인상과 미국 연준의 빅스텝 가능성으로 유례없는 긴축이 올 수 있다고 경고.",
+        "주담대 신규 취급의 절반가량이 30대·수도권에 집중돼 금리에 2~4배 취약하며, 임의경매·개인회생·파산이 역대 최고 수준이라고 지적.",
+        "패닉 바잉은 끝났고 이제 패닉 셀링의 시대라며 영끌 30대가 가장 위험하다고 전함."
+      ],
+      "keywords": [
+        "기준금리",
+        "대출규제",
+        "전월세",
+        "영끌",
+        "경매"
+      ],
+      "source_basis": "유튜브 영상 페이지(제목·게시일·조회수·설명)와 한국어 자동생성 자막(스크립트) 확인"
+    },
+    {
+      "id": "yt_11",
+      "channel": "한문도TV_부동산채널",
+      "host": "한문도 교수(명지대 실물투자분석학과)",
+      "subscribers_note": "약 17.4만명 (확인일 2026-12-19)",
+      "video_title": "매물 8만5천건 ! 시장 급변 !!?? 하락지역 확산 이어지나 10억이하는 글쎄?? 신용1등급 차주 연체 급증 !",
+      "video_url": "https://www.youtube.com/watch?v=D7MhLRK5z_8",
+      "published_date": "2026-12-14",
+      "views_note": "약 4.8만회 (확인일 2026-12-19)",
+      "stance": "bear",
+      "stance_label": "하락 전망",
+      "stance_reason": "매물 급증·거래 급감을 하방 변곡점으로 보고 하락지역 확산과 추격매수 자제를 주문",
+      "summary_lines": [
+        "아파트 매물이 8만 5천 건을 돌파한 반면 거래는 급감해, 매물 증가·거래 감소가 하방 심리 전환의 변곡점이라고 진단.",
+        "서울 주간 -0.05%에 매매·전세·월세가 5개월째 모두 거래 감소이며, 입주 물량 부족으로 내년 상반기 반등 시도는 가능하다고 봄.",
+        "서울 선호지 중 마포가 꺾이고 동작도 하락 추세이며, 용인·수원·구리 등 수도권 매물 적체와 고양·하남·김포·남양주 등의 하락거래 증가를 지적.",
+        "정책대출 이용자 중 신용 1등급 차주 연체가 3년 새 2.5배로 늘어 5년 뒤 금리 변동 시 영끌 30대가 직격탄을 맞을 수 있다고 경고.",
+        "정부의 대출 규제와 공급 대책의 실효성을 비판하며 30년 등 장기 고정금리 활용을 권고."
+      ],
+      "keywords": [
+        "매물 급증",
+        "거래 급감",
+        "서울 하락",
+        "연체율",
+        "대출규제"
+      ],
+      "source_basis": "유튜브 영상 페이지(제목·게시일·조회수·설명)와 한국어 자동생성 자막(스크립트) 확인"
+    },
+    {
+      "id": "yt_12",
+      "channel": "매부리TV(매일경제)",
+      "host": "이석희 기자(매일경제)",
+      "subscribers_note": "약 26.8만명 (확인일 2026-12-19)",
+      "video_title": "한은 추가 긴축 예고. 재초환 삭발투쟁. 분당집 살까? Q&A | 12월 3주 부리핑",
+      "video_url": "https://www.youtube.com/watch?v=wEAJBwfRuEU",
+      "published_date": "2026-12-17",
+      "views_note": "약 1.1만회 (확인일 2026-12-19)",
+      "stance": "bear",
+      "stance_label": "하락 전망",
+      "stance_reason": "서울 전 지역 상승 둔화·하락 확산과 외곽의 내년 1분기 하락 전환 가능성을 제기",
+      "summary_lines": [
+        "한은 총재가 물가 안정이 확신될 때까지 긴축 기조를 이어가겠다고 밝혀 내년 1월 추가 인상 가능성이 커졌고, 주담대 금리 상승이 매수심리를 위축시키고 있다고 전함.",
+        "재건축부담금 첫 부과(반포현대)를 앞두고 전국 19곳·5조3천억 원 규모 예정 통지에 조합들이 반발하며 정비사업 가격에 부담으로 작용.",
+        "국토부 차관이 '내년 전월세 시장이 어렵다'고 언급했고, 올해 서울 월세 상승률(9.61%)이 매매(9.16%)를 앞질렀다고 전함.",
+        "이번 주 서울은 송파 -0.76%·강남 -0.45% 등 하락폭이 커졌고, 압구정 한양1차 27평이 최고가 대비 17억 원 하락한 거래도 포착.",
+        "천장인 강남이 빠지고 외곽 상승폭이 축소돼 내년 1분기 안에 외곽에서도 하락 전환이 나올 수 있다고 전망."
+      ],
+      "keywords": [
+        "기준금리",
+        "재건축",
+        "전월세",
+        "서울 하락",
+        "압구정"
+      ],
+      "source_basis": "유튜브 영상 페이지(제목·게시일·조회수·설명)와 한국어 자동생성 자막(스크립트) 확인"
+    }
+  ]
+};
 
 
   /* ---------- utils ---------- */
@@ -18628,8 +18733,9 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
   /* ---------- render helpers ---------- */
   var PAGE_SIZE = 5;
   var state = { pillar: "home", sub: "", cat: "all", q: "", region: "all", view: "board", showAll: false,
-    tRegion: "all", tGu: "all", tHouse: "all", tPrice: "all", tArea: "all", tSort: "recent", tPeriod: "ytd",
-    tView: "complex", tPage: 20, tExpanded: "" };
+    tRegion: "all", tGu: "all", tDong: "all", tHouse: "all", tPrice: "all", tArea: "all", tSort: "recent", tPeriod: "ytd",
+    tView: "complex", tPage: 20, tExpanded: "",
+    tileGu: "", tileDong: "", tileSort: "recent", tileHi: "", tilePage: 20 };
   var els = {
     tabs: document.getElementById("tabs"),
     subTabs: document.getElementById("subTabs"),
@@ -18651,6 +18757,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
     regionBar: document.getElementById("regionBar"),
     boardView: document.getElementById("boardView"),
     mapView: document.getElementById("mapView"),
+    tileView: document.getElementById("tileView"),
     policyView: document.getElementById("policyView"),
     youtubeView: document.getElementById("youtubeView"),
     calcView: document.getElementById("calcView"),
@@ -18705,12 +18812,12 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
   var DEFAULT_SUB = { realestate: "trade", calc: "trade-calc", benefit: "events" };
 
   var QUICK_SERVICES = [
-    { icon: "🏠", label: "매매·DSR 계산기",  note: "LTV·DSR·취득세", tone: "gold", to: { pillar: "calc", sub: "trade-calc" } },
-    { icon: "📊", label: "실거래 분석",     note: "서울 25개 구", tone: "",     to: { pillar: "realestate", sub: "trade" },   count: "trade" },
-    { icon: "🏘️", label: "청약 요약",       note: "이번 주 서울·수도권",    tone: "",     to: { pillar: "realestate", sub: "housing" }, count: "housing" },
-    { icon: "🛍️", label: "자취·살림 계산기", note: "19개 항목 예산",   tone: "warm", to: { pillar: "calc", sub: "movein" } },
-    { icon: "🎁", label: "무료 이벤트",     note: "마감 임박 순",          tone: "warm", to: { pillar: "benefit", sub: "events" },  count: "events" },
-    { icon: "🛒", label: "특가 비교",       note: "이사·생활 최저가",        tone: "gold", to: { pillar: "benefit", sub: "deals" },   count: "deals" }
+    { icon: "🧱", label: "서울 타일맵",   note: "구→동→아파트·역거리", tone: "mint", to: { pillar: "realestate", sub: "trade" }, tviewTile: true },
+    { icon: "📊", label: "실거래 분석",     note: "단지·개별·동 필터",   tone: "",     to: { pillar: "realestate", sub: "trade" },   count: "trade" },
+    { icon: "🧮", label: "매매·DSR 계산기", note: "현금·연봉 STEP 1",    tone: "gold", to: { pillar: "calc", sub: "trade-calc" } },
+    { icon: "🏗️", label: "청약 요약",       note: "일정·자격 한눈에",    tone: "",     to: { pillar: "realestate", sub: "housing" }, count: "housing" },
+    { icon: "⚖️", label: "법·제도",         note: "확정·예정·거론",      tone: "gold", to: { pillar: "realestate", sub: "policy" },  count: "policy" },
+    { icon: "📺", label: "유튜버",          note: "시장 시각 집계",      tone: "warm", to: { pillar: "realestate", sub: "youtube" }, count: "yt" }
   ];
 
   function countOf(cat) {
@@ -18736,7 +18843,8 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
     housing: ["realestate", "housing"], cheongyak: ["realestate", "housing"],
     calc: ["calc", "trade-calc"], life: ["calc", "movein"],
     benefit: ["benefit", "events"], events: ["benefit", "events"], event: ["benefit", "events"],
-    deals: ["benefit", "deals"], deal: ["benefit", "deals"]
+    deals: ["benefit", "deals"], deal: ["benefit", "deals"],
+    tile: ["realestate", "trade"], tilemap: ["realestate", "trade"]
   };
   function resolveRoute(sp) {
     var tab = String(sp.get("tab") || "").toLowerCase();
@@ -18753,6 +18861,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
     if (rsub === "policy") to = ["realestate", "policy"];
     if (rsub === "youtube") to = ["realestate", "youtube"];
     if (rsub === "yt") to = ["realestate", "youtube"];
+    if (rsub === "tile" || rsub === "tilemap") to = ["realestate", "trade"];
     if (!to && (sp.get("price") || sp.get("name"))) to = ["calc", "trade-calc"];
     if (!to) to = ["home", ""];
     if (calc === "movein") to = ["calc", "movein"];
@@ -18770,7 +18879,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
     if (pr && REGION_CHIPS.some(function (c) { return c.id === pr; })) state.region = pr;
     /* 🧾 v4 실거래 보기 상태 딥링크 — 새로고침·폰 절전 후 복귀에도 같은 화면 */
     var ptv = params.get("tview");
-    if (ptv === "deals" || ptv === "complex" || ptv === "map") state.tView = ptv;
+    if (ptv === "deals" || ptv === "complex" || ptv === "map" || ptv === "tile") state.tView = ptv;
     var ptrg = params.get("tregion");
     if (ptrg === "서울" || ptrg === "경기·인천" || ptrg === "all") state.tRegion = ptrg;
     var ptgu = params.get("tgu");
@@ -18784,6 +18893,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
     var pta = params.get("tarea"); if (pta === "all" || pta === "59" || pta === "84") state.tArea = pta;
     var ptp = params.get("tprice"); if (ptp === "all" || ptp === "under9" || ptp === "mid" || ptp === "over20") state.tPrice = ptp;
     var pth = params.get("thouse"); if (pth === "all" || pth === "500" || pth === "1000") state.tHouse = pth;
+    var ptd = params.get("tdong"); if (ptd) state.tDong = ptd;
     var pts = params.get("tsort");
     if (["recent", "up", "down", "priceAsc", "priceDesc", "houseDesc"].indexOf(pts) >= 0) state.tSort = pts;
     var pdet = params.get("detail");
@@ -18795,6 +18905,8 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
     var rsub0 = String(params.get("rsub") || "").toLowerCase();
     var tab0 = String(params.get("tab") || "").toLowerCase();
     if ((tab0 === "map" || rsub0 === "map") && route[0] === "realestate" && route[1] === "trade" && !detailDeepLink) state.tView = "map";
+    /* v14: ?tab=tile · ?rsub=tile · ?tview=tile → 부동산 > 실거래 분석 > 🧱 타일맵 */
+    if ((tab0 === "tile" || tab0 === "tilemap" || rsub0 === "tile" || rsub0 === "tilemap") && route[0] === "realestate" && route[1] === "trade" && !detailDeepLink) state.tView = "tile";
   } catch (e) {}
   state.cat = "all";
 
@@ -18853,16 +18965,18 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
   function showViews() {
     var p = state.pillar, s = state.sub;
     var isMap = isMapState();
+    var isTile = isTileState();
     var isPolicy = (p === "realestate" && s === "policy");
     var isYoutube = (p === "realestate" && s === "youtube");
-    var isBoard = p !== "calc" && !isMap && !isPolicy && !isYoutube;
+    var isBoard = p !== "calc" && !isMap && !isTile && !isPolicy && !isYoutube;
     if (els.boardView) els.boardView.hidden = !isBoard;
     if (els.mapView) els.mapView.hidden = !isMap;
+    if (els.tileView) els.tileView.hidden = !isTile;
     if (els.policyView) els.policyView.hidden = !isPolicy;
     if (els.youtubeView) els.youtubeView.hidden = !isYoutube;
     if (els.tradeCalc) els.tradeCalc.hidden = !(p === "calc" && s === "trade-calc");
     if (els.calcView) els.calcView.hidden = !(p === "calc" && s === "movein");
-    state.view = isMap ? "map" : (isPolicy ? "policy" : (isYoutube ? "youtube" : (isBoard ? "board" : (s === "movein" ? "calc" : "tradecalc"))));
+    state.view = isTile ? "tile" : (isMap ? "map" : (isPolicy ? "policy" : (isYoutube ? "youtube" : (isBoard ? "board" : (s === "movein" ? "calc" : "tradecalc")))));
     document.body.setAttribute("data-view", state.view);
     syncPackBanner();
   }
@@ -18892,6 +19006,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
       sp.delete("cat");
       sp.delete("view");
       if (!isMapState()) sp.delete("mname");
+      if (!isTileState()) { sp.delete("tilegu"); sp.delete("tiledong"); sp.delete("tilesort"); }
       if (state.pillar !== "calc") { sp.delete("price"); sp.delete("name"); sp.delete("area"); }
       sp.set("tab", state.pillar);
       if (state.pillar === "calc") {
@@ -18954,7 +19069,10 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
       sub = "";
     }
     /* v10: 새로 내비게이션할 때 지도 하위 탭 상태는 단지별 목록으로 초기화 (setTradeView·초기 딥링크는 keepTView) */
-    if (!opts.keepTView && state.tView === "map") state.tView = "complex";
+    if (!opts.keepTView && (state.tView === "map" || state.tView === "tile")) {
+      state.tView = "complex";
+      state.tileGu = ""; state.tileDong = ""; state.tileHi = ""; state.tileSort = "recent"; state.tilePage = 20;
+    }
     state.pillar = pillar;
     state.sub = sub;
     var info = subOf(pillar, sub);
@@ -18982,8 +19100,14 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
   function renderQuick() {
     if (!els.quickGrid) return;
     els.quickGrid.innerHTML = QUICK_SERVICES.map(function (s) {
-      var cnt = s.count ? '<span class="qc-n">' + countOf(s.count) + '</span>' : "";
-      return '<button type="button" class="quick-card" data-pillar="' + esc(s.to.pillar) + '" data-sub="' + esc(s.to.sub) + '"' +
+      var n = "";
+      if (s.count === "trade") n = trades.length;
+      else if (s.count === "housing" || s.count === "events") n = countOf(s.count);
+      else if (s.count === "policy" && typeof POLICY !== "undefined") n = POLICY.items.length;
+      else if (s.count === "yt" && typeof YT_VIEWS !== "undefined") n = YT_VIEWS.videos.length;
+      var cnt = (n !== "" && n !== null) ? '<span class="qc-n">' + n + '</span>' : "";
+      return '<button type="button" class="quick-card hl-card" data-pillar="' + esc(s.to.pillar) + '" data-sub="' + esc(s.to.sub) + '"' +
+        (s.tviewTile ? ' data-tview-tile="1"' : "") +
         (s.tone ? ' data-tone="' + esc(s.tone) + '"' : "") + '>' +
         '<span class="qc-ic" aria-hidden="true">' + s.icon + '</span>' +
         '<span class="qc-tx"><span class="qc-t">' + esc(s.label) + '</span><span class="qc-s">' + esc(s.note) + '</span></span>' +
@@ -19446,12 +19570,46 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
       '<div class="tf-select"><select id="tradeGu" aria-label="실거래 구·시 필터">' + opts + '</select></div></div>';
   }
   function resetTradeFilters() {
-    state.tRegion = "all"; state.tGu = "all"; state.tHouse = "all";
+    state.tRegion = "all"; state.tGu = "all"; state.tDong = "all"; state.tHouse = "all";
     state.tPrice = "all"; state.tArea = "all"; state.tSort = "recent"; state.tPeriod = "ytd";
     state.tPage = 20; state.tExpanded = "";
   }
+  /* v14: 동(법정동) 필터 행 — 구/시 선택에 따라 그 구의 실제 동 목록(건수 = 동별 단지 수)으로 자동 갱신 */
+  function tradeDongRow() {
+    var counts = {}, order = [];
+    var entry = state.tGu !== "all" ? districtEntry(state.tRegion, state.tGu) : null;
+    var loading = false;
+    if (entry) {
+      var f = lazyDeals[entry.s];
+      var prep = (f && f.status === "ok") ? f.prep : null;
+      if (prep) {
+        (prep.complexes || []).forEach(function (c) {
+          var d = c.dong; if (!d) return;
+          if (!counts[d]) { counts[d] = 0; order.push(d); }
+          counts[d]++;
+        });
+      } else loading = true;
+    } else {
+      trades.forEach(function (t) {
+        if (state.tRegion !== "all" && t.regionGroup !== state.tRegion) return;
+        var d = String(t.region || "").split(" ").pop();
+        if (!d) return;
+        if (!counts[d]) { counts[d] = 0; order.push(d); }
+        counts[d]++;
+      });
+    }
+    if (state.tDong !== "all" && !counts[state.tDong]) state.tDong = "all";
+    order.sort(function (a, b) { return (counts[b] - counts[a]) || a.localeCompare(b, "ko"); });
+    var opts = '<option value="all"' + (state.tDong === "all" ? " selected" : "") + '>동 전체</option>' +
+      order.map(function (d) {
+        return '<option value="' + esc(d) + '"' + (state.tDong === d ? " selected" : "") + '>' + esc(d) + ' (' + counts[d] + ')</option>';
+      }).join("");
+    return '<div class="tf-row"><span class="tf-label">동</span>' +
+      '<div class="tf-select"><select id="tradeDong" aria-label="실거래 동(법정동) 필터">' + opts + '</select></div>' +
+      (loading ? '<span class="tf-dong-hint">불러오는 중…</span>' : '') + '</div>';
+  }
   /* 실거래 탭 보기 상태를 주소에 반영 — 공유·새로고침·폰 절전 후 복귀 때 같은 화면 */
-  var TRADE_URL_KEYS = ["tview", "tregion", "tgu", "tperiod", "tarea", "tprice", "thouse", "tsort"];
+  var TRADE_URL_KEYS = ["tview", "tregion", "tgu", "tdong", "tperiod", "tarea", "tprice", "thouse", "tsort", "tilegu", "tiledong", "tilesort"];
   function syncTradeUrl() {
     try {
       var sp = new URLSearchParams(location.search);
@@ -19460,6 +19618,12 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
         if (state.tView !== "complex") sp.set("tview", state.tView);
         if (state.tRegion !== "all") sp.set("tregion", state.tRegion);
         if (state.tGu !== "all") sp.set("tgu", state.tGu);
+        if (state.tDong !== "all") sp.set("tdong", state.tDong);
+        if (state.tView === "tile") {
+          if (state.tileGu) sp.set("tilegu", state.tileGu);
+          if (state.tileDong) sp.set("tiledong", state.tileDong);
+          if (state.tileSort && state.tileSort !== "recent") sp.set("tilesort", state.tileSort);
+        }
         if (state.tPeriod !== "ytd") sp.set("tperiod", state.tPeriod);
         if (state.tArea !== "all") sp.set("tarea", state.tArea);
         if (state.tPrice !== "all") sp.set("tprice", state.tPrice);
@@ -19573,6 +19737,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
     trades.forEach(function (t) {
       if (state.tRegion !== "all" && t.regionGroup !== state.tRegion) return;
       if (state.tGu !== "all" && tradeDistrict(t) !== state.tGu) return;
+      if (state.tDong !== "all" && String(t.region || "").split(" ").pop() !== state.tDong) return;
       if (state.tHouse === "500" && t.households < 500) return;
       if (state.tHouse === "1000" && t.households < 1000) return;
       if (state.tArea !== "all" && t.areaGroup !== state.tArea) return;
@@ -19592,6 +19757,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
     trades.forEach(function (t) {
       if (state.tRegion !== "all" && t.regionGroup !== state.tRegion) return;
       if (state.tGu !== "all" && tradeDistrict(t) !== state.tGu) return;
+      if (state.tDong !== "all" && String(t.region || "").split(" ").pop() !== state.tDong) return;
       if (state.tHouse === "500" && t.households < 500) return;
       if (state.tHouse === "1000" && t.households < 1000) return;
       if (state.tArea !== "all" && t.areaGroup !== state.tArea) return;
@@ -19882,9 +20048,13 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
   function dealPassesBase(r, per) {
     if (state.tRegion !== "all" && r.regionGroup !== state.tRegion) return false;
     if (state.tGu !== "all" && r.district !== state.tGu) return false;
+    if (state.tDong !== "all" && r.dong !== state.tDong) return false;
     return dealCommonPass(r, per);
   }
-  function dealPassesRow(r, per) { return dealCommonPass(r, per); }
+  function dealPassesRow(r, per) {
+    if (state.tDong !== "all" && r.dong !== state.tDong) return false;
+    return dealCommonPass(r, per);
+  }
 
   function sortDealRows(rows) {
     var s = state.tSort, arr = rows.slice();
@@ -20184,7 +20354,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
   /* 🗺️ v10: 실거래 분석 하위 탭 (단지별 · 개별 거래 · 🗺️ 지도) — 보드 밖(#tradeViewTabs)에 렌더해 지도 화면에서도 유지 */
   function tradeComplexTabSpan() {
     var curEntry = state.tGu !== "all" ? districtEntry(state.tRegion, state.tGu) : null;
-    return curEntry ? ("500세대+ " + numComma(curEntry.r500 || 0) + "곳") : (trades.length + "곳");
+    return curEntry ? (numComma(curEntry.r500 || 0) + "곳") : (trades.length + "곳");
   }
   function renderTradeViewTabs() {
     var box = document.getElementById("tradeViewTabs");
@@ -20192,9 +20362,10 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
     var on = state.pillar === "realestate" && state.sub === "trade" && !state.q.trim();
     if (!on) { box.hidden = true; box.innerHTML = ""; return; }
     box.hidden = false;
-    var cur = (state.tView === "deals" || state.tView === "map") ? state.tView : "complex";
+    var cur = (state.tView === "deals" || state.tView === "map" || state.tView === "tile") ? state.tView : "complex";
     box.innerHTML =
       '<div class="tf-view" role="tablist" aria-label="실거래 분석 하위 탭">' +
+        '<button type="button" class="tview" role="tab" data-tview="tile" aria-selected="' + (cur === "tile" ? "true" : "false") + '">🧱 타일맵</button>' +
         '<button type="button" class="tview" role="tab" data-tview="complex" aria-selected="' + (cur === "complex" ? "true" : "false") + '">🏢 단지별 <span>' + tradeComplexTabSpan() + '</span></button>' +
         '<button type="button" class="tview" role="tab" data-tview="deals" aria-selected="' + (cur === "deals" ? "true" : "false") + '">🧾 개별 거래</button>' +
         '<button type="button" class="tview" role="tab" data-tview="map" aria-selected="' + (cur === "map" ? "true" : "false") + '">🗺️ 지도</button>' +
@@ -20204,6 +20375,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
         var v = btn.getAttribute("data-tview");
         if (v === state.tView) return;
         state.tView = v; state.tExpanded = ""; state.tPage = 20;
+        if (v === "tile") { state.tileGu = ""; state.tileDong = ""; state.tileHi = ""; state.tileSort = "recent"; state.tilePage = 20; }
         setNav("realestate", "trade", { keepTView: true });
       });
     });
@@ -20215,8 +20387,8 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
     if (state.cat !== "trade") { bar.hidden = true; bar.innerHTML = ""; return; }
     bar.hidden = false;
     /* 선택한 지역에 없는 구/시는 자동으로 「전체」로 되돌립니다 */
-    if (!tradeGuValid()) state.tGu = "all";
-    var dirty = state.tRegion !== "all" || state.tGu !== "all" || state.tHouse !== "all" ||
+    if (!tradeGuValid()) { state.tGu = "all"; state.tDong = "all"; }
+    var dirty = state.tRegion !== "all" || state.tGu !== "all" || state.tDong !== "all" || state.tHouse !== "all" ||
       state.tPrice !== "all" || state.tArea !== "all" || state.tSort !== "recent" ||
       (state.tPeriod && state.tPeriod !== "ytd");
     bar.innerHTML =
@@ -20224,6 +20396,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
         (dirty ? '<button type="button" class="tf-reset" id="tradeResetBtn">필터 초기화</button>' : '') + '</div>' +
       tradeChipRow("지역", "tRegion", TRADE_REGION_CHIPS, state.tRegion) +
       tradeGuRow() +
+      tradeDongRow() +
       tradePeriodRow() +
       tradeChipRow("세대수", "tHouse", TRADE_HOUSE_CHIPS, state.tHouse) +
       tradeChipRow("가격대", "tPrice", TRADE_PRICE_CHIPS, state.tPrice) +
@@ -20236,7 +20409,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
     Array.prototype.forEach.call(bar.querySelectorAll(".tchip"), function (btn) {
       btn.addEventListener("click", function () {
         var key = btn.getAttribute("data-tkey"), val = btn.getAttribute("data-tval");
-        if (key === "tRegion" && val !== state.tRegion) state.tGu = "all";
+        if (key === "tRegion" && val !== state.tRegion) { state.tGu = "all"; state.tDong = "all"; }
         state[key] = val;
         state.tPage = 20; state.tExpanded = "";
         render();
@@ -20254,6 +20427,13 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
         state.tRegion = parts[0];
         state.tGu = parts[1];
       }
+      state.tDong = "all";   /* v14: 구를 바꾸면 동 필터는 「동 전체」로 자동 초기화 */
+      state.tPage = 20; state.tExpanded = "";
+      render();
+    });
+    var dongSel = document.getElementById("tradeDong");
+    if (dongSel) dongSel.addEventListener("change", function () {
+      state.tDong = dongSel.value || "all";
       state.tPage = 20; state.tExpanded = "";
       render();
     });
@@ -20322,7 +20502,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
         id: "dc:" + entry.s + ":" + ci, dcCi: ci,
         name: complexDisplayName(c), csvName: c.name,
         band: band + "㎡", areaGroup: areaG, pyeong: (band === "59" ? "24평" : band === "84" ? "34평" : Math.round(nArea * 1.33 / 3.3) + "평"), area: nArea,
-        regionGroup: entry.g, district: entry.d,
+        regionGroup: entry.g, district: entry.d, dong: c.dong,
         region: districtRegionOf(entry, c.dong), regionShort: districtRegionOf(entry, ""),
         addr: c.road || "", jibun: "",
         households: c.hh, built: used, corridor: c.corr || "", dongs: c.dongs || 0, topFloor: c.top || 0,
@@ -20367,6 +20547,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
     var pairs = [];
     for (var i = 0; i < all.length; i++) {
       var t = all[i];
+      if (state.tDong !== "all" && t.dong !== state.tDong) continue;
       if (state.tHouse === "1000" && t.households < 1000) continue;
       if (state.tArea !== "all" && t.areaGroup !== state.tArea) continue;
       var st = tradeStats(t, per);
@@ -20490,6 +20671,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
   function render() {
     syncPackBanner();
     renderTradeViewTabs();
+    if (isTileState()) { tileEnter(); return; }
     if (isMapState()) { mapEnter(); return; }
     if (state.pillar === "realestate" && state.sub === "policy") { policyEnter(); return; }
     if (state.pillar === "realestate" && state.sub === "youtube") { ytEnter(); return; }
@@ -22432,7 +22614,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
 
   /* =====================================================================
      📺 v8 유튜버 시각 12 — 스탠스·키워드 필터 + 영상별 요약 카드
-     · 데이터: 인라인 YT_VIEWS (기준일 2026.12.19 · 12개 채널 최신 영상)
+     · 데이터: 인라인 YT_VIEWS (기준일 2026.12.21 · 12개 채널 최신 영상)
      · 딥링크: ?tab=realestate&rsub=youtube (&ys=bull|mixed|neutral|bear &yk=전월세)
      · GA4: 서브탭 진입 시 hub_tab_view(tab_name "realestate/youtube") 기존 로직 그대로
      ===================================================================== */
@@ -22605,6 +22787,346 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
     ytRender();
   }
 
+  /* =====================================================================
+     🧱 v14: 서울 네모 타일맵 — 구(25) → 동 → 아파트·역거리·계산기 직결
+     · 데이터: HUB_DATA.tilemap (인라인 · 외부 fetch 0 → 미니앱·웹 동일 동작)
+     · 1~2단계 색: 같은 단지·같은 면적대(전용 5㎡) 3.3㎡당 중앙값의 최근 3개월 vs 직전 3개월 변동률 중앙값
+     · 3단계: 구 실거래(기존 지연 로드·api/trades 재사용) + apt_index 좌표 × OpenStreetMap 역 좌표 직선거리
+     · 딥링크: ?tab=realestate&rsub=trades&tview=tile&tilegu=송파구&tiledong=잠실동
+     ===================================================================== */
+  var TILE = HUB_DATA.tilemap || { gu: {}, guOrder: [], st: [], apt: {} };
+  var TILE_SORTS = [
+    { id: "recent", label: "최근 거래순" },
+    { id: "count", label: "거래 많은 순" },
+    { id: "station", label: "역 가까운 순" },
+    { id: "price", label: "가격순" }
+  ];
+  var tileParamRead = false;
+  function tileNorm(s) { return String(s == null ? "" : s).toLowerCase().replace(/\s+/g, "").replace(/아파트|단지/g, ""); }
+  function isTileState() { return state.pillar === "realestate" && state.sub === "trade" && state.tView === "tile"; }
+  function tileCls(p) {
+    if (p === null || p === undefined) return "tl-none";
+    if (p >= 3) return "tl-up3";
+    if (p >= 1.5) return "tl-up2";
+    if (p >= 0.5) return "tl-up1";
+    if (p <= -3) return "tl-dn3";
+    if (p <= -1.5) return "tl-dn2";
+    if (p <= -0.5) return "tl-dn1";
+    return "tl-flat";
+  }
+  function tilePctTxt(p) {
+    if (p === null || p === undefined) return "—";
+    var v = Math.abs(Number(p)).toFixed(1);
+    return (p > 0 ? "+" : p < 0 ? "-" : "") + v + "%";
+  }
+  function tileDistTxt(m) { return m < 1000 ? (Math.round(m / 5) * 5) + "m" : (m / 1000).toFixed(1) + "km"; }
+  function tileWalkMin(m) { return Math.max(1, Math.round(m / 70)); }
+  function tileGuByName(name) {
+    var n = tileNorm(name);
+    for (var i = 0; i < (TILE.guOrder || []).length; i++) {
+      var g = TILE.gu[TILE.guOrder[i]];
+      if (tileNorm(g.name) === n || tileNorm(g.short) === n) return g;
+    }
+    return null;
+  }
+  function tileFindDong(dongName) {
+    var n = tileNorm(dongName), hit = null;
+    for (var i = 0; i < (TILE.guOrder || []).length; i++) {
+      var g = TILE.gu[TILE.guOrder[i]];
+      for (var j = 0; j < g.dongs.length; j++) {
+        if (tileNorm(g.dongs[j][0]) === n) { if (!hit || g.dongs[j][3] > hit.n) hit = { gu: g.name, dong: g.dongs[j][0], n: g.dongs[j][3] }; }
+      }
+    }
+    if (hit || n.length < 2) return hit;
+    /* 앞부분만 입력(예: "잠실" → 잠실동) — 후보 동 이름이 하나로 좁혀질 때만 이동 */
+    var names = {}, only = null;
+    for (var i2 = 0; i2 < (TILE.guOrder || []).length; i2++) {
+      var g2 = TILE.gu[TILE.guOrder[i2]];
+      for (var j2 = 0; j2 < g2.dongs.length; j2++) {
+        var dn = g2.dongs[j2][0], nn = tileNorm(dn);
+        if (nn !== n && nn.indexOf(n) === 0 && !names[nn]) { names[nn] = dn; only = { gu: g2.name, dong: dn, n: g2.dongs[j2][3] }; }
+      }
+    }
+    return Object.keys(names).length === 1 ? only : null;
+  }
+  function tileLegendHtml() {
+    return '<div class="tile-legend" aria-label="변동률 색상 범례">' +
+      '<span class="tl-key tl-up3">▲ +3% 이상</span>' +
+      '<span class="tl-key tl-up2">▲ +1.5~3%</span>' +
+      '<span class="tl-key tl-up1">▲ +0.5~1.5%</span>' +
+      '<span class="tl-key tl-flat">보합 ±0.5%</span>' +
+      '<span class="tl-key tl-dn1">▼ -1.5~-0.5%</span>' +
+      '<span class="tl-key tl-dn2">▼ -3~-1.5%</span>' +
+      '<span class="tl-key tl-dn3">▼ -3% 이하</span>' +
+      '<span class="tl-key tl-none">— 데이터 없음</span>' +
+    '</div>';
+  }
+  function tileStage1Html() {
+    var cells = (TILE.guOrder || []).map(function (slug) {
+      var g = TILE.gu[slug];
+      return '<button type="button" class="tile ' + tileCls(g.pct) + '" data-tile-gu="' + esc(g.name) + '" style="grid-row:' + g.r + ';grid-column:' + g.c + '" aria-label="' + esc(g.name + " " + (g.pct === null ? "데이터 없음" : tilePctTxt(g.pct))) + '">' +
+        '<span class="t-name">' + esc(g.short) + '</span><span class="t-pct">' + esc(tilePctTxt(g.pct)) + '</span></button>';
+    }).join("");
+    return '<div class="tile-top"><div class="tile-crumb"><b>서울</b><span class="sep">·</span><span>25개 구</span></div></div>' +
+      '<h2 class="tile-title">🧱 서울 타일맵</h2>' +
+      '<p class="tile-sub">구를 누르면 동 → 아파트·역 거리 순서로 좁혀 볼 수 있어요. 색은 실거래 기반 최근 3개월 변동률이에요.</p>' +
+      '<div class="tile-grid tile-grid--gu" role="group" aria-label="서울 25개 구 타일맵">' + cells + '</div>' +
+      tileLegendHtml() +
+      '<p class="tile-cap"><b>기준</b> 국토부 실거래가 공개자료(2026.1.1~12.18 계약·거래 해제 제외) · 같은 단지·같은 면적대(전용 5㎡ 구간)의 3.3㎡당 거래가 중앙값을 최근 3개월(2026.9.19~12.18)과 직전 3개월(2026.6.19~9.18)로 비교한 단지별 변동률의 중앙값이에요. 비교할 단지가 3곳 미만인 구는 회색(—)으로 둡니다.</p>';
+  }
+  function tileStage2Html(gu) {
+    var cells = gu.dongs.map(function (d) {
+      var name = d[0], pct = d[1], med = d[2], n = d[3];
+      var meta = med ? ("평당 " + numComma(med) + "만 · " + numComma(n) + "건") : (numComma(n) + "건");
+      return '<button type="button" class="tile ' + tileCls(pct) + '" data-tile-dong="' + esc(name) + '" aria-label="' + esc(name + " " + tilePctTxt(pct)) + '">' +
+        '<span class="t-name">' + esc(name) + '</span>' +
+        '<span class="t-pct">' + esc(tilePctTxt(pct)) + '</span>' +
+        '<span class="t-meta">' + esc(meta) + '</span></button>';
+    }).join("");
+    return '<div class="tile-top"><div class="tile-crumb"><button type="button" data-tile-home>서울</button><span class="sep">›</span><b>' + esc(gu.name) + '</b></div>' +
+      '<button type="button" class="tile-back" data-tile-home>← 서울 전체로</button></div>' +
+      '<p class="tile-sub">동을 누르면 그 동의 아파트와 가장 가까운 역 거리를 보여 드려요 · 거래 많은 순</p>' +
+      (cells ? '<div class="tile-grid tile-grid--dong" role="group" aria-label="' + esc(gu.name + " 동별 타일") + '">' + cells + '</div>' : '<p class="tile-err">이 구는 2026년 실거래가 없어요.</p>') +
+      tileLegendHtml() +
+      '<p class="tile-cap"><b>기준</b> 국토부 실거래가 공개자료(2026.1.1~12.18 계약·해제 제외) · <b>' + esc(gu.name) + '</b> 2026년 거래 ' + numComma(gu.n) + '건 · 단지 ' + numComma(gu.cpx) + '곳. 동별 변동률은 같은 단지·같은 면적대(전용 5㎡)의 3.3㎡당 중앙값을 최근 3개월 vs 직전 3개월 비교한 변동률의 중앙값이에요. 비교할 거래가 없는 동은 회색(—)입니다.</p>';
+  }
+  function tileNormAptKey(dong, name, kn) {
+    var m = TILE.apt || {};
+    var k = dong + "|" + tileNorm(name);
+    if (m[k]) return m[k];
+    if (kn) { k = dong + "|" + tileNorm(kn); if (m[k]) return m[k]; }
+    return null;
+  }
+  function tileDongApts(prep, dong) {
+    var cs = prep.complexes || [], out = [];
+    for (var ci = 0; ci < cs.length; ci++) {
+      var c = cs[ci];
+      if (c.dong !== dong) continue;
+      var rows = prep.byComplex[ci] || [];
+      if (!rows.length) continue;
+      var cnt = {}, i, r;
+      for (i = 0; i < rows.length; i++) {
+        r = rows[i];
+        var b = (r.ag === "59" || r.ag === "84") ? r.ag : String(r.ag);
+        cnt[b] = (cnt[b] || 0) + 1;
+      }
+      var n59 = cnt["59"] || 0, n84 = cnt["84"] || 0, band = null;
+      if (n59 || n84) band = n59 > n84 ? "59" : (n84 > n59 ? "84" : "59");
+      else { Object.keys(cnt).forEach(function (k) { if (band === null || cnt[k] > cnt[band]) band = k; }); }
+      var deals = [];
+      for (i = 0; i < rows.length; i++) { if (String(rows[i].ag) === band) deals.push(rows[i]); }
+      if (!deals.length) { deals = rows; band = String(rows[0].ag); }
+      var lt = deals[0], pv = deals[1] || null;
+      var chg = (pv && pv.price) ? Number(((lt.price - pv.price) / pv.price * 100).toFixed(2)) : null;
+      var stv = tileNormAptKey(dong, c.name, c.kn);
+      var bandNum = Number(String(band).replace(/[^0-9]/g, "")) || Math.round(lt.area || 0);
+      var stInf = stv ? (TILE.st[stv[0]] || ["역", ""]) : null;
+      out.push({
+        ci: ci, name: c.name, disp: c.kn || c.name, dong: dong,
+        hh: c.hh || 0, band: band, pyeong: Math.round(bandNum * 0.4),
+        latest: lt, prev: pv, chg: chg, n: rows.length, ymd: rows[0].ymd,
+        st: stv ? { sid: stv[0], m: stv[1], name: stInf[0], lines: stInf[1] } : null
+      });
+    }
+    return out;
+  }
+  function tileSortApts(list, mode) {
+    var arr = list.slice();
+    function byRecent(a, b) { return (a.ymd < b.ymd ? 1 : a.ymd > b.ymd ? -1 : 0) || (b.latest.price - a.latest.price); }
+    if (mode === "count") arr.sort(function (a, b) { return b.n - a.n || byRecent(a, b); });
+    else if (mode === "station") arr.sort(function (a, b) {
+      if ((a.st === null) !== (b.st === null)) return a.st === null ? 1 : -1;
+      return (a.st ? a.st.m : 1e9) - (b.st ? b.st.m : 1e9) || byRecent(a, b);
+    });
+    else if (mode === "price") arr.sort(function (a, b) { return b.latest.price - a.latest.price || byRecent(a, b); });
+    else arr.sort(byRecent);
+    return arr;
+  }
+  function tileAptCardHtml(a) {
+    var chgHtml = "";
+    if (a.chg !== null) {
+      var dir = a.chg > 0 ? "up" : a.chg < 0 ? "down" : "flat";
+      var arrow = a.chg > 0 ? "▲ " : a.chg < 0 ? "▼ " : "• ";
+      chgHtml = '<span class="apt-chg ' + dir + '">' + arrow + esc(pctTxt(a.chg)) + '</span>';
+    }
+    var stHtml = a.st
+      ? '<p class="apt-st">🚇 ' + esc(a.st.lines ? a.st.lines + ' ' : '') + esc(a.st.name) + '역 약 ' + esc(tileDistTxt(a.st.m)) + ' · 도보 ~' + tileWalkMin(a.st.m) + '분 <span style="font-weight:600;color:#64748b">(직선거리 기준)</span></p>'
+      : '<p class="apt-st apt-st--none">🚇 역 거리 미등록 (단지 좌표 미확인)</p>';
+    return '<article class="apt-card' + (state.tileHi && (tileNorm(a.name) === state.tileHi || tileNorm(a.disp) === state.tileHi) ? ' is-hi' : '') + '" data-apt-ci="' + a.ci + '">' +
+      '<div class="apt-top"><h3 class="apt-name">' + esc(a.disp) + '</h3>' + chgHtml + '</div>' +
+      '<p class="apt-meta">' + (a.hh ? numComma(a.hh) + '세대' : '세대수 미확인') + ' · 대표 전용 ' + esc(a.band) + '㎡ (' + a.pyeong + '평) · 2026 거래 ' + numComma(a.n) + '건</p>' +
+      '<p class="apt-price">최근 실거래 <b>' + esc(wonLabel(a.latest.price)) + '</b> <span>' + esc(dateDots(a.latest.date)) + ' · ' + a.latest.floor + '층 · 전용 ' + esc(tradeAreaTxt(a.latest)) + '</span></p>' +
+      stHtml +
+      '<div class="apt-btns">' +
+        '<button type="button" class="apt-btn" data-apt-detail="' + a.ci + '" aria-label="' + esc(a.disp + ' 상세 보기') + '">상세 보기</button>' +
+        calcGoBtnHtml(a.latest.price, a.disp, a.latest.area, "🧮 이 가격으로 계산기", "apt-calc") +
+      '</div></article>';
+  }
+  function tileStage3Html(gu, dong) {
+    var entry = districtEntry("서울", gu.name);
+    var head = '<div class="tile-top"><div class="tile-crumb"><button type="button" data-tile-home>서울</button><span class="sep">›</span><button type="button" data-tile-gu="' + esc(gu.name) + '">' + esc(gu.name) + '</button><span class="sep">›</span><b>' + esc(dong) + '</b></div>' +
+      '<button type="button" class="tile-back" data-tile-back-dong="1">← ' + esc(gu.name) + ' 동 목록으로</button></div>';
+    if (!entry) return head + '<p class="tile-err">' + esc(gu.name) + ' 실거래 데이터를 찾을 수 없어요.</p>';
+    var f = lazyDeals[entry.s];
+    if (!f) { ensureDealChunk(entry, true); f = lazyDeals[entry.s]; }
+    if (!f || f.status === "loading") {
+      return head + '<div class="tile-loading" role="status" aria-live="polite"><span class="deal-spin" aria-hidden="true"></span><strong>' + esc(gu.name + " " + dong) + ' 아파트를 불러오는 중…</strong></div>';
+    }
+    if (f.status === "error") {
+      return head + '<div class="tile-err" role="alert">⚠️ ' + esc(gu.name) + ' 실거래 데이터를 불러오지 못했어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.<br><button type="button" data-tile-retry="1">다시 시도</button></div>';
+    }
+    var prep = f.prep || prepareDistrictDeals(f.data);
+    var list = tileSortApts(tileDongApts(prep, dong), state.tileSort);
+    var dRow = null;
+    for (var i = 0; i < gu.dongs.length; i++) if (gu.dongs[i][0] === dong) { dRow = gu.dongs[i]; break; }
+    var page = state.tilePage || 20;
+    var shown = list.slice(0, page), rest = list.length - shown.length;
+    return head +
+      '<div class="tile-sorts" role="group" aria-label="아파트 정렬">' + TILE_SORTS.map(function (s) {
+        return '<button type="button" class="tsort" data-tile-sort="' + s.id + '" aria-pressed="' + (state.tileSort === s.id ? "true" : "false") + '">' + esc(s.label) + '</button>';
+      }).join("") + '</div>' +
+      '<p class="tile-sum">' + esc(dong) + (dRow ? (' · 2026 거래 <b>' + numComma(dRow[3]) + '건</b> · 평당 중앙값 <b>' + numComma(dRow[2]) + '만원</b> · 최근 3개월 <b>' + esc(tilePctTxt(dRow[1])) + '</b> · ') : ' · ') + '아파트 <b>' + numComma(list.length) + '곳</b></p>' +
+      (list.length ? '<div class="tile-apts">' + shown.map(tileAptCardHtml).join("") + '</div>' : '<p class="tile-err">이 동에는 2026년 거래가 있는 아파트가 없어요.</p>') +
+      (rest > 0 ? '<div class="more-wrap"><button type="button" class="more-btn" data-tile-more="1">더 보기 (남은 ' + numComma(rest) + '곳) ▾</button></div>' : '') +
+      '<p class="tile-note">🚇 역 거리는 단지 좌표(apt_index.json)와 OpenStreetMap 역 좌표(2026-12-21 조회)의 <b>직선거리</b>예요. 도보 시간은 직선거리 ÷ 70m/분(시속 약 4.2km)을 반올림한 예상치라 실제 도보 경로와 다를 수 있어요. 좌표가 확인되지 않은 단지는 「역 거리 미등록」으로 표시합니다. 변동률은 대표 전용면적의 직전 거래 대비예요.</p>';
+  }
+  function tileRender() {
+    var box = document.getElementById("tileInner");
+    if (!box) return;
+    if (!TILE || !TILE.guOrder || !TILE.guOrder.length) { box.innerHTML = '<p class="tile-err">서울 타일맵 데이터를 불러오지 못했어요.</p>'; return; }
+    var gu = state.tileGu ? tileGuByName(state.tileGu) : null;
+    if (state.tileGu && !gu) { state.tileGu = ""; state.tileDong = ""; }
+    if (gu) state.tileGu = gu.name;
+    if (!gu) box.innerHTML = tileStage1Html();
+    else if (!state.tileDong) box.innerHTML = tileStage2Html(gu);
+    else box.innerHTML = tileStage3Html(gu, state.tileDong);
+    syncTradeUrl();
+    if (state.tileHi && state.tileDong) {
+      try {
+        var hiEl = box.querySelector(".apt-card.is-hi");
+        if (hiEl && hiEl.scrollIntoView) hiEl.scrollIntoView({ block: "center" });
+      } catch (e) {}
+    }
+  }
+  function tileScrollTop() {
+    try {
+      var nav = els.navWrap ? Math.round(els.navWrap.getBoundingClientRect().height) : 0;
+      var el = document.getElementById("tileView");
+      var top = el ? Math.max(0, Math.round(el.getBoundingClientRect().top + (window.pageYOffset || 0) - nav - 6)) : 0;
+      if (window.scrollTo && typeof window.scrollTo === "function") window.scrollTo({ top: top, behavior: "smooth" });
+      else window.scrollTo(0, top);
+    } catch (e) { try { window.scrollTo(0, 0); } catch (e2) {} }
+  }
+  function tileEnter() {
+    if (!tileParamRead) {
+      tileParamRead = true;
+      try {
+        var sp = new URLSearchParams(location.search);
+        var tg = sp.get("tilegu"), td = sp.get("tiledong"), ts = sp.get("tilesort"), ta = sp.get("tileapt");
+        if (tg) { var g = tileGuByName(tg); if (g) state.tileGu = g.name; }
+        if (td) state.tileDong = td;
+        if (state.tileDong && !state.tileGu) { var fd = tileFindDong(state.tileDong); if (fd) { state.tileGu = fd.gu; state.tileDong = fd.dong; } }
+        if (ts && TILE_SORTS.some(function (s) { return s.id === ts; })) state.tileSort = ts;
+        if (ta) state.tileHi = tileNorm(ta);
+      } catch (e) {}
+    }
+    tileBind();
+    tileRender();
+  }
+  function tileBind() {
+    var view = document.getElementById("tileView");
+    if (!view || view.getAttribute("data-bound")) return;
+    view.setAttribute("data-bound", "1");
+    view.addEventListener("click", function (e) {
+      var t = e.target; if (!t || !t.closest) return;
+      if (t.closest("[data-tile-home]")) { e.preventDefault(); state.tileGu = ""; state.tileDong = ""; state.tileHi = ""; state.tileSort = "recent"; state.tilePage = 20; tileRender(); tileScrollTop(); return; }
+      var bGu = t.closest("[data-tile-gu]");
+      if (bGu) { e.preventDefault(); state.tileGu = bGu.getAttribute("data-tile-gu"); state.tileDong = ""; state.tileHi = ""; state.tileSort = "recent"; state.tilePage = 20; tileRender(); tileScrollTop(); return; }
+      var bDong = t.closest("[data-tile-dong]");
+      if (bDong) { e.preventDefault(); state.tileDong = bDong.getAttribute("data-tile-dong"); state.tileHi = ""; state.tileSort = "recent"; state.tilePage = 20; tileRender(); tileScrollTop(); return; }
+      if (t.closest("[data-tile-back-dong]")) { e.preventDefault(); state.tileDong = ""; state.tileHi = ""; state.tileSort = "recent"; state.tilePage = 20; tileRender(); tileScrollTop(); return; }
+      var bSort = t.closest("[data-tile-sort]");
+      if (bSort) { e.preventDefault(); state.tileSort = bSort.getAttribute("data-tile-sort") || "recent"; state.tilePage = 20; tileRender(); return; }
+      if (t.closest("[data-tile-more]")) { e.preventDefault(); state.tilePage = (state.tilePage || 20) + 20; tileRender(); return; }
+      if (t.closest("[data-tile-retry]")) { e.preventDefault(); var en = districtEntry("서울", state.tileGu); if (en) delete lazyDeals[en.s]; tileRender(); return; }
+      var bDet = t.closest("[data-apt-detail]");
+      if (bDet) {
+        e.preventDefault();
+        var ci = parseInt(bDet.getAttribute("data-apt-detail"), 10);
+        var entry2 = districtEntry("서울", state.tileGu);
+        var f2 = entry2 ? lazyDeals[entry2.s] : null;
+        if (f2 && f2.prep && !isNaN(ci)) openTileAptDetail(f2.prep, ci);
+        return;
+      }
+    });
+  }
+  /* 타일맵 아파트 카드 「상세 보기」 — 대표 59곳은 지도·역까지 있는 상세, 나머지는 구 실거래 단지 상세
+     (지도 탭의 기존 openAptDetail(r) 과 이름이 겹치지 않게 openTileAptDetail 로 둔다) */
+  function openTileAptDetail(prep, ci) {
+    var c = prep && prep.complexes && prep.complexes[ci];
+    if (!c) return;
+    var al = HUB_DATA.tradeAliases || {};
+    var tid = al[c.name + "|" + c.dong] || (c.kn ? al[c.kn + "|" + c.dong] : "") || "";
+    if (tid && tradeMap[tid]) { openDetail(tid); return; }
+    openDistrictComplexDetail(prep, ci);
+  }
+  try { window.openTileAptDetail = openTileAptDetail; } catch (e) {}
+
+  /* ---------- v14: 홈 통합 검색 — 정책/제도 키워드 → 법·제도, 구·동·아파트 → 타일맵, 나머지 → 보드 검색 ---------- */
+  function homeGoSearch(raw) {
+    var q = String(raw || "").trim();
+    if (!q) return;
+    var qn = tileNorm(q);
+    if (!qn) return;
+    /* 1) 법·제도 키워드 */
+    var pvHit = false;
+    try {
+      pvHit = POLICY.items.some(function (it) {
+        var hay = tileNorm([it.title, it.summary, it.target, it.date,
+          (it.nums || []).map(function (r) { return r[0] + " " + r[1]; }).join(" ")].join(" "));
+        return hay.indexOf(qn) >= 0;
+      });
+    } catch (e) {}
+    if (pvHit) {
+      pvState.cat = "all"; pvState.status = "all"; pvState.q = q; pvState.open = ""; pvState.shown = PV_PAGE;
+      var pqi = document.getElementById("pvQ"); if (pqi) pqi.value = q;
+      setNav("realestate", "policy");
+      return;
+    }
+    /* 2) 구(타일맵 2단계) */
+    var g = tileGuByName(q);
+    if (g) { tileGo(g.name, "", "recent", ""); return; }
+    /* 3) 동(타일맵 3단계) */
+    var d = tileFindDong(q);
+    if (d) { tileGo(d.gu, d.dong, "recent", ""); return; }
+    /* 4) 아파트 이름 — 타일맵 역거리 번들 키(dong|name) */
+    var aptHit = null;
+    for (var dk in TILE.apt) {
+      if (!Object.prototype.hasOwnProperty.call(TILE.apt, dk)) continue;
+      var parts = dk.split("|"), nm = parts[1], dongNm = parts[0];
+      if (nm === qn || (qn.length >= 3 && nm.indexOf(qn) >= 0)) {
+        for (var x = 0; x < TILE.guOrder.length && !aptHit; x++) {
+          var gx = TILE.gu[TILE.guOrder[x]];
+          for (var y = 0; y < gx.dongs.length; y++) if (gx.dongs[y][0] === dongNm) { aptHit = { gu: gx.name, dong: dongNm, apt: nm }; break; }
+        }
+        if (aptHit) break;
+      }
+    }
+    if (aptHit) { tileGo(aptHit.gu, aptHit.dong, "recent", aptHit.apt); return; }
+    /* 5) 그 밖 — 보드 통합 검색 결과 */
+    state.q = q;
+    if (els.q) els.q.value = q;
+    if (els.clearQ) els.clearQ.classList.add("show");
+    setNav("home", "");
+  }
+  function tileGo(guName, dongName, sort, hi) {
+    state.tileGu = guName || ""; state.tileDong = dongName || ""; state.tileSort = sort || "recent";
+    state.tileHi = hi || ""; state.tilePage = 20;
+    state.tView = "tile";
+    setNav("realestate", "trade", { keepTView: true });
+    if (guName) tileScrollTop();
+  }
+
   /* ---------- init ---------- */
   els.asOfLabel.textContent = HUB_DATA.updatedLabel;
   els.totalCount.textContent = items.length + trades.length;
@@ -22624,6 +23146,18 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
   });
   if (state.q) els.clearQ.classList.add("show");
 
+  /* 🚀 v14: 홈 통합 검색 — 아파트·동·정책/제도 키워드 → 해당 화면 직행 */
+  (function () {
+    var form = document.getElementById("homeSearchForm"), inp = document.getElementById("homeSearch");
+    if (!form || !inp) return;
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = inp.value.trim();
+      if (!v) { inp.focus(); return; }
+      homeGoSearch(v);
+    });
+  })();
+
   /* 화면 어디서든 [data-pillar][data-sub] (퀵카드·계산기 배너) 클릭 → 해당 화면 */
   document.addEventListener("click", function (e) {
     var t = e.target;
@@ -22631,6 +23165,12 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
     var navBtn = t.closest("[data-pillar][data-sub]");
     if (navBtn) {
       e.preventDefault();
+      if (navBtn.getAttribute("data-tview-tile")) {
+        state.tileGu = ""; state.tileDong = ""; state.tileHi = ""; state.tileSort = "recent"; state.tilePage = 20;
+        state.tView = "tile";
+        setNav(navBtn.getAttribute("data-pillar"), navBtn.getAttribute("data-sub"), { keepTView: true });
+        return;
+      }
       setNav(navBtn.getAttribute("data-pillar"), navBtn.getAttribute("data-sub"));
       return;
     }
