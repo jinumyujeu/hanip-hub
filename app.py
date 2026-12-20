@@ -10,6 +10,7 @@
   GET /api/load      — app 이 페이지에 넘겨주는 고정 최소 JSON (window.initialData)
   GET /api/trades    — 구/시별 실거래 데이터 (필터·정렬·페이지네이션 + compact1 압축)
   GET /api/apt-index — 지도 탭 단지 요약·검색용 경량 인덱스 (gu / q / limit / offset)
+                       v15: q 검색에 초성 일치(ㅈㅅㅇㅅ→잠실엘스)와 관련도 정렬 추가
 
 모든 응답은 192KB(하드 리밋) 이하, 평소 150KB 이내로 맞춘다.
 데이터 출처 우선순위: 로컬 데이터(워크스페이스) → 공개 GitHub Pages(원격 fallback).
@@ -421,6 +422,59 @@ def _norm(s):
     return re.sub(r"\s+", "", str(s or "").lower())
 
 
+def _cho(s):
+    """한글 음절을 초성으로 바꾼 검색 보조 문자열 (v15: ㅈㅅㅇㅅ → 잠실엘스). 길이 보존."""
+    table = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ"
+    out = []
+    for ch in str(s or ""):
+        c = ord(ch)
+        if 0xAC00 <= c <= 0xD7A3:
+            out.append(table[(c - 0xAC00) // 588])
+        else:
+            out.append(ch)
+    return "".join(out)
+
+
+_CHO_ONLY = re.compile(r"^[\u3131-\u314e]+$")
+
+
+def _apt_rank(r, districts, tokens):
+    """v15 검색 관련도: 단지명 정확(100)·앞부분(82)·부분(62) + 초성 일치 → 동·구·도로(48) → 세대수 → 최근 계약일."""
+    names = []
+    for x in (r[1] if len(r) > 1 else "", r[2] if len(r) > 2 else "", r[23] if len(r) > 23 else ""):
+        nx = _norm(x)
+        if nx and nx not in names:
+            names.append(nx)
+    chos = [_cho(n) for n in names]
+    gi = r[0] if r else 0
+    d = districts[gi] if (isinstance(gi, int) and 0 <= gi < len(districts)) else ["", "", ""]
+    area = _norm(" ".join([str(r[3] or ""), str(r[4] or ""), str(d[1] or ""), str(d[2] or "")]))
+    area_cho = _cho(area)
+    total = 0
+    for w in tokens:
+        best = 0
+        for n in names:
+            if w == n:
+                best = max(best, 100)
+            elif n.startswith(w):
+                best = max(best, 82)
+            elif w in n:
+                best = max(best, 62)
+        for c in chos:
+            if w == c:
+                best = max(best, 100)
+            elif c.startswith(w):
+                best = max(best, 82)
+            elif len(w) >= 2 and w in c:
+                best = max(best, 62)
+        if not best and (w in area or w in area_cho):
+            best = 48
+        total += best
+    if total >= 100:
+        total += 200
+    return (total, r[5] or 0 if len(r) > 5 else 0, str(r[22] or "") if len(r) > 22 else "")
+
+
 @app.get("/api/apt-index")
 def apt_index():
     idx = _read_json("apt_index.json")
@@ -453,14 +507,31 @@ def apt_index():
                 d = districts[gi] if 0 <= gi < len(districts) else ["", "", ""]
                 return _norm(" ".join([str(r[1] or ""), str(r[2] or ""), str(r[23] or ""),
                                        str(r[3] or ""), str(r[4] or ""), str(d[1] or ""), str(d[2] or "")]))
-            hit = [r for r in out if all(t in hay(r) for t in tokens)]
+
+            def _all_hit(ts, mode):
+                res = []
+                for r in out:
+                    h = hay(r)
+                    hc = _cho(h)
+                    if mode == "all":
+                        if all((t in h or t in hc) for t in ts):
+                            res.append(r)
+                    else:
+                        if any((t in h or t in hc) for t in ts):
+                            res.append(r)
+                return res
+
+            hit = _all_hit(tokens, "all")
             if not hit:
                 # '아파트'·끝 '차' 등을 뗀 토큰으로 한 번 더 관대하게
                 alt = [t.replace("아파트", "").replace("단지", "") for t in tokens]
                 alt = [t[:-1] if (len(t) > 1 and t.endswith("차")) else t for t in alt]
                 alt = [t for t in alt if t]
                 if alt:
-                    hit = [r for r in out if any(t in hay(r) for t in alt)]
+                    hit = _all_hit(alt, "any")
+            if hit:
+                # v15: 관련도 순 정렬 — limit 로 잘려도 가장 맞는 단지가 먼저 오도록
+                hit.sort(key=lambda r: _apt_rank(r, districts, tokens), reverse=True)
             out = hit
 
     if not q:
