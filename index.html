@@ -1555,6 +1555,40 @@
     .mv-mi-search{margin:10px 0 0}
     .mv-mi-search .mv-search{height:44px}
     .mv-mi-results{margin-top:8px}
+    /* 🗺️ v12: 미니앱 지도 탭 — 피클 네이티브 구글지도 iframe + 선택 단지 정보 바 */
+    .mv-gm-block{scroll-margin-top:calc(var(--hub-nav-h, 96px) + 10px)}
+    .mv-gm-head{display:flex;align-items:center;justify-content:space-between;gap:4px 8px;flex-wrap:wrap;margin:0 2px 7px}
+    .mv-gm-asof{font-size:10.4px;font-weight:700;color:#64748b}
+    .mv-gm-stage{position:relative;border-radius:14px;background:#eef1ee;overflow:hidden;box-shadow:0 1px 2px rgba(15,23,42,.04),0 10px 24px -16px rgba(11,31,58,.4)}
+    .mv-gm-stage iframe{display:block;width:100%;height:260px;border:0;border-radius:14px;background:#eef1ee}
+    .mv-gm-stage.is-nogeo iframe{display:none}
+    .mv-gm-stage.has-map .mv-gm-load{display:none}
+    .mv-gm-stage.is-nogeo .mv-gm-load{display:none}
+    .mv-gm-load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;font-size:12.4px;font-weight:700;color:#475569}
+    .mv-gm-load .deal-spin{width:18px;height:18px;border-width:2.5px}
+    .mv-gm-nogeo{display:none;align-items:center;justify-content:center;min-height:260px;padding:18px 16px;text-align:center;border:1.5px dashed var(--line-strong);border-radius:14px;background:#f8fafc;font-size:13px;font-weight:800;color:#475569;line-height:1.55;word-break:keep-all}
+    .mv-gm-stage.is-nogeo .mv-gm-nogeo{display:flex}
+    .mv-gm-info{margin-top:8px;border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:11px 12px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+    .mv-gm-info .mv-mi-load{padding:4px 2px}
+    .mv-gm-name{margin:0;font-family:var(--serif);font-size:16.5px;font-weight:800;letter-spacing:-.02em;color:var(--navy);line-height:1.3;word-break:keep-all}
+    .mv-gm-loc{margin:2px 0 0;font-size:11px;font-weight:700;color:#64748b;line-height:1.45}
+    .mv-gm-meta{display:flex;align-items:baseline;gap:2px 7px;flex-wrap:wrap;margin:6px 0 0}
+    .mv-gm-price{font-family:var(--serif);font-size:16.5px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;white-space:nowrap}
+    .mv-gm-date{font-size:11px;font-weight:700;color:#475569;white-space:nowrap}
+    .mv-gm-band{flex-basis:100%;font-size:10.4px;font-weight:700;color:#7a8699}
+    .mv-gm-act{display:flex;gap:6px;margin-top:9px}
+    .mv-gm-btn{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 8px;border-radius:11px;border:1.5px solid #0b1f3a;background:#0b1f3a;color:#f7e6bd;font:inherit;font-size:12.6px;font-weight:800;letter-spacing:-.01em;text-decoration:none;cursor:pointer;white-space:nowrap}
+    .mv-gm-btn--ghost{background:#fff;color:var(--navy);border-color:var(--line-strong)}
+    .mv-gm-btn.is-off{opacity:.45;cursor:default}
+    .mv-gm-btn:active{transform:translateY(1px)}
+    .mv-gm-guide{margin:9px 2px 0;font-size:11px;font-weight:700;color:#64748b;line-height:1.55;word-break:keep-all}
+    .mv-gm-web{display:inline-flex;align-items:center;min-height:44px;margin:0 0 0 2px;font-size:11.4px;font-weight:800;color:#0b6e75;text-decoration:underline;text-underline-offset:2px}
+    .mv-mi-geo{flex:none;display:inline-block;padding:1px 5px;border-radius:999px;background:#eef7f7;color:#0b6e75;font-size:9.6px;font-weight:800;line-height:1.35;vertical-align:1px}
+    .mv-mi-geo.is-no{background:#f1f5f9;color:#64748b}
+    .mv-fb-name b{flex:0 1 auto;min-width:0}
+    .mv-fb-row.is-sel{background:#fdf6e3;box-shadow:inset 3px 0 0 #d7a745}
+    .mv-fb-row.is-sel:hover{background:#fbf1d8}
+    .mv-fb-row.is-sel .mv-fb-name b{color:#7a5a0c}
     /* 가격 핀 */
     .mv-pin{position:relative;display:inline-flex;flex-direction:column;align-items:center;padding:0;border:0;background:none;cursor:pointer;font-family:inherit;line-height:1;-webkit-tap-highlight-color:transparent}
     .mv-pin-t{display:inline-flex;align-items:center;justify-content:center;min-width:44px;padding:4px 8px;border-radius:999px;background:linear-gradient(135deg,#0f2a44,#1d4c7c);color:#f7e6bd;border:1.5px solid #d7b26a;font-size:11.2px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;box-shadow:0 3px 9px rgba(11,31,58,.36);font-variant-numeric:tabular-nums}
@@ -1927,6 +1961,7 @@
        🗺️ v6: 지도로 찾기 — 통합 아파트 검색(1,653곳) + MapLibre 가격 핀
        · v10: 부동산 > 실거래 분석 > 🗺️ 지도 하위 탭 (?tab=realestate&rsub=trades&tview=map)
        · 예전 주소 ?tab=map · ?tab=realestate&rsub=map 자동 연결 · 외부 차단 환경 폴백 카드(#mvFallback)
+       · v12: 미니앱 지도 탭은 피클 네이티브 구글지도 iframe(#mvGoogleMap, embed/googlemap/{lat},{lng},{zoom}) + 백엔드(api/apt-index)
        · data/apt_index.json 지연 로드(초기 로딩 경량 유지) · 무료 Positron 타일
        · 검색창 자동완성은 전국 1,653곳 대상, 구·시 드롭다운은 핀 표시 범위
        ===================================================================== -->
@@ -18780,6 +18815,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
       var sp = new URLSearchParams(location.search);
       sp.delete("cat");
       sp.delete("view");
+      if (!isMapState()) sp.delete("mname");
       sp.set("tab", state.pillar);
       if (state.pillar === "calc") sp.set("calc", state.sub === "movein" ? "movein" : "trade");
       else sp.delete("calc");
@@ -18791,6 +18827,8 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
         /* mgu 는 apt_index 를 받은 뒤(MV.paramRead)에 읽으므로, 그 전에는 주소의 mgu 를 건드리지 않는다 */
         if (MV && MV.paramRead) {
           if (MV.d && MV.d.slug && MV.d.slug !== "seoul/gangseo") sp.set("mgu", MV.d.slug); else sp.delete("mgu");
+          var mnSel = (typeof MV_MINI !== "undefined" && MV_MINI.selName) ? MV_MINI.selName : "";
+          if (mnSel) sp.set("mname", mnSel); else sp.delete("mname");
         }
         sp.delete("pcat"); sp.delete("pstat"); sp.delete("pq"); sp.delete("ys"); sp.delete("yk");
       } else if (state.pillar === "realestate" && state.sub === "trade") {
@@ -21200,9 +21238,14 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
     if (fb) fb.hidden = true;
   }
 
-  /* ---------- 🔌 v11: 미니앱 지도 탭 — 외부 지도 타일 대신 백엔드(api/apt-index) 조회 ----------
-     · 간결한 제한 안내 + 구·시 선택 → 그 구의 500세대+ 단지 요약(최근 계약순) + 통합 검색 + 대표 59곳 */
-  var MV_MINI = { guSeq: 0, qSeq: 0, rows: [], results: [], bound: false, q: "", timer: null };
+  /* ---------- 🗺️ v12: 미니앱 지도 탭 — 피클 네이티브 구글지도 iframe(embed/googlemap) + 백엔드(api/apt-index) ----------
+     · 상단: 선택한 단지 1곳을 핀으로 보여 주는 iframe 1개 — 단지를 누르면 이 iframe 의 src 만 갱신(재생성 없음)
+       src="embed/googlemap/{lat},{lng},{zoom}" (쉼표 뒤 공백·끝 슬래시·쿼리 금지 · toFixed(6) · 줌 정수)
+     · 지도 아래: 단지명 · 지역/동 · 최근 실거래가 · 계약일 + 상세 보기 + 지도 앱에서 열기(Google Maps 링크)
+     · 하단: 구·시 선택(33곳) → 아파트 검색 → 단지 요약 목록(탭=지도 이동·강조) → 대표 59곳 */
+  var MV_MINI = { guSeq: 0, qSeq: 0, rows: [], results: [], bound: false, q: "", timer: null,
+    sel: null, selKey: "", selName: "", wantKey: "", wantName: "", deepName: "" };
+  var MV_GM_ZOOM = 16;
 
   function mvMiniFindDist(slug) {
     var ds = TRADE_DATA.districts || [];
@@ -21240,36 +21283,119 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
       return r;
     });
   }
+  function mvMiniKey(r) { return r ? ((r.slug || "") + "|" + (r.ci == null ? "" : r.ci) + "|" + (r.name || "")) : ""; }
+  function mvGmCoords(r) {
+    if (!r || r.lat == null || r.lng == null || r.lat === "" || r.lng === "") return null;
+    var lat = Number(r.lat), lng = Number(r.lng);
+    if (!isFinite(lat) || !isFinite(lng)) return null;
+    return { lat: lat, lng: lng };
+  }
+  /* 피클 내장 지도 주소 — 쉼표 뒤 공백·끝 슬래시·쿼리스트링 금지, toFixed(6), 줌은 정수 */
+  function mvGmSrcOf(r) {
+    var c = mvGmCoords(r);
+    return c ? ("embed/googlemap/" + c.lat.toFixed(6) + "," + c.lng.toFixed(6) + "," + MV_GM_ZOOM) : "";
+  }
+  function mvGmHrefOf(r) {
+    var c = mvGmCoords(r);
+    return c ? ("https://www.google.com/maps/search/?api=1&query=" + c.lat.toFixed(6) + "," + c.lng.toFixed(6)) : "";
+  }
+  function mvGmInfoLoading() {
+    var info = mvEl("mvGmInfo");
+    if (info) info.innerHTML = '<div class="mv-mi-load" role="status"><span class="deal-spin" aria-hidden="true"></span><span>단지 위치를 불러오는 중…</span></div>';
+  }
+  function mvGmInfoHtml(r) {
+    var geo = !!mvGmCoords(r);
+    var latest = r.latest || 0;
+    var band = r.band || "";
+    var py = pyeongTxt(band);
+    return '<h3 class="mv-gm-name" id="mvGmName">' + esc(r.name) + '</h3>' +
+      '<p class="mv-gm-loc">' + esc(r.g + " " + r.d) + ' · ' + esc(r.dong) + (geo ? ' · 지도 핀' : ' · 좌표 미등록') + '</p>' +
+      '<div class="mv-gm-meta">' +
+        '<span class="mv-gm-price">' + (latest ? esc(wonLabel(latest)) : "—") + '</span>' +
+        '<span class="mv-gm-date">' + (r.last ? esc(dateDots(r.last)) + ' 계약' : '최근 거래 없음') + '</span>' +
+        '<span class="mv-gm-band">전용 ' + esc(band) + '㎡' + (py ? ' (' + py + ')' : '') + ' 최근 실거래가</span>' +
+      '</div>' +
+      '<div class="mv-gm-act">' +
+        '<button type="button" class="mv-gm-btn" id="mvGmDetail" data-gmdetail="1">상세 보기</button>' +
+        (geo
+          ? '<a class="mv-gm-btn mv-gm-btn--ghost" id="mvGmOpen" href="' + esc(mvGmHrefOf(r)) + '" target="_blank" rel="noopener noreferrer">지도 앱에서 열기 ↗</a>'
+          : '<span class="mv-gm-btn mv-gm-btn--ghost is-off" id="mvGmOpen" aria-disabled="true">지도 앱에서 열기</span>') +
+      '</div>';
+  }
+  function mvMiniPaintSel() {
+    var key = MV_MINI.selKey || "";
+    Array.prototype.forEach.call(document.querySelectorAll("#mvFallback [data-mikey]"), function (el) {
+      var on = !!key && el.getAttribute("data-mikey") === key;
+      el.classList.toggle("is-sel", on);
+      if (on) el.setAttribute("aria-current", "true"); else el.removeAttribute("aria-current");
+    });
+  }
+  /* 단지 선택 — iframe 은 그대로 두고 src·정보 바만 갱신 */
+  function mvMiniSelect(r, opts) {
+    if (!r) return;
+    opts = opts || {};
+    MV_MINI.sel = r;
+    MV_MINI.selKey = mvMiniKey(r);
+    MV_MINI.selName = r.name || "";
+    var c = mvGmCoords(r);
+    var stage = mvEl("mvGmStage"), frame = mvEl("mvGoogleMap"), info = mvEl("mvGmInfo");
+    if (stage) {
+      stage.classList.toggle("is-nogeo", !c);
+      stage.classList.add("has-map");
+    }
+    if (frame && c) {
+      var src = mvGmSrcOf(r);
+      if (frame.getAttribute("src") !== src) frame.setAttribute("src", src);
+    }
+    if (info) info.innerHTML = mvGmInfoHtml(r);
+    mvMiniPaintSel();
+    try { if (isMapState()) syncUrl(); } catch (e) {}
+    if (opts.scroll) {
+      var block = mvEl("mvGmBlock");
+      if (block && block.scrollIntoView) {
+        try { block.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e2) { block.scrollIntoView(); }
+      }
+    }
+  }
   function mvMiniRowHtml(r) {
     var band = r.band || "";
     var py = pyeongTxt(band);
     var latest = r.latest || 0;
-    return '<button type="button" class="mv-fb-row" role="listitem" data-mirow="' + r.i + '" aria-label="' + esc(r.name + (latest ? " " + wonLabel(latest) : "") + " 상세 보기") + '">' +
-      '<span class="mv-fb-name"><b>' + esc(r.name) + '</b><i>' + esc(r.dong) + '</i></span>' +
+    var geo = !!mvGmCoords(r);
+    return '<button type="button" class="mv-fb-row" role="listitem" data-mirow="' + r.i + '" data-mikey="' + esc(mvMiniKey(r)) + '"' +
+      (geo ? '' : ' data-nogeo="1"') + ' aria-label="' + esc(r.name + (latest ? " " + wonLabel(latest) : "") + (geo ? " — 지도에서 보기" : " — 좌표 미등록, 상세 보기에서 확인")) + '">' +
+      '<span class="mv-fb-name"><b>' + esc(r.name) + '</b><i>' + esc(r.dong) + '</i><span class="mv-mi-geo' + (geo ? '' : ' is-no') + '">' + (geo ? '📍 지도' : '좌표 미등록') + '</span></span>' +
       '<span class="mv-fb-meta">' + numComma(r.hh) + '세대 · 전용 ' + esc(band) + '㎡' + (py ? ' (' + py + ')' : '') + ' · 2026년 ' + numComma(r.total) + '건</span>' +
       '<span class="mv-fb-right"><span class="mv-fb-price">' + (latest ? esc(wonLabel(latest)) : "—") + '</span><em class="mv-mi-date">' + (r.last ? esc(dateDots(r.last)) + ' 계약' : '') + '</em></span>' +
     '</button>';
   }
   function mvMiniFallbackHtml() {
     var slug = MV.d.slug || "seoul/gangseo";
-    return '<div class="mv-fb-card mv-fb-card--mini">' +
-        '<span class="mv-fb-tag">🗺️ 지도 · 실거래 분석</span>' +
-        '<h2 class="mv-fb-title">앱에서는 외부 지도 타일을 불러올 수 없어요</h2>' +
-        '<p class="mv-fb-desc">대신 구·시별 단지 요약과 대표 ' + trades.length + '곳 실거래를 바로 볼 수 있어요. 가격 핀 지도와 전국 1,653곳 검색은 웹에서 그대로 쓸 수 있어요.</p>' +
-        '<a class="mv-fb-open" href="' + esc(MV_WEB_MAP_URL) + '" target="_blank" rel="noopener noreferrer">웹에서 전체 지도 열기 →</a>' +
+    return '<div class="mv-gm-block" id="mvGmBlock">' +
+        '<div class="mv-gm-head"><span class="mv-fb-tag">🗺️ 지도 · 실거래 분석</span><span class="mv-gm-asof">선택한 단지 1곳 · 국토부 실거래 2026.12.18</span></div>' +
+        '<div class="mv-gm-stage" id="mvGmStage">' +
+          '<iframe id="mvGoogleMap" title="선택한 단지 위치 지도" style="width:100%;height:260px;border:0;border-radius:14px;"></iframe>' +
+          '<div class="mv-gm-load" id="mvGmLoad" role="status"><span class="deal-spin" aria-hidden="true"></span><span>지도를 준비하는 중…</span></div>' +
+          '<div class="mv-gm-nogeo" id="mvGmNoGeo" role="status">📍 좌표 미등록 — 상세 보기에서 확인</div>' +
+        '</div>' +
+        '<div class="mv-gm-info" id="mvGmInfo" aria-live="polite">' +
+          '<div class="mv-mi-load" role="status"><span class="deal-spin" aria-hidden="true"></span><span>단지 위치를 불러오는 중…</span></div>' +
+        '</div>' +
+        '<p class="mv-gm-guide">두 손가락으로 이동·확대 · 아래 단지를 누르면 지도가 이동해요 · 1,466개 전체 가격 핀은 웹에서 보기</p>' +
+        '<a class="mv-gm-web" href="' + esc(MV_WEB_MAP_URL) + '" target="_blank" rel="noopener noreferrer">웹에서 전체 지도 열기 →</a>' +
       '</div>' +
       '<div class="mv-fb-listhead"><strong>🏙️ 구·시 단지 요약</strong><span id="mvMiCount">불러오는 중…</span></div>' +
       '<div class="mv-mi-bar">' +
         '<label class="skip" for="mvMiGu">구·시 선택</label>' +
         '<select id="mvMiGu" class="mv-gu" aria-label="구·시 선택 (단지 요약)">' + mvMiniGuOptions(slug) + '</select>' +
       '</div>' +
-      '<div class="mv-mi-list" id="mvMiList" role="list" aria-label="선택한 구·시 단지 요약"></div>' +
       '<div class="mv-mi-search mv-searchrow">' +
         '<span class="mv-sic" aria-hidden="true">🔎</span>' +
         '<label class="skip" for="mvMiQ">아파트 검색</label>' +
         '<input id="mvMiQ" class="mv-search" type="search" autocomplete="off" inputmode="search" placeholder="아파트 이름·동 검색 (예: 염창동아3차, 잠실엘스)" aria-label="아파트 검색 (전국 단지 요약)" />' +
       '</div>' +
       '<div class="mv-mi-list mv-mi-results" id="mvMiResults" role="list" aria-label="아파트 검색 결과" hidden></div>' +
+      '<div class="mv-mi-list" id="mvMiList" role="list" aria-label="선택한 구·시 단지 요약"></div>' +
       '<div class="mv-fb-listhead"><strong>📊 대표 단지 ' + trades.length + '곳 기본 요약</strong><span>국토부 실거래 · 2026.12.18 기준 · 눌러서 상세</span></div>' +
       '<div class="mv-fb-list" role="list" aria-label="대표 단지 ' + trades.length + '곳 실거래 요약">' + mvFallbackRows59Html() + '</div>' +
       '<p class="mv-fb-note">※ 대표 ' + trades.length + '곳은 이 화면에 들어 있는 실거래예요. 다른 단지는 위 구·시 선택이나 검색으로 확인할 수 있어요.</p>';
@@ -21298,6 +21424,21 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
       box.innerHTML = rows.length
         ? rows.map(mvMiniRowHtml).join("")
         : '<div class="mv-mi-err" role="status">이 구·시에서 표시할 단지가 없어요.</div>';
+      if (!rows.length) return;
+      /* 기본 선택: 딥링크 단지 → 같은 이름 → 첫 번째 좌표 보유 단지 → 첫 단지 */
+      var wk = MV_MINI.wantKey || "", wn = tradeNormName(MV_MINI.wantName || "");
+      var pick = null;
+      if (wk) { for (var a = 0; a < rows.length; a++) if (mvMiniKey(rows[a]) === wk) { pick = rows[a]; break; } }
+      if (!pick && wn) {
+        for (var b = 0; b < rows.length; b++) {
+          if (tradeNormName(rows[b].name) === wn || tradeNormName(rows[b].csv) === wn) { pick = rows[b]; break; }
+        }
+      }
+      MV_MINI.wantKey = ""; MV_MINI.wantName = "";
+      if (!pick && wk) { mvMiniPaintSel(); return; }   /* 검색에서 고른 단지가 이 구 목록에 없으면 현재 선택 유지 */
+      if (!pick) { for (var c = 0; c < rows.length; c++) if (mvGmCoords(rows[c])) { pick = rows[c]; break; } }
+      if (!pick) pick = rows[0];
+      mvMiniSelect(pick, { scroll: false });
     }).catch(function () {
       if (seq !== MV_MINI.guSeq) return;
       box.removeAttribute("aria-busy");
@@ -21328,22 +21469,41 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
         return;
       }
       box.innerHTML = MV_MINI.results.map(mvMiniRowHtml).join("");
+      mvMiniPaintSel();
     }).catch(function () {
       if (seq !== MV_MINI.qSeq) return;
       box.innerHTML = '<div class="mv-mi-err" role="alert">⚠️ 검색 결과를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.</div>';
     });
   }
+  /* 목록·검색 결과 행 탭 → 그 단지로 지도 이동(iframe src 갱신) + 상단으로 스크롤 + 선택 강조 */
   function mvMiniOpenRow(el) {
     var i = parseInt(el.getAttribute("data-mirow"), 10);
     if (isNaN(i)) return;
     var list = el.closest("#mvMiResults") ? MV_MINI.results : MV_MINI.rows;
     var r = list[i];
     if (!r) return;
-    openAptDetail(r);
+    if (r.slug && r.slug !== MV.d.slug && mvMiniFindDist(r.slug)) {
+      /* 다른 구·시 단지를 골랐으면 구 선택도 함께 이동하고 목록을 다시 불러온다 */
+      MV.d.slug = r.slug;
+      var s = mvEl("mvMiGu"); if (s) s.value = r.slug;
+      MV_MINI.wantKey = mvMiniKey(r);
+      mvMiniSelect(r, { scroll: true });
+      mvMiniLoadGu(r.slug);
+      return;
+    }
+    mvMiniSelect(r, { scroll: true });
   }
   function mvMiniFallbackClick(e) {
     var t = e.target;
     if (!t || !t.closest) return;
+    var det = t.closest("[data-gmdetail]");
+    if (det) {
+      e.preventDefault();
+      if (MV_MINI.sel) openAptDetail(MV_MINI.sel);
+      return;
+    }
+    var op = t.closest("#mvGmOpen");
+    if (op) { if (op.getAttribute("aria-disabled") === "true") e.preventDefault(); return; }
     var row = t.closest("[data-mirow]");
     if (row) { e.preventDefault(); mvMiniOpenRow(row); return; }
     var fb = t.closest("[data-fbtrade]");
@@ -21353,7 +21513,9 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
     var t = e.target;
     if (t && t.id === "mvMiGu") {
       MV.d.slug = t.value;
-      syncUrl();
+      MV_MINI.wantKey = ""; MV_MINI.wantName = ""; MV_MINI.sel = null; MV_MINI.selKey = ""; MV_MINI.selName = "";
+      mvGmInfoLoading();
+      try { if (isMapState()) syncUrl(); } catch (e1) {}
       mvMiniLoadGu(t.value);
     }
   }
@@ -21365,6 +21527,20 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
       MV_MINI.timer = setTimeout(function () { mvMiniSearch(v); }, 220);
     }
   }
+  /* 딥링크 mname(단지명) → 전국 검색으로 그 단지가 속한 구·시 확인 */
+  function mvMiniResolveName(name, cb) {
+    hubFetchJson("api/apt-index?q=" + encodeURIComponent(name) + "&limit=12", "no-store").then(function (j) {
+      if (!j || j.ok === false) { cb(null); return; }
+      var rows = mvMiniRows(j.districts || [], j.rows || []);
+      var wn = tradeNormName(name);
+      var hit = null;
+      for (var i = 0; i < rows.length; i++) {
+        if (tradeNormName(rows[i].name) === wn || tradeNormName(rows[i].csv) === wn) { hit = rows[i]; break; }
+      }
+      if (!hit && rows.length) hit = rows[0];
+      cb(hit);
+    }).catch(function () { cb(null); });
+  }
   function mvMiniEnter() {
     var view = mvEl("mapView"), fb = mvEl("mvFallback");
     if (!view || !fb) return;
@@ -21375,10 +21551,11 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
       mvMsg("");
       if (!MV.paramRead) {
         MV.paramRead = true;
-        var want = "";
+        var want = "", dn = "";
         try {
           var sp = new URLSearchParams(location.search);
           var mgu = sp.get("mgu");
+          dn = String(sp.get("mname") || "").trim();
           if (mgu && mvMiniFindDist(mgu)) want = mgu;
         } catch (e2) {}
         if (!want && state.tGu !== "all") {
@@ -21388,6 +21565,7 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
         if (!want) want = mvMiniFindDist(MV.d.slug) ? MV.d.slug : "seoul/gangseo";
         if (!mvMiniFindDist(want)) want = (TRADE_DATA.districts[0] || {}).s || "seoul/gangseo";
         MV.d.slug = want;
+        MV_MINI.deepName = dn;
         syncUrl();
       }
       if (!mvMiniFindDist(MV.d.slug)) MV.d.slug = "seoul/gangseo";
@@ -21399,7 +21577,24 @@ HUB_DATA.tradeAliases = {"잠실엘스|잠실동":"t-jamsil-els","리센츠|잠�
         fb.addEventListener("input", mvMiniFallbackInput);
       }
       var sel = mvEl("mvMiGu"); if (sel) sel.value = MV.d.slug;
-      mvMiniLoadGu(MV.d.slug);
+      var dn2 = MV_MINI.deepName; MV_MINI.deepName = "";
+      if (dn2) {
+        MV_MINI.wantName = dn2;
+        mvMiniResolveName(dn2, function (hit) {
+          if (hit && hit.slug && mvMiniFindDist(hit.slug)) {
+            MV.d.slug = hit.slug;
+            MV_MINI.wantKey = mvMiniKey(hit);
+            MV_MINI.wantName = "";
+            var s2 = mvEl("mvMiGu"); if (s2) s2.value = hit.slug;
+            try { if (isMapState()) syncUrl(); } catch (e3) {}
+            mvMiniLoadGu(hit.slug);
+          } else {
+            mvMiniLoadGu(MV.d.slug);
+          }
+        });
+      } else {
+        mvMiniLoadGu(MV.d.slug);
+      }
     }
   }
 

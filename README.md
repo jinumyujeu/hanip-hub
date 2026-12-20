@@ -41,7 +41,8 @@
 | `GET /api/apt-index?gu=seoul/gangseo` · `?q=잠실엘스&limit=12` | 🗺️ 지도 탭의 구·시 단지 요약·검색용 경량 인덱스(`data/apt_index.json` 을 구/검색어로 필터). 구별 최대 약 25KB. |
 
 - 데이터 출처 우선순위: `/workspace/output/hanip-hub/data/...`(워크스페이스) → `https://jinumyujeu.github.io/hanip-hub/data/...`(공개 GitHub Pages fallback). 공개 부동산 JSON 만 읽고 개인 계정·파일은 접근하지 않습니다.
-- **🗺️ 미니앱 지도 탭(v11)**: 외부 지도 타일이 막히므로 간결한 제한 안내 + `구·시 선택` → 그 구의 단지 요약(최근 계약순, 누르면 단지 상세) + 아파트 검색(`api/apt-index?q=`) + `대표 단지 59곳 기본 요약`을 보여줍니다. 웹의 가격 핀 지도(1,466개)·전국 1,653곳 자동완성 검색은 그대로입니다.
+- **🗺️ 미니앱 지도 탭(v12)**: 피클 앱의 **네이티브 구글지도 `<iframe id="mvGoogleMap" src="embed/googlemap/{lat},{lng},{zoom}">`**(단지 핀 1개 · 높이 260px · 줌 16)를 상단에 띄웁니다. 지도 아래 정보 바에 선택 단지명 · 지역/동 · 최근 실거래가 · 계약일 + `상세 보기` + `지도 앱에서 열기`(`https://www.google.com/maps/search/?api=1&query={lat},{lng}`)가 있고, `두 손가락으로 이동·확대 · 아래 단지를 누르면 지도가 이동해요 · 1,466개 전체 가격 핀은 웹에서 보기` 안내와 `웹에서 전체 지도 열기 →` 링크가 이어집니다. 하단 `구·시 선택`(33곳) → 아파트 검색(`api/apt-index?q=`) → 단지 요약 목록에서 단지를 누르면 **iframe 은 그대로 둔 채 `src` 만 그 단지 좌표로 갱신**하고 상단으로 부드럽게 스크롤하며 선택 행을 강조합니다(좌표 없는 단지는 `📍 좌표 미등록 — 상세 보기에서 확인`). 기본 선택은 그 구·시의 첫 번째 좌표 보유 단지(최근 계약순)이고 `?mgu=…&mname=…` 딥링크로 지정할 수 있습니다. `대표 단지 59곳 기본 요약` 유지. 웹(일반 브라우저)의 MapLibre 가격 핀 지도(1,466개)·전국 1,653곳 자동완성 검색은 그대로이고 `embed/googlemap` 을 쓰지 않습니다.
+- **v11 지도 탭 문서**: 외부 지도 타일이 막혀 백엔드(`api/apt-index`)로 구·시 단지 요약·검색을 불러오는 구조는 그대로이며, v12에서 상단 지도만 피클 네이티브 iframe 으로 바뀌었습니다.
 - **🏢 단지별·🧾 개별 거래(v11)**: 미니앱에서도 모든 구·시 선택과 기간·세대수·가격대·평형·정렬 필터가 그대로 동작합니다(웹과 같은 렌더링 결과).
 
 ## 화면 전환 · URL 파라미터
@@ -55,6 +56,7 @@
   - `region` · `q` — 청약 지역 필터 / 검색어
   - 🧾 v4 실거래 보기 상태: `tview=deals|complex|map` (`map` = 🗺️ 지도 하위 탭) · `rsub=trades`(부동산·실거래 분석) · `tregion=서울|경기·인천` · `tgu=강서구` · `tperiod=ytd|m6|m3|m1|2026-04` · `tarea=59|84` · `tprice=under9|mid|over20` · `thouse=500|1000` · `tsort=...` — 실거래 탭에서 필터를 바꾸면 주소에 자동 반영되고, 새로고침·공유·폰 절전 후 복귀 때 같은 화면(같은 구·기간)으로 바로 돌아옵니다.
 - 🗺️ 지도(부동산 > 실거래 분석 하위 탭, v10): `?tab=realestate&rsub=trades&tview=map` · `mgu=seoul/gangseo`(지도 구·시 고정, 기본 강서구) — 예전 공유 주소 `?tab=map` · `?tab=realestate&rsub=map`도 자동으로 이 화면으로 연결되고 주소는 새 기본 주소로 정리됩니다. `지도` 하위 탭을 누르면 GA4 `hub_tab_view` `tab_name="map"`가 전송됩니다.
+- 🗺️ v12 미니앱 지도: `mname=화곡푸르지오` — 미니앱 지도 탭에서 고른 단지(단지명)를 주소에 반영합니다(`mgu` 와 함께 열면 그 단지가 기본 선택). 지도 앱 링크는 `https://www.google.com/maps/search/?api=1&query={lat},{lng}`.
 - ⚖️ v7 법·제도: `rsub=policy`(예: `?tab=realestate&rsub=policy`) · `pcat=buy|first|owner|rent|support` (`buy` = 무주택 매수) · `pstat=confirmed|scheduled|pending|rumor` · `pq=검색어` — 필터·검색이 주소에 자동 반영돼 새로고침·공유에도 유지됩니다.
 - 📺 v8 유튜버 시각 12: `rsub=youtube`(예: `?tab=realestate&rsub=youtube`, 별칭 `rsub=yt`) · `ys=bull|mixed|neutral|bear`(스탠스 필터) · `yk=키워드`(예: `yk=서울 하락` — 키워드 필터) — 필터 상태가 주소에 자동 반영돼 새로고침·공유에도 유지됩니다.
 - `?detail=h-seocho-lotte` — 해당 청약의 상세 요약을 바로 엽니다. 상세를 열면 `detail` 파라미터가 주소에 자동으로 붙고(공유용), 닫으면 빠집니다.
