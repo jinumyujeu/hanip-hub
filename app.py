@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-한입 생활·재테크 보드 — 피클 미니앱 백엔드 (v11)
+부동산 한입 — 서울 아파트 실거래·내집마련 계산기 : 피클 미니앱 백엔드 (v17)
 
 피클 미니앱 샌드박스에서는 페이지가 `data/*.json` 을 직접 fetch 할 수 없다.
 그래서 페이지가 부르는 백엔드가 공개 부동산 데이터(국토부 실거래·K-apt 단지 요약)를
@@ -13,7 +13,10 @@
                        v15: q 검색에 초성 일치(ㅈㅅㅇㅅ→잠실엘스)와 관련도 정렬 추가
 
 모든 응답은 192KB(하드 리밋) 이하, 평소 150KB 이내로 맞춘다.
-데이터 출처 우선순위: 로컬 데이터(워크스페이스) → 공개 GitHub Pages(원격 fallback).
+데이터 출처 우선순위 (v17 · 100% 오프라인):
+  ① HANIP_HUB_DATA 환경변수(로컬 확인용) → ② 같은 폴더 data/*.json (개발·저장소)
+  → ③ 오프라인 데이터 번들 `hanip-offline-data.js` (xz+base64 · 미니앱과 함께 배포).
+외부 인터넷 요청(requests)이나 워크스페이스 절대경로는 쓰지 않는다.
 """
 import datetime
 import json
@@ -23,65 +26,78 @@ from pathlib import Path
 
 from flask import Flask, Response, request
 
-try:
-    import requests
-except Exception:  # pragma: no cover
-    requests = None
-
 app = Flask(__name__)
 
 # ── 제한값 ────────────────────────────────────────────────────────────────
 HARD_LIMIT = 192 * 1024          # 백엔드 응답 하드 리밋 (백엔드 규격)
 SAFE_LIMIT = 150 * 1024          # 안전 목표 (초과 시 서버가 deals/rows 를 잘라 offset 안내)
 
-# ── 데이터 위치 (공개 실거래 JSON 전용) ─────────────────────────────────
-REMOTE_BASE = "https://jinumyujeu.github.io/hanip-hub/data"
+# ── 데이터 위치 (공개 실거래 JSON 전용 · 100% 오프라인) ──────────────────
 ASOF_DEFAULT = "2026-12-18"
 GU_RE = re.compile(r"^(seoul|gyeonggi|incheon)/[a-z0-9][a-z0-9-]{0,40}$")
+OFFLINE_BUNDLE_NAME = "hanip-offline-data.js"
+OFFLINE_BUNDLE_MARK = 'HANIP_OFFLINE_BUNDLE_V1 = "'
 
 _HERE = Path(__file__).resolve().parent
+_OFFLINE_CACHE = {"loaded": False, "data": None}
 
 
 def _data_roots():
-    """로컬 공개 데이터 후보 디렉터리 (앞에 있는 것 우선)."""
+    """로컬 JSON(data/*.json) 후보 디렉터리 — 개발 폴더·저장소 클론용.
+    미니앱(스토어·공유 사본)에는 data/*.json 이 실리지 않으므로 비어 있고,
+    그때는 같은 폴더의 오프라인 번들(hanip-offline-data.js)을 읽는다."""
     roots = []
     env = os.environ.get("HANIP_HUB_DATA")
     if env:
         roots.append(Path(env))
     roots.append(_HERE / "data")
-    roots.append(Path("/workspace/output/hanip-hub/data"))
     return roots
 
 
-def _cache_dir():
-    d = os.environ.get("DATA_DIR")
-    if not d:
-        return None
+def _load_offline_bundle():
+    """미니앱과 함께 배포되는 오프라인 데이터 번들(xz+base64)을 읽어 dict 로 돌려준다.
+    인터넷·워크스페이스 없이 동작하는 스토어 사본의 데이터 원본이다."""
+    if _OFFLINE_CACHE["loaded"]:
+        return _OFFLINE_CACHE["data"]
+    _OFFLINE_CACHE["loaded"] = True
+    data = None
     try:
-        p = Path(d) / "cache"
-        p.mkdir(parents=True, exist_ok=True)
-        return p
+        import base64
+        import lzma
+        candidates = [
+            _HERE / OFFLINE_BUNDLE_NAME,
+            _HERE / "assets" / OFFLINE_BUNDLE_NAME,
+            _HERE / "static" / OFFLINE_BUNDLE_NAME,
+        ]
+        for p in candidates:
+            try:
+                if not p.is_file():
+                    continue
+                txt = p.read_text(encoding="utf-8")
+                i = txt.find(OFFLINE_BUNDLE_MARK)
+                if i < 0:
+                    continue
+                b64 = txt[i + len(OFFLINE_BUNDLE_MARK):]
+                j = b64.find('"')
+                if j >= 0:
+                    b64 = b64[:j]
+                packed = lzma.decompress(base64.b64decode("".join(b64.split())))
+                obj = json.loads(packed.decode("utf-8"))
+                if isinstance(obj, dict):
+                    data = obj
+                    break
+            except Exception:
+                continue
     except Exception:
-        return None
-
-
-def _read_remote(relpath):
-    """공개 GitHub Pages 원격 fallback (requests). 실패하면 None."""
-    if requests is None:
-        return None
-    url = REMOTE_BASE + "/" + relpath.lstrip("/")
-    try:
-        r = requests.get(url, timeout=4.0)
-        if r.status_code != 200:
-            return None
-        return json.loads(r.content.decode("utf-8"))
-    except Exception:
-        return None
+        data = None
+    _OFFLINE_CACHE["data"] = data
+    return data
 
 
 def _read_json(relpath, max_age_sec=3600):
-    """공개 데이터 JSON 읽기 — 로컬 우선, 없으면 원격 fallback(짧게 캐시)."""
-    relpath = relpath.lstrip("/")
+    """공개 데이터 JSON 읽기 — ① 로컬 data/ (개발·저장소) → ② 오프라인 번들(.js).
+    외부 네트워크 요청은 하지 않는다(미니앱 스토어 사본은 인터넷 차단)."""
+    relpath = relpath.lstrip("/").replace("\\", "/")
     for root in _data_roots():
         try:
             p = root / relpath
@@ -89,25 +105,12 @@ def _read_json(relpath, max_age_sec=3600):
                 return json.loads(p.read_text(encoding="utf-8"))
         except Exception:
             continue
-    # 원격 fallback — DATA_DIR 이 있으면 1시간 캐시
-    cdir = _cache_dir()
-    cp = None
-    if cdir is not None:
-        cp = cdir / (relpath.replace("/", "_") + ".json")
-        try:
-            if cp.is_file() and (datetime.datetime.now().timestamp() - cp.stat().st_mtime) < max_age_sec:
-                return json.loads(cp.read_text(encoding="utf-8"))
-        except Exception:
-            cp = None
-    data = _read_remote(relpath)
-    if data is not None and cp is not None:
-        try:
-            tmp = cp.with_suffix(".tmp")
-            tmp.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-            tmp.replace(cp)
-        except Exception:
-            pass
-    return data
+    bundle = _load_offline_bundle()
+    if isinstance(bundle, dict):
+        v = bundle.get(relpath)
+        if v is not None:
+            return v
+    return None
 
 
 # ── 응답 헬퍼 ────────────────────────────────────────────────────────────
