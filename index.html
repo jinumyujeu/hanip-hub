@@ -29,7 +29,7 @@
   <meta property="og:site_name" content="부동산 한입" />
   <meta property="og:locale" content="ko_KR" />
   <meta property="og:title" content="부동산 한입 — 서울 아파트 실거래·내집마련 계산기" />
-  <meta property="og:description" content="2026.12.21 기준 수도권 청약 5곳(서울 우선·지역별 필터), 마감 임박 무료 이벤트 10건, 부동산·살림 계산기 2종, 이사·생활 특가 링크를 한 페이지에." />
+  <meta property="og:description" content="2026.12.21 기준 수도권 청약 5곳(서울 우선·지역별 필터), 무료 이벤트 17건, 2단지 1:1 비교 계산기·부동산·살림 계산기, 이사·생활 특가 링크를 한 페이지에." />
   <meta property="og:url" content="https://jinumyujeu.github.io/hanip-hub/" />
   <meta property="og:image" content="https://jinumyujeu.github.io/hanip-hub/og-cover.png?v=2" />
   <meta property="og:image:width" content="1200" />
@@ -51,7 +51,7 @@
     "description": "서울·수도권 청약 일정, 마감 임박 무료 이벤트, 부동산·살림 계산기, 이사·생활 특가를 매주 갱신해 정리하는 주간 정보 보드",
     "url": "https://jinumyujeu.github.io/hanip-hub/",
     "inLanguage": "ko-KR",
-    "dateModified": "2026-12-21T01:10:00+09:00",
+    "dateModified": "2026-12-21T21:50:00+09:00",
     "publisher": {
       "@type": "Organization",
       "name": "부동산 한입",
@@ -2170,6 +2170,114 @@
 
     body[data-view="tile"] main > .hero{display:none}
 
+    /* ---------- ⚖️ v17: 계산 모드 전환(1채/2단지 비교) · 2단지 1:1 비교 계산기 · 비교 담기 바 ---------- */
+    #tradeCalc .tc-mode-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:5px;margin:14px 0 0;box-shadow:var(--shadow)}
+    #tradeCalc .tc-mode-tab{border-radius:10px;min-height:44px;padding:11px 6px;font-size:13.5px;font-weight:800;color:var(--ink-3);display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;transition:background .16s,color .16s}
+    #tradeCalc .tc-mode-tab .ic{font-size:14px;line-height:1}
+    #tradeCalc .tc-mode-tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+    #tradeCalc.tc-compare .tc-step1,
+    #tradeCalc.tc-compare .tc-tabs,
+    #tradeCalc.tc-compare #tc-panel-loan,
+    #tradeCalc.tc-compare #tc-panel-cost,
+    #tradeCalc.tc-compare .tc-presets,
+    #tradeCalc.tc-compare #tc-cond,
+    #tradeCalc.tc-compare .tc-check-card,
+    #tradeCalc.tc-compare .tc-guide{display:none!important}
+    #tradeCalc .tc-panel-compare{padding-top:16px}
+    #tradeCalc .tcc-shared{margin-bottom:12px}
+    #tradeCalc .tcc-shared .tc-field{padding:11px 0}
+    #tradeCalc .tcc-shared .tc-field:last-child{border-bottom:0}
+    #tradeCalc .tcc-shared .tc-inp{flex:1 1 auto;min-width:0}
+    #tradeCalc .tcc-shared .tc-inp .tc-u{white-space:nowrap;flex:0 0 auto}
+    #tradeCalc .tcc-shared .tc-inp input{flex:1 1 0;width:auto}
+    #tradeCalc .tcc-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+    #tradeCalc .tcc-pill{border:1px solid var(--line-2);background:var(--surface-2);border-radius:999px;min-height:36px;padding:8px 13px;font-family:var(--f-num);font-size:12px;font-weight:700;color:var(--ink-2);transition:border-color .16s,color .16s,background .16s}
+    #tradeCalc .tcc-pill[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:rgba(185,138,38,.14)}
+    #tradeCalc .tcc-ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+    #tradeCalc .tcc-ab-card{background:var(--surface);border:1px solid var(--line-2);border-radius:14px;padding:12px 11px;min-width:0}
+    #tradeCalc .tcc-ab-tag{display:inline-flex;align-items:center;font-family:var(--f-num);font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--accent);border:1px solid var(--line);border-radius:999px;padding:3px 8px;background:rgba(185,138,38,.09)}
+    #tradeCalc .tcc-ab-card label{display:block;font-size:11px;color:var(--ink-3);font-weight:600;margin:9px 0 4px}
+    #tradeCalc .tcc-ab-card > input, #tradeCalc .tcc-ab-card .tcc-ab-price{width:100%;min-width:0;min-height:44px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface-2);color:var(--ink);padding:10px 10px;font-family:var(--f-body);font-size:14px;font-weight:500;-webkit-appearance:none;appearance:none}
+    #tradeCalc .tcc-ab-card .tcc-ab-price{font-family:var(--f-num);font-size:16px;text-align:right;padding-right:36px}
+    #tradeCalc .tcc-ab-card input:focus{border-color:var(--accent);outline:none}
+    #tradeCalc .tcc-ab-card input::placeholder{color:var(--ink-3);opacity:.75}
+    #tradeCalc .tcc-ab-unit{position:relative}
+    #tradeCalc .tcc-ab-unit .tc-u{position:absolute;right:9px;top:50%;transform:translateY(-50%);font-family:var(--f-num);font-size:10.5px;color:var(--ink-3);pointer-events:none}
+    #tradeCalc .tcc-ab-won{font-family:var(--f-num);font-size:11.5px;color:var(--accent);margin-top:6px;min-height:17px;line-height:1.4;word-break:keep-all}
+    #tradeCalc .tcc-ab-won.off{color:var(--ink-3)}
+    #tradeCalc .tcc-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+    #tradeCalc .tcc-acts .tcc-copy{grid-column:1/-1}
+    #tradeCalc .tcc-btn{border:1px solid var(--line-2);background:var(--surface);border-radius:11px;min-height:44px;padding:11px 6px;font-size:12.5px;font-weight:800;color:var(--ink-2);white-space:nowrap;transition:transform .12s,border-color .16s,color .16s}
+    #tradeCalc .tcc-btn:active{transform:scale(.97)}
+    #tradeCalc .tcc-btn.tcc-primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+    #tradeCalc .tcc-note{font-size:11px;color:var(--ink-3);margin-top:8px;line-height:1.55}
+    #tradeCalc .tcc-banner{margin:12px -18px 0;padding:13px 18px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,rgba(232,184,87,.16),rgba(232,184,87,.03))}
+    #tradeCalc .tcc-banner .bt{font-family:var(--f-num);font-size:10px;letter-spacing:.1em;color:var(--accent);margin-bottom:4px}
+    #tradeCalc .tcc-banner .bh{font-size:14.5px;font-weight:700;color:var(--ink);line-height:1.5;word-break:keep-all}
+    #tradeCalc .tcc-banner .bh b{color:var(--accent)}
+    #tradeCalc .tcc-banner .bs{font-size:11.5px;color:var(--ink-2);margin-top:5px;line-height:1.55;word-break:keep-all}
+    #tradeCalc .tcc-head, #tradeCalc .tcc-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.9fr);gap:7px;align-items:start}
+    #tradeCalc .tcc-head{padding:10px 0 7px;border-bottom:1px solid var(--line)}
+    #tradeCalc .tcc-head .h-th{font-family:var(--f-num);font-size:10px;letter-spacing:.03em;color:var(--ink-3);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+    #tradeCalc .tcc-head .h-th.a{color:var(--accent)}
+    #tradeCalc .tcc-table{list-style:none;padding:0;margin:0}
+    #tradeCalc .tcc-row{padding:10px 0;border-bottom:1px dashed var(--line-2)}
+    #tradeCalc .tcc-row:last-child{border-bottom:0}
+    #tradeCalc .tcc-row .r-label{grid-column:1/-1;font-size:10.5px;color:var(--ink-3);font-weight:600;margin-bottom:1px;letter-spacing:-.01em}
+    #tradeCalc .tcc-row .r-label b{color:var(--ink-2);font-weight:600}
+    #tradeCalc .tcc-row .v{font-family:var(--f-num);font-size:12.5px;font-weight:600;color:var(--ink);text-align:right;min-width:0;line-height:1.35;word-break:keep-all}
+    #tradeCalc .tcc-row .v small{display:block;font-family:var(--f-body);font-size:10px;font-weight:500;color:var(--ink-3);margin-top:2px;line-height:1.45;word-break:keep-all}
+    #tradeCalc .tcc-row .v.diff{color:var(--accent)}
+    #tradeCalc .tcc-row.key{background:linear-gradient(90deg,rgba(232,184,87,.12),rgba(232,184,87,.02));border-bottom-color:var(--line)}
+    #tradeCalc .tcc-row.key .r-label b{color:var(--accent);font-size:11px}
+    #tradeCalc .tcc-row.key .v.diff{font-weight:700}
+    #tradeCalc .tcc-badge{display:inline-block;margin-top:3px;padding:2px 6px;border-radius:999px;font-family:var(--f-num);font-size:9.5px;font-weight:700;line-height:1.4}
+    #tradeCalc .tcc-badge.ok{color:var(--good);background:rgba(111,211,180,.10);border:1px solid rgba(111,211,180,.35)}
+    #tradeCalc .tcc-badge.ng{color:var(--accent);background:rgba(232,184,87,.10);border:1px solid var(--line)}
+    @media (min-width:880px){
+      #tradeCalc .tc-panel-compare{padding-top:22px}
+      #tradeCalc .tcc-row .v{font-size:13px}
+    }
+    /* ⚖️ v17: 비교 담기 버튼 + 화면 하단 비교 담기 바 */
+    .cta-cmp{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:40px;padding:8px 13px;border-radius:9px;font-family:inherit;font-size:13px;font-weight:800;letter-spacing:-.01em;color:#0b3a5c;background:linear-gradient(180deg,#ecf5fc,#dcecf8);border:1px solid #9dc3df;cursor:pointer;transition:background .15s,border-color .15s}
+    .cta-cmp:hover{background:#cfe4f5;border-color:#6ba3c8}
+    .deal-row .dr-cmp-btn{display:inline-flex;align-items:center;gap:2px;min-height:30px;padding:6px 8px;border-radius:8px;border:1px solid #9dc3df;background:#eef6fc;color:#0b3a5c;font:inherit;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
+    .deal-row .dr-cmp-btn:hover{background:#dcecf8}
+    .apt-cmp{flex:0 0 auto;min-height:40px;padding:8px 9px;border-radius:10px;border:1px solid #9dc3df;background:#eef6fc;color:#0b3a5c;font:inherit;font-size:12.4px;font-weight:800;cursor:pointer;white-space:nowrap}
+    .apt-cmp:hover{background:#dcecf8}
+    .mv-card-btn--cmp{margin-top:6px;background:linear-gradient(180deg,#ecf5fc,#dcecf8);color:#0b3a5c;box-shadow:0 4px 12px rgba(11,58,92,.16)}
+    .as-btn--cmp{border-color:#9dc3df;background:#eef6fc;color:#0b3a5c}
+    .as-btn--cmp:hover{background:#dcecf8}
+    .af-btn--cmp{flex:0 0 auto;border-color:#9dc3df;background:#eef6fc;color:#0b3a5c}
+    .dt-btn--cmp{background:#0b3a5c}
+    .dt-btn--cmp:hover{background:#0b2a46}
+    .cmp-tray{position:fixed;left:0;right:0;bottom:0;z-index:78;padding:8px 10px calc(8px + env(safe-area-inset-bottom));pointer-events:none}
+    .cmp-tray[hidden]{display:none}
+    body.dt-open .cmp-tray{display:none}
+    body.has-cmp-tray{padding-bottom:74px}
+    .cmp-tray-in{pointer-events:auto;max-width:600px;margin:0 auto;display:flex;align-items:center;gap:6px;background:linear-gradient(120deg,#0b1f3a,#12355a);border:1px solid rgba(216,192,120,.5);border-radius:16px;box-shadow:0 14px 34px -12px rgba(6,16,32,.6);padding:7px 7px 7px 10px}
+    .cmp-tray-k{flex:none;font-size:12px;font-weight:800;color:#d8c078;letter-spacing:-.01em}
+    .cmp-tray-slots{display:flex;align-items:center;gap:5px;flex:1 1 auto;min-width:0;overflow:hidden}
+    .cmp-slot{flex:0 1 auto;display:inline-flex;align-items:center;gap:4px;max-width:148px;min-width:48px;min-height:40px;padding:6px 10px;border-radius:999px;font-size:11.5px;font-weight:800;white-space:nowrap;cursor:pointer;border:0}
+    .cmp-slot .cmp-slot-k{flex:none;font-family:var(--f-num);font-size:10px;font-weight:800;opacity:.75}
+    .cmp-slot .cmp-slot-n{min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
+    .cmp-go-short{display:none}
+    .cmp-slot .cmp-slot-x{flex:none;font-size:10px;opacity:.7;margin-left:1px}
+    .cmp-slot.is-a{background:#d8c078;color:#0b1f3a}
+    .cmp-slot.is-b{background:#f7f3e7;color:#0b1f3a}
+    .cmp-slot--empty{background:transparent;color:#cbd5e1;border:1px dashed rgba(255,255,255,.38);cursor:default}
+    .cmp-tray-go{flex:none;min-height:40px;padding:8px 12px;border:0;border-radius:999px;background:#c2562c;color:#fff;font-size:12.5px;font-weight:800;white-space:nowrap;cursor:pointer}
+    .cmp-tray-go:active{transform:scale(.97)}
+    .cmp-tray-x{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:#cbd5e1;font-size:13px;font-weight:800;cursor:pointer}
+    .cmp-toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translate(-50%,6px);z-index:92;max-width:calc(100vw - 32px);padding:9px 14px;border-radius:999px;background:rgba(11,17,32,.92);color:#fbf7ec;font-size:12.5px;font-weight:700;line-height:1.4;text-align:center;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
+    .cmp-toast.on{opacity:1;transform:translate(-50%,0)}
+    @media (max-width:430px){
+      .cmp-tray-k{display:none}
+      .cmp-go-full{display:none}
+      .cmp-go-short{display:inline}
+      .cmp-tray-in{padding:6px 6px 6px 8px;gap:5px}
+      .cmp-tray-go{padding:8px 11px}
+    }
   </style>
 </head>
 <body>
@@ -2578,6 +2686,12 @@
     </div>
   </header>
 
+  <!-- ================= ⚖️ v17: 계산 모드 전환 (1채 계산 / 2단지 1:1 비교) ================= -->
+  <div class="tc-mode-tabs" role="tablist" aria-label="계산 모드 선택">
+    <button class="tc-mode-tab" role="tab" type="button" id="tc-mode-single" aria-selected="true" aria-controls="tc-panel-loan tc-panel-cost" data-mode="single"><span class="ic" aria-hidden="true">🧮</span>1채 계산</button>
+    <button class="tc-mode-tab" role="tab" type="button" id="tc-mode-compare" aria-selected="false" aria-controls="tc-panel-compare" data-mode="compare"><span class="ic" aria-hidden="true">⚖️</span>2단지 1:1 비교</button>
+  </div>
+
   <!-- ===== [AD SLOT A] 카카오 애드핏 320×50 (모바일 상단) =====
        배포 시: 아래 광고 자리 <div class="tc-ad"> 를 지우고, 애드핏 관리자에서 만든
        320×50 단위 코드(ins 태그 + ba.min.js 스크립트 한 줄)를 그 자리에 붙여넣으세요.
@@ -2587,6 +2701,128 @@
   <div class="tc-ad" data-h="50" role="complementary" aria-label="광고 자리">
     <b>광고 자리 A · 320×50</b>카카오 애드핏 상단 배너 (코드 주석 참고)
   </div>
+
+
+  <!-- ================= ⚖️ v17: 2단지 1:1 비교 계산기 (hanip-calc 49fb4b0과 동일한 계산 로직) ================= -->
+  <section class="tc-panel-compare" id="tc-panel-compare" role="region" aria-label="2단지 1:1 비교 계산" hidden>
+    <div class="tc-grid2">
+      <div class="tc-col-inputs">
+        <div class="tc-card tcc-shared">
+          <div class="tc-card-h"><h2>공통 조건</h2><span class="tc-tag">A · B 동일 적용</span></div>
+
+          <div class="tc-field">
+            <div class="tc-f-top">
+              <label for="tc-cmp-cash">보유 현금</label>
+              <span class="tc-inp tc-w-in"><input id="tc-cmp-cash" type="text" inputmode="numeric" autocomplete="off" value="40,000"><span class="tc-u">만원</span></span>
+            </div>
+            <div class="tcc-pills" role="group" aria-label="보유 현금 빠른 선택">
+              <button class="tcc-pill" type="button" data-c-pill="cash" data-v="20000" aria-pressed="false">2억</button>
+              <button class="tcc-pill" type="button" data-c-pill="cash" data-v="30000" aria-pressed="false">3억</button>
+              <button class="tcc-pill" type="button" data-c-pill="cash" data-v="40000" aria-pressed="true">4억</button>
+              <button class="tcc-pill" type="button" data-c-pill="cash" data-v="60000" aria-pressed="false">6억</button>
+              <button class="tcc-pill" type="button" data-c-pill="cash" data-v="80000" aria-pressed="false">8억</button>
+              <button class="tcc-pill" type="button" data-c-pill="cash" data-v="100000" aria-pressed="false">10억</button>
+            </div>
+            <p class="tc-hint" id="tc-cmp-cash-hint">4억원 · 두 단지의 필요 자기자본과 비교합니다</p>
+          </div>
+
+          <div class="tc-field">
+            <div class="tc-f-top">
+              <label for="tc-cmp-income">연소득 (연)</label>
+              <span class="tc-inp tc-w-in"><input id="tc-cmp-income" type="text" inputmode="numeric" autocomplete="off" value="8,000"><span class="tc-u">만원</span></span>
+            </div>
+            <div class="tcc-pills" role="group" aria-label="연소득 빠른 선택">
+              <button class="tcc-pill" type="button" data-c-pill="income" data-v="5000" aria-pressed="false">5천</button>
+              <button class="tcc-pill" type="button" data-c-pill="income" data-v="8000" aria-pressed="true">8천</button>
+              <button class="tcc-pill" type="button" data-c-pill="income" data-v="10000" aria-pressed="false">1억</button>
+              <button class="tcc-pill" type="button" data-c-pill="income" data-v="15000" aria-pressed="false">1.5억</button>
+              <button class="tcc-pill" type="button" data-c-pill="income" data-v="20000" aria-pressed="false">2억</button>
+            </div>
+            <p class="tc-hint" id="tc-cmp-income-hint">8,000만원 · DSR 40% 기준 최대 대출을 역산합니다</p>
+          </div>
+
+          <div class="tc-field">
+            <div class="tc-f-top">
+              <label for="tc-cmp-rate">금리 (연)</label>
+              <span class="tc-inp tc-w-sm"><input id="tc-cmp-rate" type="text" inputmode="decimal" autocomplete="off" value="4.5"><span class="tc-u">%</span></span>
+            </div>
+            <div class="tc-f-top" style="margin-top:10px">
+              <label for="tc-cmp-years">대출기간</label>
+              <span class="tc-slide-val" id="tc-cmp-years-val">30년</span>
+            </div>
+            <div class="tc-slide-row">
+              <input id="tc-cmp-years" type="range" min="10" max="40" step="1" value="30" aria-label="대출기간">
+            </div>
+          </div>
+
+          <div class="tc-field">
+            <label class="tc-check" for="tc-cmp-first">
+              <input type="checkbox" id="tc-cmp-first">
+              <span>생애최초 (두 단지 모두 적용 · LTV 70%, 12억 이하 취득세 감면)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="tcc-ab">
+          <div class="tcc-ab-card" id="tcc-ab-a">
+            <span class="tcc-ab-tag">A단지</span>
+            <label for="tc-cmp-name-a">단지명</label>
+            <input id="tc-cmp-name-a" type="text" autocomplete="off" maxlength="24" placeholder="예: 래미안위브">
+            <label for="tc-cmp-price-a">매매가</label>
+            <div class="tcc-ab-unit"><input id="tc-cmp-price-a" class="tcc-ab-price" type="text" inputmode="numeric" autocomplete="off" value=""><span class="tc-u">만원</span></div>
+            <div class="tcc-ab-won off" id="tc-cmp-won-a">매매가를 입력하세요</div>
+          </div>
+          <div class="tcc-ab-card" id="tcc-ab-b">
+            <span class="tcc-ab-tag">B단지</span>
+            <label for="tc-cmp-name-b">단지명</label>
+            <input id="tc-cmp-name-b" type="text" autocomplete="off" maxlength="24" placeholder="예: 전농SK">
+            <label for="tc-cmp-price-b">매매가</label>
+            <div class="tcc-ab-unit"><input id="tc-cmp-price-b" class="tcc-ab-price" type="text" inputmode="numeric" autocomplete="off" value=""><span class="tc-u">만원</span></div>
+            <div class="tcc-ab-won off" id="tc-cmp-won-b">매매가를 입력하세요</div>
+          </div>
+        </div>
+
+        <div class="tcc-acts">
+          <button class="tcc-btn" type="button" id="tc-cmp-swap">⇅ A/B 바꾸기</button>
+          <button class="tcc-btn" type="button" id="tc-cmp-reset">↺ 초기화</button>
+          <button class="tcc-btn tcc-primary tcc-copy" type="button" id="tc-cmp-copy">🔗 이 비교 링크 복사</button>
+        </div>
+        <p class="tcc-note">서울·조정대상지역 1주택 취득, 원리금균등, 스트레스 DSR 5년 주기형(+1.2%p) 기준. A·B 두 단지에 같은 조건을 적용합니다.</p>
+      </div>
+
+      <div class="tc-col-results">
+        <article class="tc-receipt" aria-label="2단지 1:1 비교 계산 결과">
+          <div class="tc-r-top">
+            <span class="tc-lbl">COMPARE · A vs B</span>
+            <span class="tc-dt">2026.12.16 기준</span>
+          </div>
+
+          <div class="tcc-banner" id="tc-cmp-banner" role="status" aria-live="polite">
+            <div class="bt">A vs B 한 줄 요약</div>
+            <div class="bh" id="tc-cmp-banner-h">두 단지 매매가를 입력하면 바로 비교합니다</div>
+            <div class="bs" id="tc-cmp-banner-s"></div>
+          </div>
+
+          <div class="tcc-head" aria-hidden="true">
+            <span class="h-th a" id="tc-cmp-h-a">A단지</span>
+            <span class="h-th" id="tc-cmp-h-b">B단지</span>
+            <span class="h-th">차이 (A−B)</span>
+          </div>
+          <ul class="tcc-table" id="tc-cmp-table"></ul>
+
+          <div class="tc-r-note" id="tc-cmp-note"></div>
+
+          <div class="tc-r-disc">
+            <b>※ 유의 사항</b>
+            본 계산기는 <strong>참고용 추정치</strong>이며, 실제 대출 한도·금리(신용도·방공제 MCI/MCG·우대금리·소득 인정 기준 등) 및 세금·등기 비용은 금융기관 심사 및 관할 지자체·세무 신고 시 차이가 발생할 수 있습니다. 실제 계약·대출 실행 전 반드시 해당 금융기관·세무사·법무사를 통해 최종 확인하시기 바라며, 본 서비스는 계산 결과에 따른 거래·투자 판단에 대해 법적 책임을 지지 않습니다.
+          </div>
+
+          <div class="tc-r-basis"><span>정책·세율 기준일 <b>2026.12.16</b></span><span>LTV·DSR·취득세·중개보수 동일 엔진</span></div>
+          <div class="tc-tear" aria-hidden="true"></div>
+        </article>
+      </div>
+    </div>
+  </section>
 
   <!-- ================= 🧮 v13: STEP 1 · 내 조건 입력 (최상단 필수 3종) ================= -->
   <section class="tc-step1" id="tc-step1" aria-labelledby="tc-step1-title">
@@ -3225,7 +3461,7 @@
               <tr><td>생애최초 주택구입 주담대 LTV</td><td>금융위원회</td><td>2025.6.28 시행<br>(2026.12.16 확인)</td><td class="tc-num">수도권·규제 70%<br>비수도권·비규제 80%</td><td>수도권·규제는 6개월 내 전입 의무</td></tr>
               <tr><td>수도권·규제지역 주택구입 목적 주담대 금액상한</td><td>금융위원회</td><td>2025.10.16 시행<br>(2026.12.16 확인)</td><td class="tc-num">15억 이하 6억<br>15~25억 4억<br>25억 초과 2억</td><td>LTV와 별개로 함께 적용</td></tr>
               <tr><td>생애최초 주택 취득세 감면</td><td>행정안전부<br>지특법 제36조의3</td><td>법률 제21738호<br>2026.6.2 시행<br>일몰 2028.12.31</td><td class="tc-num">12억 이하<br>200만원 한도<br>(소형·인구감소 300만)</td><td>2026.1.1부터 3개월 전입 요건 삭제<br>3년 내 매각·증여·임대 시 추징</td></tr>
-              <tr><td>2026년 지방세제 개편안(40세 미만 300만원)</td><td>행정안전부</td><td>국회 계류<br>(2026.12.3 확인)</td><td class="tc-num">미시행</td><td>통과 시 2027.1.1 취득분부터, 현 계산기 미반영</td></tr>
+              <tr><td>2026년 지방세제 개편안(40세 미만 300만원)</td><td>행정안전부</td><td>행안위 의결<br>(2026.12.21)</td><td class="tc-num">미시행</td><td>본회의 통과 시 2027.1.1 취득분부터, 현 계산기 미반영</td></tr>
               <tr><td>신생아 특례 디딤돌대출</td><td>국토교통부<br>주택도시기금</td><td>금리 2026.11.26 고시<br>(2026.12.16 확인)</td><td class="tc-num">9억 이하·85㎡ 이하<br>한도 4억<br>LTV 70%(생애최초 80%)<br>DTI 60%<br>금리 1.8~4.5%</td><td>소득 1.3억(맞벌이 2억)·순자산 5.11억<br>'25.6.27 이전 계약은 5억</td></tr>
               <tr><td>3단계 스트레스 DSR</td><td>금융위원회<br>공고 제2026-362호</td><td>2026.7.1~12.31</td><td class="tc-num">수도권 변동 +3.0%p<br>5년혼합 +2.4%p<br>5년주기 +1.2%p<br>지방 변동 +0.75%p</td><td>지방 2단계 유예, 2027년 값 미공표</td></tr>
               <tr><td>취득세 표준세율</td><td>지방세법 제11조</td><td>2026.7.1 시행</td><td class="tc-num">6억 이하 1%<br>6~9억 (가액/3억×2−3)%<br>9억 초과 3%</td><td>세율 소수 넷째 자리, 세액 10원 미만 절사</td></tr>
@@ -3745,6 +3981,20 @@
 <!-- 청약 상세 요약 모달/드로어 (JS가 내용을 채웁니다) -->
 <div class="dt-root" id="detailRoot" aria-hidden="true"></div>
 
+<!-- ⚖️ v17: 2단지 비교 담기 바 (1곳 이상 담으면 화면 하단에 표시) -->
+<div class="cmp-tray" id="cmpTray" hidden role="region" aria-label="2단지 1:1 비교 담기">
+  <div class="cmp-tray-in">
+    <span class="cmp-tray-k" aria-hidden="true">⚖️ 비교</span>
+    <div class="cmp-tray-slots">
+      <button type="button" class="cmp-slot cmp-slot--empty" id="cmpSlotA" data-cmp-slot="a" aria-label="A단지 비어 있음">A 선택 대기</button>
+      <button type="button" class="cmp-slot cmp-slot--empty" id="cmpSlotB" data-cmp-slot="b" aria-label="B단지 비어 있음">B 선택 대기</button>
+    </div>
+    <button type="button" class="cmp-tray-go" id="cmpTrayGo" aria-label="2단지 1:1 비교 열기"><span class="cmp-go-full">비교하기 →</span><span class="cmp-go-short">비교 →</span></button>
+    <button type="button" class="cmp-tray-x" id="cmpTrayClear" aria-label="비교 담기 비우기">✕</button>
+  </div>
+</div>
+<div class="cmp-toast" id="cmpToast" role="status" aria-live="polite"></div>
+
 <script>
 /* =========================================================================
    HUB_DATA — 이 객체 하나만 갱신하면 페이지 전체가 새 값으로 렌더링됩니다.
@@ -3770,7 +4020,7 @@
 const HUB_DATA = {
   asOf: "2026-12-21",
   updatedLabel: "2026.12.21",
-  updatedISO: "2026-12-21T01:10:00+09:00",
+  updatedISO: "2026-12-21T21:50:00+09:00",
   ftcDisclosure: "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
   categories: [
     { id: "all",     icon: "🗂️", label: "전체" },
@@ -4451,6 +4701,185 @@ const HUB_DATA = {
       ],
       "ctaLabel": "설문 참여하기",
       "ctaUrl": "https://form.naver.com/response/78Jo0sCkMwQ"
+    },
+    {
+      "id": "e-mpva-quiz",
+      "order": 17,
+      "category": "events",
+      "catLabel": "이벤트 · 국가보훈부",
+      "isNew": true,
+      "dday": {
+        "date": "2026-12-22T23:30:00+09:00",
+        "type": "deadline"
+      },
+      "title": "국가보훈부 보훈문화 종합 포털 12월 퀴즈 — 모바일 상품권 100명",
+      "meta": "국가보훈부 보훈문화 종합 포털 · 2026.12.7~12.22 23:30 · 발표 12.23 공지사항",
+      "summary": "12월 이달의 독립운동가·6·25전쟁영웅 자료를 읽고 초성 힌트 2문항의 정답을 네이버폼으로 제출합니다. 정답자 중 100명을 추첨해 모바일 상품권을 드립니다.",
+      "prize": "모바일 상품권 · 100명",
+      "chips": [
+        "네이버폼",
+        "초성 2문항",
+        "약 3분",
+        "발표 12.23"
+      ],
+      "ctaLabel": "퀴즈 참여하기",
+      "ctaUrl": "https://naver.me/GgUaxiw4",
+      "secondary": [
+        {
+          "label": "보훈문화 종합 포털 공지",
+          "url": "https://culture.mpva.go.kr/actv/cult/198"
+        }
+      ]
+    },
+    {
+      "id": "e-nfm-dongji",
+      "order": 18,
+      "category": "events",
+      "catLabel": "이벤트 · 국립민속박물관",
+      "isNew": true,
+      "dday": {
+        "date": "2026-12-22T23:59:00+09:00",
+        "type": "deadline"
+      },
+      "title": "국립민속박물관 동지 세시풍속 OX 퀴즈 — 팥죽 교환권 50명",
+      "meta": "국립민속박물관 · 2026.12.16~12.22 · 발표 12.23 개별 안내",
+      "summary": "동지 세시풍속 OX 3문항입니다. 공식 인스타그램(@tnfmk)을 팔로우하고 이벤트 게시물에 정답 댓글을 단 뒤, 팔로우·댓글 인증 화면을 캡처해 네이버폼으로 제출합니다.",
+      "prize": "팥죽 모바일 교환권 · 50명",
+      "chips": [
+        "인스타그램 팔로우·댓글",
+        "OX 3문항",
+        "약 3분",
+        "발표 12.23"
+      ],
+      "ctaLabel": "네이버폼에 인증 제출",
+      "ctaUrl": "https://naver.me/5DZTMwnR",
+      "secondary": [
+        {
+          "label": "국립민속박물관 공식 블로그",
+          "url": "https://m.blog.naver.com/tnfmk/224519096868"
+        }
+      ]
+    },
+    {
+      "id": "e-mafra-data",
+      "order": 19,
+      "category": "events",
+      "catLabel": "이벤트 · 농림축산식품부",
+      "isNew": true,
+      "dday": {
+        "date": "2026-12-24T23:59:00+09:00",
+        "type": "deadline"
+      },
+      "title": "농식품 공공데이터 활용 만족도·신규개방 수요조사 — 커피 5,000원 100명",
+      "meta": "농림축산식품부·농림수산식품교육문화정보원 · 2026.12.14~12.24 23:59 · 발표 12.31",
+      "summary": "농식품 공공데이터 이용 경험과 새로 개방했으면 하는 데이터를 묻는 설문입니다. 로그인 없이 구글폼으로 참여하며, 데이터를 써 본 적이 없어도 응답할 수 있습니다. 7개 분야 34문항·약 15분.",
+      "prize": "모바일 커피쿠폰 5,000원 · 100명",
+      "chips": [
+        "로그인 없음",
+        "구글폼",
+        "약 15분",
+        "당첨 100명"
+      ],
+      "ctaLabel": "설문 참여하기",
+      "ctaUrl": "https://forms.gle/XTnEtYx66NSn94hB6",
+      "secondary": [
+        {
+          "label": "농식품 공공데이터 포털 공지",
+          "url": "https://data.mafra.go.kr/bbs/notice/indexNoticeView.do?bbs_no=852"
+        }
+      ]
+    },
+    {
+      "id": "e-incheon-ur",
+      "order": 20,
+      "category": "events",
+      "catLabel": "이벤트 · 인천도시재생지원센터",
+      "isNew": true,
+      "dday": {
+        "date": "2026-12-26T23:59:00+09:00",
+        "type": "deadline"
+      },
+      "title": "인천 도시재생지원센터 홈페이지 만족도 조사 — 아메리카노 전원",
+      "meta": "인천광역시 도시재생지원센터 · 2026.12.12~12.26 · 발표 2027.1.4 개별 지급",
+      "summary": "홈페이지 이용 경험·만족도·개선 의견을 묻는 12문항 설문입니다. 응답자 전원에게 메가커피 아메리카노 기프티콘을 보내며(소진 시까지), 홈페이지를 이용한 적이 없어도 참여할 수 있습니다.",
+      "prize": "메가MGC커피 아메리카노 · 참여자 전원(소진 시까지)",
+      "chips": [
+        "로그인 없음",
+        "구글폼",
+        "12문항",
+        "전원 증정"
+      ],
+      "ctaLabel": "설문 참여하기",
+      "ctaUrl": "https://docs.google.com/forms/d/e/1FAIpQLSdzwkwUrIJh2NfisZKHkHhlDrXH4zSYcRmJUzfjItnSk8-xfQ/viewform"
+    },
+    {
+      "id": "e-gunpo-yf",
+      "order": 21,
+      "category": "events",
+      "catLabel": "이벤트 · 군포시청소년재단",
+      "isNew": true,
+      "dday": {
+        "date": "2026-12-27T23:59:00+09:00",
+        "type": "deadline"
+      },
+      "title": "군포시청소년재단 SNS 2차 만족도 조사 — 온누리상품권 1만원 30명",
+      "meta": "군포시청소년재단 · 2026.12.14~12.27 · 당첨자 재단 홈페이지·SNS 공지",
+      "summary": "재단의 온라인 소통채널(SNS) 운영 만족도와 2027년에 받고 싶은 소식을 묻는 설문입니다. 청소년·청년·학부모·시민 누구나 참여할 수 있고, 거주지 관내·관외 선택란이 있습니다.",
+      "prize": "모바일 온누리상품권 1만원 · 30명",
+      "chips": [
+        "로그인 없음",
+        "구글폼",
+        "약 5분",
+        "누구나 참여"
+      ],
+      "ctaLabel": "설문 참여하기",
+      "ctaUrl": "https://docs.google.com/forms/d/e/1FAIpQLSdD2wJFjaMRCBYGZ_iV0GRqnH9alv7943j5bpcsoavk7TjopQ/viewform"
+    },
+    {
+      "id": "e-visitgangwon",
+      "order": 22,
+      "category": "events",
+      "catLabel": "이벤트 · 비짓강원",
+      "isNew": true,
+      "dday": {
+        "date": "2026-12-27T23:59:00+09:00",
+        "type": "deadline"
+      },
+      "title": "비짓강원 SNS 만족도 설문조사 — 투썸 아메리카노 20명",
+      "meta": "강원관광재단 비짓강원 · 2026.12.15~12.27 · 발표 12.30",
+      "summary": "비짓강원 SNS 채널의 콘텐츠와 운영 만족도를 묻는 약 3분 설문입니다. 강원 여행 경험이 없어도 참여할 수 있습니다.",
+      "prize": "투썸플레이스 아메리카노 · 20명",
+      "chips": [
+        "네이버폼",
+        "약 3분",
+        "당첨 20명",
+        "발표 12.30"
+      ],
+      "ctaLabel": "설문 참여하기",
+      "ctaUrl": "https://form.naver.com/response/12Qs1ftPefJ"
+    },
+    {
+      "id": "e-ace-etf",
+      "order": 23,
+      "category": "events",
+      "catLabel": "이벤트 · ACE ETF",
+      "isNew": true,
+      "dday": {
+        "date": "2026-12-31T23:59:00+09:00",
+        "type": "deadline"
+      },
+      "title": "ACE 미국AI TOP6 Plus 초성 퀴즈 — 투썸 케이크·음료 100명",
+      "meta": "한국투자신탁운용 ACE ETF · 2026.12.8~12.31 · 발표 2027.1.7 ACE ETF 홈페이지",
+      "summary": "공지에 소개된 미국 AI 기업 초성 \"ㅇㅌㄹㅍ\"에 해당하는 기업명을 정답란에 적고 연락처를 제출하면 응모 완료입니다. 정답자 중 100명 추첨.",
+      "prize": "투썸 망고생 케이크 50명 + 애플망고주스R·아메리카노R 50명",
+      "chips": [
+        "초성 1문항",
+        "1분",
+        "당첨 100명",
+        "발표 2027.1.7"
+      ],
+      "ctaLabel": "퀴즈 참여하기",
+      "ctaUrl": "https://www.aceetf.co.kr/cs/notice/7544"
     },
 
     /* ===================== 🧮 계산기·생활 ===================== */
@@ -17547,7 +17976,7 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
       "cat": "first",
       "status": "pending",
       "title": "생애최초 취득세 확대안 — 40세 미만 300만·오피스텔 포함",
-      "summary": "40세 미만은 300만 원, 주거용 오피스텔도 감면 대상에 넣는 개정안이 국회 행안위 심사 중이에요. 통과하면 2027.1.1 이후 취득분부터(소급 없음).",
+      "summary": "40세 미만은 300만 원, 주거용 오피스텔도 감면 대상에 넣는 개정안이 12.21 국회 행안위를 통과했어요. 법사위·본회의를 거쳐 확정되면 2027.1.1 이후 취득분부터 적용됩니다(소급 없음).",
       "nums": [
         [
           "40세 미만",
@@ -17563,12 +17992,12 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
         ],
         [
           "상태",
-          "의안 2221925 · 행안위 심사 중 (12.22·12.29 본회의 예정 보도)"
+          "2026.12.21 행안위 의결 · 법사위·본회의 대기 (의안 2221925)"
         ]
       ],
       "target": "생애최초 구입자 (특히 40세 미만·오피스텔 구입자)",
-      "date": "미확정 (통과 시 2027.1.1 이후 납세의무 성립분)",
-      "source": "행안부 2026.8.26 지방세제 개편안 · 국회 의안 2221925 (2026.12.19 확인)",
+      "date": "행안위 의결 2026.12.21 · 미확정 (본회의 통과 시 2027.1.1 이후 납세의무 성립분)",
+      "source": "행안부 2026.8.26 지방세제 개편안 · 국회 의안 2221925 · 연합뉴스·뉴시스 2026.12.21 행안위 의결 (2026.12.21 확인)",
       "rel": [
         [
           "🧮 매매·DSR 계산기로 계산해 보기",
@@ -17870,12 +18299,12 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
         ],
         [
           "상태",
-          "의안 2221925 · 행안위 심사 중"
+          "2026.12.21 행안위 의결 · 법사위·본회의 대기 (의안 2221925)"
         ]
       ],
       "target": "1세대 1주택 보유자",
-      "date": "미확정 (통과 시 2027년 과세분부터)",
-      "source": "행안부 2026.8.26 지방세제 개편안 · 국회 의안 2221925 (2026.12.19 확인)"
+      "date": "행안위 의결 2026.12.21 · 미확정 (본회의 통과 시 2027년 과세분부터)",
+      "source": "행안부 2026.8.26 지방세제 개편안 · 국회 의안 2221925 · 이투데이 2026.12.21 행안위 의결 (2026.12.21 확인)"
     },
     {
       "id": "p-owner-redev",
@@ -19221,6 +19650,7 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
     if (rsub === "yt") to = ["realestate", "youtube"];
     if (rsub === "tile" || rsub === "tilemap") to = ["realestate", "trade"];
     if (rsub === "afford") to = ["realestate", "afford"];
+    if (!to && (sp.get("compare") || sp.get("price1") || sp.get("name1") || sp.get("price2") || sp.get("name2"))) to = ["calc", "trade-calc"];
     if (!to && (sp.get("price") || sp.get("name"))) to = ["calc", "trade-calc"];
     if (!to) to = ["home", ""];
     if (calc === "movein") to = ["calc", "movein"];
@@ -19343,6 +19773,7 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
     syncPackBanner();
     syncTradeAptSearch();
     syncMonthly();
+    try { syncCmpTray(); } catch (e) {}
   }
 
   /* 🛒 실전팩 v2 컴팩트 배너: 부동산 탭 목록 하단에서만 표시(검색 중·법·제도·유튜버·다른 탭은 숨김) */
@@ -19371,20 +19802,46 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
       sp.delete("view");
       if (!isMapState()) sp.delete("mname");
       if (!isTileState()) { sp.delete("tilegu"); sp.delete("tiledong"); sp.delete("tilesort"); }
-      if (state.pillar !== "calc") { sp.delete("price"); sp.delete("name"); sp.delete("area"); }
+      var CMP_URL_KEYS = ["compare", "name1", "price1", "name2", "price2", "cash", "income", "first_home", "rate", "years"];
+      if (state.pillar !== "calc") {
+        sp.delete("price"); sp.delete("name"); sp.delete("area");
+        CMP_URL_KEYS.forEach(function (k) { sp.delete(k); });
+      }
       sp.set("tab", state.pillar);
       if (state.pillar === "calc") {
         sp.set("calc", state.sub === "movein" ? "movein" : "trade");
         if (state.sub !== "movein") {
-          if (typeof window.__hubCalcParams === "function") {
-            try {
-              var cp = window.__hubCalcParams() || {};
-              if (cp.price) sp.set("price", String(cp.price)); else sp.delete("price");
-              if (cp.name) sp.set("name", String(cp.name)); else sp.delete("name");
-              if (cp.name && cp.area) sp.set("area", String(cp.area)); else sp.delete("area");
-            } catch (e0) {}
+          /* v17: 계산기 모드(1채/2단지 비교)에 맞춰 주소 파라미터를 맞춘다.
+             페이지 첫 로드 때는 tradecalc 스크립트가 아직 초기화 전(__hubCalcCompareActive 없음)이라
+             딥링크 파라미터를 건드리지 않고 그대로 둔다. */
+          var cmpApi = (typeof window.__hubCalcCompareActive === "function");
+          var cmpOn = false;
+          try { cmpOn = cmpApi && window.__hubCalcCompareActive(); } catch (e0) { cmpOn = false; }
+          if (cmpApi && cmpOn) {
+            var cq = {};
+            try { cq = window.__hubCalcCompareParams() || {}; } catch (e1) {}
+            sp.set("compare", "1");
+            sp.set("name1", String(cq.name1 || "")); sp.set("price1", String(cq.price1 || 0));
+            sp.set("name2", String(cq.name2 || "")); sp.set("price2", String(cq.price2 || 0));
+            sp.set("cash", String(cq.cash || 0)); sp.set("income", String(cq.income || 0));
+            sp.set("first_home", cq.first_home ? "1" : "0");
+            sp.set("rate", String(cq.rate)); sp.set("years", String(cq.years));
+            sp.delete("price"); sp.delete("name"); sp.delete("area");
+          } else {
+            if (cmpApi) CMP_URL_KEYS.forEach(function (k) { sp.delete(k); });
+            if (typeof window.__hubCalcParams === "function") {
+              try {
+                var cp = window.__hubCalcParams() || {};
+                if (cp.price) sp.set("price", String(cp.price)); else sp.delete("price");
+                if (cp.name) sp.set("name", String(cp.name)); else sp.delete("name");
+                if (cp.name && cp.area) sp.set("area", String(cp.area)); else sp.delete("area");
+              } catch (e2) {}
+            }
           }
-        } else { sp.delete("price"); sp.delete("name"); sp.delete("area"); }
+        } else {
+          sp.delete("price"); sp.delete("name"); sp.delete("area");
+          CMP_URL_KEYS.forEach(function (k) { sp.delete(k); });
+        }
       } else sp.delete("calc");
       if (isMapState()) {
         /* v10 기본 지도 주소: ?tab=realestate&rsub=trades&tview=map */
@@ -20260,6 +20717,7 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
       '<div class="card-foot">' +
         '<button type="button" class="cta-detail" data-detail="' + esc(t.id) + '" aria-label="' + esc(t.name) + ' 실거래 상세 보기">📋 실거래 상세 보기</button>' +
         calcGoBtnHtml(st.latest.price, t.name, t.area, "🧮 이 가격으로 계산기", "cta-calc") +
+        cmpAddBtnHtml(t.name, st.latest.price, "cta-cmp", "⚖️ 비교 담기") +
       '</div>' +
     '</article>';
   }
@@ -20497,7 +20955,8 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
         (r.dong ? '<span class="dr-dong">' + esc(r.dong) + '</span>' : '') + '</div>' +
       '<div class="dr-name">' + esc(dnm) + '</div>' +
       '<div class="dr-price">' + esc(wonLabel(r.price)) + '</div>' +
-      '<div class="dr-badges">' + badge + calcGoBtnHtml(r.price, dnm, r.area, "🧮 계산기", "dr-calc-btn") + '</div>' +
+      '<div class="dr-badges">' + badge + calcGoBtnHtml(r.price, dnm, r.area, "🧮 계산기", "dr-calc-btn") +
+        cmpAddBtnHtml(dnm, r.price, "dr-cmp-btn", "⚖️ 비교") + '</div>' +
     '</article>';
   }
 
@@ -20661,7 +21120,8 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
           (latest
             ? '<section class="dt-sec"><h4><span class="ic">🧮</span>계산기 연동</h4>' +
                 '<a class="dt-btn" href="' + esc(calcHref2) + '"' + calcGoAttrHtml(latest.price, disp, latest.area) + '>🧮 이 가격으로 계산기 열기 →</a>' +
-                '<p class="dt-note">최근 실거래가(' + esc(dateDots(latest.date)) + ' ' + latest.floor + '층 ' + esc(wonLabel(latest.price)) + ')와 단지명이 자동으로 들어가고, 입력해 둔 보유 현금·연봉은 그대로 유지됩니다.</p>' +
+                cmpAddBtnHtml(disp, latest.price, "dt-btn dt-btn--cmp", "⚖️ 이 단지 비교에 담기") +
+                '<p class="dt-note">최근 실거래가(' + esc(dateDots(latest.date)) + ' ' + latest.floor + '층 ' + esc(wonLabel(latest.price)) + ')와 단지명이 자동으로 들어가고, 입력해 둔 보유 현금·연봉은 그대로 유지됩니다. ⚖️ 비교 담기는 두 번째 단지를 고르면 1:1 비교가 바로 열려요.</p>' +
               '</section>'
             : "") +
           '<section class="dt-sec"><h4><span class="ic">🔗</span>출처 · 면책</h4>' +
@@ -21549,7 +22009,8 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
           '</section>' +
           '<section class="dt-sec"><h4><span class="ic">🧮</span>계산기 연동 · 위치 링크</h4>' +
             '<a class="dt-btn" href="' + esc(calcHref) + '"' + calcGoAttrHtml(latest.price, t.name, t.area) + '>🧮 이 가격으로 계산기 열기 →</a>' +
-            '<p class="dt-note">계산기에 이 실거래가(' + esc(wonLabel(latest.price)) + ')와 단지명이 자동으로 들어가고, 입력해 둔 보유 현금·연봉은 그대로 유지됩니다.</p>' +
+            cmpAddBtnHtml(t.name, latest.price, "dt-btn dt-btn--cmp", "⚖️ 이 단지 비교에 담기") +
+            '<p class="dt-note">계산기에 이 실거래가(' + esc(wonLabel(latest.price)) + ')와 단지명이 자동으로 들어가고, 입력해 둔 보유 현금·연봉은 그대로 유지됩니다. ⚖️ 비교 담기는 두 번째 단지를 고르면 1:1 비교가 바로 열려요.</p>' +
           '</section>' +
           '<section class="dt-sec"><h4><span class="ic">🔗</span>출처 · 면책</h4>' +
             '<p class="dt-legal"><strong>국토부 실거래가 등 공개 자료 기준이며 동·향·임대차 승계 등 개별 매물 조건은 포함되지 않습니다. 투자 판단의 최종 책임은 본인에게 있습니다.</strong></p>' +
@@ -22683,6 +23144,7 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
         '<div><span>중앙값</span><strong>' + esc(wonLabel(med)) + '</strong><em>2026년 ' + numComma(cnt) + '건</em></div>' +
       '</div>' +
       (latest ? '<button type="button" class="mv-card-btn mv-card-btn--calc" id="mvCalcBtn"' + calcGoAttrHtml(latest, r.name, band) + '>🧮 이 가격으로 계산기 →</button>' : '') +
+      (latest ? cmpAddBtnHtml(r.name, latest, "mv-card-btn mv-card-btn--cmp", "⚖️ 이 단지 비교에 담기") : '') +
       '<button type="button" class="mv-card-btn" id="mvDetailBtn">상세 거래 내역 보기 →</button>' +
       '<p class="mv-card-note">' + (noGeo
         ? '📍 이 단지는 지도 좌표가 아직 준비되지 않았어요. 대신 상세 거래 내역을 열었습니다.'
@@ -23344,6 +23806,7 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
       '<div class="apt-btns">' +
         '<button type="button" class="apt-btn" data-apt-detail="' + a.ci + '" aria-label="' + esc(a.disp + ' 상세 보기') + '">상세 보기</button>' +
         calcGoBtnHtml(a.latest.price, a.disp, a.latest.area, "🧮 이 가격으로 계산기", "apt-calc") +
+        cmpAddBtnHtml(a.disp, a.latest.price, "apt-cmp", "⚖️ 비교") +
       '</div></article>';
   }
   function tileStage3Html(gu, dong) {
@@ -23630,6 +24093,7 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
         '<div class="as-c-acts">' +
           '<button type="button" class="as-btn as-btn--detail" data-as-detail="1" aria-label="' + esc(nm + ' 상세 보기') + '">상세</button>' +
           calcGoBtnHtml(latest, nm, band, "🧮 계산기", "as-btn as-btn--calc", nm + " " + wonLabel(latest) + " 이 가격으로 계산기 열기") +
+          cmpAddBtnHtml(nm, latest, "as-btn as-btn--cmp", "⚖️ 비교", nm + " " + wonLabel(latest) + " 비교에 담기") +
         '</div>' +
       '</div>' +
       '<p class="as-c-meta">최근 실거래 ' + priceTxt + ' · ' + areaTxt + '</p>' +
@@ -24174,7 +24638,8 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
       '<p class="af-c-need">예상 필요 현금 <b>' + esc(wonLabel(Math.round(r.need))) + '</b> <span>· 대출 ' + esc(wonLabel(r.loan)) + ' · 취득세·부대비용 ' + esc(wonLabel(Math.round(r.acq))) + '</span></p>' +
       '<p class="af-c-st">' + stTxt + '</p>' +
       '<div class="af-c-btns"><button type="button" class="af-btn" data-af-detail="1" aria-label="' + esc(it.name + " 상세 보기") + '">상세</button>' +
-        calcGoBtnHtml(r.price, it.name, r.band, "🧮 이 가격으로 계산기", "af-btn af-btn--calc") + '</div>' +
+        calcGoBtnHtml(r.price, it.name, r.band, "🧮 이 가격으로 계산기", "af-btn af-btn--calc") +
+        cmpAddBtnHtml(it.name, r.price, "af-btn af-btn--cmp", "⚖️ 비교") + '</div>' +
       '</article>';
   }
   function afRender() {
@@ -24516,6 +24981,138 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
     });
     monApplyCollapsed();
   }
+
+  /* =====================================================================
+     ⚖️ v17: 2단지 1:1 비교 담기 바
+     · 단지별 · 개별 거래 · 지도 · 타일맵 · 실시간 검색 · 아파트 상세 모달의
+       [⚖️ 비교 담기] 버튼으로 최대 2곳을 담아 두고, 하단 바의 [비교하기 →]로
+       계산기 탭의 「2단지 1:1 비교」를 A/B·공통 조건까지 채워 바로 엽니다.
+     ===================================================================== */
+  var CMP = { q: [], toastT: null };
+  var CMP_KEY = "hanip.cmp.queue.v1";
+  function cmpLoad(){
+    try {
+      var raw = null;
+      try { raw = localStorage.getItem(CMP_KEY); } catch (e0) {}
+      var arr = raw ? JSON.parse(raw) : [];
+      if (Array.isArray(arr)) {
+        CMP.q = arr.filter(function (x) { return x && x.name && +x.price > 0; })
+          .slice(0, 2).map(function (x) { return { name: String(x.name).slice(0, 40), price: Math.round(+x.price) }; });
+      }
+    } catch (e) { CMP.q = []; }
+  }
+  function cmpSave(){ try { localStorage.setItem(CMP_KEY, JSON.stringify(CMP.q)); } catch (e) {} }
+  function cmpToast(msg){
+    var t = document.getElementById("cmpToast"); if (!t) return;
+    t.textContent = msg; t.classList.add("on");
+    if (CMP.toastT) clearTimeout(CMP.toastT);
+    CMP.toastT = setTimeout(function () { t.classList.remove("on"); }, 1900);
+  }
+  function cmpNormalize(name){ return String(name || "").replace(/\s+/g, "").toLowerCase(); }
+  function cmpSame(a, b){ return a && b && cmpNormalize(a.name) === cmpNormalize(b.name) && Math.round(+a.price) === Math.round(+b.price); }
+  function cmpIndex(name, price){
+    for (var i = 0; i < CMP.q.length; i++) if (cmpSame(CMP.q[i], { name: name, price: price })) return i;
+    return -1;
+  }
+  function cmpActiveOnCalc(){
+    try {
+      return state.pillar === "calc" && state.sub === "trade-calc" &&
+        typeof window.__hubCalcCompareActive === "function" && window.__hubCalcCompareActive();
+    } catch (e) { return false; }
+  }
+  function syncCmpTray(){
+    if (!CMP || !CMP.q) return;
+    var tray = document.getElementById("cmpTray");
+    if (!tray) return;
+    var show = CMP.q.length >= 1 && !cmpActiveOnCalc();
+    tray.hidden = !show;
+    document.body.classList.toggle("has-cmp-tray", show);
+    var sa = document.getElementById("cmpSlotA"), sb = document.getElementById("cmpSlotB");
+    function paintSlot(el, letter, item) {
+      if (!el) return;
+      if (item) {
+        el.className = "cmp-slot " + (letter === "A" ? "is-a" : "is-b");
+        el.innerHTML = '<span class="cmp-slot-k">' + letter + '</span><span class="cmp-slot-n">' + esc(item.name) +
+          '</span><span class="cmp-slot-x" aria-hidden="true">✕</span>';
+        el.setAttribute("aria-label", letter + " " + item.name + " " + wonLabel(item.price) + " 비교에서 빼기");
+      } else {
+        el.className = "cmp-slot cmp-slot--empty";
+        el.textContent = letter + " 선택 대기";
+        el.setAttribute("aria-label", letter + "단지 비어 있음");
+      }
+    }
+    paintSlot(sa, "A", CMP.q[0] || null);
+    paintSlot(sb, "B", CMP.q[1] || null);
+  }
+  function cmpAddItem(name, price, fromModal){
+    var nm = String(name || "").trim(), pr = Math.round(Number(price));
+    if (!nm || !(pr > 0)) return;
+    var ix = cmpIndex(nm, pr);
+    if (ix >= 0) {
+      CMP.q.splice(ix, 1);
+      cmpSave(); syncCmpTray();
+      cmpToast("⚖️ " + nm + " 비교에서 뺐어요");
+    } else {
+      if (CMP.q.length >= 2) CMP.q[1] = { name: nm, price: pr };
+      else CMP.q.push({ name: nm, price: pr });
+      cmpSave(); syncCmpTray();
+      cmpToast(CMP.q.length === 1 ? "⚖️ A단지에 담았어요 · 한 곳 더 골라 보세요"
+        : "⚖️ B단지에 담았어요 · 「비교 →」 버튼을 눌러요");
+    }
+    if (fromModal) { try { closeDetail(); } catch (e) {} syncCmpTray(); }
+  }
+  function cmpClear(){
+    CMP.q = []; cmpSave(); syncCmpTray();
+  }
+  function goToCompare(){
+    if (!CMP.q.length) return;
+    try { if (dtOpen) closeDetail(); } catch (e) {}
+    var a = CMP.q[0] || null, b = CMP.q[1] || null;
+    try { if (typeof window.__hubCalcCompareSet === "function") window.__hubCalcCompareSet(a, b); } catch (e) {}
+    setNav("calc", "trade-calc", { keepScroll: true });
+    try {
+      var nav = els.navWrap ? Math.round(els.navWrap.getBoundingClientRect().height) : 0;
+      var anchorEl = document.getElementById("tc-panel-compare") || els.tradeCalc;
+      var top = anchorEl ? Math.max(0, Math.round(anchorEl.getBoundingClientRect().top + (window.pageYOffset || 0) - nav - 6)) : 0;
+      if (window.scrollTo && typeof window.scrollTo === "function") window.scrollTo({ top: top, behavior: "smooth" });
+      else window.scrollTo(0, top);
+    } catch (e2) {}
+    syncCmpTray();
+  }
+  function cmpAddAttrHtml(name, price){
+    var p = Math.round(Number(price) || 0);
+    if (!(p > 0) || !name) return "";
+    return ' data-cmp-add="1" data-cmp-name="' + esc(String(name)) + '" data-cmp-price="' + esc(String(p)) + '"';
+  }
+  function cmpAddBtnHtml(name, price, cls, label, aria){
+    var p = Math.round(Number(price) || 0);
+    if (!(p > 0) || !name) return "";
+    return '<button type="button" class="' + (cls || "cta-cmp") + '"' + cmpAddAttrHtml(name, price) +
+      ' aria-label="' + esc(aria || (String(name) + " " + wonLabel(p) + " 2단지 비교에 담기")) + '">' + esc(label || "⚖️ 비교 담기") + '</button>';
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target; if (!t || !t.closest) return;
+    var el = t.closest("[data-cmp-add]");
+    if (el) {
+      e.preventDefault(); e.stopPropagation();
+      cmpAddItem(el.getAttribute("data-cmp-name"), el.getAttribute("data-cmp-price"), !!el.closest(".dt-root"));
+      return;
+    }
+    var slot = t.closest("[data-cmp-slot]");
+    if (slot) {
+      e.preventDefault();
+      var i = slot.getAttribute("data-cmp-slot") === "a" ? 0 : 1;
+      if (CMP.q[i]) { CMP.q.splice(i, 1); cmpSave(); syncCmpTray(); cmpToast("비교에서 뺐어요"); }
+      return;
+    }
+    if (t.closest("#cmpTrayGo")) { e.preventDefault(); goToCompare(); return; }
+    if (t.closest("#cmpTrayClear")) { e.preventDefault(); cmpClear(); cmpToast("비교 담기를 비웠어요"); return; }
+  }, true);
+  window.addEventListener("hubcalc:mode", function () { syncCmpTray(); });
+  window.addEventListener("storage", function (ev) { if (ev && ev.key === CMP_KEY) { cmpLoad(); syncCmpTray(); } });
+  cmpLoad();
+  syncCmpTray();
+
   afInit();
   monInit();
 
@@ -25496,6 +26093,8 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
   function applyParams(){
     var q = parseQuery(typeof location !== "undefined" ? location.search : "");
     var touched = {};
+    /* v17: 2단지 비교 딥링크(?compare=1&name1=…)면 1채 계산의 내 조건(S)은 그대로 둔다 */
+    if(hasCompareParam(q)) return { touched: touched, tab: (q.tab === "2" || q.tab === "cost") ? "cost" : null };
     var digits = function(v){ var d = String(v).replace(/[^\d]/g, ""); return d === "" ? null : +d; };
 
     var pv = digits(q.price);
@@ -26028,6 +26627,495 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
     return L.join("\n");
   }
 
+
+  /* =========================================================
+     ⚖️ v17: 2단지 1:1 비교 계산기
+     · hanip-calc(49fb4b0)과 같은 compareOne()·amortCalc()·영수증 로직을 그대로 사용
+     · 공통 조건(C)은 URL 파라미터 > 저장값(hanip.calc.cmp_*) 순으로 적용
+     ========================================================= */
+  var MODE = "single";
+  var C = {
+    cash: 40000, income: 8000, rate: 4.5, years: 30, firstHome: false,
+    nameA: "e편한세상염창", priceA: 175000, nameB: "영등포푸르지오", priceB: 157500
+  };
+
+  function restoreCompare(){
+    var v;
+    v = load("cmp_cash");   if(v !== null && v !== "" && +v >= 0 && +v <= 1000000) C.cash = +v;
+    v = load("cmp_income"); if(v !== null && v !== "" && +v >= 0 && +v <= 1000000) C.income = +v;
+    v = load("cmp_rate");   if(v !== null && v !== "" && +v >= 0 && +v <= 20) C.rate = Math.round(+v * 100) / 100;
+    v = load("cmp_years");  if(v !== null && +v >= 10 && +v <= 40) C.years = Math.round(+v);
+    v = load("cmp_first_home"); if(v === "0" || v === "1") C.firstHome = v === "1";
+    v = load("cmp_name_a"); if(v !== null) C.nameA = String(v).slice(0, 24);
+    v = load("cmp_price_a"); if(v !== null && v !== "" && +v >= 0 && +v <= 999999) C.priceA = +v;
+    v = load("cmp_name_b"); if(v !== null) C.nameB = String(v).slice(0, 24);
+    v = load("cmp_price_b"); if(v !== null && v !== "" && +v >= 0 && +v <= 999999) C.priceB = +v;
+  }
+
+  function hasCompareParam(q){
+    return q.compare === "1" || q.compare === "true" ||
+      q.price1 !== undefined || q.name1 !== undefined ||
+      q.price2 !== undefined || q.name2 !== undefined;
+  }
+  function applyCompareParams(q){
+    var digits = function(v){ var d = String(v).replace(/[^\d]/g, ""); return d === "" ? null : +d; };
+    var pv;
+    if(q.price1 !== undefined){ pv = digits(q.price1); if(pv !== null && pv > 0 && pv < 1000000) C.priceA = pv; }
+    else if(q.price !== undefined){ pv = digits(q.price); if(pv !== null && pv > 0 && pv < 1000000) C.priceA = pv; }
+    if(q.name1 !== undefined) C.nameA = String(q.name1).slice(0, 24);
+    else if(q.name && q.price1 === undefined) C.nameA = String(q.name).slice(0, 24);
+    if(q.price2 !== undefined){ pv = digits(q.price2); if(pv !== null && pv > 0 && pv < 1000000) C.priceB = pv; }
+    if(q.name2 !== undefined) C.nameB = String(q.name2).slice(0, 24);
+    var cv = digits(q.cash);   if(cv !== null && cv >= 0 && cv <= 1000000) C.cash = cv;
+    var iv = digits(q.income); if(iv !== null && iv >= 0 && iv <= 1000000) C.income = iv;
+    if(q.rate !== undefined && q.rate !== "" && !isNaN(+q.rate) && +q.rate >= 0 && +q.rate <= 20){
+      C.rate = Math.round(+q.rate * 100) / 100;
+    }
+    if(q.years !== undefined && +q.years >= 10 && +q.years <= 40) C.years = Math.round(+q.years);
+    if(q.first_home === "1" || q.first_home === "true") C.firstHome = true;
+    else if(q.first_home === "0" || q.first_home === "false") C.firstHome = false;
+  }
+
+  /* ---------- 2단지 1:1 비교: 계산·렌더·링크 ---------- */
+  function manShort(man){
+    man = Math.round(man);
+    if(man >= 10000){
+      var eok = Math.floor(man / 10000), rest = man - eok * 10000;
+      return rest === 0 ? eok + "억" : eok + "억\u00a0" + comma(rest) + "만";
+    }
+    return comma(man) + "만";
+  }
+  function sgn(won){
+    if(!won) return "0원";
+    return (won > 0 ? "+" : "−") + toMan(Math.abs(won));
+  }
+  function amortCalc(loanWon, rate, years){
+    var n = Math.round(years * 12), r = rate / 100 / 12;
+    var m = 0, totalInt = 0;
+    if(loanWon > 0 && n > 0){
+      m = r > 0 ? loanWon * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1) : loanWon / n;
+      totalInt = m * n - loanWon;
+    }
+    return {
+      monthly: m, totalInt: totalInt,
+      principalAvg: n > 0 ? loanWon / n : 0,
+      interestAvg: n > 0 ? totalInt / n : 0
+    };
+  }
+  /* 기존 CALC CORE(fundPlan·costCalc)를 그대로 써서 한 단지를 계산한다. priceMan: 만원 */
+  function compareOne(priceMan, c){
+    if(!(priceMan > 0)) return null;
+    var first = !!c.firstHome;
+    var cost = costCalc({ price: priceMan, houses: 1, over85: false, first: first, interior: 0 });
+    var f = fundPlan({
+      price: priceMan, cash: c.cash, houses: 1, over85: false,
+      firstHome: first, first: first, newborn: false,
+      region: "metro", years: c.years, rate: c.rate, method: "equal",
+      other: 0, income: c.income, couple: false, spouse: 0,
+      rateType: "cycle", interior: 0
+    });
+    var cashWon = c.cash * MAN;
+    var needLoanWon = Math.max(0, f.total - cashWon);
+    var loanWon = Math.min(f.loan * MAN, needLoanWon);
+    var am = amortCalc(loanWon, c.rate, c.years);
+    return {
+      price: priceMan * MAN, fee: f.fee, total: f.total, cost: cost,
+      maxLoan: f.loan, maxLoanWon: f.loan * MAN,
+      ltvMax: f.ltv.max, dsrMax: f.dsr.max, ltvCapBind: f.ltv.capBind, bind: f.bind,
+      loanWon: loanWon, needLoanWon: needLoanWon,
+      remain: f.remain, gap: cashWon - f.remain,
+      monthly: am.monthly, totalInt: am.totalInt,
+      principalAvg: am.principalAvg, interestAvg: am.interestAvg,
+      examRate: f.dsr.rate, stress: f.dsr.stress
+    };
+  }
+  function bindLabel(r){
+    if(!(r.maxLoan > 0)) return "대출 여력 없음";
+    if(r.bind === "dsr") return "DSR 한도 제한";
+    if(r.ltvCapBind) return "LTV·금액상한 제한";
+    return "LTV 한도 제한";
+  }
+  function cmpCell(main, sub){
+    return main + (sub ? "<small>" + sub + "</small>" : "");
+  }
+  function cmpRow(key, label, A, B, D, opt){
+    opt = opt || {};
+    return '<li class="tcc-row' + (opt.key ? ' key' : '') + '" data-row="' + key + '">' +
+      '<span class="r-label"><b>' + label + '</b></span>' +
+      '<span class="v" data-cell="a">' + A + '</span>' +
+      '<span class="v" data-cell="b">' + B + '</span>' +
+      '<span class="v diff" data-cell="d">' + D + '</span>' +
+      '</li>';
+  }
+  function cmpBadge(gap){
+    if(gap >= 0) return '<span class="tcc-badge ok">현금 여유 ' + toMan(gap) + '</span>';
+    return '<span class="tcc-badge ng">부족 ' + toMan(-gap) + '</span>';
+  }
+  function cmpFillRange(){
+    var el = $("cmp-years");
+    if(!el) return;
+    var min = +el.min, max = +el.max;
+    var pct = ((+el.value - min) / (max - min)) * 100;
+    el.style.setProperty("--fill", pct + "%");
+  }
+  function paintCompareInputs(){
+    $("cmp-cash").value = C.cash ? comma(C.cash) : "";
+    $("cmp-income").value = C.income ? comma(C.income) : "0";
+    $("cmp-rate").value = C.rate;
+    $("cmp-years").value = C.years;
+    $("cmp-first").checked = !!C.firstHome;
+    $("cmp-name-a").value = C.nameA;
+    $("cmp-name-b").value = C.nameB;
+    $("cmp-price-a").value = C.priceA ? comma(C.priceA) : "";
+    $("cmp-price-b").value = C.priceB ? comma(C.priceB) : "";
+    cmpFillRange();
+  }
+  function renderCompare(paint){
+    if(paint !== false) paintCompareInputs();
+    else cmpFillRange();
+    $("cmp-years-val").textContent = C.years + "년";
+    document.querySelectorAll("[data-c-pill]").forEach(function(btn){
+      var on = btn.dataset.cPill === "cash" ? +btn.dataset.v === +C.cash : +btn.dataset.v === +C.income;
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    $("cmp-cash-hint").textContent = (C.cash ? toMan(C.cash * MAN) : "0원") + " · 두 단지의 필요 자기자본과 비교합니다";
+    $("cmp-income-hint").textContent = C.income > 0
+      ? toMan(C.income * MAN) + " · DSR 40% 기준 최대 대출을 역산합니다"
+      : "연소득을 넣어야 DSR 한도를 계산합니다";
+
+    [['a', C.priceA], ['b', C.priceB]].forEach(function(p){
+      var el = $("cmp-won-" + p[0]);
+      if(p[1] > 0){ el.textContent = toMan(p[1] * MAN); el.className = "tcc-ab-won"; }
+      else { el.textContent = "매매가를 입력하세요"; el.className = "tcc-ab-won off"; }
+    });
+
+    var A = compareOne(C.priceA, C);
+    var B = compareOne(C.priceB, C);
+    var nameA = C.nameA || "A단지";
+    var nameB = C.nameB || "B단지";
+    $("cmp-h-a").textContent = nameA;
+    $("cmp-h-b").textContent = nameB;
+
+    syncBarOpen();
+
+    if(!A || !B){
+      $("cmp-table").innerHTML = "";
+      $("cmp-banner-h").textContent = !A && !B
+        ? "두 단지 매매가를 입력하면 바로 비교합니다"
+        : ((!A ? nameA : nameB) + " 매매가를 입력하면 비교가 시작됩니다");
+      $("cmp-banner-s").textContent = "";
+      $("cmp-note").innerHTML = "A단지·B단지 매매가를 만원 단위로 넣으면 최대 대출·부대비용·필요 자기자본·월 상환액을 나란히 비교합니다.";
+      return;
+    }
+
+    var feeSub = function(r){
+      var cc = r.cost;
+      return "세금\u00a0" + manShort(cc.taxSum / MAN) + "<br>중개\u00a0" + manShort(cc.brokerSum / MAN) + "<br>법무·기타\u00a0" + manShort(cc.etc.total / MAN);
+    };
+    var loanSub = function(r){
+      if(r.loanWon <= 0) return "현금으로 전액 충당";
+      return "대출\u00a0" + manShort(r.loanWon / MAN) + "<br>이자\u00a0" + manShort(r.interestAvg / MAN) + " + 원금\u00a0" + manShort(r.principalAvg / MAN);
+    };
+    var rows = [];
+    rows.push(cmpRow("price", "매매가",
+      toMan(A.price), toMan(B.price), sgn(A.price - B.price)));
+    rows.push(cmpRow("loan", "최대 대출 한도",
+      cmpCell(toMan(A.maxLoanWon), bindLabel(A) + "<br>LTV\u00a0" + manShort(A.ltvMax) + "<br>DSR\u00a0" + manShort(A.dsrMax)),
+      cmpCell(toMan(B.maxLoanWon), bindLabel(B) + "<br>LTV\u00a0" + manShort(B.ltvMax) + "<br>DSR\u00a0" + manShort(B.dsrMax)),
+      sgn(A.maxLoanWon - B.maxLoanWon)));
+    rows.push(cmpRow("fee", "부대비용 (취득세·중개보수·법무비 등)",
+      cmpCell(toMan(A.fee), feeSub(A)), cmpCell(toMan(B.fee), feeSub(B)),
+      sgn(A.fee - B.fee)));
+    rows.push(cmpRow("equity", "필요 자기자본 (매매가+부대비용 − 최대 대출)",
+      cmpCell(toMan(A.remain), cmpBadge(A.gap) + "<br>총\u00a0필요\u00a0" + manShort(A.total / MAN)),
+      cmpCell(toMan(B.remain), cmpBadge(B.gap) + "<br>총\u00a0필요\u00a0" + manShort(B.total / MAN)),
+      sgn(A.remain - B.remain), { key: true }));
+    rows.push(cmpRow("monthly", "월 원리금 상환액 (원리금균등 · " + C.years + "년)",
+      cmpCell(toMan(A.monthly), loanSub(A)), cmpCell(toMan(B.monthly), loanSub(B)),
+      sgn(A.monthly - B.monthly)));
+    rows.push(cmpRow("interest", C.years + "년 총 이자",
+      cmpCell(toMan(A.totalInt), "총 상환\u00a0" + manShort((A.loanWon + A.totalInt) / MAN)),
+      cmpCell(toMan(B.totalInt), "총 상환\u00a0" + manShort((B.loanWon + B.totalInt) / MAN)),
+      sgn(A.totalInt - B.totalInt)));
+    $("cmp-table").innerHTML = rows.join("");
+
+    // 한 줄 요약 배너 — 필요 자기자본이 적은 쪽(승자) 기준
+    var winIsB = B.remain < A.remain;
+    var W = winIsB ? B : A, L = winIsB ? A : B;
+    var wName = winIsB ? nameB : nameA;
+    var bits = [];
+    var dm = W.monthly - L.monthly;
+    if(Math.abs(dm) < 1) bits.push("월 상환액은 같아요");
+    else if(dm > 0) bits.push("월 상환액은 " + toMan(dm) + " 더 높아요");
+    else bits.push("월 상환액도 " + toMan(-dm) + " 더 낮아요");
+    var di = W.totalInt - L.totalInt;
+    if(Math.abs(di) < 1) bits.push(C.years + "년 총 이자도 같아요");
+    else if(di > 0) bits.push(C.years + "년 총 이자 " + toMan(di) + " 더 많아요");
+    else bits.push(C.years + "년 총 이자도 " + toMan(-di) + " 적어요");
+    if(A.remain === B.remain){
+      $("cmp-banner-h").textContent = "두 단지 필요 자기자본이 같아요";
+    } else {
+      $("cmp-banner-h").innerHTML = "<b>" + wName + "</b> 선택 시 필요 자기자본 약 " + toMan(L.remain - W.remain) + " 절약";
+    }
+    $("cmp-banner-s").textContent = (A.remain === B.remain ? "" : wName + " 기준 · ") + bits.join(" · ");
+
+    var nb = [];
+    nb.push("<b>최대 대출 = min(LTV 한도, DSR 40% 한도)</b>, 월 상환액은 총 필요비용에서 보유 현금을 뺀 실제 필요 대출(최대 대출 한도 안)로 계산했습니다.");
+    nb.push("심사금리 " + (Math.round(A.examRate * 100) / 100) + "%(금리 " + C.rate + "% + 스트레스 +" + A.stress + "%p·5년 주기형).");
+    if(C.firstHome){
+      nb.push("생애최초 적용: LTV 70% · 금액상한(15억 이하 6억 / 15~25억 4억 / 25억 초과 2억) · 12억 이하 1주택 취득세 최대 200만원 감면.");
+    } else {
+      nb.push("생애최초를 켜면 LTV 70%와 취득세 감면(12억 이하)이 두 단지에 함께 적용됩니다.");
+    }
+    $("cmp-note").innerHTML = nb.join(" ");
+  }
+
+  function compareUrl(){
+    var base = "";
+    try{
+      base = (location.origin && location.origin !== "null")
+        ? location.origin + location.pathname
+        : String(location.href).split("?")[0].split("#")[0];
+    }catch(e){}
+    var parts = [];
+    parts.push("tab=calc");
+    parts.push("compare=1");
+    parts.push("name1=" + encodeURIComponent(C.nameA || ""));
+    parts.push("price1=" + (C.priceA || 0));
+    parts.push("name2=" + encodeURIComponent(C.nameB || ""));
+    parts.push("price2=" + (C.priceB || 0));
+    parts.push("cash=" + (C.cash || 0));
+    parts.push("income=" + (C.income || 0));
+    parts.push("first_home=" + (C.firstHome ? "1" : "0"));
+    parts.push("rate=" + C.rate);
+    parts.push("years=" + C.years);
+    var skip = { tab:1, calc:1, compare:1, name1:1, price1:1, name2:1, price2:1, cash:1, income:1, first_home:1, rate:1, years:1, name:1, price:1, area:1 };
+    try{
+      var sp = new URLSearchParams(location.search);
+      sp.forEach(function(v, k){
+        if(skip[k]) return;
+        parts.push(encodeURIComponent(k) + "=" + encodeURIComponent(v));
+      });
+    }catch(e){}
+    return base + "?" + parts.join("&");
+  }
+
+  /* 계산기 상단 '단독 계산기로 열기 ↗' 링크 — 비교 모드면 hanip-calc 비교 링크로 바꿔 준다(새 URL 문자열 추가 없이 기존 href 재사용) */
+  function syncBarOpen(){
+    var a = document.querySelector("#tradeCalc .tc-bar-open");
+    if(!a) return;
+    if(!a.getAttribute("data-base")){
+      var h0 = a.getAttribute("href") || "";
+      if(h0) a.setAttribute("data-base", h0);
+    }
+    var base = a.getAttribute("data-base") || "";
+    if(!base) return;
+    if(MODE !== "compare"){
+      a.setAttribute("href", base);
+      return;
+    }
+    var u = base.split("?")[0];
+    var parts = ["compare=1"];
+    parts.push("name1=" + encodeURIComponent(C.nameA || ""));
+    parts.push("price1=" + (C.priceA || 0));
+    parts.push("name2=" + encodeURIComponent(C.nameB || ""));
+    parts.push("price2=" + (C.priceB || 0));
+    parts.push("cash=" + (C.cash || 0));
+    parts.push("income=" + (C.income || 0));
+    parts.push("first_home=" + (C.firstHome ? "1" : "0"));
+    parts.push("rate=" + C.rate);
+    parts.push("years=" + C.years);
+    var skip = { tab:1, calc:1, compare:1, name1:1, price1:1, name2:1, price2:1, cash:1, income:1, first_home:1, rate:1, years:1, name:1, price:1, area:1 };
+    try{
+      var sp = new URLSearchParams(location.search);
+      sp.forEach(function(v, k){
+        if(skip[k]) return;
+        parts.push(encodeURIComponent(k) + "=" + encodeURIComponent(v));
+      });
+    }catch(e){}
+    a.setAttribute("href", u + "?" + parts.join("&"));
+  }
+
+  function bindCompare(){
+    $("cmp-cash").addEventListener("input", function(){
+      fmtCaret($("cmp-cash"));
+      C.cash = Math.min(intOf($("cmp-cash")), 1000000);
+      save("cmp_cash", C.cash);
+      renderCompare(false);
+      syncCalcUrlSoon();
+    });
+    $("cmp-cash").addEventListener("blur", function(){ $("cmp-cash").value = C.cash ? comma(C.cash) : ""; });
+    $("cmp-income").addEventListener("input", function(){
+      fmtCaret($("cmp-income"));
+      C.income = Math.min(intOf($("cmp-income")), 1000000);
+      save("cmp_income", C.income);
+      renderCompare(false);
+      syncCalcUrlSoon();
+    });
+    $("cmp-income").addEventListener("blur", function(){ $("cmp-income").value = C.income ? comma(C.income) : "0"; });
+    $("cmp-rate").addEventListener("input", function(){
+      var v = $("cmp-rate").value.replace(/[^\d.]/g, "");
+      $("cmp-rate").value = v;
+      C.rate = v === "" ? 0 : Math.min(+v, 20);
+      save("cmp_rate", C.rate);
+      renderCompare(false);
+      syncCalcUrlSoon();
+    });
+    $("cmp-rate").addEventListener("blur", function(){ $("cmp-rate").value = C.rate; });
+    $("cmp-years").addEventListener("input", function(){
+      C.years = +$("cmp-years").value;
+      save("cmp_years", C.years);
+      renderCompare(false);
+      syncCalcUrlSoon();
+    });
+    $("cmp-first").addEventListener("change", function(){
+      C.firstHome = $("cmp-first").checked;
+      save("cmp_first_home", C.firstHome ? "1" : "0");
+      renderCompare(false);
+      syncCalcUrlSoon();
+    });
+    $("cmp-name-a").addEventListener("input", function(){
+      C.nameA = $("cmp-name-a").value.slice(0, 24);
+      save("cmp_name_a", C.nameA);
+      renderCompare(false);
+      syncCalcUrlSoon();
+    });
+    $("cmp-name-b").addEventListener("input", function(){
+      C.nameB = $("cmp-name-b").value.slice(0, 24);
+      save("cmp_name_b", C.nameB);
+      renderCompare(false);
+      syncCalcUrlSoon();
+    });
+    $("cmp-price-a").addEventListener("input", function(){
+      fmtCaret($("cmp-price-a"));
+      C.priceA = Math.min(intOf($("cmp-price-a")), 999999);
+      save("cmp_price_a", C.priceA);
+      renderCompare(false);
+      syncCalcUrlSoon();
+    });
+    $("cmp-price-a").addEventListener("blur", function(){ $("cmp-price-a").value = C.priceA ? comma(C.priceA) : ""; });
+    $("cmp-price-b").addEventListener("input", function(){
+      fmtCaret($("cmp-price-b"));
+      C.priceB = Math.min(intOf($("cmp-price-b")), 999999);
+      save("cmp_price_b", C.priceB);
+      renderCompare(false);
+      syncCalcUrlSoon();
+    });
+    $("cmp-price-b").addEventListener("blur", function(){ $("cmp-price-b").value = C.priceB ? comma(C.priceB) : ""; });
+    document.querySelectorAll("[data-c-pill]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var v = +btn.dataset.v;
+        if(btn.dataset.cPill === "cash"){ C.cash = v; save("cmp_cash", v); }
+        else { C.income = v; save("cmp_income", v); }
+        renderCompare(true);
+        syncCalcUrlSoon();
+        toast(btn.textContent + (btn.dataset.cPill === "cash" ? " 현금" : " 연소득") + " 적용");
+      });
+    });
+    $("cmp-swap").addEventListener("click", function(){
+      var tn = C.nameA, tp = C.priceA;
+      C.nameA = C.nameB; C.priceA = C.priceB;
+      C.nameB = tn; C.priceB = tp;
+      save("cmp_name_a", C.nameA); save("cmp_price_a", C.priceA);
+      save("cmp_name_b", C.nameB); save("cmp_price_b", C.priceB);
+      renderCompare(true);
+      syncCalcUrlSoon();
+      toast("A·B를 바꿨어요");
+    });
+    $("cmp-copy").addEventListener("click", function(){
+      if(!C.priceA || !C.priceB){ toast("두 단지 매매가를 먼저 입력해 주세요"); return; }
+      copyText(compareUrl());
+    });
+    $("cmp-reset").addEventListener("click", function(){ compareReset(); });
+    $("mode-single").addEventListener("click", function(){ switchMode("single"); });
+    $("mode-compare").addEventListener("click", function(){ switchMode("compare"); });
+  }
+  function compareReset(){
+    C.cash = 40000; C.income = 8000; C.rate = 4.5; C.years = 30; C.firstHome = false;
+    C.nameA = "e편한세상염창"; C.priceA = 175000; C.nameB = "영등포푸르지오"; C.priceB = 157500;
+    ["cmp_cash","cmp_income","cmp_rate","cmp_years","cmp_first_home","cmp_name_a","cmp_price_a","cmp_name_b","cmp_price_b"].forEach(function(k){
+      try{ localStorage.removeItem(KEY + k); }catch(e){}
+    });
+    renderCompare(true);
+    syncCalcUrlSoon(true);
+    toast("비교 입력을 초기화했어요");
+  }
+
+  /* ---------- 모드 전환 (1채 계산 / 2단지 1:1 비교) ---------- */
+  function setMode(mode){
+    var cmp = mode === "compare";
+    MODE = cmp ? "compare" : "single";
+    var root = document.getElementById("tradeCalc");
+    if(root) root.classList.toggle("tc-compare", cmp);
+    $("mode-single").setAttribute("aria-selected", cmp ? "false" : "true");
+    $("mode-compare").setAttribute("aria-selected", cmp ? "true" : "false");
+    $("panel-compare").hidden = !cmp;
+    var subEl = document.querySelector("#tradeCalc .tc-sub");
+    if(subEl){
+      if(!subEl.getAttribute("data-single")) subEl.setAttribute("data-single", subEl.textContent);
+      subEl.textContent = cmp
+        ? "두 단지 매매가를 넣으면 최대 대출·필요 자기자본·월 상환액 차이를 나란히 비교. 서울 아파트·2026.12.16 시행 기준."
+        : subEl.getAttribute("data-single");
+    }
+    if(cmp) renderCompare(true);
+    syncBarOpen();
+    try{ window.dispatchEvent(new CustomEvent("hubcalc:mode", { detail: { mode: MODE } })); }catch(e){}
+  }
+  function switchMode(mode){
+    if(mode === MODE) return;
+    setMode(mode);
+    syncCalcUrlSoon(true);
+    var mt = document.querySelector("#tradeCalc .tc-mode-tabs");
+    if(mt && mt.getBoundingClientRect && mt.getBoundingClientRect().top < 0 && mt.scrollIntoView){
+      try{ mt.scrollIntoView({ block: "start" }); }catch(e){}
+    }
+  }
+
+  /* 비교 바구니(하단 바)에서 A/B를 받아 비교 모드로 연다.
+     비교 전용 저장값이 하나도 없으면 1채 계산의 내 조건을 공통 조건으로 한 번만 가져온다. */
+  function compareMaybeSeedFromSingle(){
+    var any = load("cmp_cash") !== null || load("cmp_income") !== null ||
+      load("cmp_rate") !== null || load("cmp_years") !== null || load("cmp_first_home") !== null;
+    if(any) return false;
+    if(S.cash >= 0) C.cash = Math.min(1000000, Math.round(S.cash));
+    var inc = S.couple ? (S.income + S.spouse) : S.income;
+    if(inc >= 0) C.income = Math.min(1000000, Math.round(inc));
+    if(S.rate >= 0 && S.rate <= 20) C.rate = Math.round(S.rate * 100) / 100;
+    if(S.years >= 10 && S.years <= 40) C.years = Math.round(S.years);
+    C.firstHome = !!S.first;
+    return true;
+  }
+  function compareSet(a, b){
+    var seeded = compareMaybeSeedFromSingle();
+    if(a && a.name && +a.price > 0){
+      C.nameA = String(a.name).slice(0, 24);
+      C.priceA = Math.min(999999, Math.round(+a.price));
+      save("cmp_name_a", C.nameA); save("cmp_price_a", C.priceA);
+    }
+    if(b && b.name && +b.price > 0){
+      C.nameB = String(b.name).slice(0, 24);
+      C.priceB = Math.min(999999, Math.round(+b.price));
+      save("cmp_name_b", C.nameB); save("cmp_price_b", C.priceB);
+    } else if(a && !b){
+      C.nameB = ""; C.priceB = 0;
+      save("cmp_name_b", ""); save("cmp_price_b", 0);
+    }
+    if(seeded){
+      save("cmp_cash", C.cash); save("cmp_income", C.income);
+      save("cmp_rate", C.rate); save("cmp_years", C.years);
+      save("cmp_first_home", C.firstHome ? "1" : "0");
+    }
+    setMode("compare");
+    renderCompare(true);
+    syncCalcUrlSoon(true);
+  }
+  window.__hubCalcCompareSet = function(a, b){ compareSet(a, b); };
+  window.__hubCalcCompareActive = function(){ return MODE === "compare"; };
+  window.__hubCalcCompareParams = function(){
+    return { compare: 1, name1: C.nameA, price1: C.priceA, name2: C.nameB, price2: C.priceB,
+      cash: C.cash, income: C.income, first_home: C.firstHome ? 1 : 0, rate: C.rate, years: C.years };
+  };
+
   var toastTimer = null;
   function toast(msg){
     var t = $("toast");
@@ -26343,6 +27431,7 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
 
   /* ---------- v13: 실거래 → 계산기 직결 · 선택 단지 배지 해제 · URL 동기화 ---------- */
   function calcApply(price, name, area){
+    if(MODE === "compare") setMode("single");
     var p = Math.round(Number(price));
     if(!isFinite(p) || p <= 0) p = S.price;
     if(p > 999999) p = 999999;
@@ -26390,10 +27479,16 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
 
   /* ---------- 시작 (v13: STEP 1 최상단 · 선택 단지 배지 · 실거래 직결) ---------- */
   restore();
+  restoreCompare();
+  var q0 = parseQuery(typeof location !== "undefined" ? location.search : "");
+  var cmpParam = hasCompareParam(q0);
+  if(cmpParam) applyCompareParams(q0);
   var params = applyParams();
   var nameChip = ensureNameChip();
   bind();
+  bindCompare();
   renderAll(true);
+  setMode(cmpParam ? "compare" : "single");
   if(nameChip && nameChip.parentNode){
     try{
       // v13: 프리셋 줄이 아래로 내려가도 페이지가 세로로 튀지 않게 가로 스크롤만 보정
