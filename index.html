@@ -14,7 +14,7 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" content="light" />
-  <meta name="theme-color" content="#0b1f3a" />
+  <meta name="theme-color" content="#0b111c" />
 
   <!-- ===== SEO ===== -->
   <title>부동산 한입 — 서울 아파트 실거래·내집마련 계산기</title>
@@ -29,7 +29,7 @@
   <meta property="og:site_name" content="부동산 한입" />
   <meta property="og:locale" content="ko_KR" />
   <meta property="og:title" content="부동산 한입 — 서울 아파트 실거래·내집마련 계산기" />
-  <meta property="og:description" content="2026.12.22 기준 수도권 청약 6곳(서울 우선·지역별 필터), 무료 이벤트 16건, 2단지 1:1 비교 계산기·부동산·살림 계산기, 이사·생활 특가 링크를 한 페이지에." />
+  <meta property="og:description" content="2026.12.23 기준 수도권 청약 6곳(서울 우선·지역별 필터), 무료 이벤트 16건, 2단지 1:1 비교 계산기·부동산·살림 계산기, 이사·생활 특가 링크를 한 페이지에." />
   <meta property="og:url" content="https://jinumyujeu.github.io/hanip-hub/" />
   <meta property="og:image" content="https://jinumyujeu.github.io/hanip-hub/og-cover.png?v=2" />
   <meta property="og:image:width" content="1200" />
@@ -51,7 +51,7 @@
     "description": "서울·수도권 청약 일정, 마감 임박 무료 이벤트, 부동산·살림 계산기, 이사·생활 특가를 매주 갱신해 정리하는 주간 정보 보드",
     "url": "https://jinumyujeu.github.io/hanip-hub/",
     "inLanguage": "ko-KR",
-    "dateModified": "2026-12-22T07:05:00+09:00",
+    "dateModified": "2026-12-23T01:00:00+09:00",
     "publisher": {
       "@type": "Organization",
       "name": "부동산 한입",
@@ -2278,6 +2278,117 @@
       .cmp-tray-in{padding:6px 6px 6px 8px;gap:5px}
       .cmp-tray-go{padding:8px 11px}
     }
+  
+    /* =========================================================================
+       🏠 v18 — 브랜드 톤업: 다크 옵시디언(#0b111c/#111a2b) + 샴페인 골드(#e2be76/#d7b26a)
+       · 히어로 · 상단 헤더 · 핵심 지표 카드 · 탭 활성 강조 · 푸터
+       · 본문 목록·표·계산기 등 가독성 영역은 밝은 고대비 톤 그대로 유지
+       ========================================================================= */
+    :root{
+      --obsidian:#0b111c;
+      --obsidian-2:#111a2b;
+      --obsidian-3:#18243c;
+      --champagne:#e2be76;
+      --champagne-2:#d7b26a;
+    }
+    .site-head{background:linear-gradient(135deg,#0b111c 0%,#111a2b 58%,#15213a 100%);border-bottom:2px solid var(--champagne-2);color:#f6f0e1}
+    .brand-mark{background:linear-gradient(145deg,#f6e3b4,#e2be76 50%,#c39a4e);color:#0b111c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),0 4px 14px rgba(0,0,0,.4)}
+    .brand-sub{color:#a8b5c9}
+    .sns-link{color:#f0e7d2;border-color:rgba(226,190,118,.32);background:rgba(226,190,118,.07)}
+    .sns-link:hover{background:rgba(226,190,118,.18);border-color:rgba(226,190,118,.75)}
+
+    main > .hero{position:relative;margin-top:12px;padding:14px 15px 13px;border-radius:18px;overflow:hidden;
+      background:radial-gradient(120% 150% at 100% 0%,rgba(226,190,118,.18) 0,rgba(226,190,118,0) 46%),linear-gradient(135deg,#0b111c 0%,#111a2b 62%,#16233c 100%);
+      border:1px solid rgba(226,190,118,.34);box-shadow:0 12px 30px rgba(11,17,28,.2);color:#f6f0e1}
+    main > .hero::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,rgba(226,190,118,0),rgba(226,190,118,.85) 30%,rgba(226,190,118,.85) 70%,rgba(226,190,118,0));pointer-events:none}
+    .hero-title{color:#f8f3e6}
+    .hero-title em{color:var(--champagne);background:linear-gradient(transparent 72%,rgba(226,190,118,.28) 72%)}
+    .hero-kicker{color:var(--champagne)}
+    .urgent-line{color:#ffcf7d}
+    .total-line{color:#b9c6d8}
+    .total-line strong{color:#f3e6c9}
+    .hero .search-box input{background:#fbfcfe;border-color:rgba(226,190,118,.4);color:#0f172a;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+    .hero .search-box input::placeholder{color:#7d8aa0}
+    .hero .search-box input:focus{border-color:var(--champagne);box-shadow:0 0 0 3px rgba(226,190,118,.28)}
+    .hero .search-ic{color:#a8853f}
+    .hero .search-clear{background:#eef2f6}
+    @media(max-width:520px){
+      main > .hero{margin-top:8px;padding:12px 12px 12px;border-radius:16px}
+    }
+
+    .tabs-wrap{background:rgba(245,246,248,.96);border-top:0}
+    .pillar{color:#334155}
+    .pillar:hover{background:rgba(11,17,28,.06);color:var(--obsidian)}
+    .pillar[aria-pressed="true"]{background:linear-gradient(180deg,#172235,#0b111c);color:var(--champagne);box-shadow:inset 0 -3px 0 var(--champagne-2),0 5px 12px rgba(11,17,28,.2)}
+    .subtab:hover{border-color:var(--obsidian-2)}
+    .subtab[aria-pressed="true"]{background:linear-gradient(180deg,#172235,#0b111c);border-color:transparent;color:var(--champagne);box-shadow:inset 0 -2px 0 var(--champagne-2),0 4px 10px rgba(11,17,28,.16)}
+    .subtab[aria-pressed="true"] .scnt{color:#e9d6ac;opacity:.95}
+
+    .home-dash{position:relative;margin-top:12px;padding:13px 12px 12px;border-radius:18px;overflow:hidden;
+      background:radial-gradient(110% 140% at 100% 0%,rgba(226,190,118,.16) 0,rgba(226,190,118,0) 48%),linear-gradient(150deg,#0b111c 0%,#111a2b 60%,#16233c 100%);
+      border:1px solid rgba(226,190,118,.3);box-shadow:0 10px 26px rgba(11,17,28,.17);color:#f3eee2}
+    .home-dash[hidden]{display:none}
+    .hd-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px;padding:0 2px 9px}
+    .hd-title{margin:0;font-family:var(--serif);font-size:15px;font-weight:800;letter-spacing:-.01em;color:var(--champagne)}
+    .hd-date{font-size:10.8px;font-weight:700;color:#a9b6c9;white-space:nowrap}
+    .kpi-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .kpi-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;min-height:98px;padding:11px 11px 10px;border-radius:13px;
+      border:1px solid rgba(226,190,118,.22);background:linear-gradient(160deg,rgba(30,45,72,.9),rgba(14,23,39,.95));color:inherit;font:inherit;text-align:left;cursor:pointer;
+      transition:border-color .15s,transform .15s,background .15s}
+    .kpi-card:hover{border-color:rgba(226,190,118,.62);transform:translateY(-1px)}
+    .kpi-card:active{transform:translateY(0)}
+    .kpi-card .kc-k{font-size:11px;font-weight:700;color:#c2cddd;letter-spacing:-.01em;line-height:1.3;padding-right:14px}
+    .kpi-card .kc-go{position:absolute;right:9px;top:9px;font-size:11px;line-height:1;color:rgba(226,190,118,.75)}
+    .kpi-card .kc-v{font-size:23px;font-weight:800;color:var(--champagne);letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums}
+    .kpi-card .kc-v--mid{font-size:16px;letter-spacing:-.02em;line-height:1.3;padding-top:3px}
+    .kpi-card .kc-line{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;min-width:0}
+    .kpi-card .kc-d{font-size:11.5px;font-weight:800;white-space:nowrap}
+    .kpi-card .kc-d.up{color:#ff9f8e}
+    .kpi-card .kc-d.dn{color:#8cc4ff}
+    .kpi-card .kc-s{font-size:10.6px;font-weight:600;color:#c6d1e2;line-height:1.35}
+    .kpi-card .kc-src{display:block;margin-top:auto;padding-top:4px;font-size:10px;font-weight:600;color:#93a4bc;line-height:1.3}
+    .qa-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:9px}
+    .qa-btn{display:flex;align-items:center;justify-content:center;gap:5px;min-height:46px;padding:8px 6px;border-radius:12px;
+      border:1px solid rgba(226,190,118,.5);background:linear-gradient(180deg,rgba(226,190,118,.17),rgba(226,190,118,.07));color:#f8efdc;
+      font:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.03em;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,transform .15s}
+    .qa-btn:hover{background:rgba(226,190,118,.27);border-color:var(--champagne);transform:translateY(-1px)}
+    .qa-btn:active{transform:translateY(0)}
+    .qa-btn .qa-ic{font-size:14px;line-height:1;flex:none}
+    .qa-btn.qa-cmp{background:linear-gradient(180deg,#efd79f,#d7b26a);color:#0b111c;border-color:#e2be76}
+    .qa-btn.qa-cmp:hover{background:linear-gradient(180deg,#f6e0ac,#e2be76)}
+    @media(max-width:359px){.qa-btn{font-size:11.5px;gap:3px}}
+    @media(min-width:820px){
+      .home-dash{padding:16px 16px 14px}
+      .kpi-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+    }
+
+    .site-foot{border-top:2px solid var(--champagne-2);background:linear-gradient(150deg,#0b111c 0%,#111a2b 100%)}
+    .foot-col h3{color:var(--champagne)}
+    .foot-col p,.foot-col ul{color:#b6c2d4}
+    .site-foot a{color:#e7c98c}
+    .foot-bottom{color:#93a4bc;border-top-color:rgba(255,255,255,.12)}
+
+    /* v18: 모바일 터치 타깃(≥40px)·조작 여백 폴리시 */
+    .sns-link{min-height:36px}
+    .subtab,.tview,.pv-chip,.af-chip,.yt-chip,.mv-chip,.tchip,.t-expand-btn,.cta-detail{min-height:40px}
+    .mc-toggle{min-height:40px;padding-top:4px;padding-bottom:4px}
+    .tc-bar-open{display:inline-flex;align-items:center;min-height:34px}
+    .search-clear,.as-clear,.mv-clear{width:34px;height:34px}
+    @media(max-width:520px){.sns-link{padding:5px 9px}}
+    .rchip,.af-sort,.mi-quick button{min-height:40px}
+    .tc-seg-btn{min-height:36px}
+    .yt-tag,.pv-rel{min-height:32px}
+    .cta-sub{display:inline-flex;align-items:center;min-height:32px}
+    .af-sort{display:inline-flex;align-items:center}
+    .mi-quick button{display:inline-flex;align-items:center;justify-content:center}
+    .tc-inp{cursor:text}
+    .tc-inp:focus-within{border-color:var(--tc-gold,#a9781c)}
+    #ytSumMore{min-height:36px;display:inline-flex;align-items:center}
+    @media(max-width:600px){
+      .mi-qty button{width:36px;height:36px;font-size:16px}
+      .mi-qty input{width:30px;height:36px;font-size:13px}
+      #budget,.mi-price input{min-height:36px}
+    }
   </style>
 </head>
 <body>
@@ -2326,7 +2437,7 @@
     </div>
     <div class="hero-sum">
       <p class="urgent-line" id="urgentLine" aria-live="polite"></p>
-      <span class="total-line" id="totalPill">기준 <strong id="asOfLabel">2026.12.22</strong> · 전체 <strong id="totalCount">0</strong>건</span>
+      <span class="total-line" id="totalPill">기준 <strong id="asOfLabel">2026.12.23</strong> · 전체 <strong id="totalCount">0</strong>건</span>
     </div>
     <div class="search-box">
       <svg class="search-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4" stroke-linecap="round"/></svg>
@@ -2387,6 +2498,44 @@
   </section>
 
   <div id="boardView">
+  <!-- 🏠 v18: 홈 시그니처 — 오늘의 핵심 지표 4칸(모바일 2×2·데스크톱 4×1) + 바로 실행 퀵액션 3버튼 -->
+  <section class="home-dash" id="homeDash" aria-label="오늘의 핵심 지표와 바로 실행" hidden>
+    <div class="hd-head">
+      <h2 class="hd-title">오늘의 핵심 4</h2>
+      <span class="hd-date" id="hdDate">2026.12.23 기준</span>
+    </div>
+    <div class="kpi-grid" id="kpiGrid">
+      <button type="button" class="kpi-card" data-kpi-go="policy" data-kpi-q="전세" aria-label="서울 아파트 평균 전세 6.5억, 1~11월 9.8% 상승 — 법·제도 전세·월세 보기">
+        <span class="kc-k">서울 아파트 평균 전세</span><span class="kc-go" aria-hidden="true">→</span>
+        <span class="kc-v">6.5억</span>
+        <span class="kc-line"><span class="kc-d up">▲ 9.8%</span><span class="kc-s">1~11월</span></span>
+        <span class="kc-src">한국부동산원 · 2026.11</span>
+      </button>
+      <button type="button" class="kpi-card" data-kpi-go="policy" data-kpi-q="DSR" aria-label="DSR 소득산정 개편 2027년 1월 25일 예정, 금감원 사전예고 — 법·제도 DSR 보기">
+        <span class="kc-k">DSR 소득산정 개편</span><span class="kc-go" aria-hidden="true">→</span>
+        <span class="kc-v kc-v--mid">2027.1.25 예정</span>
+        <span class="kc-line"><span class="kc-s">상승 30% 초과 → 2·3년 평균 중 작은 값</span></span>
+        <span class="kc-src">금감원 사전예고 #1056~1059 · 확정 공고 전</span>
+      </button>
+      <button type="button" class="kpi-card" data-kpi-go="policy" data-kpi-q="생애최초 취득세" aria-label="국회 본회의 표결 12월 23일 오후 예정, 필리버스터 연기 — 법·제도 생애최초 취득세 보기">
+        <span class="kc-k">국회 본회의 표결</span><span class="kc-go" aria-hidden="true">→</span>
+        <span class="kc-v kc-v--mid">12.23 오후 예정</span>
+        <span class="kc-line"><span class="kc-s">필리버스터 연기 · 생애최초 취득세·재산세</span></span>
+        <span class="kc-src">오후 2시 44분 이후 표결 · 미확정</span>
+      </button>
+      <button type="button" class="kpi-card" id="kpiMirinae" data-kpi-go="housing" aria-label="미리내집 9차 청약 D-day, 2027년 1월 4일부터 6일 — 청약 요약 보기">
+        <span class="kc-k">미리내집 9차 청약</span><span class="kc-go" aria-hidden="true">→</span>
+        <span class="kc-v" id="kpiMirinaeD">D-12</span>
+        <span class="kc-line"><span class="kc-s">27.1.4~1.6 · 87개 단지 823세대</span></span>
+        <span class="kc-src">SH 장기전세2 · 신혼부부</span>
+      </button>
+    </div>
+    <div class="qa-row" role="group" aria-label="바로 실행">
+      <button type="button" class="qa-btn qa-cmp" data-qa="compare"><span class="qa-ic" aria-hidden="true">⚖️</span><span>2단지 비교</span></button>
+      <button type="button" class="qa-btn" data-qa="afford"><span class="qa-ic" aria-hidden="true">💰</span><span>내 현금 찾기</span></button>
+      <button type="button" class="qa-btn" data-qa="movein"><span class="qa-ic" aria-hidden="true">🧺</span><span>살림 계산기</span></button>
+    </div>
+  </section>
   <!-- 🚀 v14: 홈 1탭 런처 — 통합 검색 + 6칸 큰 버튼 (JS · QUICK_SERVICES 배열) -->
   <section class="quick hlaunch" id="quickServices" aria-labelledby="quickTitle" hidden>
     <div class="quick-h"><h2 id="quickTitle">🚀 바로 찾기</h2><span>한 번에 이동</span></div>
@@ -2605,7 +2754,7 @@
     <div class="pv-head">
       <div class="pv-title-row">
         <h2 class="pv-title">⚖️ 부동산 법·제도 최신화</h2>
-        <span class="pv-asof">기준일 2026.12.22</span>
+        <span class="pv-asof">기준일 2026.12.23</span>
       </div>
       <p class="pv-sub">유형별로 지금 집을 사고 · 보유하고 · 빌리는 데 관련된 제도를 모았어요. 카드를 누르면 핵심 수치 · 대상 · 시행일 · 출처가 펼쳐져요.</p>
       <div class="pv-legend" id="pvLegend" aria-label="유형 5가지 안내">
@@ -2668,14 +2817,15 @@
        취득세·중개보수·등기/채권·체크리스트·가이드)를 그대로 옮겼습니다.
        스타일은 #tradeCalc 안으로 스코프되어 보드에는 영향을 주지 않습니다.
        ===================================================================== -->
-  <section class="tradecalc-wrap" id="tradeCalc" hidden aria-label="매매·DSR 계산기">
+  <section class="tradecalc-wrap" id="tradeCalc" hidden aria-label="매매·DSR 계산기"></section>
+  <script type="text/plain" id="tradeCalcTpl">
   <div class="tc-bar">
     <span class="tc-bar-k">🏠 매매·DSR 계산기 · 2026.12.16 기준</span>
     <a class="tc-bar-open" href="https://jinumyujeu.github.io/hanip-calc/" target="_blank" rel="noopener">단독 계산기로 열기 ↗</a>
   </div>
 <div class="tc-wrap">
 
-  <!-- ================= 헤더 ================= -->
+  
   <header class="tc-top">
     <span class="tc-brand"><i></i>@budongsan.hanip.kr</span>
     <h2 class="tc-h1">부동산 한입<br><em>계산기</em></h2>
@@ -2686,24 +2836,19 @@
     </div>
   </header>
 
-  <!-- ================= ⚖️ v17: 계산 모드 전환 (1채 계산 / 2단지 1:1 비교) ================= -->
+  
   <div class="tc-mode-tabs" role="tablist" aria-label="계산 모드 선택">
     <button class="tc-mode-tab" role="tab" type="button" id="tc-mode-single" aria-selected="true" aria-controls="tc-panel-loan tc-panel-cost" data-mode="single"><span class="ic" aria-hidden="true">🧮</span>1채 계산</button>
     <button class="tc-mode-tab" role="tab" type="button" id="tc-mode-compare" aria-selected="false" aria-controls="tc-panel-compare" data-mode="compare"><span class="ic" aria-hidden="true">⚖️</span>2단지 1:1 비교</button>
   </div>
 
-  <!-- ===== [AD SLOT A] 카카오 애드핏 320×50 (모바일 상단) =====
-       배포 시: 아래 광고 자리 <div class="tc-ad"> 를 지우고, 애드핏 관리자에서 만든
-       320×50 단위 코드(ins 태그 + ba.min.js 스크립트 한 줄)를 그 자리에 붙여넣으세요.
-       data-ad-unit 에는 발급받은 단위 ID(DAN-XXXXXXXX)가 들어갑니다.
-       애드센스 반응형을 쓸 경우에는 같은 자리에 애드센스 ins 태그를 넣으면 됩니다.
-  -->
+  
   <div class="tc-ad" data-h="50" role="complementary" aria-label="광고 자리">
     <b>광고 자리 A · 320×50</b>카카오 애드핏 상단 배너 (코드 주석 참고)
   </div>
 
 
-  <!-- ================= ⚖️ v17: 2단지 1:1 비교 계산기 (hanip-calc 49fb4b0과 동일한 계산 로직) ================= -->
+  
   <section class="tc-panel-compare" id="tc-panel-compare" role="region" aria-label="2단지 1:1 비교 계산" hidden>
     <div class="tc-grid2">
       <div class="tc-col-inputs">
@@ -2824,7 +2969,7 @@
     </div>
   </section>
 
-  <!-- ================= 🧮 v13: STEP 1 · 내 조건 입력 (최상단 필수 3종) ================= -->
+  
   <section class="tc-step1" id="tc-step1" aria-labelledby="tc-step1-title">
     <div class="tc-step1-h">
       <div class="tc-step1-tt">
@@ -2877,7 +3022,7 @@
     <p class="tc-step1-note">위 3가지(매매가 · 보유 현금 · 연봉)만 넣으면 바로 계산돼요 · 금리·대출기간·주택 조건은 아래 탭에서 조정 · <button type="button" class="tc-aff-inline" id="tcAffGo" data-pillar="realestate" data-sub="afford" aria-label="이 조건으로 살 수 있는 단지 보기 — 보유 현금·연봉으로 매칭되는 단지 찾기">💰 이 조건으로 살 수 있는 단지 보기 →</button></p>
   </section>
 
-  <!-- ================= 탭 ================= -->
+  
   <div class="tc-tabs" role="tablist" aria-label="계산기 선택">
     <button class="tc-tab" role="tab" id="tc-tab-loan" aria-controls="tc-panel-loan" aria-selected="true" data-tab="loan">
       <span class="tc-no">1</span>월 상환액 · 연봉
@@ -2887,7 +3032,7 @@
     </button>
   </div>
 
-  <!-- ================= 패널 1: 대출 ================= -->
+  
   <section class="tc-panel" id="tc-panel-loan" role="tabpanel" aria-labelledby="tc-tab-loan">
     <div class="tc-grid2">
 
@@ -2991,11 +3136,7 @@
             본 계산기는 <strong>참고용 추정치</strong>이며, 실제 대출 한도·금리(신용도·방공제 MCI/MCG·우대금리·소득 인정 기준 등) 및 세금·등기 비용은 금융기관 심사 및 관할 지자체·세무 신고 시 차이가 발생할 수 있습니다. 실제 계약·대출 실행 전 반드시 해당 금융기관·세무사·법무사를 통해 최종 확인하시기 바라며, 본 서비스는 계산 결과에 따른 거래·투자 판단에 대해 법적 책임을 지지 않습니다.
           </div>
 
-          <!-- ===== [AD SLOT B] 300×250 (계산 결과 바로 아래 — 노출·클릭이 가장 많은 자리) =====
-               배포 시: 아래 광고 자리 <div class="tc-ad"> 를 지우고 애드핏 300×250 단위 코드를 붙여넣기.
-               복사 버튼과 결과 사이에 두면 체류시간이 가장 길어 단가가 좋습니다.
-               애드센스 디스플레이 광고로 바꿔도 같은 자리입니다.
-          -->
+          
           <div class="tc-ad" data-h="250" role="complementary" aria-label="광고 자리">
             <b>광고 자리 B · 300×250</b>결과 하단 애드핏/애드센스
           </div>
@@ -3013,7 +3154,7 @@
     </div>
   </section>
 
-  <!-- ================= 패널 2: 초기자금 ================= -->
+  
   <section class="tc-panel" id="tc-panel-cost" role="tabpanel" aria-labelledby="tc-tab-cost" hidden>
     <div class="tc-grid2">
 
@@ -3133,7 +3274,7 @@
     </div>
   </section>
 
-  <!-- ================= 틱톡 단지 프리셋 ================= -->
+  
   <section class="tc-presets" aria-label="틱톡 영상 단지 프리셋">
     <div class="tc-presets-head">
       <strong>틱톡 영상에 나온 단지</strong>
@@ -3164,7 +3305,7 @@
     </div>
   </section>
 
-  <!-- ================= 실수요 조건 필터 (탭 1·2 공통) ================= -->
+  
   <section class="tc-cond" id="tc-cond" aria-label="실수요자 조건 필터">
     <div class="tc-cond-head">
       <strong>실수요 조건</strong>
@@ -3187,7 +3328,7 @@
     <div class="tc-cond-panel" id="tc-cond-panel" hidden></div>
   </section>
 
-  <!-- ================= 🛒 실전팩 v2 배너 (매매·DSR 계산기 결과 바로 아래) ================= -->
+  
   <aside class="pack-ad" id="packBannerCalc" aria-label="내 집 마련 계약·자금·특약 실전팩 안내">
     <div class="pa-tx">
       <span class="pa-k">🛒 실전팩 v2</span>
@@ -3198,7 +3339,7 @@
     <a class="pa-btn" href="https://www.postype.com/@budongsan-hanip/post/23920599" target="_blank" rel="noopener noreferrer">실전팩 보기 · 4,900원 →</a>
   </aside>
 
-  <!-- ================= 체크리스트 (쿠팡 파트너스 슬롯) ================= -->
+  
   <section class="tc-card tc-check-card" aria-label="내 집 마련 이사 체크리스트">
     <div class="tc-cc-h">
       <div>
@@ -3220,13 +3361,7 @@
       <li><input type="checkbox" id="tc-chk9" data-key="chk.9"><label for="tc-chk9">공과금·관리비 명의 변경<span class="tc-tip">전기·가스·수도·정수기</span></label></li>
     </ul>
 
-    <!-- ===== [PARTNERS] 쿠팡 파트너스 링크 =====
-         발급 링크: https://link.coupang.com/a/jwfgFPMM9I
-         연결 대상: 쿠팡 검색 "이사준비물" 결과 페이지 (파트너스 ID AF1924866)
-         재발급 시 아래 <a href> 주소만 교체하면 됩니다.
-         항목별로 나누려면 clist의 각 label 뒤에 <a>를 하나씩 추가하세요.
-         ※ 파트너스 링크 바로 아래 대가성 문구(.partner-disc)는 삭제하지 마세요.
-    -->
+    
     <a class="tc-partner" href="https://link.coupang.com/a/jwfgFPMM9I" target="_blank" rel="noopener sponsored">
       <span class="tc-t">이사 준비물 모아보기<span class="tc-s">포장박스·청소용품·설치 자재 (제휴 링크)</span></span>
       <span class="tc-go">바로가기 →</span>
@@ -3234,7 +3369,7 @@
     <p class="tc-partner-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
   </section>
 
-  <!-- ================= 가이드 ================= -->
+  
   <section class="tc-guide" aria-label="서울 아파트 매수 실전 가이드">
     <div class="tc-guide-h">
       <h2>서울 아파트 매수<br>실전 가이드</h2>
@@ -3484,15 +3619,13 @@
       </div>
     </details>
 
-    <!-- ===== [AD SLOT C] 300×250 (가이드 하단) =====
-         배포 시: 위 '광고 자리 C' <div class="tc-ad"> 를 지우고 300×250 단위 코드를 붙여넣기.
-    -->
+    
     <div class="tc-ad" data-h="250" role="complementary" aria-label="광고 자리">
       <b>광고 자리 C · 300×250</b>가이드 하단 배너
     </div>
   </section>
 
-  <!-- ================= 푸터 ================= -->
+  
   <footer class="tc-foot">
     <p class="tc-brandline">@budongsan.hanip.kr · 부동산 한입</p>
     <div class="tc-foot-disc">
@@ -3518,7 +3651,7 @@
     </div>
   </div>
 </div>
-</section>
+</script>
 
   <!-- =====================================================================
        🛍️ 살림 계산기 — 「자취·이사 첫 살림 예산 계산기」
@@ -3526,8 +3659,9 @@
        쿠팡 파트너스 AF1924866 링크·견적 복사)를 같은 페이지 안으로 옮겼습니다.
        스타일은 .movein-wrap 안으로 스코프되어 보드에는 영향을 주지 않습니다.
        ===================================================================== -->
-  <section class="movein-wrap" id="calcView" hidden aria-label="자취·이사 첫 살림 예산 계산기">
-    <!-- 계산기 탭 상단: 매매·DSR 계산기 배너 (HUB_DATA의 l-hanip-calc로 렌더) -->
+  <section class="movein-wrap" id="calcView" hidden aria-label="자취·이사 첫 살림 예산 계산기"></section>
+  <script type="text/plain" id="calcViewTpl">
+    
     <div class="mi-wrap" id="calcBanner"></div>
     <div class="mi-wrap mi-top">
   <h2 class="mi-title">자취·이사 <em>첫 살림</em> 예산 계산기</h2>
@@ -3541,7 +3675,7 @@
 
 <div class="mi-wrap mi-main">
 
-  <!-- 프리셋 -->
+  
   <section class="mi-card" aria-labelledby="preset-t">
     <h2 class="mi-card-t" id="preset-t">1. 집 형태 고르기<span>고르면 살림 목록과 예산이 자동으로 채워집니다</span></h2>
     <div class="mi-seg" role="group" aria-label="집 형태 프리셋">
@@ -3560,7 +3694,7 @@
     </div>
   </section>
 
-  <!-- 예산 -->
+  
   <section class="mi-card" aria-labelledby="budget-t">
     <h2 class="mi-card-t" id="budget-t">2. 목표 예산</h2>
     <div class="mi-budget">
@@ -3579,7 +3713,7 @@
     </div>
   </section>
 
-  <!-- 카테고리 요약 -->
+  
   <section class="mi-card" aria-labelledby="sum-t">
     <h2 class="mi-card-t" id="sum-t">3. 카테고리별 비중<span id="gauge-pct">—</span></h2>
     <div class="mi-stack" aria-hidden="true">
@@ -3595,7 +3729,7 @@
     <p class="mi-hint">표시된 금액은 체크된 항목의 예상가 × 수량 합계입니다. 쿠팡 버튼은 항목별 실제 검색 링크(제휴)로 연결됩니다.</p>
   </section>
 
-  <!-- 체크리스트 -->
+  
   <h2 class="mi-card-t" style="padding:4px 4px 10px;font-size:14px;color:var(--ink)">4. 살림 체크리스트</h2>
 
   <section class="mi-cat" data-cat="appliance" aria-labelledby="cat-appliance">
@@ -3849,7 +3983,7 @@
     </div>
   </section>
 
-  <!-- 순서 -->
+  
   <section class="mi-card" aria-labelledby="order-t">
     <h2 class="mi-card-t" id="order-t">첫 살림, 이 순서로 사면 덜 샙니다</h2>
     <ol class="mi-steps">
@@ -3871,7 +4005,7 @@
     </ul>
   </section>
 
-  <!-- FAQ -->
+  
   <section aria-labelledby="faq-t" style="margin:18px 0 4px">
     <h2 class="mi-card-t" id="faq-t" style="font-size:14px;color:var(--ink);margin:0 4px 10px">자주 묻는 질문</h2>
 
@@ -3904,7 +4038,7 @@
   </footer>
 </div>
 
-<!-- 하단 고정 요약 -->
+
 <div class="mi-dock" role="region" aria-label="예산 요약">
   <div class="mi-dock-in">
     <div class="mi-dock-stack" aria-hidden="true">
@@ -3927,7 +4061,7 @@
   </div>
 </div>
 
-<!-- 복사/공유 패널 -->
+
 <section class="mi-panel" id="copy-panel" hidden aria-labelledby="panel-title">
   <div class="mi-panel-in">
     <h2 id="panel-title">내 견적</h2>
@@ -3940,7 +4074,8 @@
   </div>
 </section>
 <div class="mi-toast" id="toast" role="status" aria-live="polite"></div>
-  </section>
+  
+</script>
 </main>
 
 <footer class="site-foot" id="footer">
@@ -3973,7 +4108,7 @@
     </div>
     <div class="foot-bottom">
       <span>© 2026 부동산 한입 · 서울 아파트 실거래·내집마련 계산기</span>
-      <span>기준일 2026.12.22 · 정보는 참고용, 최종 확인은 공식 공고에서</span>
+      <span>기준일 2026.12.23 · 정보는 참고용, 최종 확인은 공식 공고에서</span>
     </div>
   </div>
 </footer>
@@ -4018,9 +4153,9 @@
      형태의 행을 넣기만 하면 같은 카드 템플릿에 그대로 표시됩니다.
    ========================================================================= */
 const HUB_DATA = {
-  asOf: "2026-12-22",
-  updatedLabel: "2026.12.22",
-  updatedISO: "2026-12-22T07:05:00+09:00",
+  asOf: "2026-12-23",
+  updatedLabel: "2026.12.23",
+  updatedISO: "2026-12-23T01:00:00+09:00",
   ftcDisclosure: "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
   categories: [
     { id: "all",     icon: "🗂️", label: "전체" },
@@ -4590,7 +4725,7 @@ const HUB_DATA = {
             "오티에르 포레 (성동 성수동1가)",
             "49·59㎡ · 9세대",
             "49㎡ 4 · 59㎡ 5",
-            "6억 2,258만~7억 3,320만원",
+            "6억 3,258만~7억 3,320만원",
             "서울숲역 인접"
           ],
           [
@@ -4634,7 +4769,7 @@ const HUB_DATA = {
           "전세금의 30%를 퇴거 시까지 유예하는 분할납부제를 쓰면 입주 시 필요한 금액이 주변 전세 시세의 56% 이하가 됩니다(유예분 이자는 전년도 시중은행 정기예금 평균금리 2.73% 기준).",
           "재공급 436세대는 기존 81개 단지에서 나오며, 단지별 전세금·입주 일정은 공고문에서 확인하세요."
         ],
-        "source": "SH공사 제9차 장기전세주택2(미리내집) 입주자 모집공고(2026.12.21) · 서울시 보도자료 (2026.12.22 확인)"
+        "source": "SH공사 제9차 장기전세주택2(미리내집) 입주자 모집공고(2026.12.21, seq=315160) · 서울시 보도자료 (2026.12.23 확인)"
       },
       "ctaLabel": "SH 공고 확인",
       "ctaUrl": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=315160"
@@ -17771,8 +17906,95 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
   "use strict";
   /* ⚖️ v7 법·제도 데이터 (기준일 2026.12.22 · 인라인) */
   var POLICY = {
-  "asOf": "2026.12.22",
+  "asOf": "2026.12.23",
   "items": [
+    {
+      "id": "p-support-2027-housing",
+      "cat": "support",
+      "status": "scheduled",
+      "title": "2027 경제정책방향 '국민 주거권 보장' — 공적주택 21.8만 호·35조 원",
+      "summary": "12.22 국무회의에서 확정된 '2027 경제정책방향' 3대 민생 프로젝트의 주거 분야예요. 2027년 주거 분야에 35조 원을 투입해 공적주택 21만 8,000호 공급과 노후주택 48만 가구 개선 등 약 251만 가구의 주거안정을 지원해요. 청년 버팀목·청년 보증부 월세대출은 지원 연령이 만 39세 이하로, 보증금 기준은 수도권 4억·지방 3억 원으로 넓어지고 대출 한도는 현행 유지돼요. 청년 보증부 월세대출은 보증금 6,500만→1억 원(월세 70만 원 이하 유지), 3개월 이상 장기 공실 LH 공적임대는 소득·자산 기준을 한시 폐지해 청년형 등 일반 무주택자도 입주할 수 있어요.",
+      "nums": [
+        [
+          "공적주택 공급",
+          "2027년 21만 8,000호 (공공분양 3.6만·보편형 임대 3만 등)"
+        ],
+        [
+          "재정·지원",
+          "주거 분야 35조 원 · 약 251만 가구"
+        ],
+        [
+          "청년 전월세대출",
+          "만 19~34세 → 만 39세 이하 (청년 버팀목·청년 보증부 월세)"
+        ],
+        [
+          "버팀목 보증금",
+          "수도권 3억 → 4억 · 지방 2억 → 3억 (대출 한도는 현행 유지)"
+        ],
+        [
+          "청년 보증부 월세",
+          "보증금 6,500만 → 1억 원 (월세 70만 원 이하 유지)"
+        ],
+        [
+          "LH 공실 임대",
+          "3개월 이상 공실 전국 약 5.7만 호(수도권 약 2.14만) 소득·자산 기준 한시 폐지"
+        ],
+        [
+          "보편형 임대",
+          "소득 중위 200% 이하 · 임대료 시세 80~90% · 최장 20년 거주"
+        ],
+        [
+          "시행",
+          "2027년 시행 예정 · 세부 시행일은 후속 공고 전"
+        ]
+      ],
+      "target": "무주택 청년·신혼부부·전세·월세 세입자와 공공임대 대기자",
+      "date": "2026.12.22 국무회의 확정 · 2027년 시행 예정 (세부 시행일 공고 전)",
+      "source": "대한민국 정책브리핑 「내년 공적주택 21만 8000호 공급…청년 전월세대출 만 39세까지」 (newsId=148978501, 2026.12.22) · 연합뉴스·뉴스핌·헤럴드경제 2026.12.22 · 국무회의 '3대 민생 프로젝트' (2026.12.23 확인)",
+      "rel": [
+        [
+          "🏘️ 청약 요약 보기",
+          "realestate",
+          "housing"
+        ]
+      ]
+    },
+    {
+      "id": "p-support-lh-vacant",
+      "cat": "support",
+      "status": "scheduled",
+      "title": "LH 장기 공실 공적임대 — 소득·자산 기준 한시 폐지 · 1월 중순 첫 모집 예정",
+      "summary": "3개월 이상 비어 있는 LH 공적임대주택은 입주자 모집 때 소득·자산 기준을 한시적으로 적용하지 않고 무주택자에게 공급해요. 청년형 등 특정 유형에서 공실이 난 주택은 일반 무주택자도 입주할 수 있도록 입주 제한을 풀어요. 2027년 1월 중순 첫 모집 예정이며 1년간 시행한 뒤 연장 여부를 결정해요.",
+      "nums": [
+        [
+          "대상",
+          "3개월 이상 공실 LH 공적임대주택"
+        ],
+        [
+          "공실 규모",
+          "전국 약 5.7만 호 · 수도권 약 2.14만 호 (2026.9월 기준)"
+        ],
+        [
+          "지역별 (9월 기준)",
+          "서울 약 1,300 · 경기 약 1.8만 · 인천 약 2천"
+        ],
+        [
+          "완화 내용",
+          "소득·자산 기준 한시 폐지 · 청년형 등 일반 무주택자 입주 허용"
+        ],
+        [
+          "첫 모집",
+          "2027년 1월 중순 예정"
+        ],
+        [
+          "시행",
+          "1년간 시행 후 연장 여부 검토 (2026.12.22 국무회의 확정)"
+        ]
+      ],
+      "target": "무주택자 (특히 공공임대 입주 대기자·청년)",
+      "date": "2026.12.22 확정 · 첫 모집 2027년 1월 중순 예정",
+      "source": "대한민국 정책브리핑 (newsId=148978501, 2026.12.22) · 국토교통부 '국민 주거권 보장 프로젝트' 보도자료 (2026.12.22) · 뉴스핌·헤럴드경제 2026.12.22 (2026.12.23 확인)"
+    },
     {
       "id": "p-buy-acqtax",
       "cat": "buy",
@@ -17979,12 +18201,12 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
         ],
         [
           "시행·경과",
-          "2027.1.25 예정 · 2027.1.24까지 접수·계약금 납부분은 종전 기준"
+          "2027.1.25 예정(확정 공고 전) · 2027.1.24까지 접수·계약금 납부분은 종전 기준"
         ]
       ],
       "target": "소득이 늘어난 차주 (휴·복직자는 보금자리론 소득산정 기준 준용)",
-      "date": "2027.1.25 시행 예정 (사전예고 · 의견 ~12.31)",
-      "source": "금감원 세칙 사전예고 #1056~1059 (2026.12.11) (2026.12.19 확인)"
+      "date": "2027.1.25 예정 · 확정 공고 전 (금감원 세칙 사전예고 #1056~1059 · 의견 ~12.31)",
+      "source": "금감원 세칙 사전예고 #1056~1059 (2026.12.11) · 금융위·금감원 보도참고 (2026.12.23 확인)"
     },
     {
       "id": "p-buy-landpermit",
@@ -18078,7 +18300,7 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
       "cat": "first",
       "status": "pending",
       "title": "생애최초 취득세 확대안 — 40세 미만 300만·오피스텔 포함 (본회의 부의)",
-      "summary": "감면 기한(2028.12.31)은 그대로 두고 대상과 한도를 넓히는 개정 대안(의안 2224184)이 12.21 행안위를 통과해 12.22 본회의에 부의됐어요. 40세 미만은 300만 원, 오피스텔(주택법상 준주택)도 감면 대상에 넣고, 소형주택을 처분한 경우 1회 더 감면합니다. 본회의를 통과하면 2027.1.1 이후 납세의무가 성립하는 취득분부터 적용돼요(소급 없음).",
+      "summary": "감면 기한(2028.12.31)은 그대로 두고 대상과 한도를 넓히는 개정 대안(의안 2224184)이 12.21 행안위를 통과해 12.22 본회의에 부의됐어요. 12.22 국민의힘 필리버스터로 표결이 연기돼 12.23 오후 2시 44분 이후 표결이 예정돼 있어요(미확정). 40세 미만은 300만 원, 오피스텔(주택법상 준주택)도 감면 대상에 넣고, 소형주택을 처분한 경우 1회 더 감면합니다. 본회의를 통과하면 2027.1.1 이후 납세의무가 성립하는 취득분부터 적용돼요(소급 없음).",
       "nums": [
         [
           "40세 미만",
@@ -18098,12 +18320,12 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
         ],
         [
           "상태",
-          "12.21 행안위 의결 → 12.22 본회의 부의 (대안 2224184)"
+          "12.21 행안위 의결 → 12.22 본회의 부의 → 필리버스터로 12.23 오후 2시 44분 이후 표결 예정 (대안 2224184)"
         ]
       ],
       "target": "생애최초 구입자 (특히 40세 미만·오피스텔 구입자)",
-      "date": "행안위 의결 2026.12.21 · 본회의 부의 2026.12.22 · 미확정 (통과 시 2027.1.1 이후 납세의무 성립분)",
-      "source": "행안부 2026.8.26 지방세제 개편안 · 국회 의안 2221925(원안)·2224184(대안) · 연합뉴스·뉴시스·파이낸셜뉴스 2026.12.21 행안위 의결 · 국회 의안현황 2026.12.21 본회의 부의 (2026.12.22 확인)",
+      "date": "행안위 의결 2026.12.21 · 본회의 부의 2026.12.22 · 12.23 오후 2시 44분 이후 표결 예정 · 미확정 (통과 시 2027.1.1 이후 납세의무 성립분)",
+      "source": "행안부 2026.8.26 지방세제 개편안 · 국회 의안 2221925(원안)·2224184(대안) · 연합뉴스·뉴시스·파이낸셜뉴스 2026.12.21 행안위 의결 · 국회 의안현황 2026.12.21 본회의 부의 · 이데일리·세계일보·YTN 2026.12.22 필리버스터 (2026.12.23 확인)",
       "rel": [
         [
           "🧮 매매·DSR 계산기로 계산해 보기",
@@ -18219,7 +18441,7 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
         ]
       ],
       "target": "무주택 세대주 생애최초 주택구입자",
-      "date": "현행 (2026.12.22 기준)",
+      "date": "현행 (2026.12.23 기준)",
       "source": "주택도시기금 내집마련 디딤돌대출 안내 (2026.12.19 확인)",
       "rel": [
         [
@@ -18389,7 +18611,7 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
       "cat": "owner",
       "status": "pending",
       "title": "1주택 재산세 특례 2029년까지 연장안 (본회의 부의)",
-      "summary": "공시가 9억 이하 1주택의 재산세 세율을 0.05%p 낮춰주는 특례를 2029년까지 3년 더 연장하는 지방세 개편안이 국회 심사 중이에요.",
+      "summary": "공시가 9억 이하 1주택의 재산세 세율을 0.05%p 낮춰주는 특례를 2029년까지 3년 더 연장하는 지방세 개편안(원안 2221926·대안 2224184)이 국회 심사 중이에요. 12.22 본회의에 부의됐지만 국민의힘 필리버스터로 표결이 연기돼 12.23 오후 2시 44분 이후 표결이 예정돼 있어요(미확정).",
       "nums": [
         [
           "대상",
@@ -18405,12 +18627,12 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
         ],
         [
           "상태",
-          "2026.12.21 행안위 의결 → 12.22 본회의 부의 (대안 2224184)"
+          "12.21 행안위 의결 → 12.22 본회의 부의 → 필리버스터로 12.23 오후 2시 44분 이후 표결 예정 (대안 2224184)"
         ]
       ],
       "target": "1세대 1주택 보유자",
-      "date": "행안위 의결 2026.12.21 · 본회의 부의 2026.12.22 · 미확정 (통과 시 2027년 과세분부터)",
-      "source": "행안부 2026.8.26 지방세제 개편안 · 국회 의안 2221925(원안)·2224184(대안) · 이투데이 2026.12.21 행안위 의결 (2026.12.22 확인)"
+      "date": "행안위 의결 2026.12.21 · 본회의 부의 2026.12.22 · 12.23 오후 2시 44분 이후 표결 예정 · 미확정 (통과 시 2027년 과세분부터)",
+      "source": "행안부 2026.8.26 지방세제 개편안 · 국회 의안 2221926(원안)·2224184(대안) · 이투데이 2026.12.21 행안위 의결 · 이데일리·세계일보 2026.12.22 필리버스터 (2026.12.23 확인)"
     },
     {
       "id": "p-owner-redev",
@@ -18564,8 +18786,8 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
       "id": "p-rent-beotimmok",
       "cat": "rent",
       "status": "confirmed",
-      "title": "버팀목 전세자금대출 — 소득 5,000만·한도 1.2억",
-      "summary": "부부합산 5,000만 원 이하·순자산 3.45억 이하 무주택 세대주가 수도권 1.2억·지방 8,000만 원까지, 금리 2.5~3.5%로 전세자금을 빌릴 수 있어요.",
+      "title": "버팀목 전세자금대출 — 소득 5,000만·한도 1.2억 (2027년 보증금 4억)",
+      "summary": "부부합산 5,000만 원 이하·순자산 3.45억 원 이하 무주택 세대주가 수도권 1.2억·지방 8,000만 원까지, 금리 2.5~3.5%로 전세자금을 빌릴 수 있어요. 2026.12.22 '2027 경제정책방향'으로 2027년에는 대상 주택 보증금 기준이 수도권 3억→4억 원, 지방 2억→3억 원으로 오르고 대출 한도는 현행 유지돼요(정확한 시행일은 공고 전). 순자산 기준은 2027.1.1 이후 신규 접수분부터 3.45억→3.74억 원으로 오르고, 2026.12.31까지 접수분은 3.45억 원 기준이에요.",
       "nums": [
         [
           "소득",
@@ -18573,11 +18795,11 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
         ],
         [
           "순자산",
-          "3.45억 원 이하 (2026년 기준)"
+          "3.45억 이하 (2026.12.31 접수분까지) → 2027.1.1 접수분부터 3.74억"
         ],
         [
           "한도",
-          "수도권 1.2억 · 그 외 8,000만 (신혼·2자녀 수도권 2.5억·1.6억)"
+          "수도권 1.2억 · 그 외 8,000만 (신혼·2자녀 수도권 2.5억·1.6억) — 2027년도 현행 유지"
         ],
         [
           "금리",
@@ -18585,23 +18807,27 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
         ],
         [
           "보증금",
-          "수도권 3억·그 외 2억 이하 (70% 이내)"
+          "현행 수도권 3억·지방 2억 이하 → 2027년 수도권 4억·지방 3억 이하 (70% 이내)"
+        ],
+        [
+          "시행일",
+          "2027년 확대분은 세부 시행일 공고 전 (2026.12.22 국무회의 확정)"
         ]
       ],
       "target": "무주택 세대주 전세 세입자",
-      "date": "현행 (2026.12.22 기준)",
-      "source": "주택도시기금 버팀목 전세자금 안내 (2026.12.19 확인)"
+      "date": "현행 (2026.12.23 기준) · 2027년 보증금 4억 확대 예정 (시행일 공고 전)",
+      "source": "주택도시기금 버팀목 전세자금 안내 · 국무회의 '2027 경제정책방향 — 국민 주거권 보장'(2026.12.22, 정책브리핑 newsId=148978501) · 주택도시기금 순자산 기준 변경 안내(2026.12.15) (2026.12.23 확인)"
     },
     {
       "id": "p-rent-youth-beotimmok",
       "cat": "rent",
       "status": "confirmed",
-      "title": "청년 버팀목 전세대출 — 만 19~34세·한도 1.5억",
-      "summary": "만 19~34세 무주택 세대주가 소득 5,000만 원 이하이면 한도 1.5억 원(25세 미만 단독 1.2억), 금리 2.2~3.3%를 받아요.",
+      "title": "청년 버팀목 전세대출 — 만 19~34세·한도 1.5억 (2027년 만 39세·보증금 4억)",
+      "summary": "만 19~34세 무주택 세대주가 소득 5,000만 원 이하이면 한도 1.5억 원(25세 미만 단독 1.2억), 금리 2.2~3.3%를 받아요. 2026.12.22 '2027 경제정책방향'으로 2027년에는 지원 연령이 만 39세 이하, 대상 보증금이 3억→4억 원으로 넓어지고 대출 한도는 현행 유지돼요(정확한 시행일은 공고 전). 순자산 기준은 2027.1.1 이후 신규 접수분부터 3.45억→3.74억 원으로 오르고, 2026.12.31까지 접수분은 3.45억 원 기준이에요.",
       "nums": [
         [
           "나이",
-          "만 19~34세 (병역 이행 시 최대 39세)"
+          "현행 만 19~34세 (병역 이행 시 최대 39세) → 2027년 만 39세 이하"
         ],
         [
           "소득",
@@ -18609,7 +18835,7 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
         ],
         [
           "한도",
-          "1.5억 원 (만 25세 미만 단독 1.2억·전용 60㎡ 이하)"
+          "1.5억 원 유지 (만 25세 미만 단독 1.2억·전용 60㎡ 이하)"
         ],
         [
           "금리",
@@ -18617,12 +18843,20 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
         ],
         [
           "보증금",
-          "3억 원 이하 (80% 이내)"
+          "현행 3억 이하 → 2027년 4억 이하 (80% 이내)"
+        ],
+        [
+          "순자산",
+          "3.45억 이하 (2026.12.31 접수분까지) → 2027.1.1 접수분부터 3.74억"
+        ],
+        [
+          "시행일",
+          "2027년 확대분은 세부 시행일 공고 전 (2026.12.22 국무회의 확정)"
         ]
       ],
       "target": "청년 무주택 세입자",
-      "date": "현행 (2026.12.22 기준)",
-      "source": "주택도시기금 청년전용 버팀목 전세대출 안내 (2026.12.19 확인)"
+      "date": "현행 (2026.12.23 기준) · 2027년 만 39세·보증금 4억 확대 예정 (시행일 공고 전)",
+      "source": "주택도시기금 청년전용 버팀목 전세대출 안내 · 국무회의 '2027 경제정책방향 — 국민 주거권 보장'(2026.12.22, 정책브리핑 newsId=148978501) · 주택도시기금 순자산 기준 변경 안내(2026.12.15) (2026.12.23 확인)"
     },
     {
       "id": "p-rent-newborn-beotimmok",
@@ -18653,7 +18887,7 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
         ]
       ],
       "target": "대출 접수일 기준 2년 내 출산·입양한 무주택 세대주",
-      "date": "현행 (2026.12.22 기준)",
+      "date": "현행 (2026.12.23 기준)",
       "source": "주택도시기금 신생아 특례 버팀목대출 안내 (2026.12.19 확인)"
     },
     {
@@ -18681,12 +18915,44 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
         ],
         [
           "순자산",
-          "3.45억 원 이하 (2026년 기준)"
+          "3.45억 이하 (2026.12.31 접수분까지) → 2027.1.1 접수분부터 3.74억"
         ]
       ],
       "target": "무주택 세대주 월세 세입자 (취업준비생·사회초년생 우대형)",
-      "date": "현행 (2026.12.22 기준)",
+      "date": "현행 (2026.12.23 기준)",
       "source": "주택도시기금 주거안정 월세대출 안내 (2026.12.19 확인)"
+    },
+    {
+      "id": "p-rent-youth-monthly",
+      "cat": "rent",
+      "status": "scheduled",
+      "title": "청년 보증부 월세대출 — 만 39세·보증금 1억으로 확대 (2027년)",
+      "summary": "보증금 6,500만 원·월세 70만 원 이하 주택에 사는 청년을 위한 보증부 월세대출이에요. 2026.12.22 '2027 경제정책방향'으로 2027년에는 지원 연령이 만 19~34세에서 만 39세 이하로, 대상 보증금이 6,500만→1억 원으로 넓어지고 월세 70만 원 이하 기준과 대출 한도는 현행 수준이 유지돼요. 정확한 시행일은 공고 전이에요.",
+      "nums": [
+        [
+          "연령",
+          "현행 만 19~34세 → 2027년 만 39세 이하"
+        ],
+        [
+          "보증금",
+          "현행 6,500만 → 2027년 1억 원 이하"
+        ],
+        [
+          "월세",
+          "월 70만 원 이하 유지"
+        ],
+        [
+          "한도",
+          "현행 수준 유지"
+        ],
+        [
+          "시행일",
+          "2027년 시행 예정 · 세부 시행일 공고 전 (2026.12.22 국무회의 확정)"
+        ]
+      ],
+      "target": "무주택 청년 월세 세입자",
+      "date": "2026.12.22 확정 · 2027년 시행 예정 (세부 시행일 공고 전)",
+      "source": "대한민국 정책브리핑 (newsId=148978501, 2026.12.22) · 디지털타임스·헤럴드경제 2026.12.22 · 2026.12.23 확인"
     },
     {
       "id": "p-rent-monthly-tax",
@@ -18773,7 +19039,7 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
         ]
       ],
       "target": "무주택 세대주",
-      "date": "현행 (2026.12.22 기준)",
+      "date": "현행 (2026.12.23 기준)",
       "source": "주택도시기금 내집마련 디딤돌대출 (2026.12.19 확인)",
       "rel": [
         [
@@ -18894,7 +19160,7 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
         ]
       ],
       "target": "청년 주택드림 통장 청약 당첨자",
-      "date": "현행 (2026.12.22 기준)",
+      "date": "현행 (2026.12.23 기준)",
       "source": "주택도시기금 · KB국민은행 상품안내 (2026.12.19 확인)",
       "rel": [
         [
@@ -19204,7 +19470,7 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
       "—"
     ]
   ],
-  "incomeNote": "2026.12.22 기준 · 부부합산 연소득(미혼은 본인 소득) · 구입자금 금리는 30년 만기 기본금리(우대 전) · 순자산은 구입 5.11억(신생아 특례 디딤돌은 2027.1.1 접수분부터 5.39억)·전세 3.45억 이하(2026년) · 청년미래보금자리론은 2027.1 출시 예정(잠정) · 신청 전 기금e든든·주택금융공사에서 최신 조건을 확인하세요."
+  "incomeNote": "2026.12.23 기준 · 부부합산 연소득(미혼은 본인 소득) · 구입자금 금리는 30년 만기 기본금리(우대 전) · 순자산은 구입 5.11억(신생아 특례 디딤돌은 2027.1.1 접수분부터 5.39억)·전세 3.45억 이하(2026년) · 청년미래보금자리론은 2027.1 출시 예정(잠정) · 신청 전 기금e든든·주택금융공사에서 최신 조건을 확인하세요."
 };
 
 
@@ -19796,6 +20062,9 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
     if (rsub === "youtube") to = ["realestate", "youtube"];
     if (rsub === "yt") to = ["realestate", "youtube"];
     if (rsub === "tile" || rsub === "tilemap") to = ["realestate", "trade"];
+    if (rsub === "housing" || rsub === "cheongyak") to = ["realestate", "housing"];
+    if (rsub === "deals" || rsub === "deal") to = ["benefit", "deals"];
+    if (rsub === "events" || rsub === "event") to = ["benefit", "events"];
     if (rsub === "afford") to = ["realestate", "afford"];
     if (!to && (sp.get("compare") || sp.get("price1") || sp.get("name1") || sp.get("price2") || sp.get("name2"))) to = ["calc", "trade-calc"];
     if (!to && (sp.get("price") || sp.get("name"))) to = ["calc", "trade-calc"];
@@ -19846,10 +20115,14 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
   } catch (e) {}
   state.cat = "all";
 
+  var _navHLast = 0;
   function syncNavHeight() {
     try {
       var h = els.navWrap ? Math.round(els.navWrap.getBoundingClientRect().height) : 0;
-      if (h) document.documentElement.style.setProperty("--hub-nav-h", h + "px");
+      if (h && h !== _navHLast) {
+        _navHLast = h;
+        document.documentElement.style.setProperty("--hub-nav-h", h + "px");
+      }
     } catch (e) {}
   }
 
@@ -19858,7 +20131,7 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
     if (!els.tabs) return;
     els.tabs.innerHTML = PILLARS.map(function (p) {
       return '<button type="button" class="pillar" data-pillar="' + esc(p.id) + '" aria-pressed="' +
-        (state.pillar === p.id ? "true" : "false") + '">' + esc(p.label) + '</button>';
+        (state.pillar === p.id ? "true" : "false") + '"><span class="pic" aria-hidden="true">' + esc(p.icon || "") + '</span>' + esc(p.label) + '</button>';
     }).join("");
     Array.prototype.forEach.call(els.tabs.querySelectorAll(".pillar"), function (btn) {
       btn.addEventListener("click", function () { setNav(btn.getAttribute("data-pillar")); });
@@ -20006,6 +20279,14 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
         sp.set("rsub", "trades"); sp.delete("mgu");
         sp.delete("pcat"); sp.delete("pstat"); sp.delete("pq"); sp.delete("ys"); sp.delete("yk");
         /* tview(개별 거래) 등 실거래 필터는 syncTradeUrl 이 관리 */
+      } else if (state.pillar === "benefit") {
+        sp.set("rsub", state.sub === "deals" ? "deals" : "events"); sp.delete("mgu"); sp.delete("tview");
+        ["tregion", "tgu", "tdong", "tperiod", "tarea", "tprice", "thouse", "tsort", "mname"].forEach(function (k) { sp.delete(k); });
+        sp.delete("pcat"); sp.delete("pstat"); sp.delete("pq"); sp.delete("ys"); sp.delete("yk");
+      } else if (state.pillar === "realestate" && state.sub === "housing") {
+        sp.set("rsub", "housing"); sp.delete("mgu"); sp.delete("tview");
+        ["tregion", "tgu", "tdong", "tperiod", "tarea", "tprice", "thouse", "tsort", "mname"].forEach(function (k) { sp.delete(k); });
+        sp.delete("pcat"); sp.delete("pstat"); sp.delete("pq"); sp.delete("ys"); sp.delete("yk");
       } else if (state.pillar === "realestate" && state.sub === "afford") {
         sp.set("rsub", "afford"); sp.delete("mgu"); sp.delete("tview");
         ["tregion", "tgu", "tdong", "tperiod", "tarea", "tprice", "thouse", "tsort", "mname"].forEach(function (k) { sp.delete(k); });
@@ -20030,6 +20311,24 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
     try { if (state.pillar === "calc" && state.sub === "trade-calc") syncUrl(); } catch (e) {}
   };
 
+  /* ---------- ⚡ v18: 매매·DSR 계산기 스크립트는 계산기 화면에 처음 들어올 때 초기화 (lazy) ---------- */
+  function ensureCalcReady() {
+    try { if (typeof window.__hubEnsureCalc === "function") window.__hubEnsureCalc(); } catch (e) {}
+  }
+  function ensureMoveinReady() {
+    try { if (typeof window.__hubEnsureMovein === "function") window.__hubEnsureMovein(); } catch (e) {}
+  }
+  window.__hubRouteWantsMovein = function () {
+    return !!(state && state.pillar === "calc" && state.sub === "movein");
+  };
+  window.__hubRouteWantsCalc = function () {
+    if (!state) return false;
+    if (state.pillar === "calc" && state.sub === "trade-calc") return true;
+    /* 내 현금 매칭(afford)은 계산기 코어(HANIP_CORE)를 쓰므로 함께 부팅 */
+    if (state.pillar === "realestate" && state.sub === "afford") return true;
+    return false;
+  };
+
   /* ---------- 필러/서브 이동 ---------- */
   function setNav(pillar, sub, opts) {
     opts = opts || {};
@@ -20040,6 +20339,8 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
     } else {
       sub = "";
     }
+    if (pillar === "calc" && sub === "trade-calc") ensureCalcReady();
+    if (pillar === "calc" && sub === "movein") ensureMoveinReady();
     /* v10: 새로 내비게이션할 때 지도 하위 탭 상태는 단지별 목록으로 초기화 (setTradeView·초기 딥링크는 keepTView) */
     if (!opts.keepTView && (state.tView === "map" || state.tView === "tile")) {
       state.tView = "complex";
@@ -20087,11 +20388,83 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
     }).join("");
   }
 
+  /* ---------- 🏠 v18: 홈 시그니처 — 오늘의 핵심 지표(미리내집 D-day 동적 계산) ---------- */
+  function renderHomeKpi() {
+    try {
+      var el = document.getElementById("kpiMirinaeD");
+      if (el) {
+        var todayKey = kstDateKey(new Date());
+        if (todayKey < "2027-01-04") {
+          var d = dayDiff("2027-01-04T10:00:00+09:00");
+          el.textContent = "D-" + (d > 0 ? d : 0);
+        } else if (todayKey <= "2027-01-06") el.textContent = "청약 중";
+        else el.textContent = "마감";
+      }
+      var hd = document.getElementById("hdDate");
+      if (hd) hd.textContent = HUB_DATA.updatedLabel + " 기준";
+    } catch (e) {}
+  }
+
+  /* ---------- 🏠 v18: 홈 핵심 지표 카드 → 관련 탭 · 검색어 필터 ---------- */
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var kc = t.closest("[data-kpi-go]");
+    if (!kc) return;
+    e.preventDefault();
+    var to = kc.getAttribute("data-kpi-go");
+    if (to === "policy") {
+      var kq = kc.getAttribute("data-kpi-q") || "";
+      pvState.cat = "all"; pvState.status = "all"; pvState.q = kq; pvState.open = ""; pvState.shown = PV_PAGE;
+      var qi = document.getElementById("pvQ"); if (qi) qi.value = kq;
+      setNav("realestate", "policy");
+    } else if (to === "housing") {
+      state.region = "all";
+      setNav("realestate", "housing");
+    }
+  }, true);
+
+  /* ---------- v18: 계산기 입력칸(.tc-inp) 여백을 눌러도 입력칸 포커스 ---------- */
+  document.addEventListener("click", function (e) {
+    var t = e.target; if (!t || !t.closest) return;
+    if (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT") return;
+    var box = t.closest(".tc-inp");
+    if (!box) return;
+    var inp = box.querySelector("input");
+    if (inp) { try { inp.focus(); } catch (e0) {} }
+  }, false);
+
+  /* ---------- 🏠 v18: 바로 실행 퀵액션 3버튼 ---------- */
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var qa = t.closest("[data-qa]");
+    if (!qa) return;
+    e.preventDefault();
+    var k = qa.getAttribute("data-qa");
+    try {
+      if (k === "compare") {
+        ensureCalcReady();
+        setNav("calc", "trade-calc", { keepScroll: true });
+        var cm = document.getElementById("tc-mode-compare");
+        if (cm) cm.click();
+        try { window.scrollTo(0, 0); } catch (e0) {}
+      } else if (k === "afford") {
+        setNav("realestate", "afford");
+      } else if (k === "movein") {
+        setNav("calc", "movein");
+      }
+      if (typeof gtag === "function") gtag("event", "hub_quick_action", { action: k });
+    } catch (err) {}
+  }, true);
+
   /* 살림 계산기 상단: 매매·DSR 계산기로 가는 배너 */
   function renderCalcBanner() {
-    if (!els.calcBanner) return;
+    var cbEl = document.getElementById("calcBanner") || els.calcBanner;
+    if (!cbEl) return;
+    els.calcBanner = cbEl;
     var it = items.filter(function (x) { return x.id === "l-hanip-calc"; })[0];
-    els.calcBanner.innerHTML = '<button type="button" class="calc-banner" data-pillar="calc" data-sub="trade-calc">' +
+    cbEl.innerHTML = '<button type="button" class="calc-banner" data-pillar="calc" data-sub="trade-calc">' +
       '<span class="cb-ic" aria-hidden="true">🏠</span>' +
       '<span class="cb-tx">' +
         '<span class="cb-k">계산기 · 부동산 한입</span>' +
@@ -20794,6 +21167,7 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
   }
   function goToCalc(price, name, area) {
     try { if (dtOpen) closeDetail(); } catch (e) {}
+    ensureCalcReady();
     try {
       if (typeof window.__hubCalcApply === "function") window.__hubCalcApply(price, name, area);
     } catch (e) {}
@@ -21647,14 +22021,18 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
     syncPackBanner();
     renderTradeViewTabs();
     syncTradeAptSearch();
-    if (state.pillar === "realestate" && state.sub === "afford") { syncMonthly(); afEnter(); return; }
+    if (state.pillar === "realestate" && state.sub === "afford") { ensureCalcReady(); syncMonthly(); afEnter(); return; }
     if (isTileState()) { tileEnter(); syncMonthly(); return; }
     if (isMapState()) { mapEnter(); syncMonthly(); return; }
     if (state.pillar === "realestate" && state.sub === "policy") { policyEnter(); syncMonthly(); return; }
     if (state.pillar === "realestate" && state.sub === "youtube") { ytEnter(); syncMonthly(); return; }
     syncMonthly();
     var q = state.q.trim();
-    if (els.quickServices) els.quickServices.hidden = !(state.pillar === "home" && !q);
+    var showHome = (state.pillar === "home" && !q);
+    if (els.quickServices) els.quickServices.hidden = !showHome;
+    var hdEl = document.getElementById("homeDash");
+    if (hdEl) hdEl.hidden = !showHome;
+    if (showHome) renderHomeKpi();
     if (q) { renderSearch(q); return; }
     var cat = state.cat;
     if (cat === "trade") {
@@ -21670,6 +22048,7 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
       return (cat === "all" || it.category === cat) && matches(it, q);
     });
     if (cat === "housing") pool = sortHousing(pool);
+    if (cat === "events") pool = sortByDeadline(pool);
     renderRegionBar(pool);
     var list = pool.filter(function (it) {
       if (cat !== "housing") return true;
@@ -24448,7 +24827,7 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
   function syncTradeAptSearch() {
     var box = document.getElementById("tradeAptSearch");
     if (!box) return;
-    var on = state.pillar === "realestate" && state.sub === "trade" && !state.q.trim();
+    var on = state.pillar === "realestate" && state.sub === "trade" && !state.q.trim() && state.tView !== "map";
     box.hidden = !on;
     if (!on && APT_INST.trade) aptDropClose(APT_INST.trade);
   }
@@ -24574,6 +24953,8 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
     e.preventDefault();
     setNav("calc", "trade-calc");
   });
+
+  window.addEventListener("hubmovein:ready", function () { try { renderCalcBanner(); } catch (e) {} });
 
   /* 화면 폭이 바뀌면 sticky 내비 높이를 다시 계산 */
   window.addEventListener("resize", syncNavHeight);
@@ -25214,6 +25595,7 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
   function goToCompare(){
     if (!CMP.q.length) return;
     try { if (dtOpen) closeDetail(); } catch (e) {}
+    ensureCalcReady();
     var a = CMP.q[0] || null, b = CMP.q[1] || null;
     try { if (typeof window.__hubCalcCompareSet === "function") window.__hubCalcCompareSet(a, b); } catch (e) {}
     setNav("calc", "trade-calc", { keepScroll: true });
@@ -25274,6 +25656,9 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
 <script>
 (function(){
   'use strict';
+  /* ⚡ v18: 살림 계산기 화면에 처음 들어올 때만 부팅 (초기 진입 경량화) */
+  var __hubMoveinBooted = false;
+  function __hubMoveinBoot(){
 
   var KEY = 'hanip.movein.v1';
   var CATS = [
@@ -25750,11 +26135,27 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
       PRESETS: PRESETS
     };
   }catch(e){}
+  }
+  window.__hubEnsureMovein = function () {
+    if (__hubMoveinBooted) return;
+    __hubMoveinBooted = true;
+    try {
+      var host = document.getElementById("calcView"), tpl = document.getElementById("calcViewTpl");
+      if (host && tpl) { host.innerHTML = tpl.textContent; tpl.parentNode.removeChild(tpl); }
+    } catch (e) {}
+    __hubMoveinBoot();
+    try { window.dispatchEvent(new Event("hubmovein:ready")); } catch (e) {}
+  };
+  function __hubMoveinAuto() { try { if (window.__hubRouteWantsMovein && window.__hubRouteWantsMovein()) window.__hubEnsureMovein(); } catch (e) {} }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", __hubMoveinAuto); else __hubMoveinAuto();
 })();
 </script>
 <script>
 (function(){
   "use strict";
+  /* ⚡ v18: 계산기 화면에 처음 들어올 때만 부팅 (초기 진입 경량화) */
+  var __hubCalcBooted = false;
+  function __hubCalcBoot(){
 
   /* =========================================================
      CALC CORE START  (순수 계산 — DOM 없음)
@@ -27666,6 +28067,18 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
       el.classList.remove("tc-on"); void el.offsetWidth; el.classList.add("tc-on");
     });
   }
+  }
+  window.__hubEnsureCalc = function () {
+    if (__hubCalcBooted) return;
+    __hubCalcBooted = true;
+    try {
+      var host = document.getElementById("tradeCalc"), tpl = document.getElementById("tradeCalcTpl");
+      if (host && tpl) { host.innerHTML = tpl.textContent; tpl.parentNode.removeChild(tpl); }
+    } catch (e) {}
+    __hubCalcBoot();
+  };
+  function __hubCalcAuto() { try { if (window.__hubRouteWantsCalc && window.__hubRouteWantsCalc()) window.__hubEnsureCalc(); } catch (e) {} }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", __hubCalcAuto); else __hubCalcAuto();
 })();
 </script>
 </body>
