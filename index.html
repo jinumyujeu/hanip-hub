@@ -2389,6 +2389,251 @@
       .mi-qty input{width:30px;height:36px;font-size:13px}
       #budget,.mi-price input{min-height:36px}
     }
+
+    /* =========================================================================
+       🚀 v19 — 2초 실시간 브리핑 바 · 1초 맞춤 칩 · 오늘의 업데이트/D-day · 실전팩 크몽 비교
+       · 다크 옵시디언 + 샴페인 골드 톤 유지 · 모바일 390px 우선
+       ========================================================================= */
+    .v19-top{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+    .v19-top[hidden]{display:none!important}
+
+    /* --- ⚡ 2초 실시간 브리핑 바 --- */
+    .v19-brief{position:relative;overflow:hidden;border-radius:14px;border:1px solid rgba(226,190,118,.42);
+      background:radial-gradient(120% 160% at 100% 0%,rgba(226,190,118,.16) 0,rgba(226,190,118,0) 52%),linear-gradient(135deg,#0b111c 0%,#111a2b 66%,#16233c 100%);
+      color:#f6f0e1;box-shadow:0 8px 20px rgba(11,17,28,.16)}
+    .bb-main-wrap{display:flex;align-items:center;min-height:52px;padding-right:2px}
+    .bb-main{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:8px;min-height:52px;padding:0 4px 0 12px;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:12px}
+    .bb-main:focus-visible{outline:2px solid var(--champagne);outline-offset:-3px}
+    .bb-dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--champagne);box-shadow:0 0 0 0 rgba(226,190,118,.6);animation:v19dot 2s ease-out infinite}
+    .v19-brief.is-paused .bb-dot{animation:none;opacity:.55}
+    @keyframes v19dot{0%{box-shadow:0 0 0 0 rgba(226,190,118,.55)}70%{box-shadow:0 0 0 6px rgba(226,190,118,0)}100%{box-shadow:0 0 0 0 rgba(226,190,118,0)}}
+    .bb-tag{flex:none;display:inline-flex;align-items:center;height:22px;padding:0 7px;border-radius:6px;font-size:10.5px;font-weight:800;letter-spacing:.01em;line-height:1;white-space:nowrap}
+    .bb-tag--housing{background:rgba(63,187,138,.2);color:#8ee6bf;border:1px solid rgba(110,220,170,.4)}
+    .bb-tag--events{background:rgba(240,170,90,.2);color:#ffc98a;border:1px solid rgba(240,170,90,.4)}
+    .bb-tag--policy{background:rgba(226,190,118,.2);color:#f0d79f;border:1px solid rgba(226,190,118,.45)}
+    .bb-tag--trade{background:rgba(110,170,255,.2);color:#a9c9ff;border:1px solid rgba(110,170,255,.38)}
+    .bb-text{flex:1 1 auto;min-width:0;overflow:hidden}
+    .bb-txt{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:700;letter-spacing:-.015em;color:#f7f2e6;transition:opacity .14s ease,transform .14s ease}
+    .bb-txt.out-l{opacity:0;transform:translateX(-10px)}
+    .bb-txt.out-r{opacity:0;transform:translateX(10px)}
+    .bb-txt.in-r{opacity:0;transform:translateX(10px);transition:none}
+    .bb-txt.in-l{opacity:0;transform:translateX(-10px);transition:none}
+    .bb-cnt{flex:none;font-size:11px;font-weight:700;color:#a9b6c9;font-variant-numeric:tabular-nums;margin-left:2px;letter-spacing:.01em}
+    .bb-ctrl{flex:none;display:flex;align-items:center}
+    .bb-btn{width:44px;height:44px;display:grid;place-items:center;border:0;background:transparent;color:#e7d6ac;font-family:inherit;font-size:19px;line-height:1;cursor:pointer;border-radius:10px;transition:background .15s,transform .12s}
+    .bb-btn:hover{background:rgba(226,190,118,.16)}
+    .bb-btn:focus-visible{outline:2px solid var(--champagne);outline-offset:-2px}
+    .bb-btn:active{transform:scale(.94)}
+    .bb-p-ic{display:inline-block;width:11px;height:12px;border-left:3px solid currentColor;border-right:3px solid currentColor}
+    .bb-pause[aria-pressed="true"] .bb-p-ic{width:0;height:0;border-left:9px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent;border-right:0}
+    .bb-pause[aria-pressed="true"]{color:#0b111c;background:var(--champagne)}
+    .bb-prev,.bb-next{display:none}
+    @media(min-width:640px){
+      .bb-prev,.bb-next{display:grid}
+      .bb-txt{font-size:13.5px}
+    }
+    .bb-prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.07)}
+    .bb-prog i{display:block;height:100%;width:100%;transform-origin:left center;background:linear-gradient(90deg,#f6e3b4,#d7b26a);animation:v19bbprog 2s linear forwards}
+    .bb-prog i.is-paused{animation-play-state:paused}
+    @keyframes v19bbprog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+    /* --- 🎯 1초 맞춤 칩 --- */
+    .psn{display:flex;flex-direction:column;gap:5px}
+    .psn-scroll{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 1px;scroll-snap-type:x proximity}
+    .psn-scroll::-webkit-scrollbar{display:none}
+    .psn-chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:0 13px;border-radius:999px;border:1.5px solid var(--line-strong);background:var(--paper);color:#1e293b;font:inherit;font-size:13px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;cursor:pointer;scroll-snap-align:start;transition:background .16s,border-color .16s,color .16s,transform .12s,box-shadow .16s}
+    .psn-chip:hover{border-color:var(--navy)}
+    .psn-chip:active{transform:scale(.96)}
+    .psn-chip:focus-visible{outline:2px solid rgba(15,107,74,.45);outline-offset:2px}
+    .psn-chip .psn-ic{font-size:13px;line-height:1}
+    .psn-chip[aria-pressed="true"]{background:linear-gradient(180deg,#172235,#0b111c);border-color:transparent;color:var(--champagne);box-shadow:inset 0 -3px 0 var(--champagne-2),0 4px 10px rgba(11,17,28,.16)}
+    .psn-info{display:flex;align-items:center;gap:6px 7px;flex-wrap:wrap;padding:1px 2px 0;font-size:12px;font-weight:700;color:#33506e;line-height:1.45}
+    .psn-info .pi-t{min-width:0;flex:1 1 150px}
+    .psn-info .pi-t b{color:var(--navy);font-weight:800}
+    .psn-go{display:inline-flex;align-items:center;min-height:44px;padding:0 11px;border-radius:10px;border:1px solid var(--line-strong);background:var(--paper);color:var(--navy);font:inherit;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;transition:border-color .15s,background .15s}
+    .psn-go:hover{border-color:var(--navy);background:#f8fafc}
+    .psn-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 0;padding:1px 1px 1px 10px;border-radius:12px;border:1px solid rgba(226,190,118,.6);background:linear-gradient(90deg,rgba(226,190,118,.16),rgba(226,190,118,.04));font-size:12.5px;font-weight:700;color:#4a4636}
+    .psn-bar[hidden]{display:none!important}
+    .psn-bar .pb-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .psn-bar .pb-t b{color:var(--navy);font-weight:800}
+    .psn-clear{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:var(--emerald);font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+    .psn-clear:hover{background:rgba(15,107,74,.08)}
+
+    /* --- 📅 오늘의 업데이트 + D-day 스트립 --- */
+    .today-strip{border:1px solid var(--line);border-radius:16px;background:var(--paper);box-shadow:0 1px 2px rgba(15,23,42,.04),0 6px 16px rgba(15,23,42,.05);overflow:hidden}
+    .ts-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:1px 4px 0 2px}
+    .ts-toggle{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 6px 0 10px;border:0;background:transparent;font:inherit;cursor:pointer;text-align:left;color:var(--navy);border-radius:10px}
+    .ts-toggle:focus-visible{outline:2px solid rgba(15,107,74,.45);outline-offset:-2px}
+    .ts-badge{flex:none;display:inline-flex;align-items:center;font-size:11px;font-weight:800;color:#0b111c;background:linear-gradient(180deg,#f0d79f,#d7b26a);border-radius:999px;padding:4px 9px;line-height:1.2;letter-spacing:-.01em;white-space:nowrap}
+    .ts-date{flex:none;font-size:11.5px;font-weight:700;color:#64748b;white-space:nowrap}
+    .ts-chg{flex:0 0 auto;font-size:11.5px;font-weight:800;color:var(--emerald);white-space:nowrap}
+    .ts-chev{flex:none;margin-left:auto;width:8px;height:8px;border-right:1.8px solid #94a3b8;border-bottom:1.8px solid #94a3b8;transform:rotate(45deg) translateY(-2px);transition:transform .18s}
+    .ts-toggle[aria-expanded="true"] .ts-chev{transform:rotate(-135deg) translateY(-1px)}
+    .ts-counts{display:flex;align-items:center;flex-wrap:wrap;gap:2px 7px;padding:0 12px 6px;font-size:11.5px;font-weight:600;color:#64748b;line-height:1.4}
+    .ts-counts span{display:inline-flex;align-items:baseline;gap:3px;white-space:nowrap}
+    .ts-counts span + span::before{content:"·";color:#cbd5e1;font-weight:800;margin-right:1px}
+    .ts-counts b{color:#334155;font-weight:800}
+    .ts-sum{margin:0;padding:0 12px 8px;font-size:11.5px;font-weight:700;color:#8a6512;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+    .ts-log{list-style:none;margin:0;padding:6px 12px 10px 26px;border-top:1px dashed var(--line);background:#fbfcfe}
+    .ts-log[hidden]{display:none}
+    .ts-log li{position:relative;padding:4px 0;font-size:12.3px;font-weight:600;line-height:1.55;color:#334155;word-break:keep-all}
+    .ts-log li::before{content:"";position:absolute;left:-12px;top:11px;width:5px;height:5px;border-radius:50%;background:var(--gold-bright)}
+    .dds-wrap{border-top:1px solid var(--line);padding:8px 0 9px}
+    .dds-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 12px 6px}
+    .dds-t{font-size:12px;font-weight:800;color:var(--navy);letter-spacing:-.01em}
+    .dds-sub{font-size:11px;font-weight:600;color:#7a8699;white-space:nowrap}
+    .dds-scroll{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:1px 12px 2px;scroll-snap-type:x proximity}
+    .dds-scroll::-webkit-scrollbar{display:none}
+    .dds-chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px 0 7px;border-radius:999px;border:1px solid var(--line-strong);background:#fbfcfe;color:#1e293b;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;scroll-snap-align:start;transition:border-color .15s,background .15s,transform .12s}
+    .dds-chip:hover{border-color:var(--navy);background:#fff}
+    .dds-chip:active{transform:scale(.97)}
+    .dds-b{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:26px;padding:0 7px;border-radius:999px;font-size:11px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+    .dds-b.d-urgent{background:var(--red);color:#fff}
+    .dds-b.d-soon{background:#fef0c7;color:#93370d;border:1px solid #f5d48a}
+    .dds-b.d-normal{background:#eef2f8;color:#33506e}
+    .dds-b.d-done{background:#f1f5f9;color:#94a3b8}
+    .dds-l{flex:none;white-space:nowrap}
+
+    /* --- 🗂️ 브리핑 상세 바텀시트 --- */
+    .bs-root{position:fixed;inset:0;z-index:125;display:none}
+    .bs-root[hidden]{display:none!important}
+    .bs-root.open{display:block}
+    .bs-bg{position:absolute;inset:0;background:rgba(8,20,38,.55);opacity:0;transition:opacity .24s ease}
+    .bs-root.open .bs-bg{opacity:1}
+    .bs-sheet{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;max-height:86vh;max-height:86dvh;background:var(--paper);border-radius:20px 20px 0 0;box-shadow:0 -12px 44px rgba(0,0,0,.32);transform:translateY(100%);transition:transform .28s cubic-bezier(.22,1,.36,1);overflow:hidden;outline:none}
+    .bs-root.open .bs-sheet{transform:translateY(0)}
+    .bs-grab{flex:none;width:40px;height:4px;border-radius:999px;background:#cbd5e1;margin:8px auto 0}
+    .bs-head{position:relative;flex:none;padding:9px 58px 10px 16px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#f7f9fc,#fff)}
+    .bs-eyebrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11.5px}
+    .bs-tag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;font-size:10.5px;font-weight:800;background:var(--navy);color:var(--champagne);letter-spacing:.01em}
+    .bs-tag.bs-tag--housing{background:#0f6b4a;color:#fff}
+    .bs-tag.bs-tag--events{background:#b54708;color:#fff}
+    .bs-tag.bs-tag--trade{background:#0b6e75;color:#fff}
+    .bs-tag.bs-tag--policy{background:linear-gradient(180deg,#172235,#0b111c);color:var(--champagne)}
+    .bs-dday{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;font-size:10.5px;font-weight:800;background:#eef2f8;color:#33506e;white-space:nowrap}
+    .bs-dday.d-urgent{background:var(--red);color:#fff}
+    .bs-dday.d-soon{background:#fef0c7;color:#93370d;border:1px solid #f5d48a}
+    .bs-step{margin-left:auto;font-size:11px;font-weight:700;color:#64748b;font-variant-numeric:tabular-nums}
+    .bs-title{margin:7px 0 0;font-size:16.5px;line-height:1.38;font-weight:800;letter-spacing:-.02em;color:var(--navy);word-break:keep-all}
+    .bs-x{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:#334155;font:inherit;font-size:16px;font-weight:800;cursor:pointer;display:grid;place-items:center}
+    .bs-x:hover{background:#eef2f7}
+    .bs-body{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:12px 16px 8px}
+    .bs-kv{margin:0;display:grid;gap:6px}
+    .bs-kv>div{display:grid;grid-template-columns:74px minmax(0,1fr);gap:8px;padding:8px 10px;border-radius:10px;background:#f8fafc;border:1px solid #e8eef4;font-size:12.8px;line-height:1.5}
+    .bs-kv dt{margin:0;color:#64748b;font-weight:700}
+    .bs-kv dd{margin:0;color:#0f172a;font-weight:700;word-break:keep-all}
+    .bs-basis{margin:10px 2px 0;font-size:11.2px;line-height:1.55;color:#7c8798;word-break:keep-all}
+    .bs-foot{flex:none;padding:10px 14px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fbfcfe}
+    .bs-row{display:flex;align-items:center;gap:8px}
+    .bs-nav{flex:none;width:44px;height:46px;border-radius:11px;border:1px solid var(--line-strong);background:#fff;color:var(--navy);font-family:inherit;font-size:19px;line-height:1;cursor:pointer;display:grid;place-items:center}
+    .bs-nav:hover{background:#f1f5f9}
+    .bs-go{flex:1 1 auto;min-width:0;min-height:46px;padding:0 12px;border:0;border-radius:11px;background:var(--navy);color:#fbf7ec;font:inherit;font-size:13.5px;font-weight:800;letter-spacing:-.01em;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .bs-go:hover{background:#123255}
+    .bs-links{display:flex;flex-wrap:wrap;gap:0 12px;margin-top:4px}
+    .bs-links:empty{display:none}
+    .bs-link{display:inline-flex;align-items:center;min-height:44px;font-size:12.5px;font-weight:800;color:var(--emerald);text-decoration:none}
+    .bs-link:hover{text-decoration:underline}
+    body.bs-open{overflow:hidden}
+    @media(min-width:820px){
+      .bs-sheet{left:50%;right:auto;width:min(600px,92vw);border-radius:20px;bottom:0;transform:translate(-50%,100%)}
+      .bs-root.open .bs-sheet{transform:translate(-50%,0)}
+      .bs-title{font-size:18px}
+    }
+
+    /* --- 🛍️ 실전팩 비교 카드 (리틀리 4,900원 vs 크몽 5,000원) --- */
+    .pack-card{display:block;margin:12px 0 0;padding:13px 14px;border:1px solid rgba(15,107,74,.22);border-left:4px solid #0f6b4a;border-radius:14px;background:linear-gradient(135deg,#f6fbf8,#ffffff 65%);box-shadow:0 1px 2px rgba(15,23,42,.04);color:#0f172a;font-family:var(--sans)}
+    .pack-card[hidden]{display:none!important}
+    .pc-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px 8px;flex-wrap:wrap}
+    .pc-k{font-size:11px;font-weight:800;letter-spacing:.02em;color:#0f6b4a}
+    .pc-kind{font-size:10.5px;font-weight:600;color:#7a8699}
+    .pc-t{display:block;margin:4px 0 0;font-size:15px;line-height:1.35;font-weight:800;letter-spacing:-.02em;color:#0b3d2e;word-break:keep-all}
+    .pc-s{margin:3px 0 0;font-size:12px;line-height:1.5;font-weight:600;color:#475569;word-break:keep-all}
+    .pc-chips{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-top:9px}
+    .pc-chip{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:0 13px;border-radius:11px;font-size:12.5px;font-weight:800;text-decoration:none;letter-spacing:-.01em;white-space:nowrap;transition:filter .15s,transform .12s,background .15s}
+    .pc-chip b{font-weight:800;font-variant-numeric:tabular-nums}
+    .pc-chip--kmong{background:linear-gradient(180deg,#172235,#0b111c);color:#f0d79f;border:1px solid rgba(226,190,118,.5)}
+    .pc-chip--kmong:hover{filter:brightness(1.15)}
+    .pc-chip--littly{background:#fff;color:#0f6b4a;border:1.5px solid #0f6b4a}
+    .pc-chip--littly:hover{background:#e7f3ec}
+    .pc-chip:active{transform:scale(.97)}
+    .pc-link{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-size:12px;font-weight:700;color:#475569;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-strong)}
+    .pc-link:hover{color:var(--emerald)}
+    /* 홈: 실전팩 3종 접이식 요약 */
+    .pack-slim{margin:12px 0 0;border:1px solid var(--line);border-radius:14px;background:var(--paper);box-shadow:0 1px 2px rgba(15,23,42,.04);overflow:hidden}
+    .pack-slim summary{list-style:none;display:flex;align-items:center;gap:7px;min-height:52px;padding:0 12px;cursor:pointer}
+    .pack-slim summary::-webkit-details-marker{display:none}
+    .pack-slim summary::marker{content:""}
+    .pack-slim .psl-ic{flex:none;font-size:15px;line-height:1}
+    .pack-slim .psl-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:800;color:var(--navy)}
+    .pack-slim .psl-t b{color:#0f6b4a}
+    .pack-slim .psl-p{flex:none;margin-left:auto;font-size:11px;font-weight:700;color:#8a6512;white-space:nowrap}
+    .pack-slim .psl-chev{flex:none;width:7px;height:7px;border-right:1.8px solid #94a3b8;border-bottom:1.8px solid #94a3b8;transform:rotate(45deg);transition:transform .15s}
+    .pack-slim[open] .psl-chev{transform:rotate(-135deg)}
+    .pack-slim .psl-body{padding:0 12px 10px;border-top:1px dashed var(--line)}
+    .psl-row{display:flex;align-items:center;justify-content:space-between;gap:6px 8px;flex-wrap:wrap;padding:8px 0;border-bottom:1px dashed var(--line)}
+    .psl-row:last-of-type{border-bottom:0}
+    .psl-name{flex:1 1 150px;min-width:0;font-size:12.5px;font-weight:800;color:#1e293b;line-height:1.4}
+    .psl-name small{display:block;font-weight:600;font-size:11px;color:#64748b;margin-top:1px}
+    .psl-links{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+    .psl-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;border-radius:9px;font-size:11.5px;font-weight:800;text-decoration:none;white-space:nowrap}
+    .psl-links .k{background:linear-gradient(180deg,#172235,#0b111c);color:#f0d79f;border:1px solid rgba(226,190,118,.45)}
+    .psl-links .l{background:#fff;color:#0f6b4a;border:1.5px solid #0f6b4a}
+    .psl-links .p{color:#475569;text-decoration:underline;text-underline-offset:2px;text-decoration-color:var(--line-strong)}
+    .psl-foot{margin:4px 0 0;font-size:10.8px;color:#7a8699;font-weight:600}
+    .psl-foot a{color:#0f6b4a;font-weight:700;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+    @media(max-width:480px){.pack-slim .psl-p{display:none}}
+
+    /* --- ⚖️ 법·제도: 5줄 범례 접기 --- */
+    .pv-leg-det{margin:7px 0 0;border-radius:10px;background:#f8fafc;border:1px solid var(--line);overflow:hidden}
+    .pv-leg-det summary{list-style:none;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;cursor:pointer;font-size:11.8px;font-weight:800;color:#33506e}
+    .pv-leg-det summary::-webkit-details-marker{display:none}
+    .pv-leg-det summary::marker{content:""}
+    .pv-leg-det summary .pv-ld-r{margin-left:auto;font-size:11px;font-weight:700;color:#7a8699}
+    .pv-leg-det summary .pv-ld-chev{flex:none;width:7px;height:7px;border-right:1.8px solid #94a3b8;border-bottom:1.8px solid #94a3b8;transform:rotate(45deg);transition:transform .15s}
+    .pv-leg-det[open] summary .pv-ld-chev{transform:rotate(-135deg)}
+    .pv-leg-det .pv-legend{margin:0;border:0;border-top:1px dashed var(--line);border-radius:0;background:transparent}
+
+    /* --- 📱 v19 UX 폴리시: 모바일 헤더 슬림 · 터치 타깃 44px · 작은 글씨 보정 --- */
+    .cta{min-height:44px}
+    .cta-detail{min-height:44px}
+    .cta-sub{min-height:44px}
+    .dt-close{width:44px;height:44px}
+    .subtab,.tview,.pv-chip,.af-chip,.yt-chip,.mv-chip,.tchip,.rchip,.mc-toggle{min-height:44px}
+    .quick-card .qc-s{font-size:11.4px}
+    .kpi-card .kc-src{font-size:10.4px}
+    .card-summary{line-height:1.58}
+    @media(max-width:520px){
+      .urgent-line{font-size:12px}
+      .total-line{font-size:11.5px}
+    }
+    @media(max-width:640px){
+      .site-head .wrap{padding-top:9px;padding-bottom:9px;flex-wrap:nowrap;gap:8px}
+      .brand{gap:9px;min-width:0}
+      .brand-mark{width:36px;height:36px;font-size:19px;border-radius:10px}
+      .brand-name{font-size:17px;white-space:nowrap}
+      .brand-sub{display:none}
+      .sns-nav{gap:5px;flex-wrap:nowrap;margin-left:auto}
+      .sns-link{width:40px;height:40px;min-height:40px;padding:0;justify-content:center;gap:0}
+      .sns-link span{display:none}
+      .sns-link svg{width:17px;height:17px}
+      .subtab{font-size:11.6px;padding:6px 8px}
+    }
+    @media(max-width:420px){
+      .subtab{font-size:11.4px;padding:6px 6px;gap:4px}
+      .subtab .sic{font-size:11.4px}
+      .subtab .scnt{font-size:10px}
+      .psn-chip{font-size:12.5px;padding:0 12px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .bb-dot,.bb-prog i{animation:none}
+      .bb-txt,.bs-bg,.bs-sheet,.psn-chip,.dds-chip,.pc-chip,.ts-chev{transition:none}
+      .bb-txt.out-l,.bb-txt.out-r,.bb-txt.in-l,.bb-txt.in-r{transform:none}
+    }
+
+    #tradeCalc .pack-card a.pc-chip--kmong{color:#f0d79f;border:1px solid rgba(226,190,118,.5);text-decoration:none}
+    #tradeCalc .pack-card a.pc-chip--littly{color:#0f6b4a;background:#fff;border:1.5px solid #0f6b4a;text-decoration:none}
+    #tradeCalc .pack-card a.pc-link{color:#475569;border-bottom:1px solid var(--line-strong);text-decoration:underline}
+    #tradeCalc .pack-card a.pc-chip:focus-visible,#tradeCalc .pack-card a.pc-link:focus-visible{outline:2px solid #0f6b4a;outline-offset:2px}
   </style>
 </head>
 <body>
@@ -2404,15 +2649,15 @@
       </span>
     </a>
     <nav class="sns-nav" aria-label="부동산 한입 SNS">
-      <a class="sns-link" href="https://www.instagram.com/budongsan.hanip/" target="_blank" rel="noopener">
+      <a class="sns-link" href="https://www.instagram.com/budongsan.hanip/" target="_blank" rel="noopener" aria-label="부동산 한입 Instagram">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>
         <span>Instagram</span>
       </a>
-      <a class="sns-link" href="https://www.threads.com/@budongsan.hanip" target="_blank" rel="noopener">
+      <a class="sns-link" href="https://www.threads.com/@budongsan.hanip" target="_blank" rel="noopener" aria-label="부동산 한입 Threads">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.1 2.5c-4.6 0-7.6 3.1-7.6 8.1v2.8c0 5 3 8.1 7.6 8.1 3.7 0 6.2-1.8 6.7-4.6.4-2.5-1.1-4.7-4.2-5.2-2.3-.4-4.3.3-5 1.6-.6 1.1-.2 2.4.9 2.9 1.1.5 2.4.1 2.7-.7.2-.5 0-1-.5-1.2-.5-.2-1 0-1.1.3-.1.2-.3.2-.4.2-.3-.1-.4-.4-.3-.7.3-.6 1.3-1 2.6-.8.9.1 1.5.6 1.7 1.3.4 1.4-.4 2.7-1.3 3.3-.8.5-2.1.8-3.3.6-2.8-.4-4.3-2.3-4.3-5.4v-1c0-3.9 2.1-6.2 5.6-6.2 2.8 0 4.9 1.3 5.9 3.7l1.6-.7C17.5 4.2 15 2.5 12.1 2.5Z"/></svg>
         <span>Threads</span>
       </a>
-      <a class="sns-link" href="https://www.tiktok.com/@budongsan.hanip.kr" target="_blank" rel="noopener">
+      <a class="sns-link" href="https://www.tiktok.com/@budongsan.hanip.kr" target="_blank" rel="noopener" aria-label="부동산 한입 TikTok">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.4 2.4 1.8 3.9 4.2 4.1v3c-1.6.1-3.1-.4-4.3-1.2v5.6c0 3.3-2.2 5.5-5.4 5.5-3 0-5.2-2-5.2-4.8 0-3 2.3-5 5.3-4.9v3.1c-1.4-.2-2.4.5-2.4 1.8 0 1.2.9 2 2.2 2 1.4 0 2.3-.9 2.3-2.6V3h3.3Z"/></svg>
         <span>TikTok</span>
       </a>
@@ -2498,6 +2743,46 @@
   </section>
 
   <div id="boardView">
+  <!-- =====================================================================
+       🚀 v19: 홈 최상단 — ⚡ 2초 실시간 브리핑 바 + 🎯 1초 맞춤 칩 + 📅 오늘의 업데이트·D-day
+       · 홈(검색 전)에서만 표시 · 모든 항목은 HUB_DATA·POLICY 실데이터에서 자동 생성
+       ===================================================================== -->
+  <div class="v19-top" id="v19HomeTop" hidden>
+    <section class="v19-brief" id="briefBar" aria-label="2초 실시간 브리핑 — 2초마다 자동 전환">
+      <div class="bb-main-wrap">
+        <button type="button" class="bb-main" id="briefOpen" aria-haspopup="dialog" aria-controls="briefSheet" aria-label="브리핑 상세 보기">
+          <span class="bb-dot" aria-hidden="true"></span>
+          <span class="bb-tag bb-tag--housing" id="bbTag">청약</span>
+          <span class="bb-text"><span class="bb-txt" id="bbTxtIn">오늘의 부동산 한입 브리핑</span></span>
+          <span class="bb-cnt" id="bbCnt" aria-hidden="true">1/1</span>
+        </button>
+        <div class="bb-ctrl" role="group" aria-label="브리핑 이동·일시정지">
+          <button type="button" class="bb-btn bb-prev" id="bbPrev" aria-label="이전 브리핑">‹</button>
+          <button type="button" class="bb-btn bb-pause" id="bbPause" aria-label="2초 자동 전환 일시정지" aria-pressed="false"><span class="bb-p-ic" aria-hidden="true"></span></button>
+          <button type="button" class="bb-btn bb-next" id="bbNext" aria-label="다음 브리핑">›</button>
+        </div>
+      </div>
+      <div class="bb-prog" aria-hidden="true"><i id="bbProg"></i></div>
+    </section>
+    <div class="psn" id="personaHome"></div>
+    <section class="today-strip" id="todayStrip" aria-label="오늘의 업데이트와 마감 일정">
+      <div class="ts-head">
+        <button type="button" class="ts-toggle" id="tsToggle" aria-expanded="false" aria-controls="tsLog">
+          <span class="ts-badge">🆕 오늘의 업데이트</span>
+          <span class="ts-date" id="tsDate">2026.12.24 기준</span>
+          <span class="ts-chg" id="tsChg"></span>
+          <span class="ts-chev" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="ts-counts" id="tsCounts"></div>
+      <p class="ts-sum" id="tsSum"></p>
+      <ul class="ts-log" id="tsLog" hidden></ul>
+      <div class="dds-wrap">
+        <div class="dds-head"><span class="dds-t">⏰ 마감·일정 D-day</span><span class="dds-sub">날짜순 · 탭하면 상세</span></div>
+        <div class="dds-scroll" id="ddayStrip" role="group" aria-label="마감 D-day 일정"></div>
+      </div>
+    </section>
+  </div>
   <!-- 🏠 v18: 홈 시그니처 — 오늘의 핵심 지표 4칸(모바일 2×2·데스크톱 4×1) + 바로 실행 퀵액션 3버튼 -->
   <section class="home-dash" id="homeDash" aria-label="오늘의 핵심 지표와 바로 실행" hidden>
     <div class="hd-head">
@@ -2517,11 +2802,11 @@
         <span class="kc-line"><span class="kc-s">상승 30% 초과 → 2·3년 평균 중 작은 값</span></span>
         <span class="kc-src">금감원 사전예고 #1056~1059 · 확정 공고 전</span>
       </button>
-      <button type="button" class="kpi-card" data-kpi-go="policy" data-kpi-q="생애최초 취득세" aria-label="국회 본회의 표결 12월 23일 오후 예정, 필리버스터 연기 — 법·제도 생애최초 취득세 보기">
-        <span class="kc-k">국회 본회의 표결</span><span class="kc-go" aria-hidden="true">→</span>
-        <span class="kc-v kc-v--mid">12.23 오후 예정</span>
-        <span class="kc-line"><span class="kc-s">필리버스터 연기 · 생애최초 취득세·재산세</span></span>
-        <span class="kc-src">오후 2시 44분 이후 표결 · 미확정</span>
+      <button type="button" class="kpi-card" data-kpi-go="policy" data-kpi-q="생애최초 취득세" aria-label="생애최초 취득세 확대안, 12월 23일 본회의 표결 불발 후 12월 29일 재논의 — 법·제도 생애최초 취득세 보기">
+        <span class="kc-k">생애최초 취득세 확대안</span><span class="kc-go" aria-hidden="true">→</span>
+        <span class="kc-v kc-v--mid">12.29 재논의</span>
+        <span class="kc-line"><span class="kc-s">12.23 표결 불발 · 미확정</span></span>
+        <span class="kc-src">국회 일몰법 8건 · 2026.12.24 확인</span>
       </button>
       <button type="button" class="kpi-card" id="kpiMirinae" data-kpi-go="housing" aria-label="미리내집 9차 청약 D-day, 2027년 1월 4일부터 6일 — 청약 요약 보기">
         <span class="kc-k">미리내집 9차 청약</span><span class="kc-go" aria-hidden="true">→</span>
@@ -2572,6 +2857,7 @@
       <h2 id="boardTitle">전체 최신 정보</h2>
       <span class="board-count" id="resultCount" aria-live="polite"></span>
     </div>
+    <div class="psn-bar" id="personaHousing" hidden></div>
     <div class="region-bar" id="regionBar" role="group" aria-label="청약 지역 필터" hidden></div>
     <div class="trade-bar" id="tradeBar" role="group" aria-label="실거래 필터·정렬" hidden></div>
     <div class="cards" id="cards"></div>
@@ -2579,16 +2865,8 @@
     <p class="empty" id="empty">검색 결과가 없어요. 다른 키워드로 검색하거나 카테고리를 바꿔 보세요.</p>
   </section>
 
-  <!-- 🛒 실전팩 v2 컴팩트 배너 (부동산 탭 목록 하단 전용 · JS가 표시 여부 제어) -->
-  <aside class="pack-ad pack-ad--slim" id="packBannerBoard" aria-label="내 집 마련 계약·자금·특약 실전팩 안내" hidden>
-    <div class="pa-tx">
-      <span class="pa-k">🛒 실전팩 v2</span>
-      <strong class="pa-t">계약금 보내기 전 10분 체크</strong>
-      <p class="pa-s">특약 문구 18종 · 체크리스트 60+ · 자동계산 엑셀 4시트 (2026.12.22 기준)</p>
-      <p class="pa-n">참고용 정보 자료 · 포스타입에서 구매</p>
-    </div>
-    <a class="pa-btn" href="https://www.postype.com/@budongsan-hanip/post/23920599" target="_blank" rel="noopener noreferrer">실전팩 보기 · 4,900원 →</a>
-  </aside>
+  <!-- 🛍️ 실전팩 비교 카드 (부동산 탭 맥락별 — v19 JS가 #1/#2를 채워요 · 리틀리 4,900원 vs 크몽 5,000원) -->
+  <aside class="pack-card" id="packBannerBoard" aria-label="실전팩 안내 · 리틀리 4,900원 / 크몽 5,000원" hidden></aside>
 
   <!-- SNS band -->
   <section class="sns-band" aria-labelledby="snsTitle">
@@ -2757,13 +3035,16 @@
         <span class="pv-asof">기준일 2026.12.24</span>
       </div>
       <p class="pv-sub">유형별로 지금 집을 사고 · 보유하고 · 빌리는 데 관련된 제도를 모았어요. 카드를 누르면 핵심 수치 · 대상 · 시행일 · 출처가 펼쳐져요.</p>
-      <div class="pv-legend" id="pvLegend" aria-label="유형 5가지 안내">
-        <span class="pv-lg"><b>무주택 매수</b> 무주택자가 집을 살 때 공통 적용되는 제도 — 취득세·대출 규제·거래 허가 등</span>
-        <span class="pv-lg"><b>생애최초</b> 평생 첫 집 매수자 전용 우대 혜택 — LTV·취득세 감면·우대 대출 등</span>
-        <span class="pv-lg"><b>주택 보유자</b> 집을 보유하거나 추가로 살 때의 세금·규제 — 종부세·양도세·다주택 중과 등</span>
-        <span class="pv-lg"><b>전세·월세</b> 세입자를 위한 전세대출·월세 지원·임대차 제도</span>
-        <span class="pv-lg"><b>정책지원형</b> 소득·연령·가구 조건에 따라 받는 정책대출·공공분양</span>
-      </div>
+      <details class="pv-leg-det">
+        <summary><span>🔎 유형 5가지 안내</span><span class="pv-ld-r">탭해서 펼치기</span><span class="pv-ld-chev" aria-hidden="true"></span></summary>
+        <div class="pv-legend" id="pvLegend" aria-label="유형 5가지 안내">
+          <span class="pv-lg"><b>무주택 매수</b> 무주택자가 집을 살 때 공통 적용되는 제도 — 취득세·대출 규제·거래 허가 등</span>
+          <span class="pv-lg"><b>생애최초</b> 평생 첫 집 매수자 전용 우대 혜택 — LTV·취득세 감면·우대 대출 등</span>
+          <span class="pv-lg"><b>주택 보유자</b> 집을 보유하거나 추가로 살 때의 세금·규제 — 종부세·양도세·다주택 중과 등</span>
+          <span class="pv-lg"><b>전세·월세</b> 세입자를 위한 전세대출·월세 지원·임대차 제도</span>
+          <span class="pv-lg"><b>정책지원형</b> 소득·연령·가구 조건에 따라 받는 정책대출·공공분양</span>
+        </div>
+      </details>
       <p class="pv-notice">⚠️ 투자·법률 자문이 아닌 참고용 요약이에요. 미확정·거론 항목은 실제 확정 시 달라질 수 있어요.</p>
       <div class="pv-filters">
         <div class="pv-chiprow" id="pvCatChips" role="group" aria-label="유형 필터"></div>
@@ -2777,10 +3058,12 @@
       </div>
     </div>
     <div class="pv-income" id="pvIncome" hidden></div>
+    <div class="psn-bar" id="personaPolicy" hidden></div>
     <p class="pv-count" id="pvCount" aria-live="polite"></p>
     <div class="pv-list" id="pvList"></div>
     <div class="more-wrap" id="pvMoreWrap"></div>
     <p class="pv-empty" id="pvEmpty" hidden>조건에 맞는 제도가 없어요. 필터를 바꾸거나 다른 키워드로 검색해 보세요.</p>
+    <aside class="pack-card" id="packPolicy" aria-label="재개발·재건축 분담금·비례율·권리가액 실전팩 안내 · 리틀리 4,900원 / 크몽 5,000원" hidden></aside>
   </section>
 
   <!-- =====================================================================
@@ -3329,14 +3612,17 @@
   </section>
 
   
-  <aside class="pack-ad" id="packBannerCalc" aria-label="내 집 마련 계약·자금·특약 실전팩 안내">
-    <div class="pa-tx">
-      <span class="pa-k">🛒 실전팩 v2</span>
-      <strong class="pa-t">계약금 보내기 전 10분 체크</strong>
-      <p class="pa-s">특약 문구 18종 · 체크리스트 60+ · 자동계산 엑셀 4시트 (2026.12.22 기준)</p>
-      <p class="pa-n">참고용 정보 자료 · 포스타입에서 구매</p>
+  <aside class="pack-card" id="packBannerCalc" aria-label="내 집 마련 계약·자금·특약 실전팩 안내 · 리틀리 4,900원 / 크몽 5,000원">
+    <div class="pc-in">
+      <div class="pc-head"><span class="pc-k">🛍️ 🏠 실전팩 1 · 크몽 승인 완료</span><span class="pc-kind">PDF+엑셀 · 참고용 자료</span></div>
+      <strong class="pc-t">내 집 마련 계약·자금·특약 실전팩</strong>
+      <p class="pc-s">특약 문구 18종 · 체크리스트 60+ · 자동계산 엑셀 4시트 (2026.12.22 기준)</p>
+      <div class="pc-chips" role="group" aria-label="내 집 마련 계약·자금·특약 실전팩 구매 채널">
+        <a class="pc-chip pc-chip--kmong" data-pack-ch="kmong" data-pack-id="1" href="https://kmong.com/gig/953056" target="_blank" rel="noopener noreferrer" aria-label="내 집 마련 계약·자금·특약 실전팩 크몽 5,000원으로 보기">크몽 <b>5,000원</b> <span aria-hidden="true">→</span></a>
+        <a class="pc-chip pc-chip--littly" data-pack-ch="littly" data-pack-id="1" href="https://litt.ly/budongsanhanip" target="_blank" rel="noopener noreferrer" aria-label="내 집 마련 계약·자금·특약 실전팩 리틀리 4,900원으로 보기">리틀리 <b>4,900원</b> <span aria-hidden="true">→</span></a>
+        <a class="pc-link" data-pack-ch="postype" data-pack-id="1" href="https://www.postype.com/@budongsan-hanip/post/23920599" target="_blank" rel="noopener noreferrer">포스타입 4,900P ↗</a>
+      </div>
     </div>
-    <a class="pa-btn" href="https://www.postype.com/@budongsan-hanip/post/23920599" target="_blank" rel="noopener noreferrer">실전팩 보기 · 4,900원 →</a>
   </aside>
 
   
@@ -4113,6 +4399,25 @@
   </div>
 </footer>
 
+<!-- ⚡ v19: 브리핑 상세 바텀시트 (JS가 내용을 채웁니다) -->
+<div class="bs-root" id="briefSheetRoot" aria-hidden="true" hidden>
+  <div class="bs-bg"></div>
+  <section class="bs-sheet" id="briefSheet" role="dialog" aria-modal="true" aria-labelledby="bsTitle" tabindex="-1">
+    <div class="bs-grab" aria-hidden="true"></div>
+    <header class="bs-head">
+      <div class="bs-eyebrow">
+        <span class="bs-tag" id="bsTag"></span>
+        <span class="bs-dday" id="bsDday" hidden></span>
+        <span class="bs-step" id="bsStep"></span>
+      </div>
+      <h2 class="bs-title" id="bsTitle"></h2>
+      <button type="button" class="bs-x" id="bsClose" aria-label="브리핑 상세 닫기">✕</button>
+    </header>
+    <div class="bs-body" id="bsBody"></div>
+    <footer class="bs-foot" id="bsFoot"></footer>
+  </section>
+</div>
+
 <!-- 청약 상세 요약 모달/드로어 (JS가 내용을 채웁니다) -->
 <div class="dt-root" id="detailRoot" aria-hidden="true"></div>
 
@@ -4156,6 +4461,16 @@ const HUB_DATA = {
   asOf: "2026-12-24",
   updatedLabel: "2026.12.24",
   updatedISO: "2026-12-24T07:05:00+09:00",
+  whatsNew: {
+    date: "2026-12-24",
+    summary: "새 이벤트 6건 · 새 청약 1건 · 생애최초 취득세 12.29 재논의 · 실전팩 3종 크몽 승인",
+    highlights: [
+      "새 무료 이벤트 6건 — 서울시교육청·국회예산정책처·국가철도공단 등 (총 24건)",
+      "새 청약 1건 — 해링턴 플레이스 문래 무순위 128세대 · 접수 12.28",
+      "12.23 본회의 — 기촉법만 가결, 생애최초 취득세·재산세는 12.29 재논의(미확정)",
+      "실전팩 3종 크몽 승인 완료 — 포스타입·리틀리·크몽 3사 판매 중"
+    ]
+  },
   ftcDisclosure: "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
   categories: [
     { id: "all",     icon: "🗂️", label: "전체" },
@@ -20533,12 +20848,23 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
     syncTradeAptSearch();
     syncMonthly();
     try { syncCmpTray(); } catch (e) {}
+    try { v19OnViews(); } catch (e) {}
   }
 
   /* 🛒 실전팩 v2 컴팩트 배너: 부동산 탭 목록 하단에서만 표시(검색 중·법·제도·유튜버·다른 탭은 숨김) */
   function syncPackBanner() {
     if (!els.packBannerBoard) return;
-    els.packBannerBoard.hidden = !(state.pillar === "realestate" && state.sub !== "policy" && state.sub !== "youtube" && !state.q.trim());
+    var show = (state.pillar === "realestate" && state.sub !== "policy" && state.sub !== "youtube" && !state.q.trim());
+    els.packBannerBoard.hidden = !show;
+    if (!show) return;
+    var pid = (state.sub === "housing") ? 2 : 1;
+    var key = "board-" + pid;
+    if (els.packBannerBoard.getAttribute("data-pack") !== key) {
+      els.packBannerBoard.setAttribute("data-pack", key);
+      els.packBannerBoard.innerHTML = (typeof v19PackCardHtml === "function") ? v19PackCardHtml(pid) : "";
+      var pk = (typeof v19Pack === "function") ? v19Pack(pid) : null;
+      if (pk) els.packBannerBoard.setAttribute("aria-label", pk.name + " 안내 · 리틀리 4,900원 / 크몽 5,000원");
+    }
   }
 
   /* ---------- 📈 GA4 커스텀 이벤트: 실전팩 v2 배너 클릭 (계산기 결과 아래=calc · 부동산 탭 하단=board) ---------- */
@@ -22293,13 +22619,18 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
 
   /* ---------- 전체 탭: 주제별 핵심 3건 + 전체 보기 버튼 ---------- */
   function renderSections() {
-    var housing = sortHousing(items.filter(function (it) { return it.category === "housing"; }));
+    var housingAll = sortHousing(items.filter(function (it) { return it.category === "housing"; }));
+    var v19POn = state.persona !== "all";
+    var housingHit = v19POn ? housingAll.filter(function (it) { return personaHousingMatch(it, state.persona); }) : housingAll;
+    var housingUse = (v19POn && housingHit.length) ? housingHit : housingAll;
+    var v19P = v19Persona(state.persona);
+    var housing = housingAll;
     var events = sortByDeadline(items.filter(function (it) { return it.category === "events"; }));
     var deals = items.filter(function (it) { return it.category === "deals"; });
     var tradeTop = trades.slice().sort(cmpTradeRecent).slice(0, 3);
     var defs = [
       { cat: "trade", title: "📊 실거래 최신 3건", note: "국토부 신고 · 최신 계약순", list: tradeTop, total: trades.length, render: renderTradeCard },
-      { cat: "housing", title: "🏘️ 청약 TOP 3", note: "서울 우선 · 마감 임박 순", list: housing.slice(0, 3), total: housing.length, render: renderCard },
+      { cat: "housing", title: (v19POn && housingHit.length) ? ("🏘️ " + esc(v19P.label) + " 맞춤 청약 TOP 3") : "🏘️ 청약 TOP 3", note: (v19POn && housingHit.length) ? ((housingHit.length > 3 ? "맞춤 " + housingHit.length + "건 중 3건" : "맞춤 " + housingHit.length + "건") + " · 마감 임박 순") : "서울 우선 · 마감 임박 순", list: housingUse.slice(0, 3), total: housingUse.length, render: renderCard },
       { cat: "events", title: "🎁 마감 임박 이벤트 TOP 3", note: "오늘 마감부터", list: events.slice(0, 3), total: events.length, render: renderCard },
       { cat: "deals", title: "🏷️ 특가 비교", note: "품목별 최저가 검색", list: deals.slice(0, 3), total: deals.length, render: renderCard }
     ];
@@ -22315,6 +22646,7 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
       '<span class="cs-tx"><strong>계산기 2종</strong><small>매매·DSR 계산기 + 자취·살림 예산 계산기 (19개 항목)</small></span>' +
       '<span class="cs-go" aria-hidden="true">→</span>' +
     '</button>';
+    html += (typeof v19PackSlimHtml === "function") ? v19PackSlimHtml() : "";
     els.cards.className = "cards cards-sections";
     els.cards.innerHTML = html;
   }
@@ -22371,7 +22703,10 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
     if (els.quickServices) els.quickServices.hidden = !showHome;
     var hdEl = document.getElementById("homeDash");
     if (hdEl) hdEl.hidden = !showHome;
-    if (showHome) renderHomeKpi();
+    var v19TopEl = document.getElementById("v19HomeTop");
+    if (v19TopEl) v19TopEl.hidden = !showHome;
+    if (showHome) { renderHomeKpi(); v19BriefKick(); }
+    v19SyncPersonaBars();
     if (q) { renderSearch(q); return; }
     var cat = state.cat;
     if (cat === "trade") {
@@ -22386,6 +22721,8 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
     var pool = items.filter(function (it) {
       return (cat === "all" || it.category === cat) && matches(it, q);
     });
+    var v19PH = (cat === "housing" && !q && state.persona !== "all");
+    if (v19PH) pool = pool.filter(function (it) { return personaHousingMatch(it, state.persona); });
     if (cat === "housing") pool = sortHousing(pool);
     if (cat === "events") pool = sortByDeadline(pool);
     renderRegionBar(pool);
@@ -22419,18 +22756,23 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
         if (mb) mb.addEventListener("click", function () { state.showAll = true; render(); });
       }
       els.empty.classList.toggle("show", list.length === 0);
-      els.empty.textContent = (cat === "housing" && state.region !== "all")
-        ? "선택한 지역에는 이번 주 청약 공고가 없어요. 「전체 지역」으로 바꿔 보세요."
-        : "검색 결과가 없어요. 다른 키워드로 검색하거나 카테고리를 바꿔 보세요.";
+      els.empty.textContent = (v19PH && list.length === 0)
+        ? ("「" + v19Persona(state.persona).label + "」 맞춤에 맞는 청약이 없어요. 맞춤 칩을 「전체」로 바꾸거나 다른 지역을 골라 보세요.")
+        : ((cat === "housing" && state.region !== "all")
+          ? "선택한 지역에는 이번 주 청약 공고가 없어요. 「전체 지역」으로 바꿔 보세요."
+          : "검색 결과가 없어요. 다른 키워드로 검색하거나 카테고리를 바꿔 보세요.");
     }
 
     var catInfo = cat === "all"
       ? { listTitle: "📌 주제별 핵심 모아보기" }
       : (HUB_DATA.catMeta[cat] || { listTitle: "목록" });
+    var v19Label = v19PH ? v19Persona(state.persona).label : "";
     els.boardTitle.textContent = catInfo.listTitle +
-      (cat === "housing" ? " · 서울 먼저" : "") + (q ? " · 검색 결과" : "");
+      (cat === "housing" ? (v19PH ? " · " + v19Label + " 맞춤" : " · 서울 먼저") : "") + (q ? " · 검색 결과" : "");
     if (sectionMode) {
       els.resultCount.textContent = "총 " + (items.length + trades.length) + "개 항목 · 주제별 핵심 3건";
+    } else if (v19PH) {
+      els.resultCount.textContent = "청약 " + countOf("housing") + "건 중 " + list.length + "건 · " + v19Label + " 맞춤";
     } else {
       els.resultCount.textContent = (isSearch || cat !== "all" || state.region !== "all")
         ? "전체 " + (cat === "trade" ? trades.length : items.length) + "개 중 " + list.length + "개"
@@ -24189,7 +24531,7 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
     rumor:     { cls: "st-rumor",     label: "💬 시장 거론(미확정)" }
   };
   var PV_CAT_LABEL = { buy: "무주택 매수", first: "생애최초", owner: "주택 보유자", rent: "전세·월세", support: "정책지원형" };
-  var pvState = { cat: "all", status: "all", q: "", open: "", shown: 8 };
+  var pvState = { cat: "all", status: "all", q: "", open: "", shown: 8, showPid: "" };
   var PV_PAGE = 8, PV_MORE = 10;
   var pvBound = false, pvParamRead = false;
 
@@ -24197,7 +24539,13 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
     if (pvState.cat !== "all" && it.cat !== pvState.cat) return false;
     if (pvState.status !== "all" && it.status !== pvState.status) return false;
     var q = pvState.q.trim().toLowerCase();
-    if (!q) return true;
+    if (!q) {
+      if (typeof state !== "undefined" && state.persona && state.persona !== "all" && typeof personaPolicyMatch === "function") {
+        if (pvState.showPid && it.id === pvState.showPid) return true;
+        return personaPolicyMatch(it, state.persona);
+      }
+      return true;
+    }
     var hay = [it.title, it.summary, it.target, it.date, it.source,
       (it.nums || []).map(function (r) { return r[0] + " " + r[1]; }).join(" "),
       PV_CAT_LABEL[it.cat] || ""].join(" ").toLowerCase();
@@ -24244,6 +24592,7 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
       '<p class="pv-inc-note">' + esc(POLICY.incomeNote) + '</p>';
   }
   function pvRender() {
+    if (pvState.showPid && pvState.open !== pvState.showPid) pvState.showPid = "";
     var catCount = {}, stCount = {};
     POLICY.items.forEach(function (it) {
       if (it.cat) catCount[it.cat] = (catCount[it.cat] || 0) + 1;
@@ -24274,11 +24623,13 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
     var emp = document.getElementById("pvEmpty");
     if (emp) emp.hidden = list.length !== 0;
     var cnt = document.getElementById("pvCount");
+    var pvPOn = !!(state.persona && state.persona !== "all");
     if (cnt) cnt.textContent = (pvState.cat === "all" && pvState.status === "all" && !pvState.q.trim())
-      ? "전체 " + POLICY.items.length + "건 · 기준일 " + POLICY.asOf
+      ? ((pvPOn ? v19Persona(state.persona).label + " 맞춤 " + list.length + "건 / 전체 " + POLICY.items.length + "건 · " : "전체 " + POLICY.items.length + "건 · ") + "기준일 " + POLICY.asOf)
       : "조건에 맞는 제도 " + list.length + "건 / 전체 " + POLICY.items.length + "건";
     var qclr = document.getElementById("pvQClear");
     if (qclr) qclr.hidden = !pvState.q;
+    try { v19SyncPersonaBars(); } catch (e) {}
   }
   function pvBind() {
     var view = document.getElementById("policyView");
@@ -25947,6 +26298,703 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
     } catch (e2) {}
     syncCmpTray();
   }
+  /* =====================================================================
+     🚀 v19 — ⚡ 2초 실시간 브리핑 바 · 🎯 1초 맞춤 칩 · 🛍️ 실전팩 크몽 3종 · 📅 오늘의 업데이트/D-day
+     · 모든 항목은 기존 라이브 데이터(청약=items.housing · 이벤트=items.events · POLICY · briefing)에서 파생
+     · 매일 06:50 자동 최신화로 HUB_DATA·POLICY만 바뀌면 브리핑·D-day·오늘의 업데이트도 자동 갱신
+     ===================================================================== */
+  var V19_PERSONA_KEY = "hanip.persona.v1";
+  var V19_PERSONAS = [
+    { id: "all",   icon: "✦", label: "전체" },
+    { id: "youth", icon: "🌱", label: "무주택 청년" },
+    { id: "first", icon: "🔑", label: "생애최초" },
+    { id: "newly", icon: "💍", label: "신혼부부" },
+    { id: "mover", icon: "🔄", label: "1주택 갈아타기" }
+  ];
+  var V19_PACKS = [
+    { id: 1, icon: "🏠", name: "내 집 마련 계약·자금·특약 실전팩", desc: "특약 문구 18종 · 체크리스트 60+ · 자동계산 엑셀 4시트 (2026.12.22 기준)",
+      kmong: "https://kmong.com/gig/953056", littly: "https://litt.ly/budongsanhanip", postype: "https://www.postype.com/@budongsan-hanip/post/23920599" },
+    { id: 2, icon: "🏘️", name: "청약·분양권·신축 입주 자금 실전팩", desc: "청약 가점 · 분양권 전매 · 중도금·잔금·취득세 · 자동계산 엑셀 5시트",
+      kmong: "https://kmong.com/gig/953338", littly: "https://litt.ly/budongsanhanip", postype: "https://www.postype.com/@budongsan-hanip/post/23923610" },
+    { id: 3, icon: "🏗️", name: "재개발·재건축 분담금·비례율·권리가액 실전팩", desc: "분담금 · 비례율 · 권리가액 · 자동계산 엑셀 5시트",
+      kmong: "https://kmong.com/gig/953859", littly: "https://litt.ly/budongsanhanip", postype: "https://www.postype.com/@budongsan-hanip/post/23924856" }
+  ];
+  var V19_SELLER_URL = "https://kmong.com/@공손한탄산수2066";
+
+  state.persona = "all";
+  try {
+    var _v19p = localStorage.getItem(V19_PERSONA_KEY);
+    if (_v19p && V19_PERSONAS.some(function (p) { return p.id === _v19p; })) state.persona = _v19p;
+  } catch (e) {}
+
+  function v19Persona(id) {
+    for (var i = 0; i < V19_PERSONAS.length; i++) if (V19_PERSONAS[i].id === id) return V19_PERSONAS[i];
+    return V19_PERSONAS[0];
+  }
+
+  /* ---------- 🎯 맞춤 칩: 조건별 자동 분류 (제목·대상 우선 키워드) ---------- */
+  function v19PTitle(it) { return (String(it.title || "") + " " + String(it.target || "")).toLowerCase(); }
+  function v19PHay(it) {
+    return [it.title || "", it.summary || "", it.target || "", it.date || "",
+      (it.nums || []).map(function (r) { return r[0] + " " + r[1]; }).join(" ")].join(" ").toLowerCase();
+  }
+  function personaPolicyMatch(it, pid) {
+    if (!it || pid === "all") return true;
+    var h = v19PHay(it), t = v19PTitle(it), cat = it.cat;
+    if (pid === "youth") {
+      if (cat !== "rent" && cat !== "support" && cat !== "buy" && cat !== "first") return false;
+      if (/공공기관|지방이전|계약갱신|실거주 유예|토허구역|전월세 안정 위한|신생아 특례|재건축|재개발|양도세|종합부동산세|재산세|다주택|법인/.test(t)) return false;
+      if (h.indexOf("1주택자") >= 0 && h.indexOf("무주택") < 0) return false;
+      return /청년|만 19|만 39|39세|행복주택|공공임대|공실|주거안정 월세|보증부 월세|월세 세액|전월세결합|버팀목|디딤돌|보금자리|주택드림|뉴:홈|장기전세|미리내|주거급여|전월세|전세대출|전세자금|월세|취득세|ltv|dsr|생애최초|공공분양/.test(h);
+    }
+    if (pid === "first") {
+      if (cat === "first") return true;
+      if (cat === "buy") return /취득세|ltv|dsr|스트레스|주담대|토허구역/.test(t);
+      if (cat === "support") return /디딤돌|보금자리|뉴:홈|주택드림|공공분양/.test(t);
+      return false;
+    }
+    if (pid === "newly") {
+      if (cat !== "rent" && cat !== "support" && cat !== "first" && cat !== "buy") return false;
+      if (/공공기관|지방이전/.test(t)) return false;
+      return /신혼|신생아|예비신혼|출산|육아|주거안정 월세|전월세결합|버팀목|전세자금|전세대출|월세 세액|보금자리|디딤돌|뉴:홈|주택드림|공공임대 소득기준/.test(t);
+    }
+    if (pid === "mover") {
+      if (cat === "owner") return true;
+      return /1주택|다주택|양도|종부|재산세|재건축|재개발|1기 신도시|토허구역|실거주|공시가격|장기보유|갈아타기|중과/.test(t);
+    }
+    return true;
+  }
+  function v19HousingBlob(it) { try { return JSON.stringify(it).toLowerCase(); } catch (e) { return ""; } }
+  function personaHousingMatch(it, pid) {
+    if (!it || it.category !== "housing") return false;
+    if (!pid || pid === "all") return true;
+    var b = v19HousingBlob(it), title = String(it.title || "");
+    if (pid === "youth") {
+      if (/미리내집|장기전세주택/.test(title)) return false;
+      return /무순위|공공분양|장기전세|행복주택|청년/.test(b);
+    }
+    if (pid === "first") return /생애최초/.test(b);
+    if (pid === "newly") return /신혼|신생아/.test(b);
+    if (pid === "mover") return /재건축|재개발|민영|무순위|반포/.test(b) || /분양가상한제 미적용/.test(b);
+    return true;
+  }
+  function v19PersonaCounts(pid) {
+    var hAll = items.filter(function (it) { return it.category === "housing"; });
+    var hHit = (pid === "all") ? hAll : hAll.filter(function (it) { return personaHousingMatch(it, pid); });
+    var pHit = (pid === "all") ? POLICY.items : POLICY.items.filter(function (it) { return personaPolicyMatch(it, pid); });
+    return { h: hHit.length, hAll: hAll.length, p: pHit.length, pAll: POLICY.items.length };
+  }
+
+  function v19ChipsHtml() {
+    var cur = state.persona;
+    return '<div class="psn-scroll" role="group" aria-label="내 상황 맞춤 칩">' + V19_PERSONAS.map(function (p) {
+      return '<button type="button" class="psn-chip" data-persona="' + esc(p.id) + '" aria-pressed="' + (cur === p.id ? "true" : "false") + '">' +
+        '<span class="psn-ic" aria-hidden="true">' + p.icon + '</span>' + esc(p.label) + '</button>';
+    }).join("") + '</div>';
+  }
+
+  function v19SyncPersonaBars() {
+    var pid = state.persona;
+    var p = v19Persona(pid);
+    var home = document.getElementById("personaHome");
+    if (home) {
+      var prev = home.getAttribute("data-act");
+      var h = v19ChipsHtml();
+      if (pid !== "all") {
+        var c = v19PersonaCounts(pid);
+        h += '<div class="psn-info"><span class="pi-t">🎯 <b>' + esc(p.label) + '</b> 맞춤 · 청약 <b>' + c.h + '건</b> · 법·제도 <b>' + c.p + '건</b></span>' +
+          '<button type="button" class="psn-go" data-persona-go="housing">청약 보기 →</button>' +
+          '<button type="button" class="psn-go" data-persona-go="policy">법·제도 보기 →</button></div>';
+      }
+      home.innerHTML = h;
+      if (prev !== pid) {
+        var sc = home.querySelector(".psn-scroll");
+        var act = home.querySelector('.psn-chip[aria-pressed="true"]');
+        if (sc && act) { try { sc.scrollLeft = Math.max(0, act.offsetLeft - (sc.clientWidth - act.offsetWidth) / 2); } catch (e) {} }
+        home.setAttribute("data-act", pid);
+      }
+    }
+    var hb = document.getElementById("personaHousing");
+    if (hb) {
+      var onH = (state.pillar === "realestate" && state.sub === "housing" && pid !== "all" && !state.q.trim());
+      hb.hidden = !onH;
+      if (onH) {
+        var ch = v19PersonaCounts(pid);
+        hb.innerHTML = '<span class="pb-t">🎯 <b>' + esc(p.label) + '</b> 맞춤 — 청약 ' + ch.hAll + '건 중 <b>' + ch.h + '건</b></span>' +
+          '<button type="button" class="psn-clear" data-persona-clear="1">전체 보기 ✕</button>';
+      } else hb.innerHTML = "";
+    }
+    var pb = document.getElementById("personaPolicy");
+    if (pb) {
+      var onP = (state.pillar === "realestate" && state.sub === "policy" && pid !== "all");
+      pb.hidden = !onP;
+      if (onP) {
+        var cp = v19PersonaCounts(pid);
+        var qOn = !!(pvState && pvState.q && pvState.q.trim());
+        pb.innerHTML = '<span class="pb-t">🎯 <b>' + esc(p.label) + '</b> 맞춤 — 법·제도 ' + cp.pAll + '건 중 <b>' + cp.p + '건' + (qOn ? ' (검색 중)' : '') + '</b></span>' +
+          '<button type="button" class="psn-clear" data-persona-clear="1">전체 보기 ✕</button>';
+      } else pb.innerHTML = "";
+    }
+  }
+
+  function v19SetPersona(id) {
+    if (!V19_PERSONAS.some(function (p) { return p.id === id; })) id = "all";
+    if (state.persona === id) { v19SyncPersonaBars(); return; }
+    state.persona = id;
+    state.showAll = false;
+    try { if (id === "all") localStorage.removeItem(V19_PERSONA_KEY); else localStorage.setItem(V19_PERSONA_KEY, id); } catch (e) {}
+    try { if (typeof gtag === "function") gtag("event", "persona_select", { persona: id }); } catch (e) {}
+    if (state.pillar === "realestate" && state.sub === "policy") {
+      pvState.open = ""; pvState.shown = PV_PAGE;
+      v19SyncPersonaBars();
+      pvRender();
+      try { syncUrl(); } catch (e2) {}
+    } else {
+      v19SyncPersonaBars();
+      render();
+    }
+  }
+
+  /* ---------- 🛍️ 실전팩 3종 · 리틀리 4,900원 vs 크몽 5,000원 비교 카드 ---------- */
+  function v19Pack(id) {
+    for (var i = 0; i < V19_PACKS.length; i++) if (V19_PACKS[i].id === id) return V19_PACKS[i];
+    return null;
+  }
+  function v19PackCardHtml(id) {
+    var p = v19Pack(id); if (!p) return "";
+    return '<div class="pc-in">' +
+      '<div class="pc-head"><span class="pc-k">🛍️ ' + p.icon + ' 실전팩 ' + p.id + ' · 크몽 승인 완료</span><span class="pc-kind">PDF+엑셀 · 참고용 자료</span></div>' +
+      '<strong class="pc-t">' + esc(p.name) + '</strong>' +
+      '<p class="pc-s">' + esc(p.desc) + '</p>' +
+      '<div class="pc-chips" role="group" aria-label="' + esc(p.name) + ' 구매 채널">' +
+        '<a class="pc-chip pc-chip--kmong" data-pack-ch="kmong" data-pack-id="' + p.id + '" href="' + esc(p.kmong) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(p.name + " 크몽 5,000원으로 보기") + '">크몽 <b>5,000원</b> <span aria-hidden="true">→</span></a>' +
+        '<a class="pc-chip pc-chip--littly" data-pack-ch="littly" data-pack-id="' + p.id + '" href="' + esc(p.littly) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(p.name + " 리틀리 4,900원으로 보기") + '">리틀리 <b>4,900원</b> <span aria-hidden="true">→</span></a>' +
+        '<a class="pc-link" data-pack-ch="postype" data-pack-id="' + p.id + '" href="' + esc(p.postype) + '" target="_blank" rel="noopener noreferrer">포스타입 4,900P ↗</a>' +
+      '</div>' +
+    '</div>';
+  }
+  function v19PackSlimHtml() {
+    var rows = V19_PACKS.map(function (p) {
+      return '<div class="psl-row"><span class="psl-name">' + p.icon + ' ' + esc(p.name) + '<small>' + esc(p.desc) + '</small></span>' +
+        '<span class="psl-links">' +
+          '<a class="k" data-pack-ch="kmong" data-pack-id="' + p.id + '" href="' + esc(p.kmong) + '" target="_blank" rel="noopener noreferrer">크몽 5,000원</a>' +
+          '<a class="l" data-pack-ch="littly" data-pack-id="' + p.id + '" href="' + esc(p.littly) + '" target="_blank" rel="noopener noreferrer">리틀리 4,900원</a>' +
+          '<a class="p" data-pack-ch="postype" data-pack-id="' + p.id + '" href="' + esc(p.postype) + '" target="_blank" rel="noopener noreferrer">포스타입 ↗</a>' +
+        '</span></div>';
+    }).join("");
+    return '<details class="pack-slim" id="packSlim">' +
+      '<summary><span class="psl-ic" aria-hidden="true">🛍️</span><span class="psl-t">실전팩 3종 <b>크몽 승인 완료</b></span><span class="psl-p">리틀리 4,900원 · 크몽 5,000원</span><span class="psl-chev" aria-hidden="true"></span></summary>' +
+      '<div class="psl-body">' + rows +
+        '<p class="psl-foot">참고용 정보 자료(투자·법률 자문 아님) · 크몽 판매자 <a href="' + esc(V19_SELLER_URL) + '" target="_blank" rel="noopener noreferrer">공손한탄산수2066 ↗</a></p>' +
+      '</div></details>';
+  }
+
+  /* ---------- ⚡ 브리핑 항목 자동 생성 ---------- */
+  var V19_BRIEFS = [];
+  var V19_DDAY = [];
+  var V19_BUILD_DAY = "";
+  function v19ShortTitle(t) {
+    return String(t || "").split(" — ")[0].replace(/\s*\([^)]*\)\s*$/, "").trim();
+  }
+  function v19HousingName(it) {
+    var t = v19ShortTitle(it.title);
+    t = t.replace(/^서울 장기전세\s*'?/, "").replace(/'/g, "");
+    t = t.replace(/\s*A\d+(·A\d+)+블록.*$/, "");
+    t = t.replace(/플레이스\s+/, "");
+    return t.trim();
+  }
+  function v19PolicyDueInfo(it) {
+    var txt = String(it.date || "") + " " + (it.nums || []).map(function (r) { return r[0] + " " + r[1]; }).join(" ");
+    var m = txt.match(/의견\s*[~～]\s*(\d{1,2})\.(\d{1,2})/);
+    if (!m) return null;
+    var as = String(POLICY.asOf || HUB_DATA.asOf || "2026-12-24");
+    var y = Number(as.slice(0, 4)) || 2026, am = Number(as.slice(5, 7)) || 12;
+    var mo = Number(m[1]), d = Number(m[2]);
+    if (mo < am) y += 1;
+    var iso = y + "-" + (mo < 10 ? "0" : "") + mo + "-" + (d < 10 ? "0" : "") + d + "T23:59:00+09:00";
+    var ts = Date.parse(iso);
+    if (isNaN(ts)) return null;
+    var diff = dayDiff(iso);
+    if (diff < 0) return null;
+    return {
+      ts: ts, diff: diff, md: mo + "." + (d < 10 ? "0" + d : d),
+      short: diff === 0 ? "오늘 마감" : "D-" + diff,
+      cls: diff === 0 ? "d-urgent" : (diff <= 2 ? "d-soon" : "d-normal")
+    };
+  }
+  function v19BuildBriefs() {
+    var byId = {}, extras = [];
+    var todayKey = kstDateKey(new Date());
+    var b = HUB_DATA.briefing;
+    var pMap = {};
+    (POLICY.items || []).forEach(function (it) { pMap[it.id] = it; });
+    function add(x, extra) { if (!x) return; byId[x.id] = x; if (extra) extras.push(x); }
+
+    /* 1) 시세 — 주간 매매가격지수 */
+    if (b && b.stats && b.stats[0]) {
+      var s0 = b.stats[0];
+      var dn = rateIsDown(s0.delta);
+      var noteShort = String(s0.note || "").split(" · ")[0];
+      add({
+        id: "v19-price", kind: "stat", tag: "시세", tagCls: "trade",
+        bar: "서울 매매가 " + (dn ? "▼" : "▲") + String(s0.delta).replace(/^[+\-\u2212\u2013]/, "") + (noteShort ? " · " + noteShort : ""),
+        title: s0.label + " " + s0.value, titlePrefix: "📊 ",
+        rows: [[s0.label, s0.value + " (" + s0.delta + ")"], ["추세", s0.note], ["기준", b.asOf]],
+        basis: b.sourceNote,
+        links: b.sourceUrl ? [{ label: "출처 페이지 보기 ↗", url: b.sourceUrl }] : [],
+        go: { label: "부동산 실거래 분석 보기 →", pillar: "realestate", sub: "trade" }
+      });
+    }
+
+    /* 2) 법·제도 — 의견수렴·표결·정책 (POLICY 실데이터) */
+    function policyBrief(id, tag, barTxt, stripLabel) {
+      var it = pMap[id]; if (!it) return;
+      var rows = (it.nums || []).slice(0, 4).map(function (r) { return [r[0], r[1]]; });
+      if (it.date) rows.push(["시행·기준", it.date]);
+      if (it.target) rows.push(["대상", it.target]);
+      var due = v19PolicyDueInfo(it);
+      if (due && /의견\s*$/.test(barTxt)) barTxt += " ~" + due.md;
+      var pq = String(it.title || "").split(" — ")[0].split(/\s+/).slice(0, 2).join(" ");
+      var x = {
+        id: "v19-" + it.id, kind: "policy", tag: tag, tagCls: "policy",
+        bar: barTxt, title: it.title, titlePrefix: "⚖️ ",
+        rows: rows,
+        basis: "기준일 " + POLICY.asOf + " · " + (it.source || ""),
+        links: [],
+        go: { label: "법·제도 카드에서 보기 →", pillar: "realestate", sub: "policy", pid: it.id, pq: pq }
+      };
+      if (due) { x.dueTs = due.ts; x.dueShort = due.short; x.dueCls = due.cls; x.stripLabel = stripLabel || v19ShortTitle(it.title); }
+      add(x);
+    }
+    policyBrief("p-buy-stress", "법·제도", "스트레스 DSR · 의견", "스트레스 DSR 의견");
+    policyBrief("p-buy-dsr-income", "법·제도", "DSR 소득산정 개편 · 의견", "DSR 의견수렴");
+    var _bt = pMap["p-first-acqtax-bill"] ? String(pMap["p-first-acqtax-bill"].title || "") : "";
+    var _bm = _bt.match(/(\d{1,2}\.\d{1,2})\s*재논의/);
+    policyBrief("p-first-acqtax-bill", "국회", _bm ? ("생애최초 취득세 · " + _bm[1] + " 재논의") : "생애최초 취득세 확대안", "생애최초 취득세");
+    var _ht = pMap["p-support-2027-housing"] ? String(pMap["p-support-2027-housing"].title || "") : "";
+    policyBrief("p-support-2027-housing", "정책", (_ht.split(" — ")[1] || _ht) || "2027 주거정책", "2027 경제정책방향");
+
+    /* 3) 청약 — 날짜가 지나지 않은 일정 (오늘 진행 중 포함) */
+    items.filter(function (it) { return it.category === "housing"; }).forEach(function (it) {
+      var dd = getDday(it); if (!dd || dd.expired || dd.diff < 0) return;
+      var name = v19HousingName(it);
+      var startOngoing = (it.dday && it.dday.type === "start" && dd.diff <= 0);
+      var badge = dd.diff > 0 ? "D-" + dd.diff : (startOngoing ? "진행 중" : dd.text);
+      var cls = startOngoing ? "d-normal" : dd.cls;
+      add({
+        id: "v19-" + it.id, kind: "housing", tag: "청약", tagCls: "housing",
+        bar: name + " · " + (dd.diff > 0 ? "D-" + dd.diff : dd.text),
+        title: it.title, titlePrefix: "🏘️ ",
+        dueTs: Date.parse(it.dday.date), dueShort: badge, dueCls: cls, stripLabel: name,
+        rows: [["핵심", it.highlight || ""], ["일정", it.meta || ""], ["D-day", dd.text]].filter(function (r) { return r[1]; }),
+        basis: "기준일 " + HUB_DATA.updatedLabel + " · " + ((it.detail && it.detail.source) || "청약홈 공고"),
+        links: it.ctaUrl ? [{ label: (it.ctaLabel || "공고 보기") + " ↗", url: it.ctaUrl }] : [],
+        go: it.detail ? { label: "청약 상세 요약 보기 →", detail: it.id } : { label: "청약 요약에서 보기 →", pillar: "realestate", sub: "housing" }
+      }, true);
+    });
+
+    /* 4) 무료 이벤트 — 마감 임박순 (오늘 마감은 묶음 + 개별) */
+    var evs = items.filter(function (it) { return it.category === "events"; })
+      .map(function (it) { return { it: it, dd: getDday(it) }; })
+      .filter(function (x) { return x.it.dday && x.it.dday.type === "deadline" && x.dd && !x.dd.expired && x.dd.diff >= 0; })
+      .sort(function (a, b2) { return ddayTs(a.it) - ddayTs(b2.it); });
+    var todayEvs = evs.filter(function (x) { return x.dd.diff === 0; });
+    if (todayEvs.length) {
+      var trows = todayEvs.slice(0, 4).map(function (x) { return [v19ShortTitle(x.it.title), (x.it.prize || "") + " · " + x.dd.text]; });
+      var tlinks = todayEvs.filter(function (x) { return x.it.ctaUrl; }).slice(0, 4).map(function (x) {
+        return { label: v19ShortTitle(x.it.title).split(" ")[0] + " " + (x.it.ctaLabel || "응모") + " ↗", url: x.it.ctaUrl };
+      });
+      byId["v19-ev-today"] = {
+        id: "v19-ev-today", kind: "event", tag: "이벤트", tagCls: "events",
+        bar: "오늘 마감 이벤트 " + todayEvs.length + "건 · 지금 응모",
+        title: "오늘 마감 무료 이벤트 " + todayEvs.length + "건", titlePrefix: "⏰ ",
+        rows: trows,
+        basis: "기준일 " + HUB_DATA.updatedLabel + " · " + todayKey + " 마감 기준 · 응모 전 각 공식 페이지에서 마감 시간 확인",
+        links: tlinks,
+        go: { label: "무료 이벤트 전체 보기 →", pillar: "benefit", sub: "events" }
+      };
+    }
+    evs.slice(0, 6).forEach(function (x) {
+      var it = x.it;
+      var name = v19ShortTitle(it.title);
+      var badge = x.dd.diff === 0 ? "오늘 마감" : "D-" + x.dd.diff;
+      add({
+        id: "v19-" + it.id, kind: "event", tag: "이벤트", tagCls: "events",
+        bar: name + " · " + badge,
+        title: it.title, titlePrefix: "🎁 ",
+        dueTs: Date.parse(it.dday.date), dueShort: badge, dueCls: x.dd.cls, stripLabel: name,
+        rows: [["경품", it.prize || ""], ["일정", it.meta || ""], ["상태", x.dd.text]].filter(function (r) { return r[1]; }),
+        basis: "기준일 " + HUB_DATA.updatedLabel + " · " + (it.meta || ""),
+        links: it.ctaUrl ? [{ label: (it.ctaLabel || "응모 페이지") + " ↗", url: it.ctaUrl }] : [],
+        go: { label: "무료 이벤트에서 보기 →", pillar: "benefit", sub: "events" },
+        stripOnly: true
+      }, true);
+    });
+
+    /* 최종 순서: 긴급·중요도 혼합 (2초마다 돌아가는 바) */
+    var seq = [
+      "v19-h-harrington-mullae", "v19-ev-today", "v19-p-buy-stress", "v19-p-buy-dsr-income",
+      "v19-p-first-acqtax-bill", "v19-h-mirinae9", "v19-h-dh-banpo124", "v19-price", "v19-p-support-2027-housing"
+    ];
+    var out = [], seen = {};
+    seq.forEach(function (id) { if (byId[id] && !seen[id]) { out.push(byId[id]); seen[id] = true; } });
+    Object.keys(byId).forEach(function (id) { if (!seen[id]) { out.push(byId[id]); seen[id] = true; } });
+    extras.forEach(function (x) { if (!seen[x.id]) { out.push(x); seen[x.id] = true; } });
+    /* 바 회전: 390px 한 줄에 꽉 차는 핵심 9개 · D-day 스트립/시트: 날짜 있는 항목(이벤트 개별 포함) 날짜순 */
+    V19_BRIEFS = out.filter(function (x) { return !x.stripOnly; });
+    V19_DDAY = out.filter(function (x) { return !!x.dueTs; }).sort(function (a, b2) { return a.dueTs - b2.dueTs; });
+    try { window.__hanipV19Briefs = V19_BRIEFS; window.__hanipV19Dday = V19_DDAY; } catch (e) {}
+    V19_BUILD_DAY = todayKey;
+    if (V19_BB.idx >= V19_BRIEFS.length) V19_BB.idx = 0;
+  }
+
+  /* ---------- ⚡ 브리핑 바: 정확히 2초(2000ms) 자동 전환 ---------- */
+  var V19_BB = { idx: 0, timer: null, paused: false, hover: false, inView: true, sheetOpen: false, swiped: false, swipeTs: 0, tx: null, ty: null };
+  var V19_SWAP_T = null;
+
+  function v19BriefActive() {
+    var top = document.getElementById("v19HomeTop");
+    if (!top || top.hidden) return false;
+    if (!els.boardView || els.boardView.hidden) return false;
+    if (state.pillar !== "home") return false;
+    return V19_BRIEFS.length > 0;
+  }
+  function v19BriefCanTick() {
+    if (!v19BriefActive()) return false;
+    if (V19_BB.paused || V19_BB.hover || V19_BB.sheetOpen) return false;
+    if (document.hidden) return false;
+    if (V19_BB.inView === false) return false;
+    return true;
+  }
+  function v19BriefProg(restart, paused) {
+    var el = document.getElementById("bbProg"); if (!el) return;
+    el.classList.toggle("is-paused", !!paused);
+    if (restart) { el.style.animation = "none"; void el.offsetWidth; el.style.animation = ""; }
+    var bar = document.getElementById("briefBar");
+    if (bar) bar.classList.toggle("is-paused", !!paused || V19_BB.paused);
+  }
+  function v19BriefClearTimer() {
+    if (V19_BB.timer) { clearTimeout(V19_BB.timer); V19_BB.timer = null; }
+  }
+  function v19BriefSchedule() {
+    v19BriefClearTimer();
+    if (!v19BriefCanTick()) { v19BriefProg(false, true); return; }
+    v19BriefProg(true, false);
+    V19_BB.timer = setTimeout(function () {
+      V19_BB.timer = null;
+      if (!v19BriefCanTick()) { v19BriefProg(false, true); return; }
+      v19BriefGo(1);
+    }, 2000);
+  }
+  function v19BriefGo(dir) {
+    if (!V19_BRIEFS.length) return;
+    var n = V19_BRIEFS.length;
+    V19_BB.idx = (V19_BB.idx + dir + n) % n;
+    v19RenderBrief(V19_BB.idx, dir, false);
+    if (v19BriefCanTick()) v19BriefSchedule();
+    else { v19BriefClearTimer(); v19BriefProg(false, true); }
+  }
+  function v19RenderBrief(idx, dir, instant) {
+    var it = V19_BRIEFS[idx]; if (!it) return;
+    var tagEl = document.getElementById("bbTag");
+    var txtEl = document.getElementById("bbTxtIn");
+    var cntEl = document.getElementById("bbCnt");
+    var openEl = document.getElementById("briefOpen");
+    if (tagEl) { tagEl.textContent = it.tag; tagEl.className = "bb-tag bb-tag--" + (it.tagCls || "policy"); }
+    if (cntEl) cntEl.textContent = (idx + 1) + "/" + V19_BRIEFS.length;
+    if (openEl) { openEl.setAttribute("aria-label", "브리핑 상세 보기: " + it.bar); openEl.setAttribute("data-brief-id", it.id); }
+    var barEl = document.getElementById("briefBar"); if (barEl) barEl.setAttribute("data-brief-cur", String(idx));
+    if (!txtEl) return;
+    if (instant || !dir) { txtEl.className = "bb-txt"; txtEl.textContent = it.bar; return; }
+    clearTimeout(V19_SWAP_T);
+    txtEl.className = "bb-txt out-" + (dir > 0 ? "l" : "r");
+    V19_SWAP_T = setTimeout(function () {
+      txtEl.textContent = it.bar;
+      txtEl.className = "bb-txt in-" + (dir > 0 ? "r" : "l");
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { txtEl.className = "bb-txt"; });
+      });
+    }, 140);
+  }
+  function v19BBTogglePause() {
+    V19_BB.paused = !V19_BB.paused;
+    var btn = document.getElementById("bbPause");
+    if (btn) {
+      btn.setAttribute("aria-pressed", V19_BB.paused ? "true" : "false");
+      btn.setAttribute("aria-label", V19_BB.paused ? "2초 자동 전환 다시 시작" : "2초 자동 전환 일시정지");
+    }
+    try { if (typeof gtag === "function") gtag("event", "brief_pause", { paused: V19_BB.paused }); } catch (e) {}
+    if (V19_BB.paused) { v19BriefClearTimer(); v19BriefProg(false, true); }
+    else v19BriefSchedule();
+  }
+  function v19BriefKick() {
+    if (!V19_BRIEFS.length || V19_BUILD_DAY !== kstDateKey(new Date())) {
+      v19BuildBriefs();
+      v19RenderToday();
+      v19RenderDday();
+    }
+    if (V19_BB.idx >= V19_BRIEFS.length) V19_BB.idx = 0;
+    v19RenderBrief(V19_BB.idx, 0, true);
+    if (v19BriefCanTick()) {
+      if (!V19_BB.timer) v19BriefSchedule();
+    } else { v19BriefClearTimer(); v19BriefProg(false, true); }
+  }
+  function v19OnViews() {
+    if (v19BriefActive()) {
+      if (!V19_BB.timer && !V19_BB.paused && !V19_BB.hover && !V19_BB.sheetOpen) v19BriefSchedule();
+    } else { v19BriefClearTimer(); v19BriefProg(false, true); }
+  }
+
+  /* ---------- 🗂️ 브리핑 상세 바텀시트 ---------- */
+  var V19_BS = { open: false, idx: 0, deck: [], lastFocus: null, go: null };
+  function v19PaintSheet() {
+    var deck = V19_BS.deck && V19_BS.deck.length ? V19_BS.deck : V19_BRIEFS;
+    var it = deck[V19_BS.idx]; if (!it) return;
+    var n = deck.length;
+    var tagEl = document.getElementById("bsTag"), ddEl = document.getElementById("bsDday"), stepEl = document.getElementById("bsStep"),
+        titleEl = document.getElementById("bsTitle"), bodyEl = document.getElementById("bsBody"), footEl = document.getElementById("bsFoot");
+    if (tagEl) { tagEl.textContent = it.tag; tagEl.className = "bs-tag bs-tag--" + (it.tagCls || "policy"); }
+    if (ddEl) {
+      if (it.dueShort) { ddEl.hidden = false; ddEl.textContent = it.dueShort; ddEl.className = "bs-dday " + (it.dueCls || ""); }
+      else { ddEl.hidden = true; ddEl.textContent = ""; ddEl.className = "bs-dday"; }
+    }
+    if (stepEl) stepEl.textContent = (V19_BS.idx + 1) + " / " + n;
+    if (titleEl) titleEl.textContent = (it.titlePrefix || "") + it.title;
+    if (bodyEl) {
+      var rows = (it.rows || []).filter(function (r) { return r && r[1]; }).map(function (r) {
+        return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>';
+      }).join("");
+      bodyEl.innerHTML = (rows ? '<dl class="bs-kv">' + rows + '</dl>' : "") +
+        (it.basis ? '<p class="bs-basis">' + esc(it.basis) + '</p>' : "");
+      try { bodyEl.scrollTop = 0; } catch (e) {}
+    }
+    if (footEl) {
+      var links = (it.links || []).map(function (l) {
+        return '<a class="bs-link" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + esc(l.label) + '</a>';
+      }).join("");
+      footEl.innerHTML = '<div class="bs-row">' +
+          '<button type="button" class="bs-nav" data-bs-nav="-1" aria-label="이전 브리핑">‹</button>' +
+          (it.go ? '<button type="button" class="bs-go" id="bsGo">' + esc(it.go.label || "바로가기 →") + '</button>' : '<span style="flex:1 1 auto"></span>') +
+          '<button type="button" class="bs-nav" data-bs-nav="1" aria-label="다음 브리핑">›</button>' +
+        '</div>' + (links ? '<div class="bs-links">' + links + '</div>' : "");
+    }
+    V19_BS.go = it.go || null;
+  }
+  function v19OpenSheet(idx, deckName) {
+    var deck = (deckName === "dday") ? V19_DDAY : V19_BRIEFS;
+    if (!deck || !deck.length) return;
+    var n = deck.length;
+    V19_BS.deck = deck;
+    V19_BS.idx = ((idx % n) + n) % n;
+    var root = document.getElementById("briefSheetRoot"); if (!root) return;
+    if (!V19_BS.open) V19_BS.lastFocus = document.activeElement;
+    v19PaintSheet();
+    root.hidden = false;
+    root.setAttribute("aria-hidden", "false");
+    document.body.classList.add("bs-open");
+    V19_BS.open = true;
+    V19_BB.sheetOpen = true;
+    v19BriefClearTimer();
+    v19BriefProg(false, true);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add("open"); }); });
+    setTimeout(function () { try { var c = document.getElementById("bsClose"); if (c) c.focus(); } catch (e) {} }, 80);
+    try { if (typeof gtag === "function") gtag("event", "brief_sheet_open", { kind: V19_BS.deck[V19_BS.idx].kind }); } catch (e) {}
+  }
+  function v19CloseSheet() {
+    if (!V19_BS.open) return;
+    var root = document.getElementById("briefSheetRoot");
+    V19_BS.open = false;
+    V19_BB.sheetOpen = false;
+    if (root) {
+      root.classList.remove("open");
+      setTimeout(function () { if (!V19_BS.open) { root.hidden = true; root.setAttribute("aria-hidden", "true"); } }, 300);
+    }
+    document.body.classList.remove("bs-open");
+    try { if (V19_BS.lastFocus && V19_BS.lastFocus.focus) V19_BS.lastFocus.focus({ preventScroll: true }); } catch (e) {}
+    if (v19BriefActive()) v19BriefKick();
+  }
+  function v19SheetStep(d) {
+    var deck = V19_BS.deck && V19_BS.deck.length ? V19_BS.deck : V19_BRIEFS;
+    if (!deck.length) return;
+    var n = deck.length;
+    V19_BS.idx = (V19_BS.idx + d + n) % n;
+    v19PaintSheet();
+    try { var b = document.getElementById("bsBody"); if (b) b.scrollTop = 0; } catch (e) {}
+  }
+  function v19RunGo(go) {
+    if (!go) return;
+    v19CloseSheet();
+    setTimeout(function () {
+      if (go.detail) { try { openDetail(go.detail, { keepParam: true }); } catch (e) {} return; }
+      if (go.pillar === "realestate" && go.sub === "policy" && go.pid) {
+        pvState.cat = "all"; pvState.status = "all"; pvState.q = ""; pvState.open = go.pid; pvState.showPid = go.pid;
+        var qi = document.getElementById("pvQ"); if (qi) qi.value = "";
+        var idx = 0;
+        POLICY.items.forEach(function (it, i) { if (it.id === go.pid) idx = i; });
+        pvState.shown = Math.max(PV_PAGE, Math.ceil((idx + 1) / PV_MORE) * PV_MORE);
+        setNav("realestate", "policy");
+        setTimeout(function () {
+          try { var card = document.querySelector('#pvList .pv-card[data-pid="' + go.pid + '"]'); if (card && card.scrollIntoView) card.scrollIntoView({ block: "center" }); } catch (e) {}
+        }, 160);
+        return;
+      }
+      if (go.pillar) setNav(go.pillar, go.sub || "");
+    }, 170);
+  }
+
+  /* ---------- 📅 오늘의 업데이트 + D-day 스트립 ---------- */
+  function v19RenderToday() {
+    var wn = HUB_DATA.whatsNew || {};
+    var dateEl = document.getElementById("tsDate");
+    if (dateEl) dateEl.textContent = HUB_DATA.updatedLabel + " 기준";
+    var countsEl = document.getElementById("tsCounts");
+    if (countsEl) {
+      countsEl.innerHTML =
+        '<span><b>청약</b> ' + countOf("housing") + '</span>' +
+        '<span><b>무료 이벤트</b> ' + countOf("events") + '</span>' +
+        '<span><b>법·제도</b> ' + POLICY.items.length + '</span>' +
+        '<span><b>실거래</b> ' + trades.length + '곳</span>';
+    }
+    var hs = wn.highlights || [];
+    var sumEl = document.getElementById("tsSum");
+    if (sumEl) { var st = wn.summary || hs[0] || ""; sumEl.textContent = st; sumEl.hidden = !st; }
+    var chg = document.getElementById("tsChg");
+    if (chg) chg.textContent = hs.length ? "변경 " + hs.length + "건" : "";
+    var logEl = document.getElementById("tsLog");
+    if (logEl) logEl.innerHTML = hs.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("");
+  }
+  function v19ToggleToday() {
+    var btn = document.getElementById("tsToggle"), logEl = document.getElementById("tsLog");
+    if (!btn || !logEl) return;
+    var open = btn.getAttribute("aria-expanded") === "true";
+    btn.setAttribute("aria-expanded", open ? "false" : "true");
+    logEl.hidden = open;
+  }
+  function v19RenderDday() {
+    var wrap = document.getElementById("ddayStrip"); if (!wrap) return;
+    wrap.innerHTML = V19_DDAY.map(function (b, i) {
+      return '<button type="button" class="dds-chip" data-dday-idx="' + i + '" aria-label="' + esc(b.tag + " " + b.stripLabel + " " + b.dueShort + " — 상세 보기") + '">' +
+        '<span class="dds-b ' + esc(b.dueCls || "d-normal") + '">' + esc(b.dueShort || "") + '</span>' +
+        '<span class="dds-l">' + esc(b.stripLabel || b.bar) + '</span></button>';
+    }).join("");
+  }
+
+  /* ---------- v19 초기화 · 이벤트 위임 ---------- */
+  function v19Init() {
+    v19BuildBriefs();
+    v19RenderToday();
+    v19RenderDday();
+    v19SyncPersonaBars();
+    var pp = document.getElementById("packPolicy");
+    if (pp) { pp.hidden = false; pp.innerHTML = v19PackCardHtml(3); }
+    var pb = document.getElementById("packBannerBoard");
+    if (pb) pb.className = "pack-card";
+
+    var bar = document.getElementById("briefBar");
+    if (bar) {
+      bar.addEventListener("mouseenter", function () { V19_BB.hover = true; v19BriefClearTimer(); v19BriefProg(false, true); });
+      bar.addEventListener("mouseleave", function () { V19_BB.hover = false; v19BriefSchedule(); });
+      bar.addEventListener("touchstart", function (e) {
+        V19_BB.hover = true; v19BriefClearTimer(); v19BriefProg(false, true);
+        var t0 = e.touches && e.touches[0];
+        if (t0) { V19_BB.tx = t0.clientX; V19_BB.ty = t0.clientY; V19_BB.swiped = false; }
+      }, { passive: true });
+      bar.addEventListener("touchend", function (e) {
+        var t1 = e.changedTouches && e.changedTouches[0];
+        if (t1 && typeof V19_BB.tx === "number") {
+          var dx = t1.clientX - V19_BB.tx, dy = t1.clientY - V19_BB.ty;
+          if (Math.abs(dx) > 34 && Math.abs(dx) > Math.abs(dy) * 1.4) { V19_BB.swiped = true; V19_BB.swipeTs = Date.now(); v19BriefGo(dx < 0 ? 1 : -1); }
+        }
+        V19_BB.hover = false;
+        setTimeout(function () { if (!V19_BB.sheetOpen) v19BriefSchedule(); }, 60);
+      }, { passive: true });
+      bar.addEventListener("touchcancel", function () { V19_BB.hover = false; if (!V19_BB.sheetOpen) v19BriefSchedule(); }, { passive: true });
+      bar.addEventListener("focusin", function () { V19_BB.hover = true; v19BriefClearTimer(); v19BriefProg(false, true); });
+      bar.addEventListener("focusout", function () { V19_BB.hover = false; if (!V19_BB.sheetOpen) v19BriefSchedule(); });
+      bar.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight") { e.preventDefault(); v19BriefGo(1); }
+        else if (e.key === "ArrowLeft") { e.preventDefault(); v19BriefGo(-1); }
+      });
+    }
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) v19BriefClearTimer();
+      else if (v19BriefActive()) v19BriefKick();
+    });
+    if (typeof IntersectionObserver === "function" && bar) {
+      try {
+        V19_BB.io = new IntersectionObserver(function (ents) {
+          var en = ents && ents[0];
+          if (!en) return;
+          var was = V19_BB.inView;
+          V19_BB.inView = !!en.isIntersecting;
+          if (was !== V19_BB.inView) {
+            if (V19_BB.inView) v19BriefSchedule();
+            else { v19BriefClearTimer(); v19BriefProg(false, true); }
+          }
+        }, { threshold: 0.2 });
+        V19_BB.io.observe(bar);
+      } catch (e) {}
+    }
+    document.addEventListener("keydown", function (e) {
+      if (!V19_BS.open) return;
+      if (e.key === "Escape") { e.preventDefault(); v19CloseSheet(); return; }
+      if (e.key === "ArrowRight") { e.preventDefault(); v19SheetStep(1); return; }
+      if (e.key === "ArrowLeft") { e.preventDefault(); v19SheetStep(-1); return; }
+      if (e.key === "Tab") {
+        var sheet = document.getElementById("briefSheet"); if (!sheet) return;
+        var f = sheet.querySelectorAll('button, a[href], [tabindex]:not([tabindex="-1"])');
+        if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+    document.addEventListener("click", function (e) {
+      var t = e.target; if (!t || !t.closest) return;
+      var a = t.closest("[data-pack-ch]");
+      if (!a) return;
+      try {
+        if (typeof gtag === "function") gtag("event", "pack_click", { channel: a.getAttribute("data-pack-ch"), pack: a.getAttribute("data-pack-id") || "", href: a.href });
+      } catch (e0) {}
+    });
+  }
+
+  document.addEventListener("click", function (e) {
+    var t = e.target; if (!t || !t.closest) return;
+    var chip = t.closest("[data-persona]");
+    if (chip) { e.preventDefault(); v19SetPersona(chip.getAttribute("data-persona")); return; }
+    var clr = t.closest("[data-persona-clear]");
+    if (clr) { e.preventDefault(); v19SetPersona("all"); return; }
+    var pg = t.closest("[data-persona-go]");
+    if (pg) {
+      e.preventDefault();
+      var to = pg.getAttribute("data-persona-go");
+      if (to === "housing") { state.region = "all"; setNav("realestate", "housing"); }
+      else if (to === "policy") {
+        pvState.cat = "all"; pvState.status = "all"; pvState.q = ""; pvState.open = ""; pvState.shown = PV_PAGE;
+        var qi = document.getElementById("pvQ"); if (qi) qi.value = "";
+        setNav("realestate", "policy");
+      }
+      return;
+    }
+    var dchip = t.closest("[data-dday-idx]");
+    if (dchip) { e.preventDefault(); v19OpenSheet(parseInt(dchip.getAttribute("data-dday-idx"), 10) || 0, "dday"); return; }
+    if (t.closest("#briefOpen")) {
+      e.preventDefault();
+      if (V19_BB.swiped && Date.now() - (V19_BB.swipeTs || 0) < 650) { V19_BB.swiped = false; return; }
+      v19OpenSheet(V19_BB.idx);
+      return;
+    }
+    if (t.closest("#bbPause")) { e.preventDefault(); v19BBTogglePause(); return; }
+    if (t.closest("#bbPrev")) { e.preventDefault(); v19BriefGo(-1); return; }
+    if (t.closest("#bbNext")) { e.preventDefault(); v19BriefGo(1); return; }
+    if (t.closest("#tsToggle")) { e.preventDefault(); v19ToggleToday(); return; }
+    if (t.closest("#bsClose") || t.closest(".bs-bg")) { e.preventDefault(); v19CloseSheet(); return; }
+    var nav = t.closest("[data-bs-nav]");
+    if (nav) { e.preventDefault(); v19SheetStep(parseInt(nav.getAttribute("data-bs-nav"), 10) || 0); return; }
+    if (t.closest("#bsGo")) { e.preventDefault(); v19RunGo(V19_BS.go); return; }
+  }, true);
+
   function cmpAddAttrHtml(name, price){
     var p = Math.round(Number(price) || 0);
     if (!(p > 0) || !name) return "";
@@ -25983,6 +27031,8 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
 
   afInit();
   monInit();
+
+  v19Init();
 
   renderUrgent();
   renderQuick();
