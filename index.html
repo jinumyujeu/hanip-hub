@@ -26843,8 +26843,25 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
   }
 
   /* ---------- 📅 오늘의 업데이트 + D-day 스트립 ---------- */
-  function v19RenderToday() {
+  function v19WhatsNew() {
     var wn = HUB_DATA.whatsNew || {};
+    var asOf = HUB_DATA.asOf || "";
+    if (wn.date && wn.date === asOf && (wn.highlights || []).length) return wn;
+    /* 매일 자동 최신화가 whatsNew를 갱신하지 않아도: isNew 항목에서 오늘의 변경 로그를 자동 생성 */
+    var labels = { housing: "청약", events: "무료 이벤트", life: "계산기", deals: "특가" };
+    var groups = { housing: [], events: [], life: [], deals: [] };
+    items.forEach(function (it) { if (it.isNew && groups[it.category]) groups[it.category].push(it); });
+    var hs = [];
+    ["housing", "events", "life", "deals"].forEach(function (c) {
+      if (!groups[c].length) return;
+      var names = groups[c].map(function (it) { return v19ShortTitle(it.title).split(/\s+/).slice(0, 2).join(" "); }).slice(0, 3);
+      hs.push("새 " + labels[c] + " " + groups[c].length + "건 — " + names.join("·"));
+    });
+    hs.push("기준일 " + HUB_DATA.updatedLabel + " 최신화 — 청약 " + countOf("housing") + " · 무료 이벤트 " + countOf("events") + " · 법·제도 " + POLICY.items.length);
+    return { date: asOf, summary: hs[0], highlights: hs };
+  }
+  function v19RenderToday() {
+    var wn = v19WhatsNew();
     var dateEl = document.getElementById("tsDate");
     if (dateEl) dateEl.textContent = HUB_DATA.updatedLabel + " 기준";
     var countsEl = document.getElementById("tsCounts");
