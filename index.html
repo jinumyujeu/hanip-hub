@@ -2934,6 +2934,84 @@
     @media(min-width:720px){.os-chart{max-width:480px;margin:0 auto}}
     @media(min-width:680px){.tile-ctl-row{max-width:560px}.tile-endwrap{flex:1 1 320px;max-width:340px}}
 
+    /* =====================================================================
+       🎯 v20.2: 서울 급매 레이더 — 최근 실거래 대비 낮은 공개 호가 체크
+       · 부동산 > 🎯 급매 레이더 (?tab=realestate&rsub=geupmae)
+       ===================================================================== */
+    body[data-view="geupmae"] main > .hero{display:none}
+    .gm-view{width:100%;padding:2px 0 8px}
+    .gm-view[hidden]{display:none}
+    .gm-inner{display:flex;flex-direction:column;gap:10px;max-width:1120px;min-width:0}
+    .gm-head{padding:4px 2px 0}
+    .gm-crumb{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:12px;font-weight:700;color:#64748b}
+    .gm-crumb b{color:var(--navy)}
+    .gm-crumb .sep{color:#94a3b8}
+    .gm-title-row{display:flex;align-items:baseline;justify-content:space-between;gap:4px 8px;flex-wrap:wrap;margin-top:4px}
+    .gm-title{margin:0;font-size:19px;font-weight:800;letter-spacing:-.02em;color:var(--navy);font-family:var(--serif);line-height:1.3}
+    .gm-asof{font-size:11px;font-weight:800;color:var(--gold);white-space:nowrap}
+    .gm-notice{margin:6px 0 0;font-size:11.4px;font-weight:700;color:#475569;line-height:1.5;letter-spacing:-.02em}
+    .gm-notice b{color:var(--navy);font-weight:800}
+    .gm-sub{margin:5px 0 0;font-size:12.3px;font-weight:600;color:#475569;line-height:1.55}
+    .gm-sub b{color:var(--navy);font-weight:800}
+    .gm-panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:12px 11px 13px;box-shadow:var(--shadow);min-width:0}
+    .gm-ctl{display:flex;flex-direction:column;gap:7px;min-width:0}
+    .gm-chiprow{display:flex;flex-wrap:wrap;gap:5px}
+    .gm-lb{display:inline-flex;align-items:center;font-size:11px;font-weight:800;color:#64748b;padding-right:2px}
+    .gm-chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line-strong);background:#fff;color:var(--ink-2);font:inherit;font-size:12.4px;font-weight:800;letter-spacing:-.02em;cursor:pointer;white-space:nowrap}
+    .gm-chip .n{font-size:10.6px;font-weight:800;color:#64748b;font-variant-numeric:tabular-nums}
+    .gm-chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fbf7ec}
+    .gm-chip[aria-pressed="true"] .n{color:#d8c078}
+    .gm-chip:active{transform:scale(.97)}
+    .gm-sortrow{display:flex;flex-wrap:wrap;align-items:center;gap:5px;padding-top:7px;border-top:1px dashed var(--line)}
+    .gm-sort{flex:0 0 auto;min-height:44px;padding:0 11px;border-radius:11px;border:1.5px solid var(--line-strong);background:#fff;font:inherit;font-size:12px;font-weight:800;color:#475569;cursor:pointer;white-space:nowrap;letter-spacing:-.02em}
+    .gm-sort[aria-pressed="true"]{background:#e9f4f4;border-color:#0b6e75;color:#0b5a63}
+    .gm-sort:active{transform:scale(.97)}
+    .gm-count{margin:9px 2px 0;font-size:11.8px;font-weight:700;color:#64748b;line-height:1.45}
+    .gm-count b{color:var(--navy);font-weight:800}
+    .gm-list{display:flex;flex-direction:column;gap:8px;margin-top:8px;min-width:0}
+    .gm-card{min-width:0;border:1px solid var(--line);border-radius:14px;background:#fbfcfe;padding:11px 11px 10px}
+    .gm-card:first-child{border-color:#e5cf95;background:linear-gradient(180deg,#fffdf6 0%,#fbfcfe 62%)}
+    .gm-card-top{display:flex;align-items:flex-start;gap:8px;min-width:0}
+    .gm-rank{flex:none;width:26px;height:26px;border-radius:8px;background:var(--navy);color:#fbf7ec;display:inline-flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+    .gm-card:first-child .gm-rank{background:linear-gradient(145deg,#e8d193,#b8892b);color:#0a1b33}
+    .gm-name-wrap{min-width:0;flex:1 1 auto}
+    .gm-name{margin:0;font-size:15.6px;font-weight:800;letter-spacing:-.03em;color:var(--navy);line-height:1.3;overflow-wrap:anywhere}
+    .gm-loc{margin:3px 0 0;font-size:11.4px;font-weight:700;color:#64748b;line-height:1.45;letter-spacing:-.01em;overflow-wrap:anywhere}
+    .gm-loc b{color:#334155;font-weight:800}
+    .gm-tags{display:flex;flex-wrap:wrap;gap:4px;margin:7px 0 0}
+    .gm-tag{display:inline-flex;align-items:center;min-height:22px;padding:2px 8px;border-radius:999px;font-size:10.6px;font-weight:800;letter-spacing:-.02em;line-height:1.2;white-space:nowrap}
+    .gm-tag--59{background:var(--emerald-soft);color:var(--emerald)}
+    .gm-tag--84{background:var(--blue-soft);color:var(--blue)}
+    .gm-tag--band{background:var(--gold-soft);color:#7a5510}
+    .gm-tag--warn{background:var(--amber-soft);color:var(--amber)}
+    .gm-cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:9px}
+    .gm-box{min-width:0;border:1px solid var(--line);border-radius:11px;background:#fff;padding:7px 9px 6px}
+    .gm-box span{display:block;font-size:10.2px;font-weight:700;color:#64748b;line-height:1.3;letter-spacing:-.02em}
+    .gm-box b{display:block;margin-top:2px;font-size:15.4px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;line-height:1.25;letter-spacing:-.03em;white-space:nowrap}
+    .gm-box small{display:block;margin-top:1px;font-size:10.4px;font-weight:700;color:#64748b;line-height:1.3}
+    .gm-box--ask{border-color:#bfe0d2;background:#f4fbf8}
+    .gm-box--ask b{color:#0b6a5a}
+    .gm-gap{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 7px;margin-top:8px;padding:7px 9px;border-radius:11px;background:#fdecea;border:1px solid #f6c9c2}
+    .gm-gap span{font-size:10.8px;font-weight:800;color:#9a3412}
+    .gm-gap b{font-size:15px;font-weight:800;color:#b42318;font-variant-numeric:tabular-nums;letter-spacing:-.03em;line-height:1.2}
+    .gm-gap em{font-style:normal;font-size:12px;font-weight:800;color:#fff;background:#b42318;border-radius:999px;padding:1px 7px;font-variant-numeric:tabular-nums;white-space:nowrap}
+    .gm-memo{margin:7px 0 0;font-size:11.1px;font-weight:600;color:#475569;line-height:1.55;letter-spacing:-.01em;background:#f1f5f9;border-radius:9px;padding:6px 8px;overflow-wrap:anywhere}
+    .gm-empty{padding:20px 10px;border:1px dashed var(--line-strong);border-radius:14px;background:#f8fafc;text-align:center;font-size:12.4px;font-weight:700;color:#64748b}
+    .gm-foot{margin:9px 1px 0;font-size:10.8px;font-weight:600;color:#64748b;line-height:1.6;letter-spacing:-.01em;overflow-wrap:anywhere}
+    .gm-foot b{color:#334155;font-weight:800}
+    @media(min-width:720px){
+      .gm-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    }
+    @media(max-width:430px){
+      .gm-sort{font-size:10.9px;padding:0 8px;letter-spacing:-.04em;gap:3px}
+      .gm-lb{font-size:10.4px;padding-right:0}
+      .gm-sortrow{gap:4px}
+    }
+    @media(max-width:359px){
+      .gm-chip{font-size:11.6px;padding:0 10px}
+      .gm-box b{font-size:14.2px}
+    }
+
   </style>
 </head>
 <body>
@@ -3427,6 +3505,35 @@
         <p class="os-fixed">⚠️ 참고용 추정치 · 투자 권유·매매 조언 아님 · 결과 수치 카드 기준일 2027.01.01(실거래 2026.12.18) · 출처: 국토교통부 실거래가 공개시스템 · 한국부동산원 · 한국은행(2026 하반기 금융안정보고서) · 금융위원회·국토교통부</p>
       </section>
 
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       🎯 v20.2: 서울 급매 레이더 — 최근 실거래 대비 낮은 공개 호가 체크
+       · 부동산 > 🎯 급매 레이더 (?tab=realestate&rsub=geupmae)
+       · 데이터: 리얼피프티 공개 최저 호가(2027.01.01) + 국토교통부 실거래(같은 타입 · 최근 90일)
+       · 동·호수·중개사·매물 링크·전화번호 없음 / 투자 권유·매매 조언 아님
+       ===================================================================== -->
+  <section class="gm-view" id="geupmaeView" hidden aria-label="서울 급매 레이더 — 최근 실거래 대비 낮은 공개 호가 체크">
+    <div class="gm-inner">
+      <div class="gm-head">
+        <div class="gm-crumb"><b>부동산</b><span class="sep">›</span><b>🎯 급매 레이더</b></div>
+        <div class="gm-title-row">
+          <h2 class="gm-title">🎯 서울 급매 레이더</h2>
+          <span class="gm-asof">기준일 2027.01.01</span>
+        </div>
+        <p class="gm-notice"><b>2027.01.01 기준</b> · 최근 실거래 대비 낮은 공개 호가 체크 (투자 권유 아님 · 동호수/중개사 제외)</p>
+        <p class="gm-sub">서울 1,000세대 이상 단지 중 <b>전용 59~84㎡ · 15억 이하</b>에서, 같은 타입 최근 실거래보다 <b>최저 호가가 낮게 나온 곳</b>을 모았어요. <b>59㎡ · 12.5~14억 6곳</b>을 먼저 담고 할인폭이 큰 곳으로 채웠어요.</p>
+      </div>
+      <div class="gm-panel">
+        <div class="gm-ctl">
+          <div class="gm-chiprow" id="gmChips" role="group" aria-label="급매 레이더 필터 — 전체·12.5~14억·59㎡·84㎡"></div>
+          <div class="gm-sortrow" id="gmSorts" role="group" aria-label="급매 레이더 정렬"></div>
+        </div>
+        <p class="gm-count" id="gmCount" aria-live="polite"></p>
+        <div class="gm-list" id="gmList"></div>
+      </div>
+      <p class="gm-foot">ℹ️ <b>출처</b>: 리얼피프티(realfifty.lantertainer.com) 공개 최저 호가(2027.01.01 확인) · 국토교통부 실거래가 공개시스템. 같은 단지·같은 타입의 최근 90일 실거래와 그 타입 최저 호가를 비교했고, 저층·세입자 있음·조건 확인 필요 매물은 제외했어요(녹번역e편한세상캐슬 83A는 '조건 확인 필요' 표시를 감안해 별도 표기). 호가는 계약가와 다를 수 있으며 층·향·상태에 따라 차이가 날 수 있어요. 동·호수·중개사·매물 링크는 싣지 않았고, 투자 권유나 매매 조언이 아닌 공개 데이터 정리예요.</p>
     </div>
   </section>
 
@@ -22702,6 +22809,7 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
     mapView: document.getElementById("mapView"),
     tileView: document.getElementById("tileView"),
     outlookView: document.getElementById("outlookView"),
+    geupmaeView: document.getElementById("geupmaeView"),
     affordView: document.getElementById("affordView"),
     policyView: document.getElementById("policyView"),
     youtubeView: document.getElementById("youtubeView"),
@@ -22741,6 +22849,7 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
   var SUBTABS = {
     realestate: [
       { id: "trade",   icon: "📊", label: "실거래 분석", cat: "trade" },
+      { id: "geupmae", icon: "🎯", label: "급매 레이더" },
       { id: "afford",  icon: "💰", label: "내 현금 매칭" },
       { id: "housing", icon: "🏘️", label: "청약 요약",   cat: "housing" },
       { id: "policy",  icon: "⚖️", label: "법·제도" },
@@ -22760,6 +22869,7 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
   var QUICK_SERVICES = [
     { icon: "🧱", label: "서울 타일맵",   note: "구→동→아파트·역거리", tone: "mint", to: { pillar: "realestate", sub: "trade" }, tviewTile: true },
     { icon: "📊", label: "실거래 분석",     note: "단지·개별·동 필터",   tone: "",     to: { pillar: "realestate", sub: "trade" },   count: "trade" },
+    { icon: "🎯", label: "급매 레이더",     note: "실거래보다 낮은 호가 12곳", tone: "warm", to: { pillar: "realestate", sub: "geupmae" }, count: "geupmae" },
     { icon: "🧮", label: "매매·DSR 계산기", note: "현금·연봉 STEP 1",    tone: "gold", to: { pillar: "calc", sub: "trade-calc" } },
     { icon: "🏗️", label: "청약 요약",       note: "일정·자격 한눈에",    tone: "",     to: { pillar: "realestate", sub: "housing" }, count: "housing" },
     { icon: "⚖️", label: "법·제도",         note: "확정·예정·거론",      tone: "gold", to: { pillar: "realestate", sub: "policy" },  count: "policy" },
@@ -22791,7 +22901,8 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
     benefit: ["benefit", "events"], events: ["benefit", "events"], event: ["benefit", "events"],
     deals: ["benefit", "deals"], deal: ["benefit", "deals"],
     tile: ["realestate", "trade"], tilemap: ["realestate", "trade"],
-    afford: ["realestate", "afford"]
+    afford: ["realestate", "afford"],
+    geupmae: ["realestate", "geupmae"], radar: ["realestate", "geupmae"]
   };
   function resolveRoute(sp) {
     var tab = String(sp.get("tab") || "").toLowerCase();
@@ -22813,6 +22924,7 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
     if (rsub === "deals" || rsub === "deal") to = ["benefit", "deals"];
     if (rsub === "events" || rsub === "event") to = ["benefit", "events"];
     if (rsub === "afford") to = ["realestate", "afford"];
+    if (rsub === "geupmae" || rsub === "radar") to = ["realestate", "geupmae"];
     if (!to && (sp.get("compare") || sp.get("price1") || sp.get("name1") || sp.get("price2") || sp.get("name2"))) to = ["calc", "trade-calc"];
     if (!to && (sp.get("price") || sp.get("name"))) to = ["calc", "trade-calc"];
     if (!to) to = ["home", ""];
@@ -22891,7 +23003,7 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
       els.subTabs.hidden = false;
       els.subTabs.innerHTML = subs.map(function (s) {
         var on = state.sub === s.id;
-        var cnt = s.cat ? '<span class="scnt">' + countOf(s.cat) + '</span>' : (s.id === "policy" ? '<span class="scnt">' + POLICY.items.length + '</span>' : (s.id === "youtube" ? '<span class="scnt">' + YT_VIEWS.videos.length + '</span>' : ""));
+        var cnt = s.cat ? '<span class="scnt">' + countOf(s.cat) + '</span>' : (s.id === "policy" ? '<span class="scnt">' + POLICY.items.length + '</span>' : (s.id === "youtube" ? '<span class="scnt">' + YT_VIEWS.videos.length + '</span>' : (s.id === "geupmae" ? '<span class="scnt">' + GM_LIST.length + '</span>' : "")));
         return '<button type="button" class="subtab" data-sub="' + esc(s.id) + '" aria-pressed="' + (on ? "true" : "false") + '">' +
           '<span class="sic" aria-hidden="true">' + s.icon + '</span>' + esc(s.label) + cnt + '</button>';
       }).join("");
@@ -22927,17 +23039,19 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
     var isPolicy = (p === "realestate" && s === "policy");
     var isYoutube = (p === "realestate" && s === "youtube");
     var isAfford = (p === "realestate" && s === "afford");
-    var isBoard = p !== "calc" && !isMap && !isTile && !isOutlook && !isPolicy && !isYoutube && !isAfford;
+    var isGeupmae = (p === "realestate" && s === "geupmae");
+    var isBoard = p !== "calc" && !isMap && !isTile && !isOutlook && !isPolicy && !isYoutube && !isAfford && !isGeupmae;
     if (els.boardView) els.boardView.hidden = !isBoard;
     if (els.mapView) els.mapView.hidden = !isMap;
     if (els.tileView) els.tileView.hidden = !isTile;
     if (els.outlookView) els.outlookView.hidden = !isOutlook;
     if (els.affordView) els.affordView.hidden = !isAfford;
+    if (els.geupmaeView) els.geupmaeView.hidden = !isGeupmae;
     if (els.policyView) els.policyView.hidden = !isPolicy;
     if (els.youtubeView) els.youtubeView.hidden = !isYoutube;
     if (els.tradeCalc) els.tradeCalc.hidden = !(p === "calc" && s === "trade-calc");
     if (els.calcView) els.calcView.hidden = !(p === "calc" && s === "movein");
-    state.view = isTile ? "tile" : (isOutlook ? "outlook" : (isMap ? "map" : (isAfford ? "afford" : (isPolicy ? "policy" : (isYoutube ? "youtube" : (isBoard ? "board" : (s === "movein" ? "calc" : "tradecalc")))))));
+    state.view = isTile ? "tile" : (isOutlook ? "outlook" : (isGeupmae ? "geupmae" : (isMap ? "map" : (isAfford ? "afford" : (isPolicy ? "policy" : (isYoutube ? "youtube" : (isBoard ? "board" : (s === "movein" ? "calc" : "tradecalc"))))))));
     document.body.setAttribute("data-view", state.view);
     syncPackBanner();
     syncTradeAptSearch();
@@ -23048,6 +23162,10 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
         sp.set("rsub", "housing"); sp.delete("mgu"); sp.delete("tview");
         ["tregion", "tgu", "tdong", "tperiod", "tarea", "tprice", "thouse", "tsort", "mname"].forEach(function (k) { sp.delete(k); });
         sp.delete("pcat"); sp.delete("pstat"); sp.delete("pq"); sp.delete("ys"); sp.delete("yk");
+      } else if (state.pillar === "realestate" && state.sub === "geupmae") {
+        sp.set("rsub", "geupmae"); sp.delete("mgu"); sp.delete("tview");
+        ["tregion", "tgu", "tdong", "tperiod", "tarea", "tprice", "thouse", "tsort", "mname"].forEach(function (k) { sp.delete(k); });
+        sp.delete("pcat"); sp.delete("pstat"); sp.delete("pq"); sp.delete("ys"); sp.delete("yk");
       } else if (state.pillar === "realestate" && state.sub === "afford") {
         sp.set("rsub", "afford"); sp.delete("mgu"); sp.delete("tview");
         ["tregion", "tgu", "tdong", "tperiod", "tarea", "tprice", "thouse", "tsort", "mname"].forEach(function (k) { sp.delete(k); });
@@ -23139,6 +23257,7 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
       else if (s.count === "housing" || s.count === "events") n = countOf(s.count);
       else if (s.count === "policy" && typeof POLICY !== "undefined") n = POLICY.items.length;
       else if (s.count === "yt" && typeof YT_VIEWS !== "undefined") n = YT_VIEWS.videos.length;
+      else if (s.count === "geupmae" && typeof GM_LIST !== "undefined") n = GM_LIST.length;
       var cnt = (n !== "" && n !== null) ? '<span class="qc-n">' + n + '</span>' : "";
       return '<button type="button" class="quick-card hl-card" data-pillar="' + esc(s.to.pillar) + '" data-sub="' + esc(s.to.sub) + '"' +
         (s.tviewTile ? ' data-tview-tile="1"' : "") +
@@ -24796,6 +24915,7 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
     syncPackBanner();
     renderTradeViewTabs();
     syncTradeAptSearch();
+    if (state.pillar === "realestate" && state.sub === "geupmae") { gmEnter(); syncMonthly(); return; }
     if (state.pillar === "realestate" && state.sub === "afford") { ensureCalcReady(); syncMonthly(); afEnter(); return; }
     if (isTileState()) { tileEnter(); syncMonthly(); return; }
     if (isOutlookState()) { outlookEnter(); syncMonthly(); return; }
@@ -28469,6 +28589,156 @@ HUB_DATA.monthly = {"asOf":"2026-12-18","d":["03h2CG00p02y2B700z02M2IA00j06z37h0
       if (det) { e.preventDefault(); afOpenDetail(det); return; }
     });
   }
+
+  /* =====================================================================
+     🎯 v20.2: 서울 급매 레이더 — 최근 실거래 대비 낮은 공개 호가 체크 (2027.01.01)
+     · 데이터: 리얼피프티 공개 최저 호가(2027.01.01 확인) + 국토교통부 실거래
+       같은 단지·같은 타입 · 최근 90일 실거래 · 저층/세입자/조건 확인 필요 제외
+     · 동·호수·중개사·전화·매물 링크·ID 없음 / 투자 권유·매매 조언 아님
+     ===================================================================== */
+  var GM_ASOF = "2027.01.01";
+  var GM_LIST = [
+    { id: "gb", name: "녹번역e편한세상캐슬", gu: "은평구", dong: "응암동", type: "83A", area: 59.96, py: "24평형대",
+      hh: 2569, built: "2021.05", ask: 125000, askFloor: "중층", trade: 142000, tradeDate: "2026.11.27", gap: -17000, pct: -11.97,
+      flag: "조건 확인 필요",
+      memo: "리얼피프티가 '조건 확인 필요'로 표시해 자동 랭킹(실거래보다 싼 곳)에서는 빠진 호가예요. 2026.10.01 3층이 똑같이 12억 5,000만에 실거래돼 현재 최저 호가와 같은 가격이었어요. 같은 단지 84B(59.94㎡)는 13억 1,000만(중층) · 최근 실거래 14억 7,000만(2026.11.10)으로 -1억 6,000만(-10.9%)이 랭킹 기준이에요." },
+    { id: "dmc", name: "DMC래미안e편한세상", gu: "서대문구", dong: "북가좌동", type: "86", area: 59.97, py: "24평형대",
+      hh: 3293, built: "2012.10", ask: 138500, askFloor: "고층", trade: 149000, tradeDate: "2026.11.26", gap: -10500, pct: -7.05,
+      memo: "전용 59㎡ 최저 호가예요. 이 단지 84㎡ 최저 호가 15억(저층)은 저층이라 랭킹에서 빠졌어요." },
+    { id: "dreamforest", name: "꿈의숲아이파크", gu: "성북구", dong: "장위동", type: "84A", area: 59.10, py: "24평형대",
+      hh: 1711, built: "2022.07", ask: 135000, askFloor: "중층", trade: 145000, tradeDate: "2026.10.24", gap: -10000, pct: -6.90,
+      memo: "리얼피프티 '실거래보다 싼 곳' 랭킹에 오른 행은 84㎡ 112A(84.48㎡): 14억 6,000만(고층) vs 15억 7,800만(2026.10.30) → -1억 1,800만(-7.5%)이에요." },
+    { id: "doosan", name: "두산", gu: "관악구", dong: "봉천동", type: "82A", area: 59.92, py: "24평형대",
+      hh: 2001, built: "2000.12", ask: 125000, askFloor: "중층", trade: 131000, tradeDate: "2026.11.04", gap: -6000, pct: -4.58,
+      memo: "" },
+    { id: "yangpyeong", name: "양평한신", gu: "영등포구", dong: "양평동5가", type: "83", area: 59.94, py: "24평형대",
+      hh: 1215, built: "1996.04", ask: 138000, askFloor: "중층", trade: 143500, tradeDate: "2026.12.07", gap: -5500, pct: -3.83,
+      memo: "" },
+    { id: "gireum9", name: "길음뉴타운9단지래미안", gu: "성북구", dong: "길음동", type: "79A", area: 59.98, py: "24평형대",
+      hh: 1012, built: "2010.09", ask: 130000, askFloor: "고층", trade: 133000, tradeDate: "2026.10.10", gap: -3000, pct: -2.26,
+      memo: "이 단지 59㎡ 최저 호가예요(82 타입 13억 5,000만은 저층)." },
+    { id: "haerington", name: "꿈의숲해링턴플레이스", gu: "강북구", dong: "미아동", type: "110B", area: 84.86, py: "34평형대",
+      hh: 1028, built: "2019.09", ask: 107000, askFloor: "중층", trade: 120000, tradeDate: "2026.10.13", gap: -13000, pct: -10.83,
+      memo: "이 단지 59㎡ 최저 호가 9억 9,000만과 84㎡ 10억 5,000만·10억 8,000만은 저층이라 랭킹에서 빠졌어요." },
+    { id: "sindorim-daelim", name: "신도림대림1,2차(e편한세상)", gu: "구로구", dong: "신도림동", type: "108", area: 84.95, py: "34평형대",
+      hh: 2298, built: "1999.11", ask: 142000, askFloor: "고층", trade: 155000, tradeDate: "2026.11.14", gap: -13000, pct: -8.39,
+      memo: "59㎡ 최저 호가 12억 4,000만은 저층·세입자 있음 매물이고, 13억 6,000만(고층)은 최근 실거래 12억 8,500만보다 높아요." },
+    { id: "sindorim-donga", name: "신도림동아1차", gu: "구로구", dong: "신도림동", type: "108", area: 84.90, py: "34평형대",
+      hh: 1095, built: "1999.11", ask: 150000, askFloor: "중층", trade: 163000, tradeDate: "2026.11.13", gap: -13000, pct: -7.98,
+      memo: "59㎡ 최저 호가 14억(중층)은 최근 실거래 13억 6,500만(2026.12.04)보다 높아요." },
+    { id: "venezia", name: "롯데캐슬베네치아(주상복합)", gu: "중구", dong: "황학동", type: "112A", area: 84.97, py: "34평형대",
+      hh: 1870, built: "2008.12", ask: 132000, askFloor: "중층", trade: 142000, tradeDate: "2026.12.20", gap: -10000, pct: -7.04,
+      memo: "주상복합 단지예요. 84㎡ 최저 호가는 12억 7,500만(112B 고층)이지만 같은 타입 실거래(14억·2026.09.12)가 90일 밖이에요. 59㎡ 최저 호가는 11억 3,000만이에요." },
+    { id: "samhwan", name: "삼환", gu: "영등포구", dong: "신길동", type: "108", area: 84.84, py: "34평형대",
+      hh: 1174, built: "1997.05", ask: 140000, askFloor: "중층", trade: 148000, tradeDate: "2026.12.01", gap: -8000, pct: -5.41,
+      memo: "59㎡ 최저 호가 13억 9,000만(중층)은 최근 실거래 12억 8,000만(2026.11.25)보다 높아요." },
+    { id: "hyundai-woosung", name: "현대,우성", gu: "노원구", dong: "하계동", type: "101A", area: 84.95, py: "34평형대",
+      hh: 1320, built: "1988.09", ask: 127000, askFloor: "중층", trade: 133000, tradeDate: "2026.10.08", gap: -6000, pct: -4.51,
+      memo: "공식 단지명은 '하계현대우성'이에요. 84㎡ 102B 호가 12억 800만(저층)은 저층이라 랭킹에서 빠졌어요." }
+  ];
+  var GM_FILTERS = [
+    { id: "all", label: "전체" },
+    { id: "12514", label: "12.5~14억" },
+    { id: "59", label: "59㎡" },
+    { id: "84", label: "84㎡" }
+  ];
+  var GM_SORTS = [
+    { id: "prio", label: "59㎡·12.5~14억 먼저" },
+    { id: "gap", label: "할인폭 큰 순" },
+    { id: "price", label: "가격 낮은 순" }
+  ];
+  var GM = { filter: "all", sort: "prio", bound: false };
+  function gmIs59(d) { return d.area < 61; }
+  function gmIsBand(d) { return d.ask >= 125000 && d.ask <= 140000; }
+  function gmIsPrio(d) { return gmIs59(d) && gmIsBand(d); }
+  function gmWon(man) {
+    man = Math.round(Number(man) || 0);
+    var neg = man < 0; man = Math.abs(man);
+    var eok = Math.floor(man / 10000), rest = man % 10000, out = "";
+    if (eok) out += eok + "억";
+    if (rest) out += (out ? " " : "") + numComma(rest) + "만";
+    return (neg ? "-" : "") + (out || "0");
+  }
+  function gmPct(v) {
+    v = Number(v) || 0;
+    return (v < 0 ? "-" : v > 0 ? "+" : "") + Math.abs(v).toFixed(1) + "%";
+  }
+  function gmMatch(d, fid) {
+    if (fid === "12514") return gmIsBand(d);
+    if (fid === "59") return gmIs59(d);
+    if (fid === "84") return d.area >= 80;
+    return true;
+  }
+  function gmRows() {
+    var out = GM_LIST.filter(function (d) { return gmMatch(d, GM.filter); });
+    out.sort(function (a, b) {
+      if (GM.sort === "prio") {
+        var pa = gmIsPrio(a) ? 0 : 1, pb = gmIsPrio(b) ? 0 : 1;
+        if (pa !== pb) return pa - pb;
+        if (a.pct !== b.pct) return a.pct - b.pct;
+        return a.ask - b.ask;
+      }
+      if (GM.sort === "gap") { if (a.pct !== b.pct) return a.pct - b.pct; return a.ask - b.ask; }
+      if (a.ask !== b.ask) return a.ask - b.ask;
+      return a.pct - b.pct;
+    });
+    return out;
+  }
+  function gmCardHtml(d, rank) {
+    var is59 = gmIs59(d);
+    var tags = '<span class="gm-tag gm-tag--' + (is59 ? "59" : "84") + '">' + (is59 ? "전용 59㎡대" : "전용 84㎡대") + ' · ' + esc(d.type) + '</span>' +
+      '<span class="gm-tag gm-tag--band">' + (gmIsBand(d) ? "12.5~14억" : (d.ask < 125000 ? "12.5억 미만" : "15억 이하")) + '</span>' +
+      (d.flag ? '<span class="gm-tag gm-tag--warn">' + esc(d.flag) + '</span>' : '');
+    return '<article class="gm-card" aria-label="' + esc(d.name + " 최저 호가 " + gmWon(d.ask) + ", 최근 실거래 대비 " + gmWon(d.gap)) + '">' +
+      '<div class="gm-card-top"><span class="gm-rank" aria-hidden="true">' + rank + '</span>' +
+        '<div class="gm-name-wrap"><h3 class="gm-name">' + esc(d.name) + '</h3>' +
+        '<p class="gm-loc"><b>' + esc(d.gu + " " + d.dong) + '</b> · 전용 ' + esc(String(d.area)) + '㎡(' + esc(d.py) + ') · ' + numComma(d.hh) + '세대 · ' + esc(d.built) + ' 준공</p></div></div>' +
+      '<div class="gm-tags">' + tags + '</div>' +
+      '<div class="gm-cmp">' +
+        '<div class="gm-box gm-box--ask"><span>이 타입 최저 호가</span><b>' + gmWon(d.ask) + '</b><small>' + esc(d.askFloor) + '</small></div>' +
+        '<div class="gm-box"><span>최근 실거래 (같은 타입)</span><b>' + gmWon(d.trade) + '</b><small>' + esc(d.tradeDate) + '</small></div>' +
+      '</div>' +
+      '<div class="gm-gap"><span>최근 실거래 대비</span><b>' + gmWon(d.gap) + '</b><em>' + gmPct(d.pct) + '</em></div>' +
+      (d.memo ? '<p class="gm-memo">ℹ️ ' + esc(d.memo) + '</p>' : '') +
+    '</article>';
+  }
+  function gmRender() {
+    var chips = document.getElementById("gmChips"), sorts = document.getElementById("gmSorts"),
+        list = document.getElementById("gmList"), cnt = document.getElementById("gmCount");
+    if (!chips || !sorts || !list) return;
+    var fc = {}, f, i;
+    for (i = 0; i < GM_FILTERS.length; i++) {
+      f = GM_FILTERS[i]; fc[f.id] = 0;
+      for (var j = 0; j < GM_LIST.length; j++) if (gmMatch(GM_LIST[j], f.id)) fc[f.id]++;
+    }
+    chips.innerHTML = GM_FILTERS.map(function (x) {
+      return '<button type="button" class="gm-chip" data-gm-filter="' + esc(x.id) + '" aria-pressed="' + (GM.filter === x.id ? "true" : "false") + '" aria-label="' + esc(x.label + " " + fc[x.id] + "곳 보기") + '">' + esc(x.label) + '<span class="n">' + fc[x.id] + '</span></button>';
+    }).join("");
+    sorts.innerHTML = '<span class="gm-lb">정렬</span>' + GM_SORTS.map(function (x) {
+      return '<button type="button" class="gm-sort" data-gm-sort="' + esc(x.id) + '" aria-pressed="' + (GM.sort === x.id ? "true" : "false") + '">' + esc(x.label) + '</button>';
+    }).join("");
+    var rows = gmRows();
+    var fl = "", sl = "";
+    for (i = 0; i < GM_FILTERS.length; i++) if (GM_FILTERS[i].id === GM.filter) fl = GM_FILTERS[i].label;
+    for (i = 0; i < GM_SORTS.length; i++) if (GM_SORTS[i].id === GM.sort) sl = GM_SORTS[i].label;
+    cnt.innerHTML = "<b>" + rows.length + "곳</b> · " + esc(fl) + " · " + esc(sl) + " · 기준일 " + esc(GM_ASOF);
+    list.innerHTML = rows.length ? rows.map(function (d, ix) { return gmCardHtml(d, ix + 1); }).join("")
+      : '<div class="gm-empty">조건에 맞는 단지가 없어요. 다른 필터를 골라 보세요.</div>';
+  }
+  function gmBind() {
+    if (GM.bound) return;
+    GM.bound = true;
+    var view = document.getElementById("geupmaeView");
+    if (!view) return;
+    view.addEventListener("click", function (e) {
+      var t = e.target; if (!t || !t.closest) return;
+      var fb = t.closest("[data-gm-filter]");
+      if (fb) { GM.filter = fb.getAttribute("data-gm-filter") || "all"; gmRender(); return; }
+      var sb = t.closest("[data-gm-sort]");
+      if (sb) { GM.sort = sb.getAttribute("data-gm-sort") || "prio"; gmRender(); return; }
+    });
+  }
+  function gmEnter() { gmBind(); gmRender(); }
 
   /* ---------- 📈 v16: 2026 월별 거래량·중앙값 추이 (순수 인라인 SVG) ---------- */
   var MON = { sel: 12, collapsed: false, map: null };
